@@ -1,0 +1,782 @@
+{
+  "manifest": "manifests/20261224T185501Z.json",
+  "reviews": [
+    {
+      "area": "blue-knob-all-season-resort",
+      "source": "https://www.indyskipass.com/sites/default/files/2023-11/11-15-18%20VERSION%20BK-trailmap-2018%20-%20Donna%20Himes.jpg",
+      "before": {
+        "name": "Summit ski-area lot",
+        "kind": "Parking",
+        "osm": "way/391660702",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          -78.5623736,
+          40.2880325
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-78.565094,40.2857688,-78.5597946,40.2898112/900x900.jpg?collection=naip&item=pa_m_4007844_sw_17_060_20220630&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "captured": "2022-06-30",
+          "checkedOn": "2026-12-24",
+          "observation": "The mapped area spans grass and Overland Pass. The revised point sits on the paved turnout immediately below Summit Lodge.",
+          "result": "site"
+        },
+        "parkingPoint": "area",
+        "sector": "Summit Lodge"
+      },
+      "original": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-78.565094,40.2857688,-78.5597946,40.2898112/900x900.jpg?collection=naip&item=pa_m_4007844_sw_17_060_20220630&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "5ce031a0e5707a23c285efef0284ec2c8ea715f26b2e737d0b72f814f0f1c7b9",
+        "captured": "2022-06-30"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.indyskipass.com/sites/default/files/2023-11/11-15-18%20VERSION%20BK-trailmap-2018%20-%20Donna%20Himes.jpg",
+          "sha256": "b0aa89635e408adf6988ba2cc2be7cd78bdf01fa4e649b02c35197dd14973651"
+        }
+      ],
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-78.5650233,40.2860113,-78.5597239,40.2900537/900x900.jpg?collection=naip&item=pa_m_4007844_sw_17_060_20220630&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "bf27c3d4d39d6a389805047d15b40bb48c0a7ddc6123a6e2660ef975366872cb",
+        "captured": "2022-06-30"
+      },
+      "otherViews": [
+        {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-78.5650233,40.2860113,-78.5597239,40.2900537/900x900.jpg?collection=naip&item=pa_m_4007844_sw_17_060_20191010_20191204&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "sha256": "ab1fa7b708e38e75f91a511482acffd6a07f7ed1d9f4ed5b23110cefdd53188d",
+          "captured": "2019-10-10"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8745687.294,4907723.214,-8745359.555,4908050.953&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "7db7e5a81eee66a61aabefa4f6446a8eb0c51544cf6e287b0ea037887335e447"
+        }
+      ],
+      "observation": "The summit map marks parking beside the lodge. The paved pocket directly below it persists in both flights. The larger mapped area extends across Overland Pass and grass.",
+      "boundary": [
+        [
+          392,
+          444
+        ],
+        [
+          460,
+          420
+        ],
+        [
+          484,
+          426
+        ],
+        [
+          484,
+          450
+        ],
+        [
+          452,
+          464
+        ],
+        [
+          398,
+          458
+        ],
+        [
+          392,
+          444
+        ]
+      ]
+    },
+    {
+      "area": "whitecap-mountains-resort",
+      "source": "https://whitecapresort.com/images//WhitecapMountains-Big.pdf",
+      "before": {
+        "name": "Whitecap base parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -90.3945132,
+          46.4079981
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.3968713,46.4060038,-90.3910087,46.4100462/900x900.jpg?collection=naip&item=wi_m_4609037_se_15_060_20240909&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "captured": "2024-09-09",
+          "checkedOn": "2026-12-24",
+          "observation": "The old point was on a grass divider. The open apron beside the curved building west of the junction is visible in both views.",
+          "result": "site"
+        },
+        "sector": "Base area"
+      },
+      "original": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.3968713,46.4060038,-90.3910087,46.4100462/900x900.jpg?collection=naip&item=wi_m_4609037_se_15_060_20240909&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "da1bc8def34207000d547a99700e436214fafda9903bb5088571109422e06b21",
+        "captured": "2024-09-09"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://whitecapresort.com/images//WhitecapMountains-Big.pdf",
+          "sha256": "58df198f15712b6920afc4e25b976f28c0529114eab9493e5670be578c9e32ae"
+        }
+      ],
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.3974445,46.4059769,-90.3915819,46.4100193/900x900.jpg?collection=naip&item=wi_m_4609037_se_15_060_20240909&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "b9968b879ae4bee6edb3b0fe7a6e0fe496435b3417bc087094abc9602b806458",
+        "captured": "2024-09-09"
+      },
+      "otherViews": [
+        {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.3974445,46.4059769,-90.3915819,46.4100193/900x900.jpg?collection=naip&item=wi_m_4609037_se_15_060_20220714&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "sha256": "19e09b22c2b3b87391ddbdfdc66e3c608c548ed0bba8a68c9050713e74ab64b7",
+          "captured": "2022-07-14"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-10062852.466,5845792.726,-10062489.894,5846155.298&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "bf11794d2613af3499a862d647f76df04889d2db3114d342a802423becb03d98"
+        }
+      ],
+      "observation": "The trail map shows parking beside the rental area and farther west by Whitecap Lodge. The marker stays on the gravel by the curved building. The eastern grass strips change between flights.",
+      "nextCheck": "Obtain a winter traffic plan for the rental building and the grass rows along County E."
+    },
+    {
+      "area": "shames-mountain",
+      "source": "https://mymountaincoop.ca/shames-mountain/getting-here/overnight-parking-policy/",
+      "before": {
+        "name": "Lower parking lot",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -128.952461,
+          54.485449
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-128.952461,54.485449&level=18",
+          "checkedOn": "2026-12-24",
+          "observation": "The lower gravel area is beside the switchback. Its central divider is visible in the close view. Follow the posted overnight rules.",
+          "result": "site",
+          "support": "https://mymountaincoop.ca/shames-mountain/getting-here/get-to-shames/"
+        },
+        "sector": "Main lodge"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-14355189.118,7262369.097,-14354655.472,7262902.743&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "0549c4a9643a59a93371df520207ec7ab8c0c6686e08dc5babf010403a5959cd"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/all-seasons-resorts/my_recreational_mountain_ski_cooperative-_shames_master_plan_2018_draft.pdf",
+          "sha256": "c9325e3e752261fbcee2dd6e14c63586d7a71e32419405a56f0f8e30e0b42ab7"
+        },
+        {
+          "url": "https://mymountaincoop.ca/shames-mountain/getting-here/overnight-parking-policy/",
+          "sha256": "5adfc75995cd8a6437bf755905c82428c7067261d23c9797547f61b1f8c387ef"
+        }
+      ],
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-14355137.475,7262420.74,-14354707.115,7262851.1&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "16bcf8305c2e401217f524dc0124c4193431bf3652c27a030200c815331b0bc5"
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-14355438.726,7262119.489,-14354405.864,7263152.351&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "0c04d8b083c17b00232a624e4e12176116469279f35d2c7edf2a69395961830e"
+        },
+        {
+          "provider": "Province of British Columbia",
+          "url": "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-128.9547033,54.4841464,-128.9502187,54.4867516",
+          "sha256": "bd50eae911a4524dc5c1728b12e4d959dc057e0cd7c9ae2d190e72d6bf45da3d"
+        }
+      ],
+      "observation": "The plan identifies upper and lower lots. The aerials show the lower lot beside the switchback. The marker stays east of the median. Follow the operator’s overnight policy.",
+      "nextCheck": "Confirm the winter section allocated to overnight stays and the plowed limit beside the divider."
+    },
+    {
+      "area": "mount-cain",
+      "source": "https://www.mountcain.com/getting-to-cain/",
+      "before": {
+        "name": "Main Parking Lot",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -126.35408,
+          50.218809
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-126.35408,50.218809&level=18",
+          "checkedOn": "2026-12-24",
+          "observation": "The winter diagram separates public parking from the staff area beside Cain Lodge. The pin is on the downhill bank west of the lodge junction.",
+          "result": "site",
+          "support": "https://www.mountcain.com/wp-content/uploads/2026/11/parking-lot-map-980x385-1.jpg"
+        },
+        "sector": "L1 base"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-14065796.756,6484006.396,-14065312.273,6484490.879&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "14cdd7d3052d0bbe1fce0950c87ac2decc3beefc9bba38b8dbf800eea442253a"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.mountcain.com/wp-content/uploads/2026/11/parking-lot-map-980x385-1.jpg",
+          "sha256": "380115f971ae2b68d9dda5e5c3866d2b19c7b8176e471c653f3486df582c0670"
+        },
+        {
+          "url": "https://www.mountcain.com/opening-update-closed-dec-19-20-friday-decision-for-dec-21-23-parking-hill-access/",
+          "sha256": "a1d6a7a782de191a86d2dd167548e3712e89c2f55242a47ff3121b1b01d9cf90"
+        },
+        {
+          "url": "https://www.mountcain.com/getting-to-cain/",
+          "sha256": "827dbe1e0fb155b86c9f51143ec8b84aa0411bc5161cf931a676b15282210e41"
+        }
+      ],
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-14065867.201,6484060.936,-14065476.489,6484451.648&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "a539a0c6f7e37ba5d5add17baee6305af461713e3dbdb894ed77aaf7b5af494f"
+      },
+      "otherViews": [
+        {
+          "provider": "Province of British Columbia",
+          "url": "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-126.3561157,50.2175064,-126.3520443,50.2201116",
+          "sha256": "8034cc88764cd3d29733ec7fa159f0b3b5382a9980500a8b2eaaf320193b9d85"
+        }
+      ],
+      "observation": "The operator diagram puts public parking along the downhill edge west of the lodge junction. The December plowing notice confirms that only part of the lot may be cleared.",
+      "nextCheck": "Check snow-season images for the boundary with long vehicles and staff parking."
+    },
+    {
+      "area": "asessippi-ski-area-resort",
+      "source": "https://asessippi.com/wp-content/uploads/2025/11/Asessippi-Trail-Map-Informational-2025-26-Compressed.pdf",
+      "before": {
+        "name": "Day Lodge parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -101.340163,
+          50.952052
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-101.340163,50.952052&level=18",
+          "checkedOn": "2026-12-24",
+          "observation": "Vehicle rows occupy the open area northwest of the lodge. The pin is clear of the road crossing the apron.",
+          "result": "site"
+        },
+        "sector": "Day Lodge"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-11281443.837,6612617.791,-11280951.748,6613109.88&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "e2d6f1189a6d88a5861e14720322e7c99a3af71c2e0c0d681830edc54be07d20"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://asessippi.com/wp-content/uploads/2025/11/Asessippi-Trail-Map-Informational-2025-26-Compressed.pdf",
+          "sha256": "463e5e64e5b451fa7434dff8b4b5496da6b0129a64392b6548e92662b5893c58"
+        }
+      ],
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-11281333.764,6612618.233,-11280936.92,6613015.077&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "8a36c705c34931bb63896ae8622dc3843a25628aa403ac2e7734a702959c43db"
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-11281611.555,6612340.442,-11280659.129,6613292.868&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "7c11665c9212f5165cd6b3b3b1674c1d38d4ecf8dd5ec0e84828bc917433f2bd"
+        },
+        {
+          "provider": "Esri Clarity",
+          "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/16/21953/14319",
+          "sha256": "2d12c5362a297cfb2a46dec4a9d7b141a6788ff77305bd4880ee338836dc796d",
+          "code": "CL",
+          "zoom": 16
+        }
+      ],
+      "observation": "Vehicle rows northwest of the day lodge line up with the main apron in the wider view. The route west and the lodge approach both cross the open surface.",
+      "nextCheck": "Check a plowing or traffic diagram for the limits of the visitor rows across the two access lanes."
+    },
+    {
+      "area": "whitepia-takasu",
+      "source": "https://whitepia.jp/access/",
+      "before": {
+        "name": "Main resort parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          136.934119,
+          35.957666
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "GSI Japan",
+          "url": "https://maps.gsi.go.jp/#16/35.957666/136.934119/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+          "checkedOn": "2026-12-24",
+          "observation": "The operator photos show marked bays on successive levels. The aerial confirms the large paved section northwest of the center.",
+          "result": "site",
+          "support": "https://whitepia.jp/wp-content/themes/whitepia%20wp/img/access-parking.png?1698107586"
+        },
+        "sector": "Day center"
+      },
+      "original": {
+        "provider": "GSI Japan",
+        "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/16/57696/25744.jpg",
+        "sha256": "48df2de42345da70d8bf78b0d8fc363b703db2cae231466c3ac9bd18fcb3648f"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://whitepia.jp/access/",
+          "sha256": "d49ca0b378572aab2c9540416effa10a3c547ab59366d5bf43167e7cfe6bd824"
+        }
+      ],
+      "view": {
+        "provider": "GSI Japan",
+        "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/18/230784/102978.jpg",
+        "sha256": "3d536ba55db8792a95c4fb64b8beb335d8235646275b13d0eb9b74a19d22cbd8",
+        "code": "JP",
+        "zoom": 18
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15243281.974,4294643.416,15243590.825,4294952.267&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "bf4b99ee23e7dac04d37f1f4b3a6968e897e5fdbd110351ef03b6dd533dca8be"
+        }
+      ],
+      "observation": "Painted bays run diagonally along the wooded terrace. The marker moves into the striped rows away from the unmarked edge. Other levels and the bus side are excluded.",
+      "pixel": [
+        69,
+        110
+      ],
+      "boundary": [
+        [
+          33,
+          79
+        ],
+        [
+          76,
+          51
+        ],
+        [
+          115,
+          114
+        ],
+        [
+          71,
+          144
+        ],
+        [
+          33,
+          79
+        ]
+      ]
+    },
+    {
+      "area": "hakuba-sanosaka",
+      "source": "https://sanosaka.jp/access/",
+      "before": {
+        "name": "Lots 1 and 2",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          137.842715,
+          36.629559
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=137.842715,36.629559&level=18",
+          "checkedOn": "2026-12-24",
+          "observation": "The pin is centered on the western of the two lots by Castor Plaza, clear of the divider between them.",
+          "result": "site"
+        },
+        "sector": "Castor Plaza"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15344411.856,4387406.183,15344798.144,4387792.471&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "a5a133906d972fe0cd85c4cca9805fb34b9e97a8e25bd3e130e0e7bc14a027f7"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.google.com/maps/d/embed?mid=10Qchm5iOfp2JOQD2xQRdsjGj1X3STt0&ehbc=2E312F",
+          "sha256": "a40d7dc98bbe96a1f373a97331b588b8154ce2dbf92f9dd72f0307b090767f76"
+        },
+        {
+          "url": "https://www.google.com/maps/d/kml?mid=10Qchm5iOfp2JOQD2xQRdsjGj1X3STt0&forcekml=1",
+          "sha256": "24d1d103c056477df2487b20b3d7b65660d54c482814a68587ee96fe84221d05"
+        },
+        {
+          "url": "https://sanosaka.jp/access/",
+          "sha256": "35bc1d49c699817e60fe0b4640260778e4b0a2d618d115669c53639e3eb9e25f"
+        }
+      ],
+      "view": {
+        "provider": "GSI Japan",
+        "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/16/57861/25592.jpg",
+        "sha256": "78b52fdd070089a11258d644a9466bccf0c68118ef973efe5870eb31580cb818",
+        "code": "JP",
+        "zoom": 16
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15344425.082,4387441.346,15344736.605,4387752.869&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "d03e7e356ff927022b2a230028c678bbde95591fd27a525498b3808d7e4e36d2"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15344207.016,4387223.28,15344954.671,4387970.935&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "033451940a204e3ee829154664d417f01d6b817f03ba1e557bf4d44e47d86a11"
+        }
+      ],
+      "observation": "The operator’s P1 marker is 6 m east in this same western lot. P2 is across the tree strip. Only the open interior of P1 beside the railway is outlined.",
+      "reference": {
+        "point": [
+          137.8427819,
+          36.6295611
+        ],
+        "source": "https://www.google.com/maps/d/kml?mid=10Qchm5iOfp2JOQD2xQRdsjGj1X3STt0&forcekml=1",
+        "type": "lot map",
+        "placemark": "白馬さのさか 第1駐車場"
+      },
+      "boundary": [
+        [
+          122,
+          200
+        ],
+        [
+          140,
+          202
+        ],
+        [
+          139,
+          213
+        ],
+        [
+          125,
+          212
+        ],
+        [
+          122,
+          209
+        ],
+        [
+          122,
+          200
+        ]
+      ]
+    },
+    {
+      "area": "cupid-valley",
+      "source": "https://www.yukidaruma-kogen.com/winter/facility.html",
+      "before": {
+        "name": "Center House parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          138.483618,
+          37.05441
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=138.483618,37.05441&level=18",
+          "checkedOn": "2026-12-24",
+          "observation": "The earlier point fell on the strip beside the channel. The pin is now in the parking bank on the Center House side of the bridge.",
+          "result": "site"
+        },
+        "sector": "Center House"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15415673.956,4446487.898,15416062.395,4446876.338&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "f10209f1f8015e6963596aa9abfa7857bbb68dc50c2ed3dd91cae935e286a7c8"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.yukidaruma-kogen.com/cms/wp-content/themes/cupidValley2022/images/winter/facilities-parking_img03.jpg",
+          "sha256": "264190149790cca1845ae8cc1b0e45382dd18a30cca831cdb6ee89f810b94f81"
+        },
+        {
+          "url": "https://www.yukidaruma-kogen.com/cms/wp-content/themes/cupidValley2022/images/winter/facilities-parking_img01.jpg",
+          "sha256": "a37545983ee66e86f8bcf333782e7cbfbb3e0393d552d2ea41811a437acb1860"
+        },
+        {
+          "url": "https://www.yukidaruma-kogen.com/winter/access.html",
+          "sha256": "f46ea7591ecdb908834e44b25c0b03474d1e5fd31444a2ca1ca83509d892d35e"
+        },
+        {
+          "url": "https://www.yukidaruma-kogen.com/winter/facility.html",
+          "sha256": "7f2330258309dc2ba741093436f6fc498f58210d69bee5f10b39669af952176b"
+        }
+      ],
+      "view": {
+        "provider": "GSI Japan",
+        "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/18/231912/101984.jpg",
+        "sha256": "6d24d5bddcf7bb669e04c0cb6a5289eb5256dc8b07cfa4e4eaf2b6096dad955f",
+        "code": "JP",
+        "zoom": 18
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15415769.21,4446536.926,15416082.468,4446850.185&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "e0dd1807b82e2199b8ff138f93c156332d4ad4a2d5539348bc0dd492ef3475b5"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15415549.929,4446317.646,15416301.749,4447069.465&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "936951e01f798061698acf34d1280a2e7d1cd485784cd94f40d8c66c91a22ad0"
+        }
+      ],
+      "observation": "The winter diagram and parking photo place visitor rows beside the Center House approach. This section is between the stream and road, south of the footbridge and clear of the small structure. Check posted priority signs.",
+      "boundary": [
+        [
+          147,
+          143
+        ],
+        [
+          199,
+          143
+        ],
+        [
+          199,
+          191
+        ],
+        [
+          139,
+          191
+        ],
+        [
+          139,
+          167
+        ],
+        [
+          147,
+          143
+        ]
+      ]
+    },
+    {
+      "area": "powder-ridge",
+      "source": "https://powderridge.com/wp-content/uploads/2016/08/powder_ridge_map.jpg",
+      "before": {
+        "name": "Base parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "precision": "site",
+        "point": [
+          -94.3046679,
+          45.3426818
+        ],
+        "sheet": "powder-ridge-base0-p1",
+        "positionCheck": {
+          "checkedOn": "2026-12-20",
+          "outcome": "deferred",
+          "note": "The pin marks the large east lot. The equipment drop-off is at the entrance. Follow current signs for main and overflow parking.",
+          "source": "https://powderridge.com/about-us-amenities/frequently-asked-questions/"
+        }
+      },
+      "original": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-94.3082338,45.3417431,-94.3024824,45.3457855/900x900.jpg?collection=naip&item=mn_m_4509446_ne_15_060_20250926&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "5c4daa96f5dea4db309309617824d863985d362088de264fee9faf32e4bf615a",
+        "captured": "2025-09-26"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://powderridge.com/about-us-amenities/frequently-asked-questions/",
+          "sha256": "7bd7539fb4c70c43100d5ccbed2669f556dfba09a6070a8bd535cad495852fe9"
+        },
+        {
+          "url": "https://powderridge.com/wp-content/uploads/2016/08/powder_ridge_map.jpg",
+          "sha256": "870799ecc314ce7b9537a61847192f7fc9fda44b43c2e4f2ffaf9b421af84b70"
+        }
+      ],
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-94.3075436,45.3406606,-94.3017922,45.344703/900x900.jpg?collection=naip&item=mn_m_4509446_ne_15_060_20250926&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "9edd141061bf0a60ee674a96f0279a7412066152243884346e90e4901e0ad60a",
+        "captured": "2025-09-26"
+      },
+      "otherViews": [
+        {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-94.3075436,45.3406606,-94.3017922,45.344703/900x900.jpg?collection=naip&item=mn_m_4509446_ne_15_030_20230725_20240119&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "sha256": "65a99af57399f25a25a27014dca4af094488332dbe2021ec01046868c3f44e3f",
+          "captured": "2023-07-25"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-10498125.454,5675454.179,-10497769.767,5675809.866&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "18951604c40bea2fc3ee5b9e34d8ffd3b0c05b4e9dbd03a17f1291859b293df2"
+        }
+      ],
+      "observation": "The operator map shows parking on both sides of the entrance. The east gravel area has expanded since 2023. This section excludes the central median and drop-off. Follow signs for overflow assignments.",
+      "boundary": [
+        [
+          410,
+          362
+        ],
+        [
+          506,
+          362
+        ],
+        [
+          522,
+          504
+        ],
+        [
+          436,
+          518
+        ],
+        [
+          406,
+          482
+        ],
+        [
+          410,
+          362
+        ]
+      ]
+    },
+    {
+      "area": "cuchara",
+      "source": "https://cucharamountainpark.org/pages/plan-your-visit",
+      "before": {
+        "name": "Cuchara Mountain Park visitor lot",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -105.1233936,
+          37.3505131
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.1258006,37.3485188,-105.1207154,37.3525612/900x900.jpg?collection=naip&item=co_m_3710548_nw_13_030_20230909_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "captured": "2023-09-09",
+          "checkedOn": "2026-12-24",
+          "observation": "The western gravel section lies inside the bend in Panadero Avenue. The position stays clear of the through lane and the building.",
+          "result": "site"
+        },
+        "sector": "Day lodge"
+      },
+      "original": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.1258006,37.3485188,-105.1207154,37.3525612/900x900.jpg?collection=naip&item=co_m_3710548_nw_13_030_20230909_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "e7f39963235273f3f160772d1ab567d52170f4f0f5b18cf407a4dc8f42c86b0f",
+        "captured": "2023-09-09"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://cucharamountainpark.org/cdn/shop/files/MAP_TrailMap_NewLogo.png?v=1762518723",
+          "sha256": "6ae5c7c9d28fded956850cedb829637e2bb2c00a9fc9594066adaba6f31611a1"
+        },
+        {
+          "url": "https://cucharamountainpark.org/pages/maps",
+          "sha256": "ceb1770e5e736c6676dc7d4d27bb15e810541fb7699190d3ad0a489afe61c085"
+        },
+        {
+          "url": "https://cucharamountainpark.org/pages/plan-your-visit",
+          "sha256": "05d1ba58ca462beb8844593406b0bf13d7b73b84a59967011c5cdb023866a22e"
+        }
+      ],
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.1259362,37.3484919,-105.120851,37.3525343/900x900.jpg?collection=naip&item=co_m_3710548_nw_13_030_20230909_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "a91c9ff136a39f894e7da1806d4bf394ea3b7bd45cbf1483e5bbdb1b93746c04",
+        "captured": "2023-09-09"
+      },
+      "otherViews": [
+        {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.1259362,37.3484919,-105.120851,37.3525343/900x900.jpg?collection=naip&item=co_m_3710548_nw_13_060_20210817&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "sha256": "c1ec313e8634104bef198fd509d3c2810ba20e5926d903baba3ca07b8a512768",
+          "captured": "2021-08-17"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-11702439.891,4487919.816,-11702125.401,4488234.306&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "49527fee3283327c51b24a46034a94ff052f69f777956d98a108dd5f56839506"
+        }
+      ],
+      "observation": "The winter trail plan places cars beside the bend north of the lodge. Both flights show a compact open section inside the bend. The outline excludes the roads, trailer edge and separate eastern clearing.",
+      "boundary": [
+        [
+          420,
+          450
+        ],
+        [
+          448,
+          420
+        ],
+        [
+          476,
+          442
+        ],
+        [
+          482,
+          468
+        ],
+        [
+          454,
+          478
+        ],
+        [
+          410,
+          464
+        ],
+        [
+          420,
+          450
+        ]
+      ]
+    }
+  ]
+}

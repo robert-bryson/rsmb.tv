@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.threeriversparks.org/page/hyland-hills-ski-area-hours-rates"
+    "lodges0": "https://www.threeriversparks.org/page/hyland-hills-ski-area-hours-rates",
+    "large-area-parking-1": "https://www.threeriversparks.org/page/hyland-hills-ski-area-hours-rates"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,88 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-93.3665167,44.8416498,-93.3608153,44.8456922/900x900.jpg?collection=naip&item=mn_m_4409314_nw_15_060_20250916&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2025-09-16"
       }
+    },
+    {
+      "name": "Premium chalet lot",
+      "kind": "Parking",
+      "osm": "way/130350712",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -93.3630343,
+        44.8431914
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-93.3630343,44.8431914&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Marked vehicle rows fill the chalet-side bank by the pond, separate from the remote lots."
+      },
+      "outline": [
+        [
+          -93.3632113,
+          44.8437494
+        ],
+        [
+          -93.362721,
+          44.8436817
+        ],
+        [
+          -93.362601,
+          44.8432279
+        ],
+        [
+          -93.3627234,
+          44.842983
+        ],
+        [
+          -93.3634294,
+          44.8426468
+        ],
+        [
+          -93.3635128,
+          44.8426616
+        ],
+        [
+          -93.3635511,
+          44.8426414
+        ],
+        [
+          -93.3637329,
+          44.8426334
+        ],
+        [
+          -93.3638011,
+          44.8427633
+        ],
+        [
+          -93.3637281,
+          44.8429894
+        ],
+        [
+          -93.3636591,
+          44.8429853
+        ],
+        [
+          -93.3634556,
+          44.8431745
+        ],
+        [
+          -93.3633229,
+          44.8435369
+        ],
+        [
+          -93.3632855,
+          44.8435596
+        ],
+        [
+          -93.3632113,
+          44.8437494
+        ]
+      ],
+      "sector": "Chalet"
     }
   ]
 }

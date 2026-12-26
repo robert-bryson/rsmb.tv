@@ -5,7 +5,8 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "1": "https://skipasscortina.com/Doc/Pdf/Cortina_Skimap_web.pdf"
+    "1": "https://skipasscortina.com/Doc/Pdf/Cortina_Skimap_web.pdf",
+    "large-area-parking-1": "https://www.impianticortina.it/en/how-to-get-there/"
   },
   "places": [
     {
@@ -238,6 +239,112 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.0849371,46.5474205&level=17"
       }
+    },
+    {
+      "name": "Socrepes parking",
+      "kind": "Parking",
+      "osm": "way/424118824",
+      "osmTimestamp": "2025-10-21T11:37:00Z",
+      "point": [
+        12.1222123,
+        46.535488
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.1222123,46.535488&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Parked cars line the gravel bend beside the lift base on the Falzarego approach identified by the operator."
+      },
+      "outline": [
+        [
+          12.1232194,
+          46.5360545
+        ],
+        [
+          12.123253,
+          46.5358794
+        ],
+        [
+          12.1229073,
+          46.535853
+        ],
+        [
+          12.1228161,
+          46.5356317
+        ],
+        [
+          12.1225904,
+          46.5354369
+        ],
+        [
+          12.1222399,
+          46.5353312
+        ],
+        [
+          12.1221727,
+          46.5351165
+        ],
+        [
+          12.1223072,
+          46.5349084
+        ],
+        [
+          12.1218606,
+          46.5347829
+        ],
+        [
+          12.1217981,
+          46.5349801
+        ],
+        [
+          12.1218003,
+          46.5350188
+        ],
+        [
+          12.1217886,
+          46.5351066
+        ],
+        [
+          12.1217262,
+          46.5354138
+        ],
+        [
+          12.1219086,
+          46.5356912
+        ],
+        [
+          12.1219182,
+          46.5359521
+        ],
+        [
+          12.121827,
+          46.5360875
+        ],
+        [
+          12.1220767,
+          46.5361701
+        ],
+        [
+          12.1221823,
+          46.5361437
+        ],
+        [
+          12.1225184,
+          46.5361932
+        ],
+        [
+          12.1228161,
+          46.5361569
+        ],
+        [
+          12.1232194,
+          46.5360545
+        ]
+      ],
+      "sector": "Socrepes – Lacedel"
     }
   ]
 }

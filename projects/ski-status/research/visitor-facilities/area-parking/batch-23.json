@@ -1,0 +1,595 @@
+{
+  "manifest": "manifests/20261224T085040Z.json",
+  "areas": [
+    {
+      "area": "hakuba-47",
+      "checkedOn": "2026-12-24",
+      "review": "The paved bay lies between the riverside road and base buildings, with a row of parked vehicles.",
+      "sources": {
+        "=": {
+          "url": "https://hakuba47.co.jp/en/getting-here",
+          "accessName": "Hakuba47 base lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "50b2a07f32759e4b62280fd397acdc4527e7eee201f14bc645489050e5a2a95c"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Hakuba47 base parking",
+          "sector": "Mountain base",
+          "source": "=",
+          "observation": "The paved bay lies between the riverside road and base buildings, with a row of parked vehicles.",
+          "view": "b85cd5eef16fde326fe242a8f2bfa73f32340af3e8e418791d0de2b3f127a6e2",
+          "osm": "way/944242195",
+          "point": [
+            137.8300067,
+            36.6848041
+          ],
+          "group": "as4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              137.8290151,
+              36.6850449
+            ],
+            [
+              137.8290065,
+              36.6848453
+            ],
+            [
+              137.8300451,
+              36.6844048
+            ],
+            [
+              137.8309034,
+              36.6845287
+            ],
+            [
+              137.8309188,
+              36.6852034
+            ],
+            [
+              137.8290151,
+              36.6850449
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "cupid-valley",
+      "checkedOn": "2026-12-24",
+      "review": "The parking plan places the main lots in front of Center House. The pin represents the open bank between the long access drive and building.",
+      "sources": {
+        "=0": {
+          "url": "https://www.yukidaruma-kogen.com/winter/facility.html",
+          "accessName": "Lot 1",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "7f2330258309dc2ba741093436f6fc498f58210d69bee5f10b39669af952176b"
+        },
+        "#1": {
+          "url": "https://www.yukidaruma-kogen.com/cms/wp-content/themes/cupidValley2022/images/winter/facilities-parking_img03.jpg",
+          "label": "Resort map",
+          "sha256": "264190149790cca1845ae8cc1b0e45382dd18a30cca831cdb6ee89f810b94f81"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Center House parking",
+          "sector": "Center House",
+          "source": "=0",
+          "observation": "The parking plan places the main lots in front of Center House. The pin represents the open bank between the long access drive and building.",
+          "view": "db509cacaccfae93ace527f3e9851d081a3c558c90e1cfc930b05260b8a3b3d3",
+          "point": [
+            138.4831,
+            37.054328
+          ],
+          "pixel": [
+            194,
+            240
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "mount-kato",
+      "checkedOn": "2026-12-24",
+      "review": "The operator-tagged customer field is north of the lodge approach. The smaller polygon crossing the roof is excluded.",
+      "sources": {
+        "=0": {
+          "url": "https://www.openstreetmap.org/way/1109119380",
+          "accessName": "Base visitor lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "ee25afb6ec2f7de9eaa007bdf43584b8ae6473294e165835bfafd30ab378b64e"
+        },
+        "#1": {
+          "url": "https://mountkato.com/assets/image/custom/mk-trail-map/map/CEAD76E7AFD18560.jpg",
+          "label": "Resort map",
+          "sha256": "32f95418bd7dda7010f779e29e9ddb8f8657ed28c17779ce94ebedb412b359cc"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Mount Kato visitor parking",
+          "sector": "Chalet",
+          "source": "=0",
+          "observation": "The operator-tagged customer field is north of the lodge approach. The smaller polygon crossing the roof is excluded.",
+          "view": "047bab6a9ea532706acf7b02a978b5815c080b34a79f90cbd53cfe3418af53ca",
+          "osm": "way/1109119380",
+          "point": [
+            -94.032022,
+            44.1334328
+          ],
+          "group": "na36",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -94.0317991,
+              44.1332143
+            ],
+            [
+              -94.0317234,
+              44.1332039
+            ],
+            [
+              -94.0316204,
+              44.1332039
+            ],
+            [
+              -94.0313226,
+              44.1330119
+            ],
+            [
+              -94.0313642,
+              44.1334759
+            ],
+            [
+              -94.0313825,
+              44.1335342
+            ],
+            [
+              -94.0316044,
+              44.1335908
+            ],
+            [
+              -94.0325613,
+              44.1338537
+            ],
+            [
+              -94.0327588,
+              44.1338084
+            ],
+            [
+              -94.0328378,
+              44.1337221
+            ],
+            [
+              -94.0328668,
+              44.1336346
+            ],
+            [
+              -94.0328338,
+              44.133522
+            ],
+            [
+              -94.0327865,
+              44.1334808
+            ],
+            [
+              -94.0326392,
+              44.133412
+            ],
+            [
+              -94.0324465,
+              44.1333462
+            ],
+            [
+              -94.0322805,
+              44.1333028
+            ],
+            [
+              -94.0319697,
+              44.1332605
+            ],
+            [
+              -94.031854,
+              44.1332292
+            ],
+            [
+              -94.0317991,
+              44.1332143
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "frost-fire-park",
+      "checkedOn": "2026-12-24",
+      "review": "The named access record falls on the upper approach beside the lodge. The winter plan confirms the upper base but stalls are indistinct.",
+      "sources": {
+        "#0": {
+          "url": "https://custom-images.strikinglycdn.com/res/hrscywv4p/image/upload/17443918/706124_974285.jpeg",
+          "label": "Resort map",
+          "sha256": "32d9756f563809b7c7fb438933902ae7414ee861d25d223794b4c01a7427c92b"
+        },
+        "=0": {
+          "url": "https://www.openstreetmap.org/node/6148911432",
+          "accessName": "Main parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "4f49f31c96f7ea9b67537a84174abf076562a8cca480ec7f85c7cf0ae00a4e52"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main parking",
+          "sector": "Lodge",
+          "source": "#0",
+          "observation": "The named access record falls on the upper approach beside the lodge. The winter plan confirms the upper base but stalls are indistinct.",
+          "view": "f659b948c1d6cc5983f2d718b59714b6b23a8b8683759ee443cefdef05f9fb98",
+          "osm": "node/6148911432",
+          "point": [
+            -98.0685029,
+            48.9125051
+          ],
+          "group": "na36",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "parkingPoint": "area",
+          "precision": "site"
+        }
+      ]
+    },
+    {
+      "area": "cuchara",
+      "checkedOn": "2026-12-24",
+      "review": "The visitor apron follows the last bend of Panadero Avenue beside the day lodge.",
+      "sources": {
+        "=": {
+          "url": "https://cucharamountainpark.org/pages/plan-your-visit",
+          "accessName": "Cuchara Mountain Park visitor lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "05d1ba58ca462beb8844593406b0bf13d7b73b84a59967011c5cdb023866a22e"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Cuchara Mountain Park visitor lot",
+          "sector": "Day lodge",
+          "source": "=",
+          "observation": "The visitor apron follows the last bend of Panadero Avenue beside the day lodge.",
+          "view": "b92e8de2291cb6615864333843ebccf8e41ca172f56faafd21416f3a6c781eeb",
+          "point": [
+            -105.123258,
+            37.35054
+          ],
+          "pixel": [
+            360,
+            199
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "detroit-mountain",
+      "checkedOn": "2026-12-24",
+      "review": "Several marked parking aisles and vehicle rows lie inside the loop beside the lodge.",
+      "sources": {
+        "=": {
+          "url": "https://detroitmountain.com/trail-maps/",
+          "accessName": "Main base parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "c1b6d78a9c1710d96dface24571a0595bb51369ca7c1401d26cec0ac0df2229b"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main base parking",
+          "sector": "Main Lodge",
+          "source": "=",
+          "observation": "Several marked parking aisles and vehicle rows lie inside the loop beside the lodge.",
+          "view": "b994d2014a43e0a0936afd3afb801190ac8ede2f5bb1f98381cb44885ff66376",
+          "osm": "way/681729983",
+          "point": [
+            -95.7834607,
+            46.8126534
+          ],
+          "group": "na36",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -95.7829402,
+              46.8125305
+            ],
+            [
+              -95.783752,
+              46.8124121
+            ],
+            [
+              -95.7838352,
+              46.8126534
+            ],
+            [
+              -95.7840015,
+              46.8126238
+            ],
+            [
+              -95.7840215,
+              46.8127536
+            ],
+            [
+              -95.7830101,
+              46.8128948
+            ],
+            [
+              -95.7829103,
+              46.8126785
+            ],
+            [
+              -95.7829402,
+              46.8125305
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "mt-holiday",
+      "checkedOn": "2026-12-24",
+      "review": "The road curves around the parking apron on the north side of the day lodge.",
+      "sources": {
+        "=": {
+          "url": "https://mt-holiday.com/wp-content/uploads/2024/10/24-25-Mt-Holiday-Trail-Map.pdf",
+          "accessName": "Mt. Holiday main lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Mt. Holiday main lot",
+          "sector": "Day lodge",
+          "source": "=",
+          "observation": "The road curves around the parking apron on the north side of the day lodge.",
+          "view": "96a346db23141a43b1c30cd0dbe19912b96d8f0106bd0eb67e85eff4a9f3e3df",
+          "osm": "way/1239469023",
+          "point": [
+            -85.514391,
+            44.7438832
+          ],
+          "group": "na37",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -85.5146499,
+              44.7441065
+            ],
+            [
+              -85.5146086,
+              44.7436547
+            ],
+            [
+              -85.5141607,
+              44.7436358
+            ],
+            [
+              -85.5141425,
+              44.7437323
+            ],
+            [
+              -85.5140588,
+              44.743778
+            ],
+            [
+              -85.5141923,
+              44.743928
+            ],
+            [
+              -85.5142542,
+              44.7439047
+            ],
+            [
+              -85.5142348,
+              44.7440254
+            ],
+            [
+              -85.5142421,
+              44.7440884
+            ],
+            [
+              -85.5142688,
+              44.7441306
+            ],
+            [
+              -85.5146499,
+              44.7441065
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "boston-mills",
+      "checkedOn": "2026-12-24",
+      "review": "The operator specifies the bank between the lodge and Riverview Road. A separate roadside pullout farther south is excluded.",
+      "sources": {
+        "ap228_0": {
+          "url": "https://www.bmbw.com/explore-the-resort/about-the-resort/getting-here.aspx",
+          "label": "Winter parking reference",
+          "sha256": "75ede9c7c71e9803a5dbd7ae37c6cf2bb87859a465cafc6c1999f151d85e422e"
+        },
+        "#2": {
+          "url": "https://www.bmbw.com/-/aemasset/sitecore/boston-mills-brandywine/maps/boston_mills_base_area2022_final1_outl_flt.pdf",
+          "label": "2022 map",
+          "sha256": "8679a2bc838c21a679f44e10c18ba6e69b44f4087056d253485a98ef2f00aec9"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Boston Mills lodge parking",
+          "sector": "Boston Mills",
+          "source": "ap228_0",
+          "observation": "The operator specifies the bank between the lodge and Riverview Road. A separate roadside pullout farther south is excluded.",
+          "view": "61114e990eb6f3b6b2c1b52edac239474e3ab05ccba7552b30700b23c710c7b1",
+          "point": [
+            -81.563334,
+            41.265243
+          ],
+          "pixel": [
+            350,
+            206
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "ski-saint-bruno",
+      "checkedOn": "2026-12-24",
+      "review": "The terraced parking rows run northwest from the main lodge between the pond and quarry road. The operator describes winter parking access.",
+      "sources": {
+        "br229_0": {
+          "url": "https://skisaintbruno.ca/foire-aux-questions/",
+          "label": "Winter parking reference",
+          "sha256": "8d789349e30f66d67aa601480eebc2143a42a0c30fa3047ccdec13ed7e172e28"
+        },
+        "br229_1": {
+          "url": "https://skisaintbruno.ca/accessibilite/",
+          "label": "Winter parking reference",
+          "sha256": "5e143948abf9c3e6326b98e9a971924b8e575ea693774cd617ab3b9eb74e1fe5"
+        },
+        "#1": {
+          "url": "https://cdn.skisaintbruno.ca/wp-content/uploads/2022/03/map-sud-shadows-v2-scaled-1.jpg",
+          "label": "Resort map",
+          "sha256": "80e6e915acf68000af9ecca4d94c9c9f7b11e243cfc590c66739206c48d48f64"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Stationnement du chalet principal",
+          "sector": "Chalet principal",
+          "source": "br229_0",
+          "observation": "The terraced parking rows run northwest from the main lodge between the pond and quarry road. The operator describes winter parking access.",
+          "view": "f23258a0282d07ec5fd053e20051e14c32e7500a0fac616c0866f4db49535f45",
+          "osm": "way/482758320",
+          "point": [
+            -73.3365453,
+            45.5604767
+          ],
+          "group": "na37",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -73.338861,
+              45.5615766
+            ],
+            [
+              -73.337093,
+              45.5602902
+            ],
+            [
+              -73.3375786,
+              45.5599033
+            ],
+            [
+              -73.337197,
+              45.5595833
+            ],
+            [
+              -73.3366034,
+              45.5599625
+            ],
+            [
+              -73.3349741,
+              45.5587793
+            ],
+            [
+              -73.3342288,
+              45.5593194
+            ],
+            [
+              -73.3379597,
+              45.5621742
+            ],
+            [
+              -73.338861,
+              45.5615766
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "paul-bunyan-ski-hill",
+      "checkedOn": "2026-12-24",
+      "review": "The winter plan and the clearer archived lodge aerial show the gravel apron along the approach northwest of the lodge.",
+      "sources": {
+        "=": {
+          "url": "https://www.indyskipass.com/sites/default/files/2026-04/0ec616c0-ce26-4d17-9689-4b6b9ce2ce04_961x542.jpg",
+          "accessName": "Base parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "2d999d320158b08ca5d4b3316e55f2468cfe051df289d5403e0b2f856425bbd2"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Base parking",
+          "sector": "Lodge",
+          "source": "=",
+          "observation": "The winter plan and the clearer archived lodge aerial show the gravel apron along the approach northwest of the lodge.",
+          "view": "dfb66193183da1dd9751a481ebbb27f915fbd9e7027463a5401ed4e2e3db3a97",
+          "point": [
+            -88.524683,
+            45.326187
+          ],
+          "pixel": [
+            228,
+            196
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    }
+  ]
+}

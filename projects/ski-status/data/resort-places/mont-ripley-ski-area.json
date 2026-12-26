@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "mont-ripley-ski-area-0-p1": "https://www.mtu.edu/mont-ripley/pdf/trail-map.pdf"
+    "mont-ripley-ski-area-0-p1": "https://www.mtu.edu/mont-ripley/pdf/trail-map.pdf",
+    "large-area-parking-1": "https://www.mtu.edu/mont-ripley/pdf/trail-map.pdf"
   },
   "sourceLabels": {
-    "mont-ripley-ski-area-0-p1": "Undated map · p. 1"
+    "mont-ripley-ski-area-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,116 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-88.5630638,47.1259388,-88.5571222,47.1299812/900x900.jpg?collection=naip&item=mi_m_4708852_se_16_060_20240726&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-07-26"
       }
+    },
+    {
+      "name": "Mont Ripley Parking",
+      "kind": "Parking",
+      "osm": "way/1349146372",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -88.5596674,
+        47.1274861
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-88.5596674,47.1274861&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The cleared parking bank stands out between the snow line and road along the chalet frontage."
+      },
+      "outline": [
+        [
+          -88.5587579,
+          47.1272701
+        ],
+        [
+          -88.559112,
+          47.1272746
+        ],
+        [
+          -88.5595062,
+          47.1272856
+        ],
+        [
+          -88.5596631,
+          47.1273056
+        ],
+        [
+          -88.5597881,
+          47.1273537
+        ],
+        [
+          -88.5598831,
+          47.1274133
+        ],
+        [
+          -88.5600977,
+          47.1274206
+        ],
+        [
+          -88.5601151,
+          47.1272965
+        ],
+        [
+          -88.5601352,
+          47.1272408
+        ],
+        [
+          -88.5602974,
+          47.1272445
+        ],
+        [
+          -88.5602199,
+          47.1277314
+        ],
+        [
+          -88.5601172,
+          47.1277284
+        ],
+        [
+          -88.5597932,
+          47.1277189
+        ],
+        [
+          -88.5596672,
+          47.1276396
+        ],
+        [
+          -88.5595344,
+          47.1275876
+        ],
+        [
+          -88.5593694,
+          47.1275584
+        ],
+        [
+          -88.5591897,
+          47.127541
+        ],
+        [
+          -88.5590556,
+          47.1274763
+        ],
+        [
+          -88.5589463,
+          47.1273891
+        ],
+        [
+          -88.5588786,
+          47.1273613
+        ],
+        [
+          -88.5587552,
+          47.1273586
+        ],
+        [
+          -88.5587579,
+          47.1272701
+        ]
+      ],
+      "sector": "Mont Ripley Chalet"
     }
   ]
 }

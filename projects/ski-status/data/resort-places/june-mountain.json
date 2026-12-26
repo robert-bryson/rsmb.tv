@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "june-mountain-0-p1": "https://www.junemountain.com/-/media/june/pdfs/trail-map/26-27_jmsa_trailmap_17x12_web.pdf?rev=607e4e9230754fcab6aaf443e3150e86&hash=BCF8ED#page=1"
+    "june-mountain-0-p1": "https://www.junemountain.com/-/media/june/pdfs/trail-map/26-27_jmsa_trailmap_17x12_web.pdf?rev=607e4e9230754fcab6aaf443e3150e86&hash=BCF8ED#page=1",
+    "large-area-parking-1": "https://www.junemountain.com/plan-your-trip/getting-here"
   },
   "sourceLabels": {
-    "june-mountain-0-p1": "2026/27 map · p. 1"
+    "june-mountain-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -44,6 +46,213 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.0932283,37.7658852,-119.0881145,37.7699276/900x900.jpg?collection=naip&item=ca_m_3711916_sw_11_060_20240913&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-09-13"
       }
+    },
+    {
+      "name": "Lower J1 lot",
+      "kind": "Parking",
+      "point": [
+        -119.091012,
+        37.769562
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.0935689,37.7675408,-119.0884551,37.7715832/900x900.jpg?collection=naip&item=ca_m_3711916_sw_11_060_20240913&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-13",
+        "checkedOn": "2026-12-24",
+        "observation": "The loop above the lower J1 terminal matches the lot in both views. The central brush island is excluded.",
+        "result": "aligned"
+      },
+      "sector": "J1 lower terminal",
+      "osm": "relation/8049941",
+      "osmTimestamp": "2018-02-23T19:49:35Z",
+      "outline": [
+        [
+          -119.0904525,
+          37.7679631
+        ],
+        [
+          -119.0900494,
+          37.7682288
+        ],
+        [
+          -119.0899529,
+          37.7683221
+        ],
+        [
+          -119.0898965,
+          37.7684429
+        ],
+        [
+          -119.0898348,
+          37.7686677
+        ],
+        [
+          -119.0897329,
+          37.7690832
+        ],
+        [
+          -119.0897463,
+          37.7692147
+        ],
+        [
+          -119.0897866,
+          37.7693673
+        ],
+        [
+          -119.0898643,
+          37.7695645
+        ],
+        [
+          -119.0901466,
+          37.7702579
+        ],
+        [
+          -119.0903401,
+          37.7701659
+        ],
+        [
+          -119.0903123,
+          37.7700882
+        ],
+        [
+          -119.0903337,
+          37.7700649
+        ],
+        [
+          -119.090374,
+          37.7700458
+        ],
+        [
+          -119.090433,
+          37.770031
+        ],
+        [
+          -119.0905161,
+          37.7699992
+        ],
+        [
+          -119.0920021,
+          37.7692677
+        ],
+        [
+          -119.092053,
+          37.7692571
+        ],
+        [
+          -119.0920879,
+          37.7692804
+        ],
+        [
+          -119.0921028,
+          37.7693275
+        ],
+        [
+          -119.0922486,
+          37.7692582
+        ],
+        [
+          -119.0920611,
+          37.7687461
+        ],
+        [
+          -119.0919591,
+          37.7684153
+        ],
+        [
+          -119.0918867,
+          37.7682542
+        ],
+        [
+          -119.0917794,
+          37.7680909
+        ],
+        [
+          -119.0916882,
+          37.768004
+        ],
+        [
+          -119.0914066,
+          37.7677877
+        ],
+        [
+          -119.0913342,
+          37.7677644
+        ],
+        [
+          -119.0912403,
+          37.7677559
+        ],
+        [
+          -119.0910847,
+          37.7677835
+        ],
+        [
+          -119.0909748,
+          37.7677983
+        ],
+        [
+          -119.0909097,
+          37.7677947
+        ],
+        [
+          -119.0908294,
+          37.7678477
+        ],
+        [
+          -119.0908373,
+          37.7678552
+        ],
+        [
+          -119.0908277,
+          37.7678615
+        ],
+        [
+          -119.090846,
+          37.7678789
+        ],
+        [
+          -119.0905617,
+          37.7680666
+        ],
+        [
+          -119.0904525,
+          37.7679631
+        ]
+      ],
+      "parkingHoles": [
+        [
+          [
+            -119.0901042,
+            37.7686437
+          ],
+          [
+            -119.0900636,
+            37.7688794
+          ],
+          [
+            -119.0900051,
+            37.7692197
+          ],
+          [
+            -119.0902091,
+            37.7696252
+          ],
+          [
+            -119.0919055,
+            37.7689017
+          ],
+          [
+            -119.0917948,
+            37.7685561
+          ],
+          [
+            -119.0901042,
+            37.7686437
+          ]
+        ]
+      ]
     }
   ]
 }

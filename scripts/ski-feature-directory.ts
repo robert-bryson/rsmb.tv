@@ -4,6 +4,7 @@ import type { ResortAccess } from '../shared/skiResortAccess.ts';
 import type { DrivingCatalog } from '../shared/skiDrivingCatalog.ts';
 import type { FeatureDirectory, FeatureKind, FeatureRow, PlaceKind } from '../shared/skiFeatureDirectory.ts';
 import { cameraPosition, type CameraLift } from '../shared/skiCameraPosition.ts';
+import { normalizeSearch } from '../src/utils/search.ts';
 
 type Network = {
     lifts?: (CameraLift & { kind: string })[];
@@ -51,21 +52,24 @@ export async function skiFeatureDirectory(root: string, areas: { id: string }[],
         const network = networks[id];
         const info = access.get(id);
         function lines(kind: 'Lift' | 'Run', paths: { name: string; kind?: string; use?: string }[], labels: string[] = []) {
-            const names = new Set<string>();
+            const mapped = new Set<string>();
             const counters = new Map<string, number>();
-            paths.forEach((path, segment) => {
-                if (path.name.trim()) {
-                    names.add(path.name);
-                    return;
-                }
-                // Blank names refer to different geometry. Never join them into one line.
-                const label = path.kind?.replaceAll('_', ' ') ?? (path.use === 'nordic' ? 'Nordic trail' : 'downhill run');
+            function unnamed(label: string) {
                 const number = (counters.get(label) ?? 0) + 1;
                 counters.set(label, number);
-                rows.push([kind, `Unnamed ${label} ${number}`, { segment }]);
+                return `Unnamed ${label} ${number}`;
+            }
+            paths.forEach((path, segment) => {
+                mapped.add(path.name);
+                if (normalizeSearch(path.name)) return;
+                // Blank and punctuation-only labels cannot identify a group of segments.
+                const label = path.kind?.replaceAll('_', ' ') ?? (path.use === 'nordic' ? 'Nordic trail' : 'downhill run');
+                rows.push([kind, unnamed(label), { segment }]);
             });
-            for (const name of names) rows.push([kind, name]);
-            for (const name of new Set(labels)) if (!names.has(name)) rows.push([kind, name, { listed: true }]);
+            for (const name of mapped) if (normalizeSearch(name)) rows.push([kind, name]);
+            for (const name of new Set(labels)) {
+                if (!mapped.has(name)) rows.push([kind, normalizeSearch(name) ? name : unnamed(kind.toLowerCase()), { listed: true }]);
+            }
         }
         lines('Lift', network?.lifts ?? [], network?.liftNames);
         lines('Run', [...network?.runs ?? [], ...network?.trails ?? []], network?.trailNames);

@@ -27,8 +27,8 @@ export default defineConfig({
         screenshot: 'only-on-failure',
     },
     projects: [
-        // Software rendering on the hosted runner can block input for several
-        // seconds. Run one terrain scene at a time alongside the other tests.
+        // Keep the terrain time budget separate. CI limits concurrency across
+        // both Chromium projects because all WebGL scenes share the same CPU.
         ...(splitTerrain ? [{
             name: 'chromium-terrain',
             use: { ...devices['Desktop Chrome'] },

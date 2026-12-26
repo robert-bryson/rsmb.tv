@@ -8,7 +8,8 @@ from statistics import median
 from urllib.parse import parse_qs, urlsplit
 
 from visitor_catalog_review import signed_margin
-from visitor_facilities import AUDIT, DATA, distance, evidence_path, geometry, inside, key, read, ref, require
+from visitor_facilities import (AUDIT, DATA, crossings, distance, evidence_index, evidence_path, geometry,
+                                inside, key, read, ref, require)
 
 FOLDER = AUDIT / 'large-areas'
 MANIFEST = 'manifests/20261223T174831Z.json'
@@ -36,7 +37,11 @@ def photo_covers(url, point, provider):
     lon, lat = point
     parsed = urlsplit(url)
     japan = provider == 'GSI Japan'
-    if parsed.hostname != ('cyberjapandata.gsi.go.jp' if japan else 'server.arcgisonline.com'):
+    hosts = {'GSI Japan': 'cyberjapandata.gsi.go.jp', 'Esri World Imagery': 'server.arcgisonline.com',
+             'Esri Clarity': 'clarity.maptiles.arcgis.com'}
+    if provider not in hosts or parsed.hostname != hosts[provider]:
+        return False
+    if provider == 'Esri Clarity' and not parsed.path.startswith('/arcgis/rest/services/World_Imagery/MapServer/tile/'):
         return False
     if parsed.path.endswith('/export'):
         query = parse_qs(parsed.query)
@@ -62,24 +67,93 @@ def verify_evidence(entry, archive, assets):
     for record in [*entry['sources'].values(), *entry['extracts'].values()]:
         require(original(record['sha256']) == record['url'], f'Changed source {record["url"]}')
     for row in entry['additions']:
-        require(photo_covers(original(row['view']), row.get('primaryPoint', row['point']),
+        require(photo_covers(original(row['view']), row.get('sitePoint', row.get('primaryPoint', row['point'])),
                              row.get('imagery', 'Esri World Imagery')), f'Wrong view for {row["name"]}')
+
+
+def side(a, b, c):
+    return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+
+def intersects(a, b, c, d):
+    """Include touching edges. A parking island cannot share the lot boundary."""
+    for axis in (0, 1):
+        if max(a[axis], b[axis]) < min(c[axis], d[axis]) or max(c[axis], d[axis]) < min(a[axis], b[axis]):
+            return False
+    return side(a, b, c) * side(a, b, d) <= 0 and side(c, d, a) * side(c, d, b) <= 0
+
+
+def check_ring(ring):
+    """Reject open, repeated, degenerate or crossing edges in traced and mapped rings."""
+    require(len(ring) >= 4 and ring[0] == ring[-1]
+            and len(set(map(tuple, ring[:-1]))) == len(ring) - 1, 'Invalid parking ring')
+    edges = list(zip(ring, ring[1:]))
+    require(any(side(*edges[0], c) for c in ring[2:-1]), 'Empty parking section')
+    for i, (a, b) in enumerate(edges):
+        for j, (c, d) in enumerate(edges[i + 2:], i + 2):
+            if i == 0 and j == len(edges) - 1:
+                continue
+            require(not intersects(a, b, c, d), 'Self-intersecting parking section')
+
+
+def check_boundaries(shell, holes):
+    """A concave exterior can cut an island even when all its vertices are inside."""
+    check_ring(shell)
+    for i, hole in enumerate(holes):
+        check_ring(hole)
+        require(inside(shell, hole[0]), 'Invalid parking island')
+        for other in [shell, *holes[:i]]:
+            require(not any(intersects(a, b, c, d) for a, b in zip(hole, hole[1:])
+                            for c, d in zip(other, other[1:])), 'Crossing parking island')
+        for other in holes[:i]:
+            require(not inside(other, hole[0]) and not inside(hole, other[0]), 'Nested parking island')
+
+
+def parking_geometry(relation, outer, elements, nodes):
+    """Keep disjoint sections separate. Only assign islands to a single, closed outer way."""
+    members = relation['members']
+    outer_ids = [m['ref'] for m in members if m['role'] == 'outer']
+    inner_ids = [m['ref'] for m in members if m['role'] == 'inner']
+    require(relation['type'] == 'relation' and relation['tags'].get('type') == 'multipolygon'
+            and relation['tags'].get('amenity') == 'parking'
+            and relation['tags'].get('access') not in ('private', 'no')
+            and all(m['type'] == 'way' and m['role'] in ('outer', 'inner') for m in members)
+            and outer['type'] == 'way' and outer['id'] in outer_ids
+            and (not inner_ids or len(outer_ids) == 1), f'Invalid parking section {ref(relation)}')
+    point, ring = geometry(outer)
+    holes = []
+    for way_id in inner_ids:
+        way = next(el for el in elements if el['type'] == 'way' and el['id'] == way_id)
+        hole = [[nodes[i]['lon'], nodes[i]['lat']] for i in way['nodes']]
+        require(len(hole) >= 4 and hole[0] == hole[-1],
+                f'Invalid parking island {way_id}')
+        holes.append(hole)
+    check_boundaries(ring, holes)
+    if holes:
+        # Repeat the footprint midpoint rule across the usable spans, excluding all islands.
+        y = point[1]
+        xs = sorted(x for part in [ring, *holes] for x in crossings(part, y))
+        left, right = max(zip(xs[::2], xs[1::2]), key=lambda pair: pair[1] - pair[0])
+        point = [round((left + right) / 2, 7), y]
+    return point, ring, holes
 
 
 def verify_geometry(entry, cache, assets, *, extra=()):
     """Compare the exact snapshot, including unnamed lots, with the reviewed geometry."""
     grouped = defaultdict(dict)
     for row in [*entry['additions'], *extra]:
-        grouped[row['group']][row['osm']] = row
+        group = grouped[row['group']]
+        require(row['osm'] not in group, f"Duplicate geometry at {row['osm']}")
+        group[row['osm']] = row
     for group, selected in grouped.items():
         if group in entry['extracts']:
             digest = entry['extracts'][group]['sha256']
-            path = cache / 'large-areas' / (digest + '.json')
+            path = evidence_path(cache, f'large-areas/{digest}.json')
             if not path.exists():
-                path = assets / 'visitor-geography' / entry['area'] / (digest + '.json')
+                path = evidence_path(assets, f"visitor-geography/{entry['area']}/{digest}.json")
             require(hashlib.sha256(path.read_bytes()).hexdigest() == digest, f'Changed extract {group}')
         else:
-            path = cache / 'geo' / (group + '.json')
+            path = evidence_path(cache, f'geo/{group}.json')
         doc = read(path)
         require('remark' not in doc, f'Incomplete extract {group}')
         # The OSM map API gives ways as node references and timestamps per object.
@@ -91,20 +165,19 @@ def verify_geometry(entry, cache, assets, *, extra=()):
             if nodes and feature['type'] == 'way':
                 feature['geometry'] = [nodes[n] for n in feature['nodes']]
             tags = feature.get('tags', {})
+            holes = []
             if parent := row.get('parkingRelation'):
-                # A split lot can have two closed outer ways. Never bridge the gap or fill holes.
                 relation = next(r for r in doc['elements'] if ref(r) == parent)
-                members = relation['members']
-                require(row['kind'] == 'Parking' and relation['type'] == 'relation'
-                        and relation['tags'].get('type') == 'multipolygon'
-                        and all(m['type'] == 'way' and m['role'] == 'outer' for m in members)
-                        and feature['type'] == 'way' and feature['id'] in {m['ref'] for m in members}
-                        and relation['tags'].get('access') not in ('private', 'no'),
-                        f'Invalid parking section {parent}')
+                require(row['kind'] == 'Parking', f'Invalid parking section {parent}')
+                point, ring, holes = parking_geometry(relation, feature, doc['elements'], nodes)
+                expected = (point, ring)
                 tags = relation['tags'] | tags
+            else:
+                expected = geometry(feature)
             timestamp = doc.get('osm3s', {}).get('timestamp_osm_base', feature.get('timestamp'))
             require(row['osmTimestamp'] == timestamp
-                    and geometry(feature) == (row['point'], row.get('outline', []))
+                    and expected == (row['point'], row.get('outline', []))
+                    and holes == row.get('parkingHoles', [])
                     and (tags.get('name') or tags.get('name:en') or '') == row.get('mappedName', '')
                     and tags.get('access') not in ('private', 'no')
                     and (row.get('kind') != 'Parking' or tags.get('amenity') ==
@@ -123,12 +196,28 @@ def pin(row, checked_on, area):
         require(ring and lodge['source'] == 'https://www.openstreetmap.org/' + row['osm']
                 and lodge['name'] == name and lodge['coordinates'] == point, f'Changed primary lodge at {name}')
     parking_point = row.get('parkingPoint')
-    if parking_point:
-        require(row['kind'] == 'Parking' and row['osm'].startswith('node/') and not ring
-                and precision == 'point' and parking_point in ('garage', 'entrance'), f'Invalid parking point at {name}')
-    require((precision == 'lot' or bool(parking_point)) == (row['kind'] == 'Parking') and
-            (precision == 'site' or precision == ('lot' if row['kind'] == 'Parking' and ring
-                                                 else 'building' if ring else 'point')), f'Invalid precision at {name}')
+    if row.get('aerialPoint'):
+        require(precision == 'site' and not ring and not parking_point and 'osm' not in row
+                and row['imagery'] in ('GSI Japan', 'Esri World Imagery'), f'Invalid aerial pin at {name}')
+    elif parking_point == 'area':
+        require(precision == 'site' and row['osm'].startswith('way/' if ring else 'node/'),
+                f'Invalid parking area at {name}')
+        point = row.get('sitePoint', point)
+    elif parking_point:
+        point_source = row['osm'].startswith('node/') and not ring
+        garage_way = parking_point == 'garage' and row['osm'].startswith('way/') and bool(ring)
+        require(row['kind'] == 'Parking' and (point_source or garage_way) and precision == 'point'
+                and parking_point in ('garage', 'entrance'), f'Invalid parking point at {name}')
+    require('sitePoint' not in row or parking_point == 'area', f'Unexpected site pin at {name}')
+    if parking_point or row.get('aerialPoint'):
+        require(row['kind'] == 'Parking', f'Invalid parking kind at {name}')
+    elif row['kind'] == 'Parking':
+        require(precision == 'lot' and ring, f'Missing lot outline at {name}')
+    elif precision == 'junction':
+        require(row['kind'] == 'Access' and row['osm'].startswith('node/') and not ring,
+                f'Invalid access junction at {name}')
+    else:
+        require(precision in ('site', 'building' if ring else 'point'), f'Invalid precision at {name}')
     if ring:
         require(len(ring) >= 4 and ring[0] == ring[-1] and inside(ring, point), f'Outside outline at {name}')
     require(row['observation'] and re.fullmatch('[a-f0-9]{64}', row['view']), f'Missing imagery at {name}')
@@ -137,11 +226,16 @@ def pin(row, checked_on, area):
     provider = row.get('imagery', 'Esri World Imagery')
     if provider == 'GSI Japan':
         view = f'https://maps.gsi.go.jp/#17/{lat}/{lon}/&base=seamlessphoto&ls=seamlessphoto&disp=1'
-    item = {k: row[k] for k in ('name', 'kind', 'osm', 'osmTimestamp', 'point', 'precision')}
+    origin = ('aerialPoint',) if row.get('aerialPoint') else ('osm', 'osmTimestamp')
+    item = {k: row[k] for k in ('name', 'kind', *origin, 'point', 'precision')}
     item.update(point=point, sheet=row['source'], aerial=dict(result='site' if precision == 'site' else 'aligned',
                 provider=provider, url=view, checkedOn=checked_on, observation=row['observation']))
     if precision == 'lot':
+        check_boundaries(ring, row.get('parkingHoles', []))
         item['outline'] = ring
+    if holes := row.get('parkingHoles'):
+        require(precision == 'lot' and all(not inside(h, point) for h in holes), f'Pin on island at {name}')
+        item['parkingHoles'] = holes
     if parking_point:
         item['parkingPoint'] = parking_point
     return item
@@ -168,7 +262,8 @@ def expand(data, entry):
             site.setdefault('tenantSheets', {})[tenant['name']] = tenant['source']
     require({s['sector'] for s in places} == set(entry['sectors'])
             and set(entry['sectors'].values()) <= {'base', 'mountain'}, 'Unassigned sector')
-    require(len({s['osm'] for s in places}) == len(places) == len({tuple(s['point']) for s in places}),
+    osm_ids = [s['osm'] for s in places if 'osm' in s]
+    require(len(set(osm_ids)) == len(osm_ids) and len(places) == len({tuple(s['point']) for s in places}),
             'Repeated location, attach services to the existing site')
     names = set()
     for site, kind, name, sheet in destinations(places):
@@ -220,7 +315,7 @@ def apply(outputs, networks, cache, assets, partial=False):
     if not partial:
         require(len(batches) == 4 and all(len(group) == 4 for group in batches)
                 and [r['area'] for r in reviews] == [a['id'] for a in queue], 'Changed large-area queue')
-    archive = {(r['areaId'], r['sha256']): r for r in read(assets / MANIFEST)['files']}
+    archive = evidence_index(assets, MANIFEST)
     reports = defaultdict(list)
     for index, entry in enumerate(reviews):
         area = entry['area']

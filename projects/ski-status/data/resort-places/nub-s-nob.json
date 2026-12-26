@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "lodges0": "https://www.nubsnob.com/who-we-are/",
-    "nub-s-nob-1-p1": "https://www.nubsnob.com/wp-content/uploads/2025/10/Nordic-Map-26.jpg.webp"
+    "nub-s-nob-1-p1": "https://www.nubsnob.com/wp-content/uploads/2025/10/Nordic-Map-26.jpg.webp",
+    "large-area-parking-1": "https://www.nubsnob.com/wp-content/uploads/2024/10/36086_Downhill-scaled.jpg.webp"
   },
   "sourceLabels": {
     "lodges0": "2026/27 directory",
-    "nub-s-nob-1-p1": "2025/26 map · p. 1"
+    "nub-s-nob-1-p1": "2025/26 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -46,6 +48,52 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9051088,45.457409,-84.8993456,45.4614514/900x900.jpg?collection=naip&item=mi_m_4508433_ne_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-09-17"
       }
+    },
+    {
+      "name": "Main day parking",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        -84.905063,
+        45.472275
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9079453,45.4702538,-84.9021807,45.4742962/900x900.jpg?collection=naip&item=mi_m_4508433_ne_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-17",
+        "checkedOn": "2026-12-24",
+        "observation": "The striped lot north of the lodge is distinct from the unmarked overflow ground to the west. The outline covers the main parking rows.",
+        "result": "aligned"
+      },
+      "sector": "Main lodge",
+      "outline": [
+        [
+          -84.9052552,
+          45.4727331
+        ],
+        [
+          -84.9042047,
+          45.4726433
+        ],
+        [
+          -84.9043584,
+          45.4719696
+        ],
+        [
+          -84.9046018,
+          45.4718079
+        ],
+        [
+          -84.9054473,
+          45.4718708
+        ],
+        [
+          -84.9052552,
+          45.4727331
+        ]
+      ]
     }
   ]
 }

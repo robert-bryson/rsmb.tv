@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "hakuba-iwatake-0-p1": "https://iwatake-mountain-resort.com/wp-content/uploads/2026/02/2025_JAP_A4_ol_t_s.pdf",
-    "lodges0": "https://iwatake-mountain-resort.com/whiteplaza"
+    "lodges0": "https://iwatake-mountain-resort.com/whiteplaza",
+    "large-area-parking-1": "https://iwatake-mountain-resort.com/access"
   },
   "sourceLabels": {
     "hakuba-iwatake-0-p1": "2025/26 map · p. 1",
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -47,6 +49,49 @@
         "provider": "GSI Japan",
         "url": "https://maps.gsi.go.jp/#18/36.715876/137.857893/&base=seamlessphoto&ls=seamlessphoto&disp=1"
       }
+    },
+    {
+      "name": "Central lot",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        137.859515,
+        36.716163
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/36.716163/137.859515/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "Parked vehicles trace paired north–south rows across from the gondola. The section stops short of the cross aisle and separate east parking bank.",
+        "result": "aligned",
+        "support": "https://www.travel-inn.co.jp/ski/hotelmap/iwatake.pdf"
+      },
+      "sector": "Gondola base",
+      "outline": [
+        [
+          137.8594655,
+          36.7162085
+        ],
+        [
+          137.8595889,
+          36.7162085
+        ],
+        [
+          137.8595781,
+          36.7160365
+        ],
+        [
+          137.8594655,
+          36.7160365
+        ],
+        [
+          137.8594655,
+          36.7162085
+        ]
+      ]
     }
   ]
 }

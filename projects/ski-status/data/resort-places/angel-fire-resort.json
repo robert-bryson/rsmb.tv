@@ -6,7 +6,9 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "1": "https://www.angelfireresort.com/wp-content/uploads/2026/11/WTR_Base-Area-Map_26-27.jpg",
-    "0": "https://www.angelfireresort.com/wp-content/uploads/2026/11/AFR_mapART_w2627_102826_legend-A60webv3.jpg"
+    "0": "https://www.angelfireresort.com/wp-content/uploads/2026/11/AFR_mapART_w2627_102826_legend-A60webv3.jpg",
+    "large-area-parking-1": "https://www.angelfireresort.com/shuttles/",
+    "large-area-parking-2": "https://www.angelfireresort.com/shuttles/"
   },
   "places": [
     {
@@ -103,6 +105,90 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.2391705,36.3739916,-105.2341497,36.378034/900x900.jpg?collection=naip&item=nm_m_3610539_sw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-07-04"
       }
+    },
+    {
+      "name": "Green Lot",
+      "kind": "Parking",
+      "osm": "way/1184661860",
+      "osmTimestamp": "2023-06-24T16:18:23Z",
+      "point": [
+        -105.2749651,
+        36.387964
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-105.2749651,36.387964&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The first rectangular lot west of the lodge meets the shuttle map’s Green stop."
+      },
+      "outline": [
+        [
+          -105.2756494,
+          36.3879711
+        ],
+        [
+          -105.2753198,
+          36.3884352
+        ],
+        [
+          -105.2742806,
+          36.3879568
+        ],
+        [
+          -105.2746101,
+          36.3874928
+        ],
+        [
+          -105.2756494,
+          36.3879711
+        ]
+      ],
+      "sector": "Village Haus"
+    },
+    {
+      "name": "Blue Lot parking",
+      "kind": "Parking",
+      "osm": "way/1184661859",
+      "osmTimestamp": "2023-06-24T16:18:23Z",
+      "point": [
+        -105.2758114,
+        36.3887527
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-105.2758114,36.3887527&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The adjacent parking bank across the cross street falls within the Blue shuttle zone shown below Green on the plan."
+      },
+      "outline": [
+        [
+          -105.2758727,
+          36.3891803
+        ],
+        [
+          -105.2752877,
+          36.3891207
+        ],
+        [
+          -105.2757382,
+          36.388325
+        ],
+        [
+          -105.2763165,
+          36.3884333
+        ],
+        [
+          -105.2758727,
+          36.3891803
+        ]
+      ],
+      "sector": "Village Haus"
     }
   ]
 }

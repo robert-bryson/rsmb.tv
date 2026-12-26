@@ -1,0 +1,330 @@
+{
+  "manifest": "manifests/20261224T174605Z.json",
+  "reviews": [
+    {
+      "area": "boston-mills",
+      "name": "Boston Mills lodge parking",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-81.566023,41.2632218,-81.560645,41.2672642/900x900.jpg?collection=naip&item=oh_m_4108144_sw_17_060_20250602&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "3ab0eec34ffa2fe881a80eee382e459852afd5879ccefff72169e464d0f2d1d9",
+        "captured": "2025-06-02"
+      },
+      "observation": "This middle bank is between the main lodge and Riverview Road. The strips beside the entry aisles and the opposite shoulder are excluded.",
+      "boundary": [
+        [
+          382,
+          428
+        ],
+        [
+          476,
+          392
+        ],
+        [
+          512,
+          478
+        ],
+        [
+          426,
+          514
+        ],
+        [
+          382,
+          428
+        ]
+      ]
+    },
+    {
+      "area": "paul-bunyan-ski-hill",
+      "name": "Base parking",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-88.5275578,45.3241658,-88.5218082,45.3282082/900x900.jpg?collection=naip&item=wi_m_4508844_ne_16_060_20240912&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "e908d6b8bbd6b2a3c2192b185bd75a2f1f0d7bdd7143f49b1101f3128700c0b4",
+        "captured": "2024-09-12"
+      },
+      "observation": "The parking symbol lines up with the long gravel apron northwest of the lodge. Only the widened section beside the approach is outlined.",
+      "pixel": [
+        464,
+        448
+      ],
+      "boundary": [
+        [
+          422,
+          434
+        ],
+        [
+          436,
+          412
+        ],
+        [
+          476,
+          442
+        ],
+        [
+          508,
+          486
+        ],
+        [
+          488,
+          494
+        ],
+        [
+          422,
+          434
+        ]
+      ]
+    },
+    {
+      "area": "oberstdorf-kleinwalsertal-bergbahnen",
+      "name": "Nebelhornbahn parking A",
+      "checkedOn": "2026-12-24",
+      "method": "retain",
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1144779.966,6008272.968,1145238.0,6008731.002&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "b6e6fc7d47a90a7fe5270f4b39c8ef28b82e8cf4acd3703617ac4dff607a52e1"
+      },
+      "observation": "The parking service marks the west arm beside the access aisle. The pin stays on the broader river-side bank of the same L-shaped lot.",
+      "additionalViews": [
+        {
+          "provider": "Esri Clarity",
+          "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/16/22942/34640",
+          "sha256": "e8b4f0da92258b00d89d78e74beec72a7a91fe69fa9e24a047228e2bf97a0265",
+          "code": "CL",
+          "zoom": 16
+        }
+      ],
+      "guide": {
+        "sha256": "f278f5b7460a93269d8f759c4c7cb55a35147fa316b65e6d3671d22fbcb73ce9",
+        "url": "https://www.parken-ok.com/"
+      }
+    },
+    {
+      "area": "zermatt-matterhorn",
+      "name": "Matterhorn Terminal Täsch garage",
+      "checkedOn": "2026-12-24",
+      "method": "retain",
+      "view": {
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/16/34183/23297.jpeg",
+        "sha256": "fc67e86b373689d67eb59b74dee69960cafd4b7c1429c75f407eafc3bd34884e",
+        "code": "CH",
+        "zoom": 16
+      },
+      "observation": "The garage directory agrees with the roof location within 3 m. The rail terminal reference lies beside the inbound drive to the south.",
+      "extract": {
+        "sha256": "c81c300ef07b34cbd506218256e924ee61c8069a750df9770a07038c90152d75",
+        "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=7.7705627,46.065384,7.7800145,46.0719416"
+      },
+      "approach": {
+        "name": "Matterhorn Terminal Täsch garage approach",
+        "building": "way/116561806",
+        "road": "way/401686227",
+        "drive": "way/401686216",
+        "node": "node/8928310498",
+        "garageReference": [
+          7.77531,
+          46.06868
+        ],
+        "note": "The garage pin marks the structure. The terminal waypoint is by the inbound drive at its southern end.",
+        "observation": "The one-way approach meets the covered parking aisle here. Follow parking signs for the gate and keep the outdoor drop-off separate.",
+        "point": [
+          7.7755323,
+          46.0678876
+        ],
+        "view": {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=865317.759,5791135.909,865764.576,5791582.726&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "669a773012bd2f45837108917d6df30f36506d51406a6aec83a54e0151ad308e"
+        }
+      },
+      "guide": {
+        "sha256": "aa13826c239a41be4cc2d26b8e24b1616183310bbce35b9721c4063eb7a8cbff",
+        "url": "https://www.parking.ch/de/parkings/taesch/parkhaus-matterhorn"
+      }
+    },
+    {
+      "area": "san-martino-rolle-pass",
+      "name": "Tognola base parking",
+      "checkedOn": "2026-12-24",
+      "method": "site",
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1313269.493,5821073.898,1313717.826,5821522.231&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "ff2d734b755224b297cfaaf44da80e70b779c68bbf68dd9cceaaaba8eb1fbfa9"
+      },
+      "observation": "The gondola map and aerial place this site between the bend and the terminal. The outdoor banks and covered parking have separate access.",
+      "nextCheck": "Obtain the winter garage entrance diagram to separate the covered bay from the surface lots.",
+      "additionalViews": [
+        {
+          "provider": "Esri Clarity",
+          "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/16/23248/34915",
+          "sha256": "a43ddd431e8c74e686a51d005d76f0bef4d94bcb5222983fb40ae20e54b6ada1",
+          "code": "CL",
+          "zoom": 16
+        }
+      ],
+      "guide": {
+        "sha256": "d2824266ea7f099fbac4c7ac63e3e928cf90b0521e8342ad93aa95042208532e",
+        "url": "https://sanmartinobikearena.com/dove-siamo/"
+      }
+    },
+    {
+      "area": "paganella-ski",
+      "name": "Andalo–Doss Pelà gondola parking",
+      "checkedOn": "2026-12-24",
+      "method": "retain",
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1224982.155,5806362.396,1225429.742,5806809.983&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "cfcca5057b1a0d144729ef3ba2c0efbcc3c5496812109f7c705a797e7d508230"
+      },
+      "observation": "The resort waypoint is in the north part of the same parking bank, close to its edge. The marker remains inside the central rows clear of the buildings.",
+      "additionalViews": [
+        {
+          "provider": "Esri Clarity",
+          "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/16/23272/34771",
+          "sha256": "83e2b42c9c81a167b7e5c8330c08c24ac803c611bb9763db1c64d597eca05d49",
+          "code": "CL",
+          "zoom": 16
+        }
+      ],
+      "guide": {
+        "sha256": "c2008a8b1c122472ed108185bb10cf342fe07ac68372eab3ebf30dce4f684c9e",
+        "url": "https://www.paganella.net/it/parcheggio-telecabina-andalo-doss-pela"
+      }
+    },
+    {
+      "area": "andermatt-sedrun",
+      "name": "Andermatt station P1 and P2",
+      "checkedOn": "2026-12-24",
+      "method": "retain",
+      "view": {
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/16/34332/23146.jpeg",
+        "sha256": "7438d95674bb20262589a9c49841bf6febf46ba1bbc4c41031ebd2dca1c84132",
+        "code": "CH",
+        "zoom": 16
+      },
+      "observation": "The winter plan shows P1 and P2 beside one another. The operator point and the pin are within the same eastern parking bank. The pin stays off the neighboring service apron.",
+      "additionalViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=956351.56,5883123.971,956803.065,5883575.476&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "dc4a8f001a07d51ee57074959f050bf8d26342d6b2f73eb6bc0db07236d90df6"
+        }
+      ],
+      "guide": {
+        "sha256": "f7669c31a24cb08668033bec0b5997719f66e0e90d18b8d8cd9b11e5ef3a66e7",
+        "url": "https://images.contenthub.dev/u5sjtnkypgsp/f7669c31a24cb08668033bec0b599771/2022-11-PARKING-ANDERMATT-WINTER-2023-A4.pdf"
+      }
+    },
+    {
+      "area": "disentis",
+      "name": "Mountain Railways parking garage",
+      "checkedOn": "2026-12-24",
+      "method": "garage",
+      "view": {
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/16/34377/23130.jpeg",
+        "sha256": "af22c1edb932f91479ba82ecc6dd0e31818e2949ab8d04e8162c3b766fdf179f",
+        "code": "CH",
+        "zoom": 16
+      },
+      "observation": "The garage directory matches the roof within 4 m. The operator waypoint is beside Via Acletta. This marker identifies the structure only.",
+      "nextCheck": "Check the current posted public entry conditions against the private access tag.",
+      "extract": {
+        "sha256": "b940f9678fe129e2d4b54bb67f130708619e4acbcbdcc88115bf332d50ff26b9",
+        "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=8.8355501,46.6968922,8.8451119,46.7034498"
+      },
+      "approach": {
+        "name": "Disentis valley station garage approach",
+        "building": "way/1239707590",
+        "road": "way/715152938",
+        "drive": "way/1310482074",
+        "node": "node/12131404223",
+        "door": "node/12131404230",
+        "garageReference": [
+          8.84038,
+          46.70018
+        ],
+        "note": "The operator publishes visitor rates. The mapped building has a private access tag. Check posted restrictions and follow garage signs from Via Acletta.",
+        "observation": "Via Acletta meets the curved driveway to the garage at this point. Follow signs for the gate.",
+        "point": [
+          8.8405882,
+          46.700758
+        ],
+        "view": {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=983875.137,5893044.925,984327.153,5893496.941&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "0f63226b85fa8634c76f858a2582bfe9c46a2d003f7f912fb57cc194feaeee44"
+        }
+      },
+      "guide": {
+        "sha256": "174e09bf77287ffc2cc7ec007343a2ad7e1c9d88f2f1d0c72535a5c1ac85c254",
+        "url": "https://www.parking.ch/it/parkings/disentis-must-r/parkhaus-talstation-disentis-must-r"
+      }
+    },
+    {
+      "area": "andermatt-gemsstock",
+      "name": "Gemsstock outdoor car park",
+      "checkedOn": "2026-12-24",
+      "method": "retain",
+      "view": {
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/16/34332/23148.jpeg",
+        "sha256": "a4b62cd192bb978e0688bcf8bb434f4050fc40fc4f11a551b546f1502615557a",
+        "code": "CH",
+        "zoom": 16
+      },
+      "observation": "The published marker lies on the service building at the north edge. The lot pin stays in the outdoor parking rows east of the seasonal camping bank.",
+      "extract": {
+        "sha256": "fedb4dd0635634e188ade149d7c35734a3c4081215995107572dc2a786c1b047",
+        "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=8.5870318,46.6289151,8.5965816,46.6354727"
+      },
+      "referenceBuilding": "way/39858256",
+      "additionalViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=956209.823,5882018.32,956661.271,5882469.769&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "29fe9d037d98f4d51bf0d4521b18d5c9cf8fe3cc434789d8f62b7f5edcf0c123"
+        }
+      ],
+      "guide": {
+        "sha256": "f7669c31a24cb08668033bec0b5997719f66e0e90d18b8d8cd9b11e5ef3a66e7",
+        "url": "https://images.contenthub.dev/u5sjtnkypgsp/f7669c31a24cb08668033bec0b599771/2022-11-PARKING-ANDERMATT-WINTER-2023-A4.pdf"
+      }
+    },
+    {
+      "area": "bruson",
+      "name": "Curala parking P3",
+      "checkedOn": "2026-12-24",
+      "method": "site",
+      "view": {
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/16/34081/23294.jpeg",
+        "sha256": "e7c20ad27be1c12a77a209aa08c9b8af62c2ad79b76141a8f44113d6a64d3f5d",
+        "code": "CH",
+        "zoom": 16
+      },
+      "observation": "The Curala P3 marker and the tourism office agree within 5 m. The current winter guide lists P1, P2 and P3 together. Check the overnight restrictions.",
+      "nextCheck": "Obtain a current P3 boundary that separates it from the other Curala lots.",
+      "additionalViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=802968.909,5792659.538,803415.804,5793106.432&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "a36ae4be7256e8baa2e8c14a1ce1d95ab7dce25ab56dc9c8271e544c0a7ea21f"
+        }
+      ],
+      "guide": {
+        "sha256": "332e75bb33ab6ee382d87bd8a3c51e56e589ea1705eb6e04a6d213b053249e8d",
+        "url": "https://www.verbier.ch/app/uploads/ot-verbier/2026/10/HOW-TO-Verbier-hiver-2026-2027.pdf"
+      }
+    }
+  ]
+}

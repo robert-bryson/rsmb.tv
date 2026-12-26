@@ -1,7 +1,9 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { collectJapanReports, japanAreas } from '../../projects/ski-status/scripts/japan-reports';
+import { collectorState } from '../../projects/ski-status/scripts/collection-schedule';
 import { publishConditions } from '../../projects/ski-status/scripts/conditions-publication';
+import { conditionsReportSources } from '../../projects/ski-status/scripts/conditions-report-sources';
 import { memoryStore } from './skiCollectorFixtures';
 import { liftService, skiDayStatus } from '../../src/features/ski-status/conditions';
 
@@ -26,6 +28,27 @@ describe('Japan operating reports', () => {
     afterEach(() => {
         vi.useRealTimers();
         vi.unstubAllGlobals();
+    });
+
+    it('publishes only the Japanese resort due on a partial tick', async () => {
+        const { store } = memoryStore();
+        const fetch = mock([row]);
+        const { regionalReports } = conditionsReportSources('hosted', undefined, {});
+        const result = await publishConditions(store, {
+            areas: [], forecastAreas: [], catalogRevision: 'a'.repeat(64), refreshForecasts: false, regionalReports,
+            selection: { state: collectorState.parse({}), due: (_, id) => id === target.areaId, forecast: () => false },
+            fetchReport: vi.fn(), fetchForecasts: vi.fn(), warn: vi.fn(),
+        });
+        expect(result.reports).toMatchObject([{ areaId: target.areaId, status: 'limited' }]);
+        expect(result.run.reports.SNOLIO).toMatchObject({ attempted: 1, accepted: 1, rejected: 0 });
+        expect(fetch).toHaveBeenCalledOnce();
+    });
+
+    it('does not download the shared table for an empty request', async () => {
+        const fetch = mock([]);
+        const [source] = conditionsReportSources('release', undefined, {}).regionalReports;
+        expect(await source.collect([])).toEqual([]);
+        expect(fetch).not.toHaveBeenCalled();
     });
 
     it('checks distinct mountains in one request and keeps the ski day separate from lift service and area counts', async () => {

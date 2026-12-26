@@ -1,0 +1,279 @@
+{
+  "manifest": "manifests/20261224T075327Z.json",
+  "bases": [
+    {
+      "area": "big-sky-resort",
+      "sector": "Moonlight",
+      "checkedOn": "2026-12-23",
+      "hosts": [
+        "Moonlight Lodge"
+      ],
+      "decision": "private",
+      "review": "Moonlight Basin identifies a private lodge. The 2017 change to members and guests supersedes the old real-estate listing for public valet. September 2025 imagery shows a shared forecourt beside residences.",
+      "nextCheck": "Require a new club policy and a signed public parking area before reconsidering the lodge court.",
+      "note": "Moonlight Lodge is private. For day skiing, park at Madison Base or Mountain Village.",
+      "target": "Madison Base Lot",
+      "sources": {
+        "access": {
+          "url": "https://www.moonlightbasin.com/real-estate/",
+          "sha256": "c5efda97dea32b69426b12b78e43534ae199dbf03d5bab5b730f99a77ae433f1"
+        },
+        "parking": {
+          "url": "https://www.bigskyresort.com/getting-here/parking",
+          "sha256": "5b36ee9a3c2a78a53420a6178312b02b060c8f25cd04319bfca63dc86000d8b0"
+        },
+        "policyChange": {
+          "url": "https://www.explorebigsky.com/moonlight-lodge-goes-private",
+          "sha256": "dd824c4896f4cca4c321cacbee1f764102b93880cb6f0e3319b32ebd35a5ac68"
+        },
+        "olderClaim": {
+          "url": "https://bigskyrealestategroup.com/moonlight-lodge/",
+          "sha256": "7b6c6ed8e9c9af2657f4ef6b63333916013f74b9f5304f7cece7d6134bdc9027"
+        },
+        "aerial": {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.4245624,45.2930552,-111.4188158,45.2970976/900x900.jpg?collection=naip&item=mt_m_4511145_se_12_030_20250902&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "sha256": "4c15db8c07290f746bd11ddc8f37d95a9a12bb44efd00556b3de998c8ca898b5"
+        }
+      }
+    },
+    {
+      "area": "big-sky-resort",
+      "sector": "Montage",
+      "checkedOn": "2026-12-23",
+      "hosts": [
+        "Montage Big Sky"
+      ],
+      "decision": "valet",
+      "review": "Big Sky welcomes shoppers and diners. The hotel describes valet-only parking with a nightly fee. The clear September 2025 image distinguishes the hotel drive from both remote parking strips. No source assigns either strip to day visitors.",
+      "nextCheck": "Seek explicit winter day-visitor valet terms and a signed vehicle handoff point. Keep both outlying bays off the map.",
+      "note": "Dining and shopping are open to visitors. The hotel lists valet only. For day skiing, park at Mountain Village or Madison Base. The Exchange Lot is paid.",
+      "target": "Exchange Lot",
+      "sources": {
+        "access": {
+          "url": "https://www.montage.com/bigsky/faqs/",
+          "sha256": "a1f0e91840f607d8207b1b9159f6ad07b54adf9203e050239b8b737eb2b730d9"
+        },
+        "visitors": {
+          "url": "https://www.bigskyresort.com/getting-here/base-areas",
+          "sha256": "b6a03b39c5c68f9e09cb0c7c71ad7e8d469aa5934ddbe2c0305f830478894f10"
+        },
+        "parking": {
+          "url": "https://www.bigskyresort.com/getting-here/parking",
+          "sha256": "5b36ee9a3c2a78a53420a6178312b02b060c8f25cd04319bfca63dc86000d8b0"
+        },
+        "aerial": {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.3715442,45.257421,-111.3658012,45.2614634/900x900.jpg?collection=naip&item=mt_m_4511146_sw_12_030_20250902&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "sha256": "c868952212f33a59c79e2dbaa1cff66f15ab0a6e8cb33fe930d4cba722ba0a03"
+        }
+      }
+    },
+    {
+      "area": "grandvalira",
+      "sector": "Soldeu",
+      "checkedOn": "2026-12-23",
+      "hosts": [
+        "Avet parking"
+      ],
+      "decision": "approach",
+      "review": "The parking aisle meets the southbound access road west of the operator waypoint. The road continues to the bridge at the ski platform. The garage listing falls near this turn. The barrier is not visible from above.",
+      "nextCheck": "Check a signed P5 inbound lane or a georeferenced barrier plan before labelling an entrance.",
+      "note": "For P5 Avet, follow signs at the west end of the parking aisle toward the bridge. The approach marks the turn. Check signs for the entry lane.",
+      "target": "Avet P5 parking approach",
+      "sources": {
+        "access": {
+          "url": "https://www.grandvalira.com/en/ski-adapte",
+          "sha256": "a31ce09acf4c19d160016b213339f9ef75bf392a2758ed5a822a53d9d686c88c"
+        },
+        "parking": {
+          "url": "https://www.grandvalira.com/en/resort/how-to-arrive-park",
+          "sha256": "7a2d3ec8b29b8dc607b27c743fb8a2cea43a390a8d969510c6a62181d4c6a3d6"
+        },
+        "reference": {
+          "url": "https://wanderlog.com/es/place/details/11955751",
+          "sha256": "fb6384bafc5a7b8c3c2eab2360dd8195df60b53b219808226bdc06d81960e3ef"
+        },
+        "project": {
+          "url": "https://www.gespro.ad/es/projecte/plataforma-aparcament-soldeu/",
+          "sha256": "9e0b379573c6be284e5f48b0884653062ebbae1ddb1448b30aa11b6274202489"
+        },
+        "ramp": {
+          "url": "https://www.gespro.ad/images/projectes/plataforma-aparcament-soldeu/26-Construccio-rampa-arribada-edifici-aparcament-novembre-2018.jpg",
+          "sha256": "31fc4f8e0bb165156e28a5cb5d8432d80ebcb9a1ba876a8020365450b7c1a92d"
+        },
+        "aerial": {
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=185428.564,5247467.784,185795.222,5247834.442&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+          "sha256": "263fdbcd59cd4bd0223d8d9185b379cf8acb4964cc829ca7674821ef423aa20e"
+        },
+        "map": {
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=1.6639134,42.5728322,1.6728288,42.5793972",
+          "sha256": "da64e2f862f9502ec31db7360c51c6655fe312956716e672d414ea07ecc3af76"
+        }
+      },
+      "junction": {
+        "road": 210581796,
+        "drive": 1318434962,
+        "node": 3846275572,
+        "point": [
+          1.6666193,
+          42.5763898
+        ],
+        "reference": [
+          1.666639,
+          42.576329
+        ],
+        "referenceType": "Avet listing",
+        "observation": "The paved approach leaves the parking aisle toward the bridge. This point marks the turn. Follow P5 signs for the entrance.",
+        "bridge": 1304451818
+      }
+    },
+    {
+      "area": "kronplatz",
+      "sector": "Perca",
+      "checkedOn": "2026-12-23",
+      "hosts": [
+        "Ried gondola",
+        "Perca / Plan de Corones railway station"
+      ],
+      "decision": "restricted",
+      "review": "RFI lists reserved parking. The station guide shows a lower apron for disability permit holders and a gated upper lot for cardholders. Participating lodging offers cards. Construction imagery shows excavation across the old upper lot. The lower approach also crosses the works. Neither village bay is identified as a skier lot.",
+      "nextCheck": "Obtain a current municipal access plan for both levels, including the permit route and card eligibility during the SS49 works.",
+      "note": "The ski train connects directly to Ried. The station guide lists disability permits for the lower lot and a parking card for the upper lot. Check access during roadworks or park at Reischach.",
+      "target": "Reischach gondola parking",
+      "sources": {
+        "access": {
+          "url": "https://www.suedtirolfueralle.it/it/stazione_perca",
+          "sha256": "259fbed03c28542d956b1294961bb210183345f4b3a1ad368ad2da5772604159"
+        },
+        "rail": {
+          "url": "https://www.kronplatz.com/de/planen-buchen/mobilitaet-vor-ort/skizug",
+          "sha256": "170dfedc783a24cebe2357cba7f911e1dd3e0c810f342309e03e351506540d2e"
+        },
+        "parking": {
+          "url": "https://www.kronplatz.com/de/der-kronplatz/service-info/parkplatz",
+          "sha256": "fc060c4bc0b8f423645c0ff077fe4d2ec3b2dae6de30735be1922e4ce9061fb4"
+        },
+        "station": {
+          "url": "https://www.rfi.it/it/stazioni/perca-plan-de-corones--percha-kronplatz.html",
+          "sha256": "a4321cb3f4de576ad4c66b0c7012a35605f59839bc47ac5e747b4f6288cb633f"
+        },
+        "winter": {
+          "url": "https://www.rentasport.biz/de/percha/skiverleih",
+          "sha256": "953da33a0ffa8bfba4341414d4ceb4e1bfeaea6d4d88f34d517f972816b79f28"
+        },
+        "guest": {
+          "url": "https://www.goennerhof.eu/winter/",
+          "sha256": "679fa86df10d012cb6d89748f7d75efda075fb0ff69c0995de659d4490f45a5b"
+        },
+        "gate": {
+          "url": "https://www.suedtirolfueralle.it/contents/domain_1/images/list_point/5710/002.jpg",
+          "sha256": "fcfeb6755e16bf51394b06eb5a6335681c43a1a367b74e08ee4342bae4458062"
+        },
+        "upper": {
+          "url": "https://www.suedtirolfueralle.it/contents/domain_1/images/list_point/5710/002a.jpg",
+          "sha256": "88a69fa34755473a73a051ae8f8cc84d063325ceb801de0708e7671f82e0b54a"
+        },
+        "sign": {
+          "url": "https://www.suedtirolfueralle.it/contents/domain_1/images/list_point/5710/001.jpg",
+          "sha256": "cddc435274ab3b68127e24403f2365b0247453658da14e8cb7d8e2e07d269786"
+        },
+        "lower": {
+          "url": "https://www.suedtirolfueralle.it/contents/domain_1/images/list_point/5710/001a.jpg",
+          "sha256": "d8f41cfca31f3d89e648dc2ecef20d64cfcfe9315c20d67f0bd89fff69a9520c"
+        },
+        "works": {
+          "url": "https://circonvallazioneperca.it/",
+          "sha256": "345382d57803221ac6d8bc13083934edb26f6f166d2c4000a9691e18335a901b"
+        },
+        "excavation": {
+          "url": "https://circonvallazioneperca.it/image/route.webp",
+          "sha256": "2912354832687fb3469fb209f073ccf90dbf0b51adfb2cefc67cc22d62b0fb02"
+        },
+        "schedule": {
+          "url": "https://www.suedtirolmobil.info/fileadmin/M25.30/M2025-2030_BZG_Pustertal_-_Florian_Knollseisen.pdf",
+          "sha256": "b3766d7555f1001ae64f7ccd16d4ede2f7c8202dd7ea4be7e7cbaee27e820e44"
+        },
+        "aerial": {
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1333336.097,5907897.0,1333591.698,5908152.601&bboxSR=3857&imageSR=3857&size=800,800&format=jpg&f=image",
+          "sha256": "74011c84639b507f0b983d3eb8e5f1ed953225f5dc90eb705cfa10658df5aea0"
+        },
+        "map": {
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=11.9724618,46.786377,11.983758,46.7941112",
+          "sha256": "3a443e992b68c9e1f76aa4e1d2763c3a097f19bd0c744d43ba53817bf9966da1"
+        }
+      },
+      "candidates": [
+        {
+          "name": "Upper station car park",
+          "way": 963372642,
+          "restriction": "Gated, parking card required",
+          "reason": "The mapped lot is tagged as under construction. The works photograph shows excavation beside the bridge."
+        },
+        {
+          "name": "Lower station apron",
+          "way": 151077820,
+          "restriction": "Disability permit only",
+          "reason": "The paved track ends beside the covered bridge. Motor traffic is restricted and the route crosses the construction area."
+        }
+      ],
+      "worksArea": "way/1282497695"
+    },
+    {
+      "area": "mayrhofen",
+      "sector": "Hochschwendberg",
+      "checkedOn": "2026-12-23",
+      "hosts": [
+        "Möslbahn parking garage"
+      ],
+      "decision": "approach",
+      "review": "The two short branches of the deck driveway meet Hochschwendberg at the north edge of the garage. Both aerial views show the split. The winter walk starts beside those branches. The parking directory waypoint is closer to the lift station.",
+      "nextCheck": "Seek a signed inbound lane or a garage barrier plan before inferring which branch admits cars.",
+      "note": "Möslbahn guests can park from 7 am to 6 pm. Validate your ticket at the cash desk by 5 pm. Check entry signs at the split driveway on Hochschwendberg.",
+      "target": "Möslbahn parking approach",
+      "sources": {
+        "access": {
+          "url": "https://www.mayrhofen.at/de/pages/anreise-parken-und-barrierefrei",
+          "sha256": "11dc13c971146f617ef37ce4b53c607d38db956cddc18cf8cf60161f67b8decc"
+        },
+        "parking": {
+          "url": "https://www.mayrhofen.at/de/service-providers/parkplatz-moeslbahn",
+          "sha256": "389a7ff5ae68d2b8ac8bd0251758893df120bb59d96359242c50e25b8ff152ba"
+        },
+        "winter": {
+          "url": "https://www.zillertal.at/touren/winterwanderung-schwendberg-moeslbahn-nasenalm-brindlingalm",
+          "sha256": "e1c0eb66b44b7269d2123693706373e5a96f81f0ebc1117f051efdbb98af84f2"
+        },
+        "reference": {
+          "url": "https://www.zillertal.at/api/tours/0d5c16ff-23b0-40d9-a247-25b8b238b68b/gpx",
+          "sha256": "f02914493002d1afb2d20a3a3731514e29d6c846d6eb6f73f26a0f6a8c040949"
+        },
+        "aerial": {
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1315656.523,5975688.941,1315781.639,5975814.058&bboxSR=3857&imageSR=3857&size=720,720&format=jpg&f=image",
+          "sha256": "55ea96aabbe2c71736be679a0de4545f38d39c8ce736af7f7a497941ab1e4fef"
+        },
+        "orthophoto": {
+          "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/19/183965/279357.jpeg",
+          "sha256": "f8d5000cac6862991b45cad834802b69fddb4da7efff6c74f794c9fce27c8cbe"
+        },
+        "map": {
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=11.8133206,47.2021787,11.8244402,47.2097329",
+          "sha256": "5356c96ad6c2eb569077ae2d44d726d80093475316431d0f8f5a7082b25decb0"
+        }
+      },
+      "junction": {
+        "road": 124127841,
+        "drive": 1056657583,
+        "node": 9709491351,
+        "point": [
+          11.8193255,
+          47.2059756
+        ],
+        "reference": [
+          11.81935,
+          47.20596
+        ],
+        "referenceType": "Winter walk start",
+        "observation": "The parking deck driveway meets Hochschwendberg here. The two lanes are visible from above. Check the entry signs before turning."
+      }
+    }
+  ]
+}

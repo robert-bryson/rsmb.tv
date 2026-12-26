@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "falls-creek-2-p1": "https://www.fallscreek.com.au/wp-content/uploads/sites/67/2023/08/Falls-Village-Map-Update-2023_FINAL.pdf#page=1",
-    "falls-creek-0-p1": "https://www.fallscreek.com.au/wp-content/uploads/sites/67/2021/08/Falls-Creek-Skiing-Snowboarding-Trail-Map-scaled.jpg"
+    "falls-creek-0-p1": "https://www.fallscreek.com.au/wp-content/uploads/sites/67/2021/08/Falls-Creek-Skiing-Snowboarding-Trail-Map-scaled.jpg",
+    "large-area-parking-1": "https://www.skifalls.com.au/discover-falls-creek/plan-your-trip/parking"
   },
   "sourceLabels": {
     "falls-creek-2-p1": "2023 map · p. 1",
-    "falls-creek-0-p1": "Undated map · p. 1"
+    "falls-creek-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -76,6 +78,108 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=147.2845645,-36.8636969&level=17"
       }
+    },
+    {
+      "name": "The Gully day parking",
+      "kind": "Parking",
+      "osm": "way/332873602",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        147.2773649,
+        -36.8615904
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=147.2773649,-36.8615904&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The curved bay behind the Gully building shows striped parking rows at the village perimeter."
+      },
+      "outline": [
+        [
+          147.2768088,
+          -36.8613991
+        ],
+        [
+          147.2769531,
+          -36.8612519
+        ],
+        [
+          147.2769794,
+          -36.8611805
+        ],
+        [
+          147.2770302,
+          -36.8611091
+        ],
+        [
+          147.2770788,
+          -36.8610748
+        ],
+        [
+          147.2771371,
+          -36.8610406
+        ],
+        [
+          147.2772977,
+          -36.8610073
+        ],
+        [
+          147.2774395,
+          -36.8610321
+        ],
+        [
+          147.2775666,
+          -36.8610804
+        ],
+        [
+          147.2776727,
+          -36.8611627
+        ],
+        [
+          147.277725,
+          -36.8612567
+        ],
+        [
+          147.2777296,
+          -36.8613737
+        ],
+        [
+          147.2776872,
+          -36.8615395
+        ],
+        [
+          147.2776673,
+          -36.861743
+        ],
+        [
+          147.2781615,
+          -36.8620043
+        ],
+        [
+          147.2781467,
+          -36.8621735
+        ],
+        [
+          147.2775676,
+          -36.8619309
+        ],
+        [
+          147.2772195,
+          -36.8617074
+        ],
+        [
+          147.2770889,
+          -36.8616235
+        ],
+        [
+          147.2768088,
+          -36.8613991
+        ]
+      ],
+      "sector": "The Gully"
     }
   ]
 }

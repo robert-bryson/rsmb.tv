@@ -33,10 +33,10 @@
       "name": "Main base parking",
       "kind": "Parking",
       "aerialPoint": true,
-      "precision": "site",
+      "precision": "lot",
       "point": [
-        -112.1600683,
-        42.7784751
+        -112.1600805,
+        42.7787266
       ],
       "sheet": "pebble-creek-ski-area-0-p1",
       "positionCheck": {
@@ -44,6 +44,38 @@
         "outcome": "confirmed",
         "note": "The pin marks the western gravel row below the day lodge. Winter photos show parking behind the lodge. Follow signs for snow storage and overflow.",
         "source": "https://pebblecreekskiarea.com/the-mountain/things-to-know/"
+      },
+      "outline": [
+        [
+          -112.1601907,
+          42.7791937
+        ],
+        [
+          -112.159897,
+          42.7792746
+        ],
+        [
+          -112.1600071,
+          42.778502
+        ],
+        [
+          -112.1601784,
+          42.778502
+        ],
+        [
+          -112.1601907,
+          42.7791937
+        ]
+      ],
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.162822,42.7764539,-112.1573146,42.7804963/900x900.jpg?collection=naip&item=id_m_4211215_se_12_030_20250728&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-07-28",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The main lot has two terraces. This section covers the western terrace below the day lodge, clear of the hairpin and the southern turnaround.",
+        "result": "aligned",
+        "support": "https://pebblecreekskiarea.com/the-mountain/things-to-know/"
       }
     }
   ],

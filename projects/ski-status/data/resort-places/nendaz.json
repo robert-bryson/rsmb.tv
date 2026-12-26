@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "nendaz-1-p1": "https://verbier4vallees.ch/V4V-Website/Documents/Cartes/plan_pistes.pdf"
+    "nendaz-1-p1": "https://verbier4vallees.ch/V4V-Website/Documents/Cartes/plan_pistes.pdf",
+    "large-area-parking-1": "https://www.nendaz.ch/fr/P74899/parking-des-ecluses"
   },
   "sourceLabels": {
-    "nendaz-1-p1": "Undated map · p. 1"
+    "nendaz-1-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,64 @@
         "provider": "swisstopo",
         "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68205/46557.jpeg"
       }
+    },
+    {
+      "name": "Parking des Écluses",
+      "kind": "Parking",
+      "osm": "way/247397506",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        7.2909178,
+        46.1820534
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.2909178,46.1820534&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The municipal parking bank with a planted central divider abuts the sports center at the edge of the Écluses green, as described in the visitor guide."
+      },
+      "outline": [
+        [
+          7.2904783,
+          46.1820634
+        ],
+        [
+          7.2910927,
+          46.1823457
+        ],
+        [
+          7.2913815,
+          46.1824131
+        ],
+        [
+          7.2915562,
+          46.1821491
+        ],
+        [
+          7.2908122,
+          46.1818066
+        ],
+        [
+          7.2906342,
+          46.1816938
+        ],
+        [
+          7.290584,
+          46.1817513
+        ],
+        [
+          7.2905087,
+          46.1820298
+        ],
+        [
+          7.2904783,
+          46.1820634
+        ]
+      ],
+      "sector": "Haute-Nendaz"
     }
   ]
 }

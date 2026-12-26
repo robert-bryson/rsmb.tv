@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "lodges0": "https://www.skigd.com/first-time-visitors",
-    "operator-262fed99a924": "https://www.skigd.com/food-and-beverage"
+    "operator-262fed99a924": "https://www.skigd.com/food-and-beverage",
+    "large-area-parking-1": "https://www.skigd.com/directions-parking"
   },
   "sourceLabels": {
     "lodges0": "2026/27 directory",
-    "operator-262fed99a924": "Operator directory"
+    "operator-262fed99a924": "Operator directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -47,6 +49,56 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.3205946,46.7533577,-112.3146942,46.7574001/900x900.jpg?collection=naip&item=mt_m_4611214_sw_12_030_20250901&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2025-09-01"
       }
+    },
+    {
+      "name": "Base Lodge day lots",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        -112.3122853,
+        46.7525561
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.315078,46.7505708,-112.309178,46.7546132/900x900.jpg?collection=naip&item=mt_m_4611214_sw_12_030_20250901&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-09-01",
+        "checkedOn": "2026-12-24",
+        "observation": "The outlined section is on a middle terrace east of Base Lodge. Low banks separate the tiers. Follow the attendant to an open row.",
+        "result": "aligned"
+      },
+      "sector": "Base Lodge",
+      "outline": [
+        [
+          -112.312364,
+          46.7527627
+        ],
+        [
+          -112.3121936,
+          46.7528076
+        ],
+        [
+          -112.3122067,
+          46.7526189
+        ],
+        [
+          -112.3121804,
+          46.7522866
+        ],
+        [
+          -112.3123378,
+          46.7523045
+        ],
+        [
+          -112.3123902,
+          46.7524932
+        ],
+        [
+          -112.312364,
+          46.7527627
+        ]
+      ]
     }
   ]
 }

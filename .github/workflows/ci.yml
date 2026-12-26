@@ -127,7 +127,8 @@ jobs:
       - name: Browser smoke tests
         env:
           PLAYWRIGHT_SPLIT_TERRAIN: '1'
-        run: npm run test:e2e
+        # Globe and map tests share the runner's software renderer with terrain.
+        run: npm run test:e2e -- --workers=1
 
       - name: Map controls and trip layout in WebKit
         run: >-

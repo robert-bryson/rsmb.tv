@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://woodsandtrails.org/winter-trails-center-2/"
+    "lodges0": "https://woodsandtrails.org/winter-trails-center-2/",
+    "large-area-parking-1": "https://woodsandtrails.org/wp-content/uploads/2023/08/Bethel-Village-Trails-Winter-Use-Emergency-Access-Directory-8_23.pdf"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,56 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-70.7932586,44.4006086,-70.7876004,44.404651/900x900.jpg?collection=naip&item=me_m_4407034_se_19_030_20230927_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2023-09-27"
       }
+    },
+    {
+      "name": "Bethel Village Winter Trail Center parking",
+      "kind": "Parking",
+      "osm": "way/1534571546",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -70.7898453,
+        44.4023291
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-70.7898453,44.4023291&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Cars occupy the paved bank beside the resort buildings and approach road."
+      },
+      "outline": [
+        [
+          -70.7897871,
+          44.4026378
+        ],
+        [
+          -70.7902321,
+          44.4024727
+        ],
+        [
+          -70.7899744,
+          44.4021181
+        ],
+        [
+          -70.7898102,
+          44.4021791
+        ],
+        [
+          -70.7896949,
+          44.4020204
+        ],
+        [
+          -70.7894141,
+          44.4021245
+        ],
+        [
+          -70.7897871,
+          44.4026378
+        ]
+      ],
+      "sector": "Winter Trail Center"
     }
   ]
 }

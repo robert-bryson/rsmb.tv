@@ -44,6 +44,20 @@ afterEach(() => {
 });
 
 describe('regional ski reports', () => {
+    it('matches results to the requested order, including unknown areas and repeated IDs', async () => {
+        vi.useFakeTimers({ toFake: ['Date'], now: Date.parse(now) });
+        const fetch = respond(page([report, deerReport]));
+        const [source] = conditionsReportSources('local').regionalReports;
+        const batch = [deer, { areaId: 'not-configured' }, alta, deer];
+        expect(await source.collect(batch)).toMatchObject([
+            { status: 'fulfilled', value: { areaId: deer.areaId } },
+            { status: 'rejected' },
+            { status: 'fulfilled', value: { areaId: alta.areaId } },
+            { status: 'fulfilled', value: { areaId: deer.areaId } },
+        ]);
+        expect(fetch).toHaveBeenCalledOnce();
+    });
+
     it('limits the rollout to distinct reviewed areas and preserves direct operators, stations and the local pilot', () => {
         const { areas, regionalReports, stationReports } = conditionsReportSources('local');
         const regional = regionalReports.flatMap(group => group.areas.map(item => item.areaId));

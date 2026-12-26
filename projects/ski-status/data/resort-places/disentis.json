@@ -5,10 +5,14 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "disentis-0-p2": "https://assets.contenthub.dev/u5sjtnkypgsp/b829d597c693e72811e7c78d2382d1b8/ASD_winterpanorama_wi27_web.pdf#page=2"
+    "disentis-0-p2": "https://assets.contenthub.dev/u5sjtnkypgsp/b829d597c693e72811e7c78d2382d1b8/ASD_winterpanorama_wi27_web.pdf#page=2",
+    "large-area-parking-1": "https://www.andermatt-sedrun-disentis.ch/andermatt/en/service-providers/parkhaus-talstation-disentis",
+    "large-precision-access-12131404223": "https://www.openstreetmap.org/node/12131404223"
   },
   "sourceLabels": {
-    "disentis-0-p2": "2026/27 map · p. 2"
+    "disentis-0-p2": "2026/27 map · p. 2",
+    "large-area-parking-1": "Winter parking reference",
+    "large-precision-access-12131404223": "Road connection to the parking garage"
   },
   "places": [
     {
@@ -51,6 +55,54 @@
         "result": "aligned",
         "provider": "swisstopo",
         "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68755/46262.jpeg"
+      }
+    },
+    {
+      "name": "Mountain Railways parking garage",
+      "kind": "Parking",
+      "point": [
+        8.840331,
+        46.700171
+      ],
+      "precision": "point",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/16/34377/23130.jpeg",
+        "checkedOn": "2026-12-24",
+        "observation": "The garage directory matches the roof within 4 m. The operator waypoint is beside Via Acletta. This marker identifies the structure only.",
+        "result": "aligned",
+        "support": "https://www.parking.ch/it/parkings/disentis-must-r/parkhaus-talstation-disentis-must-r"
+      },
+      "sector": "Disentis valley station",
+      "osm": "way/1239707590",
+      "osmTimestamp": "2024-09-03T04:18:22Z",
+      "parkingPoint": "garage",
+      "parkingAccess": {
+        "checkedOn": "2026-12-24",
+        "note": "The operator publishes visitor rates. The mapped building has a private access tag. Check posted restrictions and follow garage signs from Via Acletta.",
+        "target": "Disentis valley station garage approach",
+        "source": "https://www.andermatt-sedrun-disentis.ch/andermatt/en/service-providers/parkhaus-talstation-disentis"
+      }
+    },
+    {
+      "name": "Disentis valley station garage approach",
+      "sector": "Disentis valley station",
+      "kind": "Access",
+      "precision": "junction",
+      "osm": "node/12131404223",
+      "osmTimestamp": "2024-08-23T12:49:44Z",
+      "point": [
+        8.8405882,
+        46.700758
+      ],
+      "sheet": "large-precision-access-12131404223",
+      "aerial": {
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=8.8405882,46.700758&level=18",
+        "checkedOn": "2026-12-24",
+        "result": "aligned",
+        "observation": "Via Acletta meets the curved driveway to the garage at this point. Follow signs for the gate."
       }
     }
   ]

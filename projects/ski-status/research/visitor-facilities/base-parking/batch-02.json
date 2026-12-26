@@ -1,0 +1,867 @@
+{
+  "manifest": "manifests/20261224T070853Z.json",
+  "bases": [
+    {
+      "area": "ischgl-samnaun",
+      "sector": "Ischgl · Fimba",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-10-1": {
+          "url": "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/parking-lounge_infra_100001815",
+          "label": "Visitor guide",
+          "sha256": "46400b0dfc9127aa7bb946f58b4a9d2cd446214000227c6daf8cd32551361c4e"
+        },
+        "large-parking-10-2": {
+          "url": "https://www.ischgl.com/en/plan-your-trip/mobility/parking",
+          "label": "Visitor guide",
+          "sha256": "ee3370dbb9c55b32b43af361131f5355f82cb1dc1c716567dad0074ed464aabc"
+        },
+        "large-parking-10-3": {
+          "url": "https://www.ischgl.com/de/silvrettaseilbahnag/winter/bergbahnen-ueberblick/fimbabahn",
+          "label": "Visitor guide",
+          "sha256": "2e1844cef9ec8362d722e4e2c7372c28ead810b1f12158a28b5ffbe1c6d98bc8"
+        },
+        "large-parking-10-4": {
+          "url": "https://fimba.at/en/location-arrival/",
+          "label": "Visitor guide",
+          "sha256": "7dd6a163d22c75337b33af8a0d2fcf53ed773a246b60950567ad1438de31aee4"
+        }
+      },
+      "extracts": {},
+      "review": "Shared village parking for the Fimba approach. The operator waypoint is inside the Parking Lounge structure. The nearer customer court lacks day-use evidence.",
+      "additions": [
+        {
+          "name": "Parking Lounge Ischgl",
+          "sector": "Ischgl · Fimba",
+          "kind": "Parking",
+          "osm": "way/437032293",
+          "group": "eu1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-10-1",
+          "view": "e3218269c3e012d4dfb600df4fa1e9184c3a709f0432f269c12f4a603c1b946c",
+          "observation": "This shared village garage is by the main road, about 300 m in a straight line from Fimbabahn. The pin locates the structure. Use the signed vehicle ramp.",
+          "mappedName": "Parking Lounge Ischgl",
+          "point": [
+            10.2916823,
+            47.0139494
+          ],
+          "outline": [
+            [
+              10.2924196,
+              47.0144128
+            ],
+            [
+              10.2923516,
+              47.0144003
+            ],
+            [
+              10.2923145,
+              47.0143938
+            ],
+            [
+              10.2922682,
+              47.0143783
+            ],
+            [
+              10.2922677,
+              47.0143781
+            ],
+            [
+              10.2921344,
+              47.0143184
+            ],
+            [
+              10.2919898,
+              47.0142498
+            ],
+            [
+              10.2904517,
+              47.0135201
+            ],
+            [
+              10.2905182,
+              47.0134948
+            ],
+            [
+              10.290642,
+              47.0134791
+            ],
+            [
+              10.290731,
+              47.0134448
+            ],
+            [
+              10.2907691,
+              47.0134237
+            ],
+            [
+              10.2908366,
+              47.0133613
+            ],
+            [
+              10.2908494,
+              47.0133407
+            ],
+            [
+              10.2908588,
+              47.0133255
+            ],
+            [
+              10.2915698,
+              47.0136679
+            ],
+            [
+              10.2923728,
+              47.0141837
+            ],
+            [
+              10.292819,
+              47.014369
+            ],
+            [
+              10.2929468,
+              47.0144185
+            ],
+            [
+              10.2928877,
+              47.0144894
+            ],
+            [
+              10.2928171,
+              47.0145732
+            ],
+            [
+              10.2924196,
+              47.0144128
+            ]
+          ],
+          "referenceSource": "large-parking-10-1",
+          "comparison": [
+            10.291455068644,
+            47.013687313435
+          ],
+          "parkingPoint": "garage",
+          "precision": "point"
+        }
+      ],
+      "withheld": [
+        {
+          "name": "Fimba customer court",
+          "sector": "Ischgl · Fimba",
+          "kind": "Parking",
+          "osm": "way/724801946",
+          "group": "eu1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-10-3",
+          "view": "818aa24c4ec77a1e5663ef57ebf1f230bd53a5b5ba8d6569aabe34a5dfa447be",
+          "observation": "The small court is between buildings and the river crossing. The winter parking guide does not list it for public day use.",
+          "point": [
+            10.2934339,
+            47.0121128
+          ],
+          "outline": [
+            [
+              10.2935022,
+              47.0123055
+            ],
+            [
+              10.2935658,
+              47.0123052
+            ],
+            [
+              10.2935471,
+              47.0121882
+            ],
+            [
+              10.2935497,
+              47.0121278
+            ],
+            [
+              10.2935739,
+              47.0120638
+            ],
+            [
+              10.2936087,
+              47.0119596
+            ],
+            [
+              10.293383,
+              47.01192
+            ],
+            [
+              10.2933159,
+              47.0120784
+            ],
+            [
+              10.2933071,
+              47.0121662
+            ],
+            [
+              10.29334,
+              47.0122525
+            ],
+            [
+              10.2933897,
+              47.0122883
+            ],
+            [
+              10.2935022,
+              47.0123055
+            ]
+          ]
+        }
+      ],
+      "nextCheck": "Confirm the public inbound lane at Parking Lounge separately from the exit and through route.",
+      "use": "village"
+    },
+    {
+      "area": "ischgl-samnaun",
+      "sector": "Samnaun · Ravaisch",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-11-1": {
+          "url": "https://www.samnaun.ch/de/parkplatz-bergbahnen-samnaun-ravaisch",
+          "label": "Visitor guide",
+          "sha256": "678430137a3f9d2d5a47057986821d45c1b80bf7af081a47ed3d2ac9fe8b40c7"
+        },
+        "large-parking-11-2": {
+          "url": "https://www.samnaun.ch/de/zollfreies-einkaufserlebnis/kostenlose-parkplaetze",
+          "label": "Visitor guide",
+          "sha256": "66ca6c9d4651f918cf5e38d364f538a49c5351488270431168647190b4bb3878"
+        }
+      },
+      "extracts": {
+        "geo8_25": {
+          "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.951401%2C10.374724%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.951401%2C10.374724%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.951401%2C10.374724%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.951401%2C10.374724%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.951401%2C10.374724%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.951401%2C10.374724%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B",
+          "sha256": "cbbb0ad881ea4f561d4dedd69c17a530fc73819c1885a6114326c6fd429a2d5c"
+        }
+      },
+      "review": "Samnaun lists visitor parking at the gondola. Its waypoint is beside the southwest rows. Only that section is represented because the full strip includes the bridge approach.",
+      "additions": [
+        {
+          "name": "Ravaisch Bergbahnen parking",
+          "sector": "Samnaun · Ravaisch",
+          "kind": "Parking",
+          "osm": "way/1211316665",
+          "group": "geo8_25",
+          "osmTimestamp": "2026-12-20T21:21:20Z",
+          "source": "large-parking-11-1",
+          "view": "15d23379362e9011c822f7a18bb1f9bfee9d2d54184fc3d198bcc4fae27fd42f",
+          "observation": "Cars line the riverside strip southwest of the bridge. Use signs for the visitor rows and keep the bus approach clear.",
+          "point": [
+            10.3746738,
+            46.95164
+          ],
+          "outline": [
+            [
+              10.3726272,
+              46.9507195
+            ],
+            [
+              10.3726563,
+              46.9506721
+            ],
+            [
+              10.3730552,
+              46.950747
+            ],
+            [
+              10.3733846,
+              46.9509036
+            ],
+            [
+              10.373488,
+              46.9509895
+            ],
+            [
+              10.3738723,
+              46.9511328
+            ],
+            [
+              10.3743778,
+              46.9513897
+            ],
+            [
+              10.3743003,
+              46.9514514
+            ],
+            [
+              10.3745764,
+              46.9515418
+            ],
+            [
+              10.3749624,
+              46.9516278
+            ],
+            [
+              10.375484,
+              46.9518769
+            ],
+            [
+              10.3760637,
+              46.9522209
+            ],
+            [
+              10.3765869,
+              46.9524799
+            ],
+            [
+              10.3768001,
+              46.9525703
+            ],
+            [
+              10.3767161,
+              46.9526078
+            ],
+            [
+              10.3759587,
+              46.9523278
+            ],
+            [
+              10.3754936,
+              46.9521845
+            ],
+            [
+              10.3751045,
+              46.951964
+            ],
+            [
+              10.3749236,
+              46.951878
+            ],
+            [
+              10.3749462,
+              46.9518461
+            ],
+            [
+              10.3748364,
+              46.9517943
+            ],
+            [
+              10.3747007,
+              46.9517502
+            ],
+            [
+              10.3745651,
+              46.9517204
+            ],
+            [
+              10.3740047,
+              46.951501
+            ],
+            [
+              10.3737528,
+              46.9513842
+            ],
+            [
+              10.3733669,
+              46.9511692
+            ],
+            [
+              10.3729034,
+              46.950908
+            ],
+            [
+              10.3728436,
+              46.9508407
+            ],
+            [
+              10.3726272,
+              46.9507195
+            ]
+          ],
+          "referenceSource": "large-parking-11-1",
+          "comparison": [
+            10.374282,
+            46.951319
+          ],
+          "parkingPoint": "area",
+          "precision": "site",
+          "sitePoint": [
+            10.3739372,
+            46.951319
+          ]
+        }
+      ],
+      "withheld": [
+        {
+          "name": "Ravaisch terminal apron",
+          "sector": "Samnaun · Ravaisch",
+          "kind": "Parking",
+          "osm": "way/1211316682",
+          "group": "geo8_25",
+          "osmTimestamp": "2026-12-20T21:21:20Z",
+          "source": "large-parking-11-2",
+          "view": "63c10e97685ee58fb4f989bdabd08f7bcc71debcfaaee7e7465755b8029a9ff0",
+          "observation": "The short outline covers part of the apron beside the bus stop and building.",
+          "point": [
+            10.37509,
+            46.9514205
+          ],
+          "outline": [
+            [
+              10.3751492,
+              46.9514914
+            ],
+            [
+              10.3752039,
+              46.9514429
+            ],
+            [
+              10.3750488,
+              46.9513495
+            ],
+            [
+              10.3749768,
+              46.9514014
+            ],
+            [
+              10.3751492,
+              46.9514914
+            ]
+          ]
+        }
+      ],
+      "nextCheck": "Obtain a winter row plan that separates the bridge, bus stop and overflow sections.",
+      "use": "lift"
+    },
+    {
+      "area": "kronplatz",
+      "sector": "Perca",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-12-1": {
+          "url": "https://www.kronplatz.com/de/planen-buchen/mobilitaet-vor-ort/skizug",
+          "label": "Visitor guide",
+          "sha256": "170dfedc783a24cebe2357cba7f911e1dd3e0c810f342309e03e351506540d2e"
+        },
+        "large-parking-12-2": {
+          "url": "https://www.kronplatz.com/de/der-kronplatz/service-info/parkplatz",
+          "label": "Visitor guide",
+          "sha256": "fc060c4bc0b8f423645c0ff077fe4d2ec3b2dae6de30735be1922e4ce9061fb4"
+        },
+        "large-parking-12-3": {
+          "url": "https://www.caranva.app/de/parking-esqui/kronplatz",
+          "label": "Visitor guide",
+          "sha256": "5336dea02ee502647893255c2e5e5d96b8fba5642319d4ef6c9504669f9969a6"
+        }
+      },
+      "extracts": {},
+      "review": "The operator promotes direct rail access at Ried and lists winter parking at other stations. A directory links to village roadside bays across the railway.",
+      "additions": [],
+      "withheld": [
+        {
+          "name": "Perca customer bays",
+          "sector": "Perca",
+          "kind": "Parking",
+          "osm": "way/332029950",
+          "group": "eu1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-12-1",
+          "view": "d2f8cb74f3ec383bfd242b208ad4cd776125659876b5af0c56594e201ce1b4b3",
+          "observation": "The customer court is in the village above the railway and lacks a verified link to the Ried lift.",
+          "point": [
+            11.9804029,
+            46.7917659
+          ],
+          "outline": [
+            [
+              11.9802369,
+              46.791969
+            ],
+            [
+              11.9801832,
+              46.791936
+            ],
+            [
+              11.9800384,
+              46.7915962
+            ],
+            [
+              11.9803367,
+              46.7915627
+            ],
+            [
+              11.9804064,
+              46.7917206
+            ],
+            [
+              11.9806451,
+              46.7916894
+            ],
+            [
+              11.9807545,
+              46.791857
+            ],
+            [
+              11.9802369,
+              46.791969
+            ]
+          ]
+        },
+        {
+          "name": "Perca village street parking",
+          "sector": "Perca",
+          "kind": "Parking",
+          "osm": "way/551462635",
+          "group": "eu1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-12-3",
+          "view": "9e85d14e65354e4562718a8b4f67ba7c54b9b48226eccb34cd3d6f0f1444d2fe",
+          "observation": "The directory points to a roadside strip around a building. Neither winter availability nor a skier route is confirmed.",
+          "point": [
+            11.980438,
+            46.7922599
+          ],
+          "outline": [
+            [
+              11.9805388,
+              46.792615
+            ],
+            [
+              11.9803638,
+              46.7922432
+            ],
+            [
+              11.9803478,
+              46.7921778
+            ],
+            [
+              11.9803777,
+              46.7921317
+            ],
+            [
+              11.9804065,
+              46.7920804
+            ],
+            [
+              11.9804617,
+              46.7920524
+            ],
+            [
+              11.9809182,
+              46.7919047
+            ],
+            [
+              11.9809546,
+              46.7920135
+            ],
+            [
+              11.980925,
+              46.7920664
+            ],
+            [
+              11.9805685,
+              46.7921784
+            ],
+            [
+              11.9805003,
+              46.7922483
+            ],
+            [
+              11.9805582,
+              46.7924129
+            ],
+            [
+              11.9806101,
+              46.7924374
+            ],
+            [
+              11.980666,
+              46.792428
+            ],
+            [
+              11.9807524,
+              46.7925718
+            ],
+            [
+              11.9805388,
+              46.792615
+            ]
+          ]
+        }
+      ],
+      "nextCheck": "Check municipal winter signs for day parking and a pedestrian connection to Perca station.",
+      "use": "unresolved"
+    },
+    {
+      "area": "kronplatz",
+      "sector": "Piculin",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-13-1": {
+          "url": "https://www.suedtirol.info/it/it/esperienze-eventi/plp-esperienze/esperienze-alto-adige/pdp-esperienze.smgpoi9b1a203190da7d76136d47d5a1a841a1.sentiero-avventura-piz-de-plaies.pieve-di-marebbe",
+          "label": "Visitor guide",
+          "sha256": "8acde421a31fd814130240a67beb1ed28c6990ac0d5d289d97229e5cd3e91e38"
+        },
+        "large-parking-13-2": {
+          "url": "https://www.kronplatz.com/it/il-plan-de-corones/service-info/connecting-skiers",
+          "label": "Visitor guide",
+          "sha256": "6314e08620a74cb72bbb538a191f789df9b1ca346f24e25b7be23d8345ebb211"
+        },
+        "large-parking-13-3": {
+          "url": "https://assets-eu-01.kc-usercontent.com/35feaa56-a701-013e-eaec-7624d40e92a9/d02fb999-ed3f-4037-baa5-4a917443fff3/2025%20programma%20Centro%20visite%20Fanes-Senes-Braies.pdf",
+          "label": "Visitor plan",
+          "sha256": "4a1b24afc83515790b99c479436609f24165475065cc6087381c87bb4f6e3a8a"
+        },
+        "large-parking-13-4": {
+          "url": "https://www.kronplatz.com/de/der-kronplatz/service-info/parkplatz",
+          "label": "Visitor guide",
+          "sha256": "fc060c4bc0b8f423645c0ff077fe4d2ec3b2dae6de30735be1922e4ce9061fb4"
+        },
+        "large-parking-13-5": {
+          "url": "https://www.caranva.app/de/parking-esqui/kronplatz",
+          "label": "Visitor guide",
+          "sha256": "5336dea02ee502647893255c2e5e5d96b8fba5642319d4ef6c9504669f9969a6"
+        }
+      },
+      "extracts": {
+        "geo15_19": {
+          "url": "https://ovp.dresel.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28nwr%28around%3A320%2C46.692355%2C11.892825%29%5Bbuilding%5D%3Bnwr%28around%3A320%2C46.692355%2C11.892825%29%5Bamenity%5D%3Bnwr%28around%3A320%2C46.692355%2C11.892825%29%5Baerialway%3Dstation%5D%3Bnwr%28around%3A320%2C46.692355%2C11.892825%29%5Bshop%5D%3Bnwr%28around%3A320%2C46.692355%2C11.892825%29%5Btourism%5D%3Bnwr%28around%3A320%2C46.692355%2C11.892825%29%5Brailway%3Dstation%5D%3B%29%3Bout+geom%3B",
+          "sha256": "e7e616dd102d90e6405f084e7b9040cd50715afe78c56fcdf4f713ffbf32d881"
+        }
+      },
+      "review": "The tourism office confirms parking in Picoleina and winter gondola service. The nature park lists a meeting point here. Only the station customer lot is labelled.",
+      "additions": [
+        {
+          "name": "Piculin gondola customer parking",
+          "sector": "Piculin",
+          "kind": "Parking",
+          "osm": "way/238217728",
+          "group": "geo15_19",
+          "osmTimestamp": "2026-12-22T21:21:12Z",
+          "source": "large-parking-13-1",
+          "view": "951025bfd2431cb845009ebefe893c777fd17cc55471ed9339560922d38ee296",
+          "observation": "Rows of cars fill the wedge alongside the lower terminal. Use the signed customer spaces and check winter restrictions.",
+          "point": [
+            11.8929054,
+            46.6917057
+          ],
+          "outline": [
+            [
+              11.8925219,
+              46.6920719
+            ],
+            [
+              11.892601,
+              46.6920798
+            ],
+            [
+              11.8926894,
+              46.6920687
+            ],
+            [
+              11.8927359,
+              46.6920495
+            ],
+            [
+              11.8929268,
+              46.6919183
+            ],
+            [
+              11.8930568,
+              46.6918278
+            ],
+            [
+              11.8931778,
+              46.6915885
+            ],
+            [
+              11.8931053,
+              46.6915133
+            ],
+            [
+              11.8929508,
+              46.6913771
+            ],
+            [
+              11.892915,
+              46.691346
+            ],
+            [
+              11.8928661,
+              46.6913316
+            ],
+            [
+              11.8925219,
+              46.6920719
+            ]
+          ],
+          "precision": "lot"
+        }
+      ],
+      "withheld": [
+        {
+          "name": "Piculin south bays",
+          "sector": "Piculin",
+          "kind": "Parking",
+          "osm": "node/10219466904",
+          "group": "geo15_19",
+          "osmTimestamp": "2026-12-22T21:21:12Z",
+          "source": "large-parking-13-5",
+          "view": "635a705f8bdb1e654227021f327f83ecacbe32b755aaf5eb5a15d2f2119008f2",
+          "observation": "A secondary directory points to this smaller cluster along the road. The image does not establish winter overflow use.",
+          "point": [
+            11.8939111,
+            46.6900093
+          ]
+        }
+      ],
+      "nextCheck": "Look for signed ski overflow access south of the station.",
+      "use": "lift"
+    },
+    {
+      "area": "kronplatz",
+      "sector": "Passo Furcia",
+      "checkedOn": "2026-12-23",
+      "sources": {
+        "large-parking-14-1": {
+          "url": "https://maestrisciazzurra.it/news/funivie-san-vigilio-di-marebbe-spa-s-vigilio-bz/",
+          "label": "Visitor guide",
+          "sha256": "57b774897b7b88fce794d7bc422bdb691e1f8ab4f30c8f68bda95f37747690c5"
+        },
+        "large-parking-14-2": {
+          "url": "https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi5bddad60cd18b7675c49ebf8266ac521.kronplatz-%3E-furkelpass.san-vigilio",
+          "label": "Visitor guide",
+          "sha256": "dce177c4e1151447aaaf8f2c3abdd10695182f3483cb3cbcc56687e0168b2416"
+        },
+        "large-parking-14-3": {
+          "url": "https://www.dolomiti.it/it/itinerari/escursioni/dal-passo-furcia-al-plan-de-corones",
+          "label": "Visitor guide",
+          "sha256": "89c62282b7d3292a2f85f1ed4ea010232ffdb5fa3aa18f2230fcb0167a3a6373"
+        },
+        "large-parking-14-4": {
+          "url": "https://www.kronplatz.com/de/der-kronplatz/service-info/parkplatz",
+          "label": "Visitor guide",
+          "sha256": "fc060c4bc0b8f423645c0ff077fe4d2ec3b2dae6de30735be1922e4ce9061fb4"
+        }
+      },
+      "extracts": {},
+      "review": "The Ruis access description distinguishes the larger pass area from the few accessible spaces at the door. The local tourism guide also lists pass parking.",
+      "additions": [
+        {
+          "name": "Passo Furcia parking",
+          "sector": "Passo Furcia",
+          "kind": "Parking",
+          "osm": "way/232415606",
+          "group": "eu1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-14-1",
+          "view": "83022fa5f93ca6d87dff5229ea3051a3f9dd7c397595a5ef1e4fd2bb2bacab35",
+          "observation": "The open gravel strip is southwest of Ruis by the forest. Its ends reach the trees. Check snow clearance and stay off the roadside.",
+          "point": [
+            11.9627515,
+            46.7234541
+          ],
+          "outline": [
+            [
+              11.9632866,
+              46.723938
+            ],
+            [
+              11.9629852,
+              46.7237362
+            ],
+            [
+              11.9627746,
+              46.7235813
+            ],
+            [
+              11.9626311,
+              46.7234732
+            ],
+            [
+              11.9625259,
+              46.7233827
+            ],
+            [
+              11.9623279,
+              46.723227
+            ],
+            [
+              11.962042,
+              46.7229895
+            ],
+            [
+              11.9623821,
+              46.7229701
+            ],
+            [
+              11.9624542,
+              46.7230524
+            ],
+            [
+              11.9625885,
+              46.7232309
+            ],
+            [
+              11.9626543,
+              46.7232994
+            ],
+            [
+              11.9627538,
+              46.7233732
+            ],
+            [
+              11.9628534,
+              46.7234337
+            ],
+            [
+              11.9630111,
+              46.7235128
+            ],
+            [
+              11.9632421,
+              46.7236132
+            ],
+            [
+              11.9633008,
+              46.7236796
+            ],
+            [
+              11.963273,
+              46.7237315
+            ],
+            [
+              11.963259,
+              46.7237683
+            ],
+            [
+              11.9632512,
+              46.7238039
+            ],
+            [
+              11.963248,
+              46.7238396
+            ],
+            [
+              11.9632866,
+              46.723938
+            ]
+          ],
+          "parkingPoint": "area",
+          "precision": "site"
+        }
+      ],
+      "withheld": [
+        {
+          "name": "Gran Fodá hotel parking",
+          "sector": "Passo Furcia",
+          "kind": "Parking",
+          "osm": "node/3167138843",
+          "group": "eu1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "source": "large-parking-14-2",
+          "view": "61f0bf519c5baba839592301a2206f3048cdf27e8885ad228728e8709b75eaee",
+          "observation": "The small hotel court is separate from the pass parking strip and marked for customers.",
+          "point": [
+            11.9610257,
+            46.7247104
+          ]
+        }
+      ],
+      "nextCheck": "Check snow-season limits at the forest edge and locate the signed accessible spaces by Ruis.",
+      "use": "lift"
+    }
+  ]
+}

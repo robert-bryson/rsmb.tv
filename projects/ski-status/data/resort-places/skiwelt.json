@@ -36,7 +36,18 @@
     "large-pair-7-2": "https://www.wilderkaiser.info/de/scheffau/info/sporthaus-edinger-talstation-bergbahn-scheffau.html",
     "large-pair-7-3": "https://www.wilderkaiser.info/de/scheffau/info/der-kaiser-bar.html",
     "large-pair-7-4": "https://www.skiwelt.at/de/scheffau/info/parkplatz-bergbahn-scheffau-mit-elektro-tankstelle.html",
-    "large-pair-7-5": "https://www.wilderkaiser.info/de/scheffau/info/waldhof-alm.html"
+    "large-pair-7-5": "https://www.wilderkaiser.info/de/scheffau/info/waldhof-alm.html",
+    "large-parking-26-1": "https://www.kitzbueheler-alpen.com/de/hosa/infra/a-z/parkplatz-haus-p1-bergbahnen-hopfgarten.html",
+    "large-parking-26-2": "https://www.skiwelt.at/de/hopfgarten/info/parkplatz-haus-p1-bergbahnen-hopfgarten.html",
+    "large-parking-26-3": "https://www.hohe.salve.at/de/das-parkhaus-an-der-talstation-hopfgarten.html",
+    "large-parking-26-4": "https://www.skiwelt.at/de/hopfgarten/info/parkplatz-p1-erweiterung.html",
+    "large-parking-26-5": "https://www.skiwelt.at/de/kontakt-bergbahnen-hopfgarten.html",
+    "large-parking-26-6": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1353483.43,6014888.8,1354281.92,6015687.29&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+    "large-parking-27-1": "https://www.skiwelt.at/de/kontakt-bergbahnen-brixen.html",
+    "large-parking-27-2": "https://www.skiwelt.at/de/anreise-mit-dem-auto.html",
+    "large-parking-27-3": "https://www.skiwelt.at/de/brixen-im-thale/info/e-tankstelle-parkplatz-skiweltbahn-brixen.html",
+    "large-parking-27-4": "https://media.skiwelt.at/media/panorama/winter/SkiWelt-Panorama-26-27-EN.pdf",
+    "large-parking-27-5": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1362519.304,6015354.238,1363323.753,6016158.686&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
   },
   "sourceLabels": {
     "lodges0": "2026/27 directory",
@@ -70,7 +81,18 @@
     "large-pair-7-2": "Visitor guide",
     "large-pair-7-3": "Visitor guide",
     "large-pair-7-4": "Visitor guide",
-    "large-pair-7-5": "Visitor guide"
+    "large-pair-7-5": "Visitor guide",
+    "large-parking-26-1": "Visitor guide",
+    "large-parking-26-2": "Visitor guide",
+    "large-parking-26-3": "Visitor guide",
+    "large-parking-26-4": "Visitor guide",
+    "large-parking-26-5": "Visitor guide",
+    "large-parking-26-6": "Visitor guide",
+    "large-parking-27-1": "Visitor guide",
+    "large-parking-27-2": "Visitor guide",
+    "large-parking-27-3": "Visitor guide",
+    "large-parking-27-4": "2026/27 map",
+    "large-parking-27-5": "Visitor guide"
   },
   "places": [
     {
@@ -1342,6 +1364,119 @@
         "observation": "The named restaurant is in the group of roofs across the meadow beside the hotel."
       },
       "sector": "Scheffau"
+    },
+    {
+      "name": "Hopfgarten lift parking by P1",
+      "kind": "Parking",
+      "osm": "way/830292744",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        12.1605594,
+        47.4460677
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-26-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.1605594,47.4460677&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The triangular surface lot is between the railway and the station complex. Lift customer restrictions apply. Follow signs for garage access."
+      },
+      "outline": [
+        [
+          12.1608616,
+          47.4460826
+        ],
+        [
+          12.1603904,
+          47.4457115
+        ],
+        [
+          12.1603126,
+          47.4457026
+        ],
+        [
+          12.1602467,
+          47.4459628
+        ],
+        [
+          12.1603012,
+          47.4459902
+        ],
+        [
+          12.1602237,
+          47.4462298
+        ],
+        [
+          12.160378,
+          47.4464328
+        ],
+        [
+          12.1605524,
+          47.4463346
+        ],
+        [
+          12.1605001,
+          47.4462901
+        ],
+        [
+          12.1608616,
+          47.4460826
+        ]
+      ],
+      "sector": "Hopfgarten"
+    },
+    {
+      "name": "Hochbrixen gondola parking",
+      "kind": "Parking",
+      "point": [
+        12.2426963,
+        47.4498211
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-27-1",
+      "aerial": {
+        "provider": "basemap.at",
+        "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45860/69993.jpeg",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The marker moves farther inside the gravel bank west of the gondola, between the tree strip and grass island. This section excludes the building, station access and covered parking.",
+        "result": "aligned",
+        "support": "https://www.riesenwelt.at/kontakt/"
+      },
+      "sector": "Brixen im Thale",
+      "outline": [
+        [
+          12.2425139,
+          47.4499445
+        ],
+        [
+          12.2426426,
+          47.4499953
+        ],
+        [
+          12.2427499,
+          47.4498719
+        ],
+        [
+          12.2428679,
+          47.4497051
+        ],
+        [
+          12.2427177,
+          47.4496398
+        ],
+        [
+          12.2426212,
+          47.4497849
+        ],
+        [
+          12.2425139,
+          47.4499445
+        ]
+      ],
+      "aerialPoint": true
     }
   ]
 }

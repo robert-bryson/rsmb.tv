@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "andermatt-gemsstock-0-p1": "https://assets.contenthub.dev/u5sjtnkypgsp/b829d597c693e72811e7c78d2382d1b8/ASD_winterpanorama_wi27_web.pdf#page=1"
+    "andermatt-gemsstock-0-p1": "https://assets.contenthub.dev/u5sjtnkypgsp/b829d597c693e72811e7c78d2382d1b8/ASD_winterpanorama_wi27_web.pdf#page=1",
+    "large-area-parking-1": "https://www.andermatt-sedrun-disentis.ch/andermatt/en/service-providers/gemsstock-parking"
   },
   "sourceLabels": {
-    "andermatt-gemsstock-0-p1": "2026/27 map · p. 1"
+    "andermatt-gemsstock-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -31,6 +33,57 @@
         "outcome": "confirmed",
         "note": "The Swiss cadastral outline includes the planted station roof. Both Andermatt maps use this station."
       }
+    },
+    {
+      "name": "Gemsstock outdoor car park",
+      "kind": "Parking",
+      "osm": "way/26824365",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        8.5918067,
+        46.6321939
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/16/34332/23148.jpeg",
+        "checkedOn": "2026-12-24",
+        "observation": "The published marker lies on the service building at the north edge. The lot pin stays in the outdoor parking rows east of the seasonal camping bank.",
+        "result": "aligned",
+        "support": "https://images.contenthub.dev/u5sjtnkypgsp/f7669c31a24cb08668033bec0b599771/2022-11-PARKING-ANDERMATT-WINTER-2023-A4.pdf"
+      },
+      "outline": [
+        [
+          8.5922974,
+          46.6322043
+        ],
+        [
+          8.591531,
+          46.6319548
+        ],
+        [
+          8.5912809,
+          46.6322813
+        ],
+        [
+          8.5915039,
+          46.6323426
+        ],
+        [
+          8.5915373,
+          46.6322824
+        ],
+        [
+          8.5921315,
+          46.6324329
+        ],
+        [
+          8.5922974,
+          46.6322043
+        ]
+      ],
+      "sector": "Gemsstockbahn"
     }
   ]
 }

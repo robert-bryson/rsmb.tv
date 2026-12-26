@@ -5,10 +5,14 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "pitztal-glacier-0-p1": "https://www.pitztaler-gletscher.at/media/2025_2026_pt_fo_winter_eng_panorama.pdf"
+    "pitztal-glacier-0-p1": "https://www.pitztaler-gletscher.at/media/2025_2026_pt_fo_winter_eng_panorama.pdf",
+    "large-area-parking-1": "https://www.pitztaler-gletscher.at/anreise-und-routenplaner",
+    "large-area-parking-2": "https://www.pitztaler-gletscher.at/anreise-und-routenplaner"
   },
   "sourceLabels": {
-    "pitztal-glacier-0-p1": "2025/26 map · p. 1"
+    "pitztal-glacier-0-p1": "2025/26 map · p. 1",
+    "large-area-parking-1": "Winter parking guide",
+    "large-area-parking-2": "Winter parking guide"
   },
   "places": [
     {
@@ -42,6 +46,126 @@
         "provider": "basemap.at",
         "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46122/69489.jpeg"
       }
+    },
+    {
+      "name": "Glacier Express P2 parking",
+      "kind": "Parking",
+      "osm": "way/655682707",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.8722989,
+        46.9587325
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.8722989,46.9587325&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The narrow row of vehicles runs beside the drive at the valley station."
+      },
+      "outline": [
+        [
+          10.8721559,
+          46.9584424
+        ],
+        [
+          10.8726051,
+          46.9583215
+        ],
+        [
+          10.8728251,
+          46.9583417
+        ],
+        [
+          10.8735841,
+          46.9582794
+        ],
+        [
+          10.8736825,
+          46.9585066
+        ],
+        [
+          10.8731711,
+          46.9587023
+        ],
+        [
+          10.8719856,
+          46.9589614
+        ],
+        [
+          10.8718099,
+          46.9591417
+        ],
+        [
+          10.8717093,
+          46.9591856
+        ],
+        [
+          10.8716208,
+          46.9589495
+        ],
+        [
+          10.8715282,
+          46.9585907
+        ],
+        [
+          10.8721559,
+          46.9584424
+        ]
+      ],
+      "sector": "Mittelberg"
+    },
+    {
+      "name": "Glacier Express P3 parking",
+      "kind": "Parking",
+      "osm": "way/655682713",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.8725678,
+        46.9591607
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.8725678,46.9591607&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The wider rectangular bay is north of the dividing drive and P2."
+      },
+      "outline": [
+        [
+          10.8719856,
+          46.9589614
+        ],
+        [
+          10.8731711,
+          46.9587023
+        ],
+        [
+          10.8734983,
+          46.9590904
+        ],
+        [
+          10.8721956,
+          46.9596192
+        ],
+        [
+          10.8718149,
+          46.9593204
+        ],
+        [
+          10.8718099,
+          46.9591417
+        ],
+        [
+          10.8719856,
+          46.9589614
+        ]
+      ],
+      "sector": "Mittelberg"
     }
   ]
 }

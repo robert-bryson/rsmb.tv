@@ -1,0 +1,282 @@
+{
+  "manifest": "manifests/20261224T220824Z.json",
+  "reviews": [
+    {
+      "area": "island-lake-cat-skiing",
+      "source": "https://www.islandlakelodge.com/directions",
+      "before": {
+        "name": "Island Lake winter snowcat pickup lot",
+        "kind": "Parking",
+        "point": [
+          -115.113842,
+          49.492093
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.113842,49.492093&level=18",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "Meet at the signed lower lot near the gate. The trailhead and snowcat approach share this clearing. Check the lodge instructions for where to leave your vehicle.",
+          "result": "site",
+          "support": "https://www.islandlakebc.com/catskiing/plan-your-trip/"
+        },
+        "sector": "Island Lake lower gate",
+        "aerialPoint": true
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-12814606.715,6358583.101,-12814221.835,6358967.981&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "088da9e12f804511b87fab854118224d755cb12a998dce9f872de5bdb80660d9"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.islandlakebc.com/directions/",
+          "sha256": "7fd81aeb2bf3942a120f9a52d2ab2f89c8a4ff37daff279e1a9ce18f71536cdd"
+        },
+        {
+          "url": "https://www.islandlakebc.com/catskiing/plan-your-trip/",
+          "sha256": "de79e741c7c6749ad67e917d750b375027f35f1ae8023af1d1fd791628d7ec29"
+        },
+        {
+          "url": "https://cdn.islandlakelodge.com/catskiing/faq",
+          "sha256": "f6db39a68b63dc8e74030bb7157e22e256284bcaef543f97d941e30a2e0c8d0e"
+        },
+        {
+          "url": "https://www.islandlakebc.com/catskiing/faq/",
+          "sha256": "e06f6b4d3152f167bfb926716cc955385783597e82fc2b4d40e64dfa795eded2"
+        },
+        {
+          "url": "https://fernie.com/blog/fernie-nordic-skiing-opens/",
+          "sha256": "b5b9d285564eadd4b6a6bbef0732764c55bda3a0ee4ee1a22caedb469762bd96"
+        },
+        {
+          "url": "https://skicanadamag.com/fat-cats-island-lake-lodge/",
+          "sha256": "110826dfc6b19f015ed3dda7a3bae24ffdbb6799eec722ef88406c190fce6578"
+        },
+        {
+          "url": "https://www.islandlakebc.com/assets/maps/summer-trail-features.json?v=681c6f7d7d9f",
+          "sha256": "681c6f7d7d9faca123df3f0ba6d0d820ed971661713642ed25047fda9d65e6a5"
+        },
+        {
+          "url": "https://www.islandlakebc.com/contact/",
+          "sha256": "e572d3ba672327b60d8224eaddad5b2a927a7ae8a2e08f5cca43f0313e0b955c"
+        }
+      ],
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-12814600.557,6358589.259,-12814227.993,6358961.823&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "0dd4d5d7a65f9558161f53d6bb636259994338e272413e9298284ecee69f6a9e"
+      },
+      "otherViews": [
+        {
+          "url": "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-115.1152941,49.4911498,-115.1123899,49.4930362",
+          "sha256": "1cbfe59628b28243f2e020795e89180b5135f9cbc39aaba73616c5894303e689",
+          "provider": "Province of British Columbia"
+        },
+        {
+          "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/4756/17/44738/23624",
+          "sha256": "c3828d1ebd29486be70cdf88090f4c98516f5212ebe0a1be4027983508806e32",
+          "provider": "Esri Wayback",
+          "release": "2019-12-12"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-115.1162069,49.4905569,-115.1114771,49.4936291/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260115T184629_R070_T11UPQ_20260115T223427&assets=B04&assets=B03&assets=B02&rescale=850,4400",
+          "sha256": "e579e014afbeaec8fb07171b253539be76d79af1c28731085a14596f2f5c8775",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-01-15"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-115.1162069,49.4905569,-115.1114771,49.4936291/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260224T184249_R070_T11UPQ_20260224T235227&assets=B04&assets=B03&assets=B02&rescale=850,4400",
+          "sha256": "f8ca69cdd82fcd330b4fc238fde2ad02081734997f1267b854c28b0cc8940238",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-02-24"
+        }
+      ],
+      "operatorSource": "https://www.islandlakebc.com/directions/",
+      "contact": "https://www.islandlakebc.com/contact/",
+      "question": "Could you mark the signed guest parking row for winter snowcat pickup on a map of the lower lot? Could you also show the gate, the fork and the lane that must stay clear?",
+      "photos": [
+        {
+          "image": {
+            "url": "https://skicanadamag.com/wp-content/uploads/2015/01/Island2.jpg",
+            "sha256": "ebdce40335aeebd517e37af5090b59cfb1ba0ef6a8a99b79ca63e4561999891e"
+          },
+          "page": "https://skicanadamag.com/fat-cats-island-lake-lodge/",
+          "timing": "Published January 2015 · location unconfirmed",
+          "credit": "Mark Gallup · Ski Canada",
+          "caption": "Comparison only. Two snowcats on snow with no readable parking sign, identifiable fork or guest vehicles. This could be elsewhere on the property.",
+          "alt": "Two red snowcats stand among trees in low sunlight."
+        }
+      ],
+      "observation": "For booked lodge guests, follow the Island Lake sign to the lower snowcat pickup lot. Check your arrival instructions and keep the snowcat route clear. Other trail users should follow the posted parking restrictions.",
+      "onsiteEvidence": "The lodge identifies a signed lower lot. A local winter report cautions Nordic visitors against using the lodge lot. The trail endpoint and fork agree on the area, but neither identifies the guest side. The snowcat photo lacks a tie to this fork and was excluded from positioning.",
+      "nextCheck": "Obtain a marked lodge arrival diagram or a winter photograph tying the Island Lake sign to the fork and parked guest cars."
+    },
+    {
+      "area": "plain-valley-ski-trails",
+      "source": "https://www.skiplain.com/clinics-lessons",
+      "before": {
+        "name": "Meadow Loop Trailhead parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -120.6561612,
+          47.760648
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6598627,47.75798,-120.6538495,47.7620224/900x900.jpg?collection=naip&item=wa_m_4712011_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "captured": "2023-08-02",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "Look for Meadow Loop parking in the field north of the trees, east of Beaver Valley Road. The trailhead hut is farther east. Check the grooming report for mud closures and follow the signs.",
+          "result": "site",
+          "support": "https://www.skiplain.com/post/opening-day-sunday-12-2-2023"
+        },
+        "sector": "Meadow Loop"
+      },
+      "original": {
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6598627,47.75798,-120.6538495,47.7620224/900x900.jpg?collection=naip&item=wa_m_4712011_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "94787b33592ffb54fbc1fbf058e1e07419370da30250419be93f3629858adcf1",
+        "provider": "USDA NAIP",
+        "captured": "2023-08-02"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.skiplain.com/maps",
+          "sha256": "e8e7292ecde0e11ec2f93dd3d4e2d031376d2ad75fdbdb7077a9d6122f56a904"
+        },
+        {
+          "url": "https://www.skiplain.com/post/groomer-s-report-thursday-2-1-24",
+          "sha256": "c1b751590afa710d969902aaca87d28e1111d9c509f39d626c7fbf0f6e4305fc"
+        },
+        {
+          "url": "https://www.skiplain.com/post/opening-day-sunday-12-2-2023",
+          "sha256": "0c6051aba5a2f36e27ba7294ea693f9fee7ae7ca1cd4d9af6b776424a7f46053"
+        },
+        {
+          "url": "https://www.skiplain.com/post/grooming-report-12-21-2025",
+          "sha256": "7ba637e4a16063ae0bc7e4bc7871d349847ef0a740028444a5f0e323696e1109"
+        },
+        {
+          "url": "https://www.skiplain.com/post/parking-lot-updates-2-6-2026",
+          "sha256": "f8574e8fae7675d41f99cf9fb11a88fbc0385e8e403d3350a687b1a37dae7175"
+        },
+        {
+          "url": "https://www.skiplain.com/_files/ugd/8c1def_65c3d41731b04b5b8b9c73e792be35b9.pdf",
+          "sha256": "01b2b2b7b7e0e2a20472b2a3c7c06cb411f512d455e9575947bd40c1f36181e8"
+        },
+        {
+          "url": "https://www.skiplain.com/",
+          "sha256": "42d1910e59b8fb626eb0966fb76ad88f5bbd1afd194645baa40e9796223de2d6"
+        }
+      ],
+      "view": {
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6591679,47.7586268,-120.6531545,47.7626692/900x900.jpg?collection=naip&item=wa_m_4712011_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "367c6abf839f9e1e925d8325602954004b1844a2a3c24675bfc8fb8daccbd4e7",
+        "provider": "USDA NAIP",
+        "captured": "2023-08-02"
+      },
+      "otherViews": [
+        {
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13431820.924,6066845.299,-13431130.678,6067535.545&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "edce0bf31fc342dc4dad84752e6241bc7e6f27b92b7d6313e1c5e71e4ff44e82",
+          "provider": "Esri World Imagery"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6596,47.75925,-120.6542,47.76288/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20250126T190559_R013_T10TFT_20250126T230112&assets=B04&assets=B03&assets=B02&rescale=1800,12000",
+          "sha256": "a78f7af26317e1abfecafe13fe2d7e9b06d7ad7852f8c511dc6c8438d5f81a5d",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2025-01-26"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6596,47.75925,-120.6542,47.76288/512x512.jpg?collection=sentinel-2-l2a&item=S2A_MSIL2A_20250111T190741_R013_T10TFT_20250111T221411&assets=B04&assets=B03&assets=B02&rescale=1800,12000",
+          "sha256": "5f0676a88d160f7247e9d18608e211b8cdd6f335cde871fae543ac4aae9dfc26",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2025-01-11"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6596,47.75925,-120.6542,47.76288/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260210T190419_R013_T10TFT_20260211T000515&assets=B04&assets=B03&assets=B02&rescale=250,4700",
+          "sha256": "b1ff4c196dd502851f7bc56cd4ade47396d1fe2563ef18286089252b9c09e41d",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-02-10"
+        }
+      ],
+      "operatorSource": "https://www.skiplain.com/maps",
+      "contact": "https://www.skiplain.com/",
+      "question": "Could you mark the usual winter parking rows north of the woods at Meadow Loop on an aerial photo? Could you include the driveway and the start of the groomed ski track near the hut?",
+      "photos": [
+        {
+          "image": {
+            "url": "https://static.wixstatic.com/media/32fc60_508cf54907074311a4a0060952fde2c1~mv2.jpg",
+            "sha256": "0a590be6d3bc0f99f5921c14077ac1194e1eb3bbfab688e16781319cd6274b6f"
+          },
+          "page": "https://www.skiplain.com/post/groomer-s-report-thursday-2-1-24",
+          "timing": "February 1, 2024",
+          "credit": "Plain Valley Ski Trails",
+          "caption": "The camera faces roughly south along a groomed track beside the hut. The skiers’ approach must remain clear.",
+          "point": [
+            -120.6558056,
+            47.7605389
+          ],
+          "alt": "Parallel ski tracks pass a wooden hut at the edge of a field.",
+          "captured": "2024-02-01"
+        },
+        {
+          "image": {
+            "url": "https://static.wixstatic.com/media/32fc60_b81dad634f764a1cbb4401e1505e0cd0~mv2.jpg",
+            "sha256": "ced28fd9c2b0c1ce32f399b9f76d7390b4af3439269af3f739ee8abdb707216b"
+          },
+          "page": "https://www.skiplain.com/post/opening-day-sunday-12-2-2023",
+          "timing": "December 2, 2023",
+          "credit": "Plain Valley Ski Trails",
+          "caption": "The camera looks past the same hut toward the edge of the woods.",
+          "point": [
+            -120.6554806,
+            47.7605361
+          ],
+          "alt": "The front of a small log hut faces tracks beside tall trees.",
+          "captured": "2023-12-02"
+        },
+        {
+          "image": {
+            "url": "https://static.wixstatic.com/media/8c1def_2c8225e7c9db427980f96330991caf8f~mv2.jpg",
+            "sha256": "c29f505c17df6d5df67f69e252094bd989413d4d3b75d8f05068a95f4993a7dd"
+          },
+          "page": "https://www.skiplain.com/maps",
+          "timing": "December 21, 2022",
+          "credit": "Plain Valley Ski Trails",
+          "caption": "Winter overview looking southwest. Parked vehicles are beside the woods left of center. The camera was well outside the lot.",
+          "point": [
+            -120.646288,
+            47.765495
+          ],
+          "alt": "A snow-covered field extends from a block of trees to the far hills.",
+          "captured": "2022-12-21"
+        },
+        {
+          "image": {
+            "url": "https://static.wixstatic.com/media/8c1def_ffa3cd27c26342d7bf5887960bbfcab4~mv2.jpg",
+            "sha256": "fbd45279bc2d32dc9f0efab543da671061cf05ad20e15d8701fcff56b10cb3f4"
+          },
+          "page": "https://www.skiplain.com/post/parking-lot-updates-2-6-2026",
+          "timing": "February 6, 2026",
+          "credit": "Plain Valley Ski Trails",
+          "caption": "The sign marks a temporary mud closure. Tire tracks show use of the field but cannot define the plowed edge.",
+          "alt": "A no-parking sign at the muddy entrance directs visitors to Osprey Lodge."
+        }
+      ],
+      "observation": "Look for Meadow Loop parking in the field north of the trees, east of Beaver Valley Road. Keep the groomed track by the hut clear. Check the grooming report for mud closures before you drive in.",
+      "onsiteEvidence": "A February 2024 camera position 29 m east-southeast of the pin shows the groomed track by the hut. The December 2023 photo shows the same hut from the other side. Cars in the winter overview support the field by the tree line. The snow surface changes and the mud closure sign marks a temporary restriction. None of the views fixes a repeatable edge for plowing.",
+      "nextCheck": "Seek a marked winter plowing plan or a wide photo showing occupied rows, the road entrance and the track beside the hut together."
+    }
+  ]
+}

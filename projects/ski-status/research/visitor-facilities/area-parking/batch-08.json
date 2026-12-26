@@ -1,0 +1,828 @@
+{
+  "manifest": "manifests/20261224T083641Z.json",
+  "areas": [
+    {
+      "area": "aspen-highlands",
+      "checkedOn": "2026-12-24",
+      "review": "The mapped multi-storey structure shows parked cars on its upper deck next to the village. This is the building location.",
+      "sources": {
+        "=": {
+          "url": "https://www.aspensnowmass.com/visit/parking-and-getting-around",
+          "accessName": "Aspen Highlands Base Village Parking Garage",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "41a3865cf63b4b1d9c3cb369f0c54c0ae9663a81e90cc991788f4bf2444446ec"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Aspen Highlands Base Village Parking Garage",
+          "sector": "Highlands Base Village",
+          "source": "=",
+          "observation": "The mapped multi-storey structure shows parked cars on its upper deck next to the village. This is the building location.",
+          "view": "e3115a7e1a81b90a5ac19957e359a7e7a089a178f196f29c3302cb1b5f5d772c",
+          "osm": "way/151179419",
+          "point": [
+            -106.8567063,
+            39.1823322
+          ],
+          "group": "na13",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -106.8575937,
+              39.1820715
+            ],
+            [
+              -106.8574191,
+              39.1818632
+            ],
+            [
+              -106.8573696,
+              39.1818865
+            ],
+            [
+              -106.8573354,
+              39.1818382
+            ],
+            [
+              -106.8558654,
+              39.1825696
+            ],
+            [
+              -106.856078,
+              39.1828261
+            ],
+            [
+              -106.8575937,
+              39.1820715
+            ]
+          ],
+          "parkingPoint": "garage",
+          "precision": "point"
+        }
+      ]
+    },
+    {
+      "area": "lookout-pass",
+      "checkedOn": "2026-12-24",
+      "review": "The paved parking bays run along the lodge side of the approach beside I-90.",
+      "sources": {
+        "=": {
+          "url": "https://skilookout.com/directions/",
+          "accessName": "Main parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "d7997f2f0d6d36c3afd642fee3147ca3c72287f0bc294c71553e7050b904e83a"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main parking",
+          "sector": "Day lodge",
+          "source": "=",
+          "observation": "The paved parking bays run along the lodge side of the approach beside I-90.",
+          "view": "90eb28b52cddb59c3be310991938b07f348f1b09368736f1a8e748950c590afc",
+          "osm": "way/828505884",
+          "point": [
+            -115.6967496,
+            47.456255
+          ],
+          "group": "na13",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -115.696438,
+              47.4554276
+            ],
+            [
+              -115.6962271,
+              47.4555068
+            ],
+            [
+              -115.6963978,
+              47.4557151
+            ],
+            [
+              -115.6964816,
+              47.455817
+            ],
+            [
+              -115.6965318,
+              47.4561475
+            ],
+            [
+              -115.6965519,
+              47.4564305
+            ],
+            [
+              -115.6965853,
+              47.4567022
+            ],
+            [
+              -115.6966824,
+              47.4571414
+            ],
+            [
+              -115.6969671,
+              47.4569987
+            ],
+            [
+              -115.6970709,
+              47.4569127
+            ],
+            [
+              -115.6970072,
+              47.4565527
+            ],
+            [
+              -115.6969503,
+              47.456195
+            ],
+            [
+              -115.6969135,
+              47.4558147
+            ],
+            [
+              -115.6968833,
+              47.4556449
+            ],
+            [
+              -115.6967996,
+              47.4555294
+            ],
+            [
+              -115.696582,
+              47.4553687
+            ],
+            [
+              -115.696438,
+              47.4554276
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "lutsen-mountains",
+      "checkedOn": "2026-12-24",
+      "review": "A short bay of parked cars follows Ski Hill Road just above guest registration, matching the roadside parking option in the FAQ.",
+      "sources": {
+        "=": {
+          "url": "https://www.lutsen.com/mountain-info/trail-map-mountain-stats",
+          "accessName": "Base area parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "cfc9d478148c3f29d83c860e95c2b5bfacfc902630e42a042ff29f55ada334ea"
+        },
+        "rr73_0": {
+          "url": "https://www.lutsen.com/faqs",
+          "label": "Winter parking reference",
+          "sha256": "68f9b14599c6a8e28b10664972cebd587cff5831523bdb39c4191adf105c960d"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Ski Hill Road parking",
+          "sector": "Gondola base",
+          "source": "=",
+          "observation": "A short bay of parked cars follows Ski Hill Road just above guest registration, matching the roadside parking option in the FAQ.",
+          "view": "a61f9e21531a701500eba1ebfcd2931bab7c8a8fe7471a477a2a02b4ca8a48af",
+          "osm": "way/1489203527",
+          "point": [
+            -90.7155867,
+            47.6645429
+          ],
+          "group": "na13",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -90.7152412,
+              47.6643297
+            ],
+            [
+              -90.7151052,
+              47.6644267
+            ],
+            [
+              -90.7157525,
+              47.6647562
+            ],
+            [
+              -90.7158416,
+              47.6646665
+            ],
+            [
+              -90.7158399,
+              47.6645357
+            ],
+            [
+              -90.7158044,
+              47.6645086
+            ],
+            [
+              -90.7152412,
+              47.6643297
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "mt-hood-skibowl",
+      "checkedOn": "2026-12-24",
+      "review": "The elongated parking bank is immediately between US 26 and the west base.",
+      "sources": {
+        "=0": {
+          "url": "https://skibowl.com/directions-1st-time-visitors/parking/",
+          "accessName": "Skibowl West",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "bb89d8eedc9ca338e088b63eda0a3c0215fc80a601813141b9093691cf0cfc4d"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Skibowl West Parking",
+          "sector": "Skibowl West",
+          "source": "=0",
+          "observation": "The elongated parking bank is immediately between US 26 and the west base.",
+          "view": "bd3bd34c897752e09938d0d3ffe28b77eb8da56ea7446fad486ec3796d582287",
+          "osm": "way/150578162",
+          "point": [
+            -121.7743089,
+            45.3023273
+          ],
+          "group": "na14",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -121.7759111,
+              45.3023597
+            ],
+            [
+              -121.7744861,
+              45.3021234
+            ],
+            [
+              -121.7743614,
+              45.302181
+            ],
+            [
+              -121.7739269,
+              45.3021046
+            ],
+            [
+              -121.7733391,
+              45.3020142
+            ],
+            [
+              -121.7723544,
+              45.3019662
+            ],
+            [
+              -121.7718093,
+              45.3020715
+            ],
+            [
+              -121.7701168,
+              45.3024753
+            ],
+            [
+              -121.7701872,
+              45.3026259
+            ],
+            [
+              -121.7710254,
+              45.302454
+            ],
+            [
+              -121.7716638,
+              45.3023484
+            ],
+            [
+              -121.7722096,
+              45.3022814
+            ],
+            [
+              -121.7725114,
+              45.3022805
+            ],
+            [
+              -121.7728118,
+              45.3023144
+            ],
+            [
+              -121.7738585,
+              45.3024639
+            ],
+            [
+              -121.7742045,
+              45.3024696
+            ],
+            [
+              -121.7750789,
+              45.3025404
+            ],
+            [
+              -121.775445,
+              45.3026073
+            ],
+            [
+              -121.7757709,
+              45.3026884
+            ],
+            [
+              -121.7760344,
+              45.3025776
+            ],
+            [
+              -121.7759821,
+              45.3023965
+            ],
+            [
+              -121.7759111,
+              45.3023597
+            ]
+          ],
+          "mappedName": "Skibowl West Parking",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "powder-king-mountain-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The drive loops around the open parking apron south of the public base. The pin represents the cluster of gravel terraces.",
+      "sources": {
+        "=": {
+          "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/all-seasons-resorts/pk_master_plan_update-210908-signed.pdf#page=17",
+          "accessName": "Powder King main parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "de335f0c0dfd67f986817336092535f9847e6c81e55c4dac3998fe19562bb783"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Powder King main parking",
+          "sector": "Public base",
+          "source": "=",
+          "observation": "The drive loops around the open parking apron south of the public base. The pin represents the cluster of gravel terraces.",
+          "view": "2cdf9b097332a5f0646415a99becd459a9a5b3035577c8cb2353bbe3703e1559",
+          "point": [
+            -122.611595,
+            55.363311
+          ],
+          "pixel": [
+            287,
+            305
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "aspen-mountain",
+      "checkedOn": "2026-12-24",
+      "review": "The named garage site falls by the park and street bend. The municipal guide confirms covered parking. The aerial does not resolve a garage entrance.",
+      "sources": {
+        "=0": {
+          "url": "https://www.aspensnowmass.com/visit/parking-and-getting-around",
+          "accessName": "Rio Grande Parking Plaza",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "41a3865cf63b4b1d9c3cb369f0c54c0ae9663a81e90cc991788f4bf2444446ec"
+        },
+        "rr76_0": {
+          "url": "https://www.aspen.gov/1678/Rio-Grande-Parking-Garage",
+          "label": "Winter parking reference",
+          "sha256": "2dbaf7f132be237b7c47efabc1680f1d5f05437b493cfb33584ed42dab34ba80"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Rio Grande Parking Plaza",
+          "sector": "Downtown Aspen",
+          "source": "=0",
+          "observation": "The named garage site falls by the park and street bend. The municipal guide confirms covered parking. The aerial does not resolve a garage entrance.",
+          "view": "551a7bd7d866bbcd0f268ab8d0334cf2eb88d7c14df5d1c28c3c3e259e90622e",
+          "osm": "node/13053927805",
+          "point": [
+            -106.8178098,
+            39.1914437
+          ],
+          "group": "na14",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "mappedName": "Rio Grande Parking",
+          "parkingPoint": "area",
+          "precision": "site"
+        }
+      ]
+    },
+    {
+      "area": "mt-hutt",
+      "checkedOn": "2026-12-24",
+      "review": "The mapped parking strip follows the long bend directly below the base buildings.",
+      "sources": {
+        "=": {
+          "url": "https://www.mthutt.co.nz/getting-here-guide",
+          "accessName": "Car Parks 1–5",
+          "accessIndex": 0,
+          "label": "Winter parking guide"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Mount Hutt base parking",
+          "sector": "Base building",
+          "source": "=",
+          "observation": "The mapped parking strip follows the long bend directly below the base buildings.",
+          "view": "3827bfe938e861f93679e4d0ca5c6d756db216d6d7ffe2a62b5a47b9cf7f0bf9",
+          "osm": "way/627674880",
+          "point": [
+            171.5393283,
+            -43.4958403
+          ],
+          "group": "oc0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              171.5405001,
+              -43.4962332
+            ],
+            [
+              171.5404344,
+              -43.4959374
+            ],
+            [
+              171.5386648,
+              -43.495552
+            ],
+            [
+              171.5381873,
+              -43.495298
+            ],
+            [
+              171.5372004,
+              -43.4953163
+            ],
+            [
+              171.5368381,
+              -43.4953444
+            ],
+            [
+              171.5366279,
+              -43.4954108
+            ],
+            [
+              171.5364541,
+              -43.4954772
+            ],
+            [
+              171.5363654,
+              -43.4955507
+            ],
+            [
+              171.5363813,
+              -43.4956822
+            ],
+            [
+              171.5372728,
+              -43.4955699
+            ],
+            [
+              171.5376568,
+              -43.4956118
+            ],
+            [
+              171.5381882,
+              -43.4957145
+            ],
+            [
+              171.5392722,
+              -43.4959987
+            ],
+            [
+              171.5405332,
+              -43.4963825
+            ],
+            [
+              171.5405001,
+              -43.4962332
+            ]
+          ],
+          "mappedName": "Mount Hutt Base Area Car Park",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "sunday-river",
+      "checkedOn": "2026-12-24",
+      "review": "Cars occupy several rows of the triangular lot adjoining the base buildings.",
+      "sources": {
+        "=": {
+          "url": "https://www.sundayriver.com/the-mountain/parking-and-shuttles",
+          "accessName": "South Ridge, Barker and White Cap parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "914e363926be4627fca356b1b9ac0122c7bce587b1a2ac3a1799f533d68c10a1"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "South Ridge parking",
+          "sector": "South Ridge",
+          "source": "=",
+          "observation": "Cars occupy several rows of the triangular lot adjoining the base buildings.",
+          "view": "93a0f74507ec7389e116b11948e378aa6dfaccbf2339ce6a1c6f4c0f358f22e7",
+          "osm": "way/255119267",
+          "point": [
+            -70.8556782,
+            44.4736724
+          ],
+          "group": "na14",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -70.856163,
+              44.474102
+            ],
+            [
+              -70.8564051,
+              44.4737772
+            ],
+            [
+              -70.8562685,
+              44.4735676
+            ],
+            [
+              -70.8560507,
+              44.4734214
+            ],
+            [
+              -70.8558222,
+              44.473363
+            ],
+            [
+              -70.8555188,
+              44.4733307
+            ],
+            [
+              -70.8547981,
+              44.4732606
+            ],
+            [
+              -70.8545563,
+              44.4732427
+            ],
+            [
+              -70.8545671,
+              44.4733125
+            ],
+            [
+              -70.8545487,
+              44.4733565
+            ],
+            [
+              -70.8544994,
+              44.4733829
+            ],
+            [
+              -70.8544267,
+              44.4734201
+            ],
+            [
+              -70.854752,
+              44.4735675
+            ],
+            [
+              -70.8556548,
+              44.4739215
+            ],
+            [
+              -70.856163,
+              44.474102
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "dodge-ridge",
+      "checkedOn": "2026-12-24",
+      "review": "Parked cars line the lower wooded bay on the direct approach to the lift base.",
+      "sources": {
+        "=0": {
+          "url": "https://dodgeridge.com/preferred-parking/",
+          "accessName": "Main Lower Lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "436839fc3174cc5ed871d5e0ce21387467f234013db74dfd258114837665d9ac"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main Lower Lot",
+          "sector": "Base area",
+          "source": "=0",
+          "observation": "Parked cars line the lower wooded bay on the direct approach to the lift base.",
+          "view": "a974646e4daecad8a8062992e3898f11520f8db207c1273a9d08b9cc8232c38d",
+          "osm": "way/244869934",
+          "point": [
+            -119.9496331,
+            38.1901785
+          ],
+          "group": "na14",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -119.9493447,
+              38.1899062
+            ],
+            [
+              -119.9492987,
+              38.1899871
+            ],
+            [
+              -119.9493204,
+              38.1902168
+            ],
+            [
+              -119.9494286,
+              38.1903381
+            ],
+            [
+              -119.9495937,
+              38.1904295
+            ],
+            [
+              -119.9496993,
+              38.1904508
+            ],
+            [
+              -119.9499077,
+              38.190438
+            ],
+            [
+              -119.9501053,
+              38.1904104
+            ],
+            [
+              -119.9502054,
+              38.1903104
+            ],
+            [
+              -119.9498752,
+              38.1901402
+            ],
+            [
+              -119.9493447,
+              38.1899062
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "beaver-mountain",
+      "checkedOn": "2026-12-24",
+      "review": "The gravel lot wraps around the tree strip leading away from the lodge.",
+      "sources": {
+        "=": {
+          "url": "https://www.skithebeav.com/mountain/conditions/",
+          "accessName": "Main base parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "03064f7cce04e75c89e13ad79ec927968f0d42f55bd48b7550b34932aa3d99c5"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main base parking",
+          "sector": "Base lodge",
+          "source": "=",
+          "observation": "The gravel lot wraps around the tree strip leading away from the lodge.",
+          "view": "d255a4abbdc0d8bacc058785482ddfe55d8ec9f8fd3b8552d68b329c7abb75cd",
+          "osm": "way/317589199",
+          "point": [
+            -111.539385,
+            41.9692223
+          ],
+          "group": "na14",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -111.5390066,
+              41.9693039
+            ],
+            [
+              -111.539299,
+              41.9688015
+            ],
+            [
+              -111.5393268,
+              41.9687553
+            ],
+            [
+              -111.5396211,
+              41.968452
+            ],
+            [
+              -111.5398604,
+              41.9683055
+            ],
+            [
+              -111.5403235,
+              41.9682157
+            ],
+            [
+              -111.5403626,
+              41.9682788
+            ],
+            [
+              -111.540152,
+              41.9684362
+            ],
+            [
+              -111.5399303,
+              41.9687658
+            ],
+            [
+              -111.5396774,
+              41.9693044
+            ],
+            [
+              -111.53964,
+              41.9695087
+            ],
+            [
+              -111.5399132,
+              41.9695532
+            ],
+            [
+              -111.539643,
+              41.9699937
+            ],
+            [
+              -111.539438,
+              41.9701738
+            ],
+            [
+              -111.5393415,
+              41.97019
+            ],
+            [
+              -111.5391107,
+              41.9702289
+            ],
+            [
+              -111.5386689,
+              41.9701592
+            ],
+            [
+              -111.5384823,
+              41.9699668
+            ],
+            [
+              -111.5386447,
+              41.9696765
+            ],
+            [
+              -111.5390066,
+              41.9693039
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    }
+  ]
+}

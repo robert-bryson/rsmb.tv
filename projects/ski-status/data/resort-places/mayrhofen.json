@@ -31,7 +31,12 @@
     "large-pair-13-3": "https://www.mayrhofen.at/en/service-providers/stoaners-bienenhaeusl",
     "large-pair-13-4": "https://www.mayrhofen.at/de/service-providers/hotel-gasthof-perauer-54106",
     "large-pair-13-5": "https://www.mayrhofen.at/de/service-providers/hotel-und-gasthof-perauer-gmbh",
-    "large-pair-13-6": "https://www.mayrhofen.at/de/pages/anreise-parken-und-barrierefrei"
+    "large-pair-13-6": "https://www.mayrhofen.at/de/pages/anreise-parken-und-barrierefrei",
+    "large-parking-28-1": "https://www.mayrhofen.at/de/service-providers/parkplatz-moeslbahn",
+    "large-parking-28-2": "https://www.mayrhofen.at/de/pages/anreise-parken-und-barrierefrei",
+    "large-parking-28-3": "https://images.contenthub.dev/390osprlshgj/7f0af684ee3810d89b24ccda517e7da0/2026-27_MBB_Pano_MBB_LEGENDE_DE_NEU_kleiner.jpg",
+    "large-parking-28-4": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1315458.313,5975542.899,1315885.182,5975969.768&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+    "large-parking-access-9709491351": "https://www.zillertal.at/touren/winterwanderung-schwendberg-moeslbahn-nasenalm-brindlingalm"
   },
   "sourceLabels": {
     "mayrhofen-0-p1": "2026/27 map · p. 1",
@@ -60,7 +65,12 @@
     "large-pair-13-3": "Visitor guide",
     "large-pair-13-4": "Visitor guide",
     "large-pair-13-5": "Visitor guide",
-    "large-pair-13-6": "Visitor guide"
+    "large-pair-13-6": "Visitor guide",
+    "large-parking-28-1": "Visitor guide",
+    "large-parking-28-2": "Visitor guide",
+    "large-parking-28-3": "2026/27 map",
+    "large-parking-28-4": "Visitor guide",
+    "large-parking-access-9709491351": "Vehicle approach to Möslbahn parking garage"
   },
   "places": [
     {
@@ -710,6 +720,53 @@
       "tenantSheets": {
         "Gasthof Perauer restaurant": "large-pair-13-5"
       }
+    },
+    {
+      "name": "Möslbahn parking garage",
+      "kind": "Parking",
+      "osm": "way/1056657582",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8193487,
+        47.2056979
+      ],
+      "precision": "point",
+      "sheet": "large-parking-28-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8193487,47.2056979&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The garage is under the broad apron beside the lower station. Check ticket validation and follow the ramp signs."
+      },
+      "parkingPoint": "garage",
+      "sector": "Hochschwendberg",
+      "parkingAccess": {
+        "checkedOn": "2026-12-23",
+        "note": "Möslbahn guests can park from 7 am to 6 pm. Validate your ticket at the cash desk by 5 pm. Check entry signs at the split driveway on Hochschwendberg.",
+        "target": "Möslbahn parking approach",
+        "source": "https://www.mayrhofen.at/de/pages/anreise-parken-und-barrierefrei"
+      }
+    },
+    {
+      "name": "Möslbahn parking approach",
+      "kind": "Access",
+      "osm": "node/9709491351",
+      "osmTimestamp": "2022-05-02T15:53:57Z",
+      "point": [
+        11.8193255,
+        47.2059756
+      ],
+      "precision": "junction",
+      "sheet": "large-parking-access-9709491351",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8193255,47.2059756&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The parking deck driveway meets Hochschwendberg here. The two lanes are visible from above. Check the entry signs before turning."
+      },
+      "sector": "Hochschwendberg"
     }
   ]
 }

@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "mt-spokane-ski-snowboard-park-new23-p1": "https://irp.cdn-website.com/d9eb3da0/files/uploaded/26-27-MTSPO_TRAIL-MAP-WEB.pdf"
+    "mt-spokane-ski-snowboard-park-new23-p1": "https://irp.cdn-website.com/d9eb3da0/files/uploaded/26-27-MTSPO_TRAIL-MAP-WEB.pdf",
+    "large-area-parking-1": "https://www.mtspokane.com/Facilities"
   },
   "sourceLabels": {
-    "mt-spokane-ski-snowboard-park-new23-p1": "2026/27 map · p. 1"
+    "mt-spokane-ski-snowboard-park-new23-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -61,6 +63,92 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-117.1152368,47.9216924,-117.1092044,47.9257348/900x900.jpg?collection=naip&item=wa_m_4711708_sw_11_060_20230701_20230911&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2023-07-01"
       }
+    },
+    {
+      "name": "Lodge 2 skier lot",
+      "kind": "Parking",
+      "osm": "way/422166320",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -117.0945084,
+        47.9213999
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.0945084,47.9213999&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Two plowed arms form a junction beside the main lodge on the winter image."
+      },
+      "outline": [
+        [
+          -117.0948608,
+          47.9218873
+        ],
+        [
+          -117.0949003,
+          47.9213033
+        ],
+        [
+          -117.0967232,
+          47.9210606
+        ],
+        [
+          -117.0972298,
+          47.9209933
+        ],
+        [
+          -117.0971279,
+          47.9207524
+        ],
+        [
+          -117.0966531,
+          47.9207219
+        ],
+        [
+          -117.0949359,
+          47.9209921
+        ],
+        [
+          -117.0947079,
+          47.9210101
+        ],
+        [
+          -117.0944504,
+          47.9208537
+        ],
+        [
+          -117.0942788,
+          47.9208376
+        ],
+        [
+          -117.0942225,
+          47.9209202
+        ],
+        [
+          -117.0941152,
+          47.9214379
+        ],
+        [
+          -117.0942788,
+          47.9220131
+        ],
+        [
+          -117.0943458,
+          47.9220634
+        ],
+        [
+          -117.094496,
+          47.9220778
+        ],
+        [
+          -117.0948608,
+          47.9218873
+        ]
+      ],
+      "sector": "Lodge 2"
     }
   ]
 }

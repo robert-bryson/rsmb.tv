@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "3-zinnen-dolomites-0-p1": "https://www.dolomitisuperski.com/dam/jcr%3Ac0f1170d-d363-4f10-8160-762b3567c352/07_3_Zinnen_Dolomites_2025-2026_web.pdf",
-    "lodges0": "https://www.dreizinnen.com/de/infos/cafeteria-punka_6971"
+    "lodges0": "https://www.dreizinnen.com/de/infos/cafeteria-punka_6971",
+    "large-area-parking-1": "https://www.dreizinnen.com/de/infos/cafeteria-punka_6971"
   },
   "sourceLabels": {
     "3-zinnen-dolomites-0-p1": "2026/27 map · p. 1",
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -124,6 +126,80 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.3636757,46.7156019&level=17"
       }
+    },
+    {
+      "name": "Punka public parking",
+      "kind": "Parking",
+      "osm": "way/238512445",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        12.3284434,
+        46.7316453
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.3284434,46.7316453&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "A long bank of parked cars follows the approach directly beside the Punka terminal."
+      },
+      "outline": [
+        [
+          12.3275261,
+          46.7316104
+        ],
+        [
+          12.3281916,
+          46.7317408
+        ],
+        [
+          12.3288978,
+          46.7318834
+        ],
+        [
+          12.329664,
+          46.7320546
+        ],
+        [
+          12.3298607,
+          46.731807
+        ],
+        [
+          12.3287692,
+          46.7315467
+        ],
+        [
+          12.3286344,
+          46.7315234
+        ],
+        [
+          12.3281463,
+          46.7314789
+        ],
+        [
+          12.3281577,
+          46.7314182
+        ],
+        [
+          12.3272844,
+          46.7312361
+        ],
+        [
+          12.3272487,
+          46.7313258
+        ],
+        [
+          12.3271632,
+          46.7315424
+        ],
+        [
+          12.3275261,
+          46.7316104
+        ]
+      ],
+      "sector": "Versciaco"
     }
   ]
 }

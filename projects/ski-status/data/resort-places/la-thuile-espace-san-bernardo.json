@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "la-thuile-espace-san-bernardo-base5-p2": "https://cms.lathuile.it/uploads/Cartina_A3_2024_12_DEF_2_f1709d56e1.pdf#page=2"
+    "la-thuile-espace-san-bernardo-base5-p2": "https://cms.lathuile.it/uploads/Cartina_A3_2024_12_DEF_2_f1709d56e1.pdf#page=2",
+    "large-area-parking-1": "https://cms.lathuile.it/uploads/Cartina_A3_2024_12_DEF_2_f1709d56e1.pdf"
   },
   "sourceLabels": {
-    "la-thuile-espace-san-bernardo-base5-p2": "2024 map · p. 2"
+    "la-thuile-espace-san-bernardo-base5-p2": "2024 map · p. 2",
+    "large-area-parking-1": "2024 map"
   },
   "places": [
     {
@@ -207,6 +209,64 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.9478763,45.7115189&level=17"
       }
+    },
+    {
+      "name": "Funivie parking",
+      "kind": "Parking",
+      "osm": "way/93862011",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        6.9495938,
+        45.7124795
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.9495938,45.7124795&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The long striped lot lies beside the lift buildings in Entrèves. Check the pedestrian zone signs before entering."
+      },
+      "outline": [
+        [
+          6.9492046,
+          45.7133444
+        ],
+        [
+          6.9496077,
+          45.713389
+        ],
+        [
+          6.949969,
+          45.71165
+        ],
+        [
+          6.9494365,
+          45.71157
+        ],
+        [
+          6.9494822,
+          45.7116947
+        ],
+        [
+          6.9494847,
+          45.7117959
+        ],
+        [
+          6.9494817,
+          45.7120191
+        ],
+        [
+          6.9493928,
+          45.712471
+        ],
+        [
+          6.9492046,
+          45.7133444
+        ]
+      ],
+      "sector": "La Thuile"
     }
   ]
 }

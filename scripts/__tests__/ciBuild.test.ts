@@ -3,13 +3,14 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { expect, it } from 'vitest';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { expect, it, vi } from 'vitest';
 import { parse } from 'yaml';
+import { skiAreas, passSeason } from '../../src/features/ski-status/catalog.ts';
 
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
 
-it('builds the CI bundle from a clean checkout without generated blog content', () => {
+it('builds the CI bundle from a clean checkout without generated blog content', async () => {
     const workflow = parse(fs.readFileSync(path.join(repoRoot, '.github/workflows/ci.yml'), 'utf8'));
     const step = workflow.jobs.ci.steps.find((step: { run?: string }) => /\bvite build\b/.test(step.run ?? ''));
     expect(step).toBeDefined();
@@ -60,13 +61,25 @@ it('builds the CI bundle from a clean checkout without generated blog content', 
         expect(fs.readFileSync(path.join(root, 'dist/reading-test/index.html'), 'utf8')).toBe(postHtml);
         expect(fs.existsSync(path.join(root, 'dist/unfinished-draft.html'))).toBe(false);
         expect(fs.existsSync(path.join(root, 'dist/data/ski-status/assets'))).toBe(false);
+        // The browser should get exactly the validated catalog without running
+        // the per-time-zone checks again on every cold page.
+        const assets = path.join(root, 'dist/assets');
+        const catalog = fs.readdirSync(assets).find(name => /^ski-catalog-.*\.js$/.test(name))!;
+        const formatter = vi.spyOn(Intl, 'DateTimeFormat');
+        try {
+            const bundled = await import(/* @vite-ignore */ pathToFileURL(path.join(assets, catalog)).href);
+            expect(formatter).not.toHaveBeenCalled();
+            expect(bundled.skiAreas).toEqual(skiAreas);
+            expect(bundled.passSeason).toBe(passSeason);
+        } finally {
+            formatter.mockRestore();
+        }
         const htmlFiles = fs.readdirSync(path.join(root, 'dist'), { recursive: true }).filter(filename => filename.endsWith('.html'));
         for (const filename of htmlFiles) {
             expect(fs.readFileSync(path.join(root, 'dist', filename), 'utf8'), filename).not.toContain('noindex');
         }
         expect(fs.existsSync(path.join(root, 'dist/trips/unfinished-draft.html'))).toBe(false);
         expect(fs.existsSync(path.join(root, 'dist/blog/unfinished-draft.html'))).toBe(false);
-        const assets = path.join(root, 'dist/assets');
         const scripts: string[] = [];
         const privateVisitorData = /External embedding and rebroadcast permission|termsSource/;
         for (const filename of fs.readdirSync(assets).filter(filename => /\.js(?:\.map)?$/.test(filename))) {

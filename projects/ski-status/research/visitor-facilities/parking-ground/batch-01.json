@@ -1,0 +1,367 @@
+{
+  "manifest": "manifests/20261224T212327Z.json",
+  "reviews": [
+    {
+      "area": "silverton-mountain",
+      "source": "https://silvertonmountain.com/experience/unguided/",
+      "before": {
+        "name": "Silverton Mountain base parking",
+        "kind": "Parking",
+        "note": "Winter parking area along Highway 110. Follow the parking attendant. The check-in tent is separate.",
+        "aerialPoint": true,
+        "precision": "site",
+        "point": [
+          -107.6654981,
+          37.884882
+        ],
+        "sheet": "parking0",
+        "positionCheck": {
+          "checkedOn": "2026-12-20",
+          "outcome": "deferred",
+          "note": "The resort’s directions lead to Highway 110 by the base. Follow the parking attendant to a skier space and leave the bus turnaround clear.",
+          "source": "https://silvertonmountain.com/town/directions/"
+        },
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-107.6654981,37.884882&level=18",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "The turnout shares a narrow shoulder with the ski buses. Winter images do not separate visitor spaces from the turning area. Follow the parking attendant.",
+          "result": "site",
+          "support": "https://silvertonmountain.com/town/directions/"
+        }
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-11985382.457,4563062.207,-11985154.392,4563290.273&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "0c56a1c4c8878bf9176b0bc732b6d4061ca6c0244fe624c833da7ab8be4b2950"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://silvertonmountain.com/a-standard-guided-day-at-silverton-mountain/",
+          "sha256": "405a187fa49e6c9ac457071808451734a14786bb928b2c98f941b6757ef3b018"
+        },
+        {
+          "url": "https://silvertonmountain.com/experience/unguided/",
+          "sha256": "38f53e346176351d56deb602f2271e78d209f96569ae75ddd3f27d0122dc17ec"
+        },
+        {
+          "url": "https://silvertonmountain.com/town/directions/",
+          "sha256": "99f1b6f387a48e97197b3516ff93ad445ba34c668fd11ed5d514ee99d9511eec"
+        }
+      ],
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.668059,37.8828608,-107.6629372,37.8869032/900x900.jpg?collection=naip&item=co_m_3710703_se_13_060_20190909_20191120&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "04b0ecc3e8fe8ac975413385102e2380ce1a1fa2bf937e5751e8263b608157f4",
+        "captured": "2019-09-09"
+      },
+      "otherViews": [
+        {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.668059,37.8828608,-107.6629372,37.8869032/900x900.jpg?collection=naip&item=co_m_3710703_se_13_030_20230908_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "sha256": "309bac340607f984d0c26dd8246cd8ec14de2c6a135f5ce87411c72632c1f2e0",
+          "captured": "2023-09-08"
+        }
+      ],
+      "controls": [
+        {
+          "kind": "address",
+          "source": "https://silvertonmountain.com/town/directions/",
+          "point": [
+            -107.6660558,
+            37.884608
+          ],
+          "excerpt": "37.884608,-107.6660558",
+          "note": "Operator street address on Highway 110."
+        },
+        {
+          "kind": "route",
+          "source": "https://silvertonmountain.com/a-standard-guided-day-at-silverton-mountain/",
+          "point": [
+            -107.6657078,
+            37.8846276
+          ],
+          "excerpt": "37.8846276!2d-107.66570779999999",
+          "note": "End of the driving route near the buses."
+        },
+        {
+          "kind": "camera",
+          "image": {
+            "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAyMS80LzE0L3Byb2MvMzUwNDU1N19kMTA1N182MDc2ZDJhZjAyZjljLmpwZw",
+            "sha256": "338696def01323e70589fe220e3196905ca26a82dcc69450292cfbcfdcedaba3"
+          },
+          "note": "Approach beside a parked bus and roadside cones.",
+          "sequence": {
+            "url": "https://api.kartaview.org/2.0/photo/?sequenceId=3504557&page=4&itemsPerPage=100",
+            "sha256": "9904e05a8ae519266e927a52846e82057401b3f5d41874025ebcd44d88a4ef23"
+          },
+          "source": "https://kartaview.org/details/3504557/369",
+          "point": [
+            -107.665492,
+            37.885145
+          ],
+          "captured": "2019-08-08",
+          "photoId": "1273380513",
+          "alt": "A gravel road leads toward a bus at the base of a wooded slope."
+        },
+        {
+          "kind": "camera",
+          "image": {
+            "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAyMS80LzE0L3Byb2MvMzUwNDU1N180MGZhYV82MDc2ZDJiNmMwMjgxLmpwZw",
+            "sha256": "a90b2f8b930e337dd29d74bb782d5fa9bedcd9e38c065abbb795f110b0f30790"
+          },
+          "note": "Cones follow the edge of the gravel turnout.",
+          "sequence": {
+            "url": "https://api.kartaview.org/2.0/photo/?sequenceId=3504557&page=4&itemsPerPage=100",
+            "sha256": "9904e05a8ae519266e927a52846e82057401b3f5d41874025ebcd44d88a4ef23"
+          },
+          "source": "https://kartaview.org/details/3504557/373",
+          "point": [
+            -107.665679,
+            37.884948
+          ],
+          "captured": "2019-08-08",
+          "photoId": "1273380669",
+          "alt": "Cones border the roadside turnout in a mountain valley."
+        },
+        {
+          "kind": "camera",
+          "image": {
+            "url": "https://cdn.kartaview.org/pr:sharp/aHR0cHM6Ly9zdG9yYWdlMTMub3BlbnN0cmVldGNhbS5vcmcvZmlsZXMvcGhvdG8vMjAyMS80LzE0L3Byb2MvMzUwNDU1N18zYjkwMV82MDc2ZDJiOTdjOWEyLmpwZw",
+            "sha256": "c38afdc8d8d6707f7d5bda1b3795c0d307e7e2f3d7fc157912f5cce14e2e5f2a"
+          },
+          "note": "Bus on the far end of the apron.",
+          "sequence": {
+            "url": "https://api.kartaview.org/2.0/photo/?sequenceId=3504557&page=4&itemsPerPage=100",
+            "sha256": "9904e05a8ae519266e927a52846e82057401b3f5d41874025ebcd44d88a4ef23"
+          },
+          "source": "https://kartaview.org/details/3504557/376",
+          "point": [
+            -107.665823,
+            37.884806
+          ],
+          "captured": "2019-08-08",
+          "photoId": "1273380765",
+          "alt": "A bus stands beside the approach road."
+        }
+      ],
+      "observation": "The turnout is on the ski area side of Highway 110. The resort address points to the road. Follow the attendant and keep the bus area clear.",
+      "groundEvidence": "The operator gives an address and a driving destination. Three geotagged August 2019 views show the road, cones and buses along the shoulder. They locate the shared turnout but give no winter division between buses and skier vehicles.",
+      "nextCheck": "Obtain a dated winter sign or operator pin for skier parking outside the bus turnaround."
+    },
+    {
+      "area": "whitecap-mountains-resort",
+      "source": "https://whitecapresort.com/images//WhitecapMountains-Big.pdf",
+      "before": {
+        "name": "Whitecap base parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -90.3945132,
+          46.4079981
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "USGS",
+          "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-10062852.466,5845792.726,-10062489.894,5846155.298&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "The marker is on the apron at the curved rental building. The winter map includes parking toward County E. Driveways and grass strips change across the apron.",
+          "result": "site",
+          "support": "https://www.whitecapresort.com/winter/ski-snowboard-rentals"
+        },
+        "sector": "Base area"
+      },
+      "original": {
+        "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-10062852.466,5845792.726,-10062489.894,5846155.298&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "b62b9b21b51bc37c8d4c2ce13b745d53591bcc0c434cb7d0abde55e79c5c80a2",
+        "provider": "USGS"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://whitecapresort.com/about-us/contact-us",
+          "sha256": "097b59dc9e467924bbdfaa0813d074ef6241879c974cad9dc9b899e7327655eb"
+        },
+        {
+          "url": "https://www.whitecapresort.com/winter/ski-snowboard-rentals",
+          "sha256": "a9a10862a332f019ef23b3f4a44ebe64e7224be973431dd2787816aa94082bcc"
+        },
+        {
+          "url": "https://whitecapresort.com/images//WhitecapMountains-Big.pdf",
+          "sha256": "58df198f15712b6920afc4e25b976f28c0529114eab9493e5670be578c9e32ae"
+        }
+      ],
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.3974445,46.4059769,-90.3915819,46.4100193/900x900.jpg?collection=naip&item=wi_m_4609037_se_15_060_20240909&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "b9968b879ae4bee6edb3b0fe7a6e0fe496435b3417bc087094abc9602b806458",
+        "captured": "2024-09-09"
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-10062801.706,5845843.486,-10062540.654,5846104.538&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "d85c9af48a3aa024f2c8bd9e7131922668cf8c490d8619621771240543192036"
+        }
+      ],
+      "controls": [
+        {
+          "kind": "address",
+          "source": "https://whitecapresort.com/about-us/contact-us",
+          "point": [
+            -90.39059,
+            46.40951
+          ],
+          "excerpt": "46.40951' N, Lon 90.39059' W",
+          "note": "Whitecap contact coordinates for the resort."
+        },
+        {
+          "kind": "camera",
+          "image": {
+            "url": "https://whitecapresort.com/images/2021/08/30/whitecap-rental.jpg",
+            "sha256": "52b91957fafd07bb4573c016fdbbf4a83afdfcb6019785b0672deca6bcbc536d"
+          },
+          "note": "Rental cabin photo. The GPS tag lies well west of the base and cannot establish a parking position.",
+          "captured": "2019-01-26",
+          "metadata": "EXIF GPS",
+          "point": [
+            -90.4058531,
+            46.4093931
+          ],
+          "source": "https://whitecapresort.com/images/2021/08/30/whitecap-rental.jpg",
+          "alt": "Skis stand outside a log rental cabin with a yellow door."
+        }
+      ],
+      "observation": "The marker stays on the apron by the curved rental building. The resort’s published GPS location is farther northeast. Check signs for which rows are open.",
+      "groundEvidence": "The resort contact coordinates are 345 m away. A rental photo on that page retains GPS data 883 m west of the apron and shows a cabin. Neither locates a visitor row beside rentals.",
+      "nextCheck": "Seek a winter arrival image at the curved rental building or a parking-specific waypoint showing the drive and grass rows."
+    },
+    {
+      "area": "shames-mountain",
+      "source": "https://mymountaincoop.ca/shames-mountain/getting-here/overnight-parking-policy/",
+      "before": {
+        "name": "Lower parking lot",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -128.952461,
+          54.485449
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-128.952461,54.485449&level=18",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "The marker is east of the divider in the lower lot. The operator directs overnight guests to this lot and warns of early plowing. Check signs for the allocated spaces.",
+          "result": "site",
+          "support": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/all-seasons-resorts/my_recreational_mountain_ski_cooperative-_shames_master_plan_2018_draft.pdf"
+        },
+        "sector": "Main lodge"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-14355077.224,7262480.991,-14354767.366,7262790.849&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "9196b73f8e77d166c8bcf2bada2b49121dd15a3a9d46f98535b4cd414a2166a6"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://mymountaincoop.ca/wp-content/uploads/2023/07/MMC-24x24-Backcountry-Access-MAP-2023.jpg",
+          "sha256": "aa38b1cb51eaa1b4a97853b704cad2b42980096068e99aa3c920f55bc901db80"
+        },
+        {
+          "url": "https://mymountaincoop.ca/shames-mountain/getting-here/overnight-parking-policy/",
+          "sha256": "f5d5d2dfbfd099c8933db842a90f8a997adec2ab46ac10a944c5de66c434c4c5"
+        },
+        {
+          "url": "https://mymountaincoop.ca/doggy-pass/",
+          "sha256": "672a93004a6f21682201dc1d3dbb540abcb7473fb5d62cdb43d3e1d4c6820d81"
+        },
+        {
+          "url": "https://mymountaincoop.ca/2024-mmc-shames-mountain-town-hall-summary/",
+          "sha256": "434e417af28701f8f57edfce24418e375fc0a60380531c998735bbfc28c957c9"
+        },
+        {
+          "url": "https://mymountaincoop.ca/shames-mountain/getting-here/get-to-shames/",
+          "sha256": "d65299fbb67c24eb15c7fa77d20134acb3c36cdae3ff5450d69e77e28ec8e749"
+        },
+        {
+          "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/all-seasons-resorts/my_recreational_mountain_ski_cooperative-_shames_master_plan_2018_draft.pdf",
+          "sha256": "c9325e3e752261fbcee2dd6e14c63586d7a71e32419405a56f0f8e30e0b42ab7"
+        }
+      ],
+      "view": {
+        "url": "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-128.9549283,54.4826169,-128.9513717,54.4846831",
+        "sha256": "a6706fa3dec8a79dc7c2e23af31e74f56b6ec94b319e2dad25686cadcfe9e599",
+        "provider": "Province of British Columbia"
+      },
+      "otherViews": [
+        {
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-14355196.951,7262093.229,-14354801.038,7262489.143&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "c66018be7a82e1bfbfc7ef2bd749b769c7c518ec83a0e03d362a16e0bd3d3b91",
+          "provider": "Esri World Imagery"
+        },
+        {
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-14355382.258,7262085.328,-14354617.956,7262849.63&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "0d78878d0682e606ea9cb777c4b0cccfcc62e07da56b086f0d9d7c1079390dec",
+          "provider": "Esri World Imagery"
+        }
+      ],
+      "controls": [
+        {
+          "kind": "camera",
+          "image": {
+            "url": "https://mymountaincoop.ca/wp-content/uploads/2024/06/CCRP3.jpg",
+            "sha256": "f2d89e9a8f06fe78c4f3856994ab96b57c11ffaf693adf7ed1874e3a2876965c"
+          },
+          "note": "Construction on the west side of the base, away from the lower visitor lot.",
+          "captured": "2024-06-06",
+          "metadata": "EXIF GPS",
+          "point": [
+            -128.9559333,
+            54.4851583
+          ],
+          "source": "https://mymountaincoop.ca/wp-content/uploads/2024/06/CCRP3.jpg",
+          "alt": "A person in a bright jacket stands near the grading equipment."
+        }
+      ],
+      "observation": "The lower lot is inside the lower switchback below the day lodge. The operator directs overnight guests here. Check the posted rules for overnight spaces and plowing.",
+      "groundEvidence": "The Green Carpet runs through the clearing at the old marker. The operator’s winter access photo and the parking plan on page 41 of the provincial master plan identify the lower lot inside the outer road bend. A geotagged construction photo lies west of the lodge and was excluded. The outline covers the interior only.",
+      "pixel": [
+        279,
+        241
+      ],
+      "boundary": [
+        [
+          272,
+          205
+        ],
+        [
+          305,
+          208
+        ],
+        [
+          290,
+          269
+        ],
+        [
+          258,
+          262
+        ],
+        [
+          272,
+          205
+        ]
+      ]
+    }
+  ]
+}

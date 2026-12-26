@@ -5,10 +5,14 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "furano-ski-resort-0-p1": "https://www.princehotels.co.jp/image/2026_10_top_skimap_1.jpg"
+    "furano-ski-resort-0-p1": "https://www.princehotels.co.jp/image/2026_10_top_skimap_1.jpg",
+    "large-area-parking-1": "https://www.princehotels.co.jp/image/2026_10_top_skimap_1.jpg",
+    "large-area-parking-2": "https://www.princehotels.co.jp/image/2026_10_top_skimap_1.jpg"
   },
   "sourceLabels": {
-    "furano-ski-resort-0-p1": "2026/27 map · p. 1"
+    "furano-ski-resort-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide",
+    "large-area-parking-2": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +31,138 @@
         "provider": "GSI Japan",
         "url": "https://maps.gsi.go.jp/#17/43.325411/142.353669/&base=seamlessphoto&ls=seamlessphoto&disp=1"
       }
+    },
+    {
+      "name": "Furano Zone base parking",
+      "kind": "Parking",
+      "osm": "way/70079520",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        142.353242,
+        43.3265649
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=142.353242,43.3265649&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The cleared bank is just north of the ropeway station with a divider on its eastern side."
+      },
+      "outline": [
+        [
+          142.3536167,
+          43.3259113
+        ],
+        [
+          142.3530936,
+          43.3259074
+        ],
+        [
+          142.3528898,
+          43.326163
+        ],
+        [
+          142.3528951,
+          43.3269864
+        ],
+        [
+          142.353673,
+          43.3272206
+        ],
+        [
+          142.3542416,
+          43.3272225
+        ],
+        [
+          142.3543194,
+          43.3259465
+        ],
+        [
+          142.3539224,
+          43.3259426
+        ],
+        [
+          142.3539278,
+          43.3262333
+        ],
+        [
+          142.3537427,
+          43.3262294
+        ],
+        [
+          142.3537105,
+          43.3271133
+        ],
+        [
+          142.3535711,
+          43.3271035
+        ],
+        [
+          142.3536167,
+          43.3259113
+        ]
+      ],
+      "sector": "Furano Zone"
+    },
+    {
+      "name": "Kitanomine Zone base parking",
+      "kind": "Parking",
+      "osm": "way/667041765",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        142.3599416,
+        43.3426726
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/43.3426726/142.3599416/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-24",
+        "observation": "The approach lot shows a row of vehicles along the terminal side of the ski field."
+      },
+      "outline": [
+        [
+          142.3602885,
+          43.343192
+        ],
+        [
+          142.3602682,
+          43.3422291
+        ],
+        [
+          142.3600815,
+          43.3421514
+        ],
+        [
+          142.3598671,
+          43.342183
+        ],
+        [
+          142.3597355,
+          43.3422025
+        ],
+        [
+          142.3595402,
+          43.3423149
+        ],
+        [
+          142.3596426,
+          43.3428748
+        ],
+        [
+          142.3597608,
+          43.3431938
+        ],
+        [
+          142.3602885,
+          43.343192
+        ]
+      ],
+      "sector": "Kitanomine Zone"
     }
   ]
 }

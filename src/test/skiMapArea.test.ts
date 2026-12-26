@@ -1,5 +1,20 @@
 import { expect, it } from 'vitest';
+import { skiAreaMapPoint, skiAreas } from '../features/ski-status/catalog';
+import { splitInterval } from '../features/ski-status/skiGroupLayout';
 import { captureSkiMapArea, encodeSkiMapArea, readSkiMapArea, skiMapAreaContains } from '../features/ski-status/skiMapArea';
+import { visibleResortIcons } from '../features/ski-status/skiMapLayers';
+
+it('loads artwork at the start of a group split and keeps independent pins visible inside the viewport', () => {
+    const [alta, snowbird, stowe] = ['alta', 'snowbird', 'stowe'].map(id => skiAreas.find(area => area.id === id)!);
+    const [lon, lat] = skiAreaMapPoint(alta);
+    const view = captureSkiMapArea([lon, lat], 5 - splitInterval, 400, 400,
+        ([x, y]) => [lon + (x - 200) / 400, lat + (200 - y) / 400]);
+    const appear = new Map([[alta.id, 5]]);
+    const areas = [alta, snowbird, stowe];
+    expect(visibleResortIcons(areas, { ...view, zoom: view.zoom - 0.01 }, appear)).toEqual(['snowbird']);
+    expect(visibleResortIcons(areas, view, appear)).toEqual(['alta', 'snowbird']);
+    expect(visibleResortIcons(areas, { ...view, zoom: 1 })).toEqual(['alta', 'snowbird']);
+});
 
 it('round-trips a geographic search on both sides of the antimeridian and excludes the back of the globe', () => {
     const captured = captureSkiMapArea([179, -43], 4, 480, 320, ([x, y]) => [179 + (x - 240) / 40, -43 + (160 - y) / 40]);

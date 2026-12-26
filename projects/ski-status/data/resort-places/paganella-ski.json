@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "paganella-ski-0-p1": "https://www.paganella.net/files/getbyid/3061"
+    "paganella-ski-0-p1": "https://www.paganella.net/files/getbyid/3061",
+    "large-area-parking-1": "https://www.paganella.net/en/parking-andalo-doss-pela-gondola"
   },
   "sourceLabels": {
-    "paganella-ski-0-p1": "2026/27 map · p. 1"
+    "paganella-ski-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -153,6 +155,77 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.0433472,46.1527201&level=17"
       }
+    },
+    {
+      "name": "Andalo–Doss Pelà gondola parking",
+      "kind": "Parking",
+      "osm": "way/90830992",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.0062123,
+        46.1634823
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.0062123,46.1634823&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The resort waypoint is in the north part of the same parking bank, close to its edge. The marker remains inside the central rows clear of the buildings.",
+        "result": "aligned",
+        "support": "https://www.paganella.net/it/parcheggio-telecabina-andalo-doss-pela"
+      },
+      "outline": [
+        [
+          11.0059858,
+          46.163855
+        ],
+        [
+          11.0061127,
+          46.1636792
+        ],
+        [
+          11.006509,
+          46.1637092
+        ],
+        [
+          11.006639,
+          46.1631572
+        ],
+        [
+          11.0066173,
+          46.1631537
+        ],
+        [
+          11.0063402,
+          46.1631095
+        ],
+        [
+          11.0060757,
+          46.163322
+        ],
+        [
+          11.0060069,
+          46.1633202
+        ],
+        [
+          11.0056679,
+          46.1636998
+        ],
+        [
+          11.0057121,
+          46.1637817
+        ],
+        [
+          11.005753,
+          46.163844
+        ],
+        [
+          11.0059858,
+          46.163855
+        ]
+      ],
+      "sector": "Andalo"
     }
   ]
 }

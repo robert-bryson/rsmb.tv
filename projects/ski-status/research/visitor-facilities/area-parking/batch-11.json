@@ -1,0 +1,950 @@
+{
+  "manifest": "manifests/20261224T084029Z.json",
+  "areas": [
+    {
+      "area": "eagle-point",
+      "checkedOn": "2026-12-24",
+      "review": "The village plan and aerial identify the Skyline Lodge clearings. The operator closed the 2026–27 winter season following the Cottonwood Fire. Recheck access after reopening.",
+      "sources": {
+        "ap101_1": {
+          "url": "https://www.eaglepointresort.com/eagle-point-resort-announces-2026-27-winter-season-closure-following-cottonwood-fire/",
+          "label": "Winter parking reference",
+          "sha256": "01dae3758d50edbfc26d1da27d5ec3e4d86850c791f1d3dfa8a7b4850377ecdd"
+        },
+        "#1": {
+          "url": "https://www.eaglepointresort.com/wp-content/uploads/2024/09/eaglepointvillagemap2_10-26-23.pdf",
+          "label": "Resort map",
+          "sha256": "ccd9f707f5666d8c35e081dcf6d510764fea4b0285099b72f1fdba44947411e5"
+        }
+      },
+      "extracts": {},
+      "additions": [],
+      "nextCheck": "The village plan and aerial identify the Skyline Lodge clearings. The operator closed the 2026–27 winter season following the Cottonwood Fire. Recheck access after reopening.",
+      "otherViews": [
+        {
+          "sha256": "e6cc4cb16a04c1e2a81aaba78bd05480743768d3d6a29f6f682659622435ce40",
+          "point": [
+            -112.3760424,
+            38.333781
+          ],
+          "provider": "Esri World Imagery"
+        }
+      ]
+    },
+    {
+      "area": "eaglecrest-ski-area",
+      "checkedOn": "2026-12-24",
+      "review": "Long parking banks divided by a planted strip follow Fish Creek Road toward the two lodges.",
+      "sources": {
+        "=": {
+          "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=124043",
+          "accessName": "Main lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "1f0dfcb1b6a8ed26ac46bd611f1d59c1a815faa0ab3482a07f5b5a37d20fe27d"
+        },
+        "#0": {
+          "url": "https://skieaglecrest.com/wp-content/uploads/2019/12/Map-Key-Only.pdf",
+          "label": "Resort map",
+          "sha256": "13cf4009abfb6b54828a84761e3c43cc12af62d7a615668e09f228838d9236fe"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main lot",
+          "sector": "Fish Creek Lodge",
+          "source": "=",
+          "observation": "Long parking banks divided by a planted strip follow Fish Creek Road toward the two lodges.",
+          "view": "c1a87eb61c25262d7fc2cd6608741739e77e2d8d870296cb0fba971af78726ae",
+          "point": [
+            -134.517159,
+            58.278063
+          ],
+          "pixel": [
+            191,
+            128
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "showdown-montana",
+      "checkedOn": "2026-12-24",
+      "review": "The main gravel parking area splits around the service buildings into two long arms.",
+      "sources": {
+        "=": {
+          "url": "https://static1.squarespace.com/static/65c91ce8199ea70aa65bcf25/t/66734eddeb982a3e2f0b0b33/1718832862564/sdmt-trailmap.pdf",
+          "accessName": "Main parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "f1a6224d6ec2f371e596be51103b3952c6c257b45f57e5bc723ee8c4a20b8317"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main parking",
+          "sector": "Main lodge",
+          "source": "=",
+          "observation": "The main gravel parking area splits around the service buildings into two long arms.",
+          "view": "b247685a28cac4c755f9c1baf3764ac7705abe0bc31223b79401adeb149c7d52",
+          "osm": "way/352840766",
+          "point": [
+            -110.6994689,
+            46.838307
+          ],
+          "group": "na17",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -110.6998366,
+              46.8385774
+            ],
+            [
+              -110.6987841,
+              46.8389162
+            ],
+            [
+              -110.6985437,
+              46.8392326
+            ],
+            [
+              -110.698347,
+              46.8393298
+            ],
+            [
+              -110.6981249,
+              46.8393397
+            ],
+            [
+              -110.6976223,
+              46.8392077
+            ],
+            [
+              -110.6973637,
+              46.8390682
+            ],
+            [
+              -110.6973236,
+              46.8388639
+            ],
+            [
+              -110.6974713,
+              46.8388442
+            ],
+            [
+              -110.6978553,
+              46.838829
+            ],
+            [
+              -110.6985655,
+              46.8386073
+            ],
+            [
+              -110.6992248,
+              46.838393
+            ],
+            [
+              -110.6992867,
+              46.8382834
+            ],
+            [
+              -110.6992211,
+              46.8382186
+            ],
+            [
+              -110.6986748,
+              46.8382585
+            ],
+            [
+              -110.6978408,
+              46.8383457
+            ],
+            [
+              -110.6977934,
+              46.8381464
+            ],
+            [
+              -110.6977825,
+              46.8378673
+            ],
+            [
+              -110.6976769,
+              46.8376381
+            ],
+            [
+              -110.6975083,
+              46.8373436
+            ],
+            [
+              -110.6976477,
+              46.8372794
+            ],
+            [
+              -110.6979318,
+              46.8372744
+            ],
+            [
+              -110.6980994,
+              46.8373915
+            ],
+            [
+              -110.6981321,
+              46.8377752
+            ],
+            [
+              -110.6988751,
+              46.8379421
+            ],
+            [
+              -110.6991701,
+              46.837967
+            ],
+            [
+              -110.6994578,
+              46.8380891
+            ],
+            [
+              -110.6997601,
+              46.838408
+            ],
+            [
+              -110.6998366,
+              46.8385774
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "mt-shasta-ski-park",
+      "checkedOn": "2026-12-24",
+      "review": "The curved parking terrace links the two approaches on the lodge side of the base road.",
+      "sources": {
+        "=": {
+          "url": "https://www.skipark.com/winter/roads",
+          "accessName": "Ski Park base lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "018994943aa2a94977c3c1c641042ff52a5dfb6a62a94f90b600560cf9c56f00"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Mt. Shasta Ski Park parking",
+          "sector": "Base lodge",
+          "source": "=",
+          "observation": "The curved parking terrace links the two approaches on the lodge side of the base road.",
+          "view": "6f4a23bfd53275adb8a88127612f3695842f1ab7edc2b0fe62b03f1339e91de2",
+          "osm": "way/332412617",
+          "point": [
+            -122.2057269,
+            41.3191286
+          ],
+          "group": "na18",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -122.2055608,
+              41.319936
+            ],
+            [
+              -122.2048117,
+              41.3202461
+            ],
+            [
+              -122.2041993,
+              41.3203857
+            ],
+            [
+              -122.2038002,
+              41.3203795
+            ],
+            [
+              -122.2032179,
+              41.3203487
+            ],
+            [
+              -122.2027669,
+              41.3204699
+            ],
+            [
+              -122.2025099,
+              41.3204863
+            ],
+            [
+              -122.2023267,
+              41.3203939
+            ],
+            [
+              -122.2021654,
+              41.32009
+            ],
+            [
+              -122.2021518,
+              41.3198478
+            ],
+            [
+              -122.202313,
+              41.3197061
+            ],
+            [
+              -122.2029035,
+              41.3195172
+            ],
+            [
+              -122.2039014,
+              41.3194618
+            ],
+            [
+              -122.2049265,
+              41.319125
+            ],
+            [
+              -122.2055717,
+              41.3186651
+            ],
+            [
+              -122.2057186,
+              41.3183051
+            ],
+            [
+              -122.2060008,
+              41.3177708
+            ],
+            [
+              -122.2065606,
+              41.3178679
+            ],
+            [
+              -122.2066233,
+              41.3180786
+            ],
+            [
+              -122.2064106,
+              41.3185867
+            ],
+            [
+              -122.2065382,
+              41.3189845
+            ],
+            [
+              -122.2065382,
+              41.3191413
+            ],
+            [
+              -122.2060782,
+              41.3196727
+            ],
+            [
+              -122.2055608,
+              41.319936
+            ]
+          ],
+          "mappedName": "Mt. Shasta Ski Park Parking Lot",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "angel-fire-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The first rectangular lot west of the lodge meets the shuttle map’s Green stop. The adjacent parking bank across the cross street falls within the Blue shuttle zone shown below Green on the plan.",
+      "sources": {
+        "=": {
+          "url": "https://www.angelfireresort.com/shuttles/",
+          "accessName": "Green, Blue and Black lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "060e67d639044e16080a18d2bbb6ff21a27695bf5f4e067360dae6bcb7ae4bba"
+        },
+        "sh105": {
+          "url": "https://www.angelfireresort.com/wp-content/uploads/2020/01/2020-Shuttle-Map.png",
+          "label": "Winter parking reference",
+          "sha256": "9124012844a9dc435fc35329ad5fa4e041b9bd4439e10fe490d848dbe6dbfca4"
+        }
+      },
+      "extracts": {
+        "g_105": {
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-105.2779977,36.3828292,-105.2676083,36.3911928",
+          "sha256": "39df89a110bf47cf3deaf6b53c279040c6cb9270cb04dad89e0a2cca3681e730"
+        }
+      },
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Green Lot",
+          "sector": "Village Haus",
+          "source": "=",
+          "observation": "The first rectangular lot west of the lodge meets the shuttle map’s Green stop.",
+          "view": "c5c0bccd3a555953da3709f89c420144f88ed29b2d1cd9c3750e533e3ae3792a",
+          "osm": "way/1184661860",
+          "point": [
+            -105.2749651,
+            36.387964
+          ],
+          "group": "g_105",
+          "osmTimestamp": "2023-06-24T16:18:23Z",
+          "outline": [
+            [
+              -105.2756494,
+              36.3879711
+            ],
+            [
+              -105.2753198,
+              36.3884352
+            ],
+            [
+              -105.2742806,
+              36.3879568
+            ],
+            [
+              -105.2746101,
+              36.3874928
+            ],
+            [
+              -105.2756494,
+              36.3879711
+            ]
+          ],
+          "precision": "lot"
+        },
+        {
+          "kind": "Parking",
+          "name": "Blue Lot parking",
+          "sector": "Village Haus",
+          "source": "=",
+          "observation": "The adjacent parking bank across the cross street falls within the Blue shuttle zone shown below Green on the plan.",
+          "view": "99994000cc5df7dc275a847bef3ff89b337156531d766f9a17e83748282b78ea",
+          "osm": "way/1184661859",
+          "point": [
+            -105.2758114,
+            36.3887527
+          ],
+          "group": "g_105",
+          "osmTimestamp": "2023-06-24T16:18:23Z",
+          "outline": [
+            [
+              -105.2758727,
+              36.3891803
+            ],
+            [
+              -105.2752877,
+              36.3891207
+            ],
+            [
+              -105.2757382,
+              36.388325
+            ],
+            [
+              -105.2763165,
+              36.3884333
+            ],
+            [
+              -105.2758727,
+              36.3891803
+            ]
+          ],
+          "mappedName": "Mountain Activities Parking",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "mount-bohemia",
+      "checkedOn": "2026-12-24",
+      "review": "The long narrow clearing backs onto the forest across from the base yurts, matching the operator’s Little Boho parking description.",
+      "sources": {
+        "ap106_1": {
+          "url": "https://www.mtbohemia.com/about/",
+          "label": "Winter parking reference",
+          "sha256": "24b542697aee459560c937e03a113692ba17e71127158cd54289f4add70a924a"
+        },
+        "#1": {
+          "url": "https://www.mtbohemia.com/wp-content/uploads/2022/11/bohemia-trail-map.pdf",
+          "label": "2022 map",
+          "sha256": "86887de8b9bf22a1ecf091e69662a4d6f5ab05ee42185d94d86310ea646cda70"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Mount Bohemia parking",
+          "sector": "Basecamp",
+          "source": "ap106_1",
+          "observation": "The long narrow clearing backs onto the forest across from the base yurts, matching the operator’s Little Boho parking description.",
+          "view": "54e00054cc7e3d64956635063cde1bb01df7f9650df301dc7ada969dcf442fe6",
+          "osm": "way/567201107",
+          "point": [
+            -88.0238162,
+            47.3879439
+          ],
+          "group": "na18",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -88.0253555,
+              47.388881
+            ],
+            [
+              -88.0222086,
+              47.387568
+            ],
+            [
+              -88.0215745,
+              47.3873034
+            ],
+            [
+              -88.0218445,
+              47.3870068
+            ],
+            [
+              -88.0231093,
+              47.3875344
+            ],
+            [
+              -88.0232294,
+              47.3874024
+            ],
+            [
+              -88.0245243,
+              47.3879424
+            ],
+            [
+              -88.0244241,
+              47.3880525
+            ],
+            [
+              -88.0256457,
+              47.3885621
+            ],
+            [
+              -88.0253555,
+              47.388881
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "mount-snow",
+      "checkedOn": "2026-12-24",
+      "review": "The triangular north entrance lot sits beside the tiered parking rows shown on the base plan. The large rectangular bay occupies the south end of the parking strip beside the water.",
+      "sources": {
+        "=0": {
+          "url": "https://www.mountsnow.com/explore-the-resort/about-the-resort/getting-here.aspx",
+          "accessName": "Lot D and Tiered Lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "4350f1b92b80156cc86cb2a743788ae16f3111ff1485a7091262dc9e918fa146"
+        },
+        "#1": {
+          "url": "https://scene7.vailresorts.com/is/image/vailresorts/MountSnowBaseArea2324?hei=1242&resMode=sharp2&wid=1920",
+          "label": "2023/24 map",
+          "sha256": "fa30b7eac5831d99d2ab5c9a238280d20f3a586f545ee17ebda5d26783c44da9"
+        },
+        "=1": {
+          "url": "https://www.mountsnow.com/explore-the-resort/about-the-resort/getting-here.aspx",
+          "accessName": "Lot E",
+          "accessIndex": 1,
+          "label": "Winter parking guide",
+          "sha256": "4350f1b92b80156cc86cb2a743788ae16f3111ff1485a7091262dc9e918fa146"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Lot D",
+          "sector": "Main Base Area",
+          "source": "=0",
+          "observation": "The triangular north entrance lot sits beside the tiered parking rows shown on the base plan.",
+          "view": "9223ec0f70d901c8d4aa475b0f5d5a1d9cec15c69543b4cc0f4e5a8628f8658f",
+          "osm": "way/255724672",
+          "point": [
+            -72.8957155,
+            42.9717749
+          ],
+          "group": "na18",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -72.897173,
+              42.971142
+            ],
+            [
+              -72.8969025,
+              42.9711265
+            ],
+            [
+              -72.8965935,
+              42.9712277
+            ],
+            [
+              -72.8962682,
+              42.9712693
+            ],
+            [
+              -72.8957966,
+              42.9712217
+            ],
+            [
+              -72.8955608,
+              42.9711146
+            ],
+            [
+              -72.8953494,
+              42.9711087
+            ],
+            [
+              -72.8950893,
+              42.9712039
+            ],
+            [
+              -72.8949592,
+              42.9713824
+            ],
+            [
+              -72.8949348,
+              42.9716798
+            ],
+            [
+              -72.8949998,
+              42.972007
+            ],
+            [
+              -72.895231,
+              42.972441
+            ],
+            [
+              -72.895485,
+              42.972329
+            ],
+            [
+              -72.8958287,
+              42.9721528
+            ],
+            [
+              -72.895955,
+              42.972088
+            ],
+            [
+              -72.896208,
+              42.971943
+            ],
+            [
+              -72.896455,
+              42.97179
+            ],
+            [
+              -72.896698,
+              42.971626
+            ],
+            [
+              -72.896811,
+              42.971539
+            ],
+            [
+              -72.896901,
+              42.971463
+            ],
+            [
+              -72.897025,
+              42.971344
+            ],
+            [
+              -72.897106,
+              42.971239
+            ],
+            [
+              -72.897173,
+              42.971142
+            ]
+          ],
+          "mappedName": "Lot D",
+          "precision": "lot"
+        },
+        {
+          "kind": "Parking",
+          "name": "Lot E",
+          "sector": "Main Base Area",
+          "source": "=1",
+          "observation": "The large rectangular bay occupies the south end of the parking strip beside the water.",
+          "view": "330e1e9f845230a0869731cdca18aebf10bda99cb5ed7dde654ee26ed43b0cbb",
+          "osm": "way/439406205",
+          "point": [
+            -72.8906424,
+            42.9656551
+          ],
+          "group": "na18",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -72.8913644,
+              42.9658113
+            ],
+            [
+              -72.8905955,
+              42.9650965
+            ],
+            [
+              -72.8904039,
+              42.9650172
+            ],
+            [
+              -72.8900211,
+              42.9657912
+            ],
+            [
+              -72.8909638,
+              42.966293
+            ],
+            [
+              -72.8913644,
+              42.9658113
+            ]
+          ],
+          "mappedName": "Lot E",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "baldy-mountain-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The day parking symbols are south of the lodge along the arrival road. The pin lies on the wide cleared apron beside the bend.",
+      "sources": {
+        "=0": {
+          "url": "https://baldyresort.com/wp-content/uploads/2025/11/baldy-village-map.webp",
+          "accessName": "Day parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "6e85a5763029c18dd45403a02b11b5258e8e2377fa6013acc66f682a8d77fce6"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Day parking",
+          "sector": "Baldy Day Lodge",
+          "source": "=0",
+          "observation": "The day parking symbols are south of the lodge along the arrival road. The pin lies on the wide cleared apron beside the bend.",
+          "view": "6962de6a8ca21c50c7112dae2b7dff0ad8d3c25ce673545bb1cfe4cc9b78e9ae",
+          "point": [
+            -119.234964,
+            49.151356
+          ],
+          "pixel": [
+            268,
+            266
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "black-mountain-of-maine",
+      "checkedOn": "2026-12-24",
+      "review": "The paved bank has two rows beside the lodge and a grass median to the east.",
+      "sources": {
+        "=": {
+          "url": "https://skiblackmountain.org/maps",
+          "accessName": "Base parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "86674b5f327a8954844e421befcacea0c6a87e40623015a73527a3258ecd11f7"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Base parking",
+          "sector": "Base lodge",
+          "source": "=",
+          "observation": "The paved bank has two rows beside the lodge and a grass median to the east.",
+          "view": "efc309ba1cf738d7c9f42b98d344f45c472c0daa7a6b72a512298ba31fe188d6",
+          "osm": "way/255072250",
+          "point": [
+            -70.6134434,
+            44.576547
+          ],
+          "group": "na18",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -70.6134149,
+              44.5767764
+            ],
+            [
+              -70.6132308,
+              44.5769453
+            ],
+            [
+              -70.6131494,
+              44.5769176
+            ],
+            [
+              -70.6130609,
+              44.5768823
+            ],
+            [
+              -70.6135989,
+              44.5761487
+            ],
+            [
+              -70.6136723,
+              44.5761793
+            ],
+            [
+              -70.613744,
+              44.5762092
+            ],
+            [
+              -70.6137405,
+              44.5762697
+            ],
+            [
+              -70.6137652,
+              44.5762899
+            ],
+            [
+              -70.6134149,
+              44.5767764
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "cypress-mountain",
+      "checkedOn": "2026-12-24",
+      "review": "Parked vehicles line the paved bank immediately below the approach bend.",
+      "sources": {
+        "=0": {
+          "url": "https://bcparks.ca/cypress-park/",
+          "accessName": "Cypress Bowl alpine lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "c3cc07dd067ed77bec2dca1556fc4590c1c583bd095bf0ee93cb6ad06cd8c1f0"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Lot 1A",
+          "sector": "Cypress Bowl",
+          "source": "=0",
+          "observation": "Parked vehicles line the paved bank immediately below the approach bend.",
+          "view": "845684c4d57df1f16d6aecdb2aab66e479985ce7a0b5f20a75de91ae07de2b87",
+          "osm": "way/85235272",
+          "point": [
+            -123.203851,
+            49.3953486
+          ],
+          "group": "na19",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -123.2049702,
+              49.3958826
+            ],
+            [
+              -123.2041532,
+              49.3952836
+            ],
+            [
+              -123.2035267,
+              49.3948649
+            ],
+            [
+              -123.2033148,
+              49.3948537
+            ],
+            [
+              -123.2030709,
+              49.3947928
+            ],
+            [
+              -123.2028196,
+              49.3948152
+            ],
+            [
+              -123.2027753,
+              49.3950333
+            ],
+            [
+              -123.2029379,
+              49.3950381
+            ],
+            [
+              -123.2030906,
+              49.395099
+            ],
+            [
+              -123.2034839,
+              49.3953646
+            ],
+            [
+              -123.2035144,
+              49.3954422
+            ],
+            [
+              -123.2035711,
+              49.3955945
+            ],
+            [
+              -123.2037657,
+              49.3958351
+            ],
+            [
+              -123.2038249,
+              49.39588
+            ],
+            [
+              -123.2039479,
+              49.3958817
+            ],
+            [
+              -123.2043765,
+              49.3956445
+            ],
+            [
+              -123.2046848,
+              49.395876
+            ],
+            [
+              -123.2048089,
+              49.3958092
+            ],
+            [
+              -123.2049376,
+              49.3959044
+            ],
+            [
+              -123.2049702,
+              49.3958826
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    }
+  ]
+}

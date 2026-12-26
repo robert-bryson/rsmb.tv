@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges1": "https://silvermt.com/webcams/"
+    "lodges1": "https://silvermt.com/webcams/",
+    "large-area-parking-1": "https://silvermt.com/getting-here/"
   },
   "sourceLabels": {
-    "lodges1": "2026/27 directory"
+    "lodges1": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,64 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.1220569,47.4970141,-116.1160735,47.5010565/900x900.jpg?collection=naip&item=id_m_4711640_nw_11_030_20250725&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2025-07-25"
       }
+    },
+    {
+      "name": "Gondola Village parking",
+      "kind": "Parking",
+      "osm": "way/1177573512",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -116.1175608,
+        47.4994971
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-116.1175608,47.4994971&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The long paved parking strip narrows along the tree edge near the gondola."
+      },
+      "outline": [
+        [
+          -116.1159541,
+          47.4996551
+        ],
+        [
+          -116.1162047,
+          47.499744
+        ],
+        [
+          -116.1169946,
+          47.499702
+        ],
+        [
+          -116.1181672,
+          47.499575
+        ],
+        [
+          -116.1185827,
+          47.4994343
+        ],
+        [
+          -116.1186382,
+          47.4992502
+        ],
+        [
+          -116.1174385,
+          47.4994044
+        ],
+        [
+          -116.1160358,
+          47.4995865
+        ],
+        [
+          -116.1159541,
+          47.4996551
+        ]
+      ],
+      "sector": "Gondola Village"
     }
   ]
 }

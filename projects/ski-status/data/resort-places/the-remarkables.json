@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "the-remarkables-0-p1": "https://www.theremarkables.co.nz/_cf/h/cdn.prod.website-files.com/69f122bc870708d57935b25d/6a5d5c7bcf0e0a9409972e05_re-2026-trail-map.pdf"
+    "the-remarkables-0-p1": "https://www.theremarkables.co.nz/_cf/h/cdn.prod.website-files.com/69f122bc870708d57935b25d/6a5d5c7bcf0e0a9409972e05_re-2026-trail-map.pdf",
+    "large-area-parking-1": "https://www.theremarkables.co.nz/getting-here-guide"
   },
   "sourceLabels": {
-    "the-remarkables-0-p1": "2026 map · p. 1"
+    "the-remarkables-0-p1": "2026 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -35,6 +37,108 @@
         "note": "From the Curvey Basin lift, look for the seasonal Ice Bar above Colosseum. This pin marks the terrace. The serving cabins can move.",
         "source": "https://quirrow.wordpress.com/2026/05/28/the-remarkables-nz/"
       }
+    },
+    {
+      "name": "P1 parking",
+      "kind": "Parking",
+      "osm": "way/41874334",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        168.8136346,
+        -45.052305
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=168.8136346,-45.052305&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The triangular parking terrace contains a short row of vehicles and is bounded by a hairpin."
+      },
+      "outline": [
+        [
+          168.8144387,
+          -45.0526599
+        ],
+        [
+          168.8145801,
+          -45.0526583
+        ],
+        [
+          168.8146871,
+          -45.052611
+        ],
+        [
+          168.8147029,
+          -45.0525388
+        ],
+        [
+          168.8146803,
+          -45.0524806
+        ],
+        [
+          168.8146061,
+          -45.0524224
+        ],
+        [
+          168.8144409,
+          -45.0523691
+        ],
+        [
+          168.8142498,
+          -45.0523067
+        ],
+        [
+          168.8140512,
+          -45.0521878
+        ],
+        [
+          168.8138581,
+          -45.0520521
+        ],
+        [
+          168.8134014,
+          -45.0519443
+        ],
+        [
+          168.8131684,
+          -45.0518274
+        ],
+        [
+          168.812958,
+          -45.052515
+        ],
+        [
+          168.8130011,
+          -45.0526645
+        ],
+        [
+          168.8130614,
+          -45.0527594
+        ],
+        [
+          168.8132391,
+          -45.0527826
+        ],
+        [
+          168.8135718,
+          -45.0527632
+        ],
+        [
+          168.8138586,
+          -45.0527432
+        ],
+        [
+          168.814283,
+          -45.0526623
+        ],
+        [
+          168.8144387,
+          -45.0526599
+        ]
+      ],
+      "sector": "Base building"
     }
   ]
 }

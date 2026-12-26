@@ -1,0 +1,191 @@
+{
+  "manifest": "manifests/20261224T175539Z.json",
+  "reviews": [
+    {
+      "area": "plain-valley-ski-trails",
+      "name": "Meadow Loop Trailhead parking",
+      "checkedOn": "2026-12-24",
+      "method": "site",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6598226,47.7569828,-120.6538094,47.7610252/900x900.jpg?collection=naip&item=wa_m_4712011_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "eb8b8e46d4893a12acdd50f0ab1a672384d1cedf13136e8ea37e239561b2beae",
+        "captured": "2023-08-02"
+      },
+      "observation": "The trailhead plan and two flights place the gravel apron on the trail side of Beaver Valley Road, south of the roof. Plain Hardware across the street has been used during mud closures.",
+      "nextCheck": "Get a plowed winter view to distinguish trailhead stalls from the shared drive and storage access.",
+      "additionalViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13431685.887,6066624.357,-13431224.749,6067085.494&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "a46f95376563b86a48ad155c9a58ae49eb18ab4ff8c646259dcadcc0e3124457"
+        },
+        {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6598226,47.7569828,-120.6538094,47.7610252/900x900.jpg?collection=naip&item=wa_m_4712011_se_10_060_20210709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "sha256": "6e07651e82e6a3afaf127c7b54978e925e10c4ff545525f2bdc0aadabc4fdd18",
+          "captured": "2021-07-09"
+        }
+      ],
+      "guide": {
+        "sha256": "476464e55ad35c81df5cb6d9d78947432bf42fab259e21a32174a8ce8360fe02",
+        "url": "https://www.skiplain.com/post/grooming-report-monday-2-26-24"
+      },
+      "pixel": [
+        444,
+        466
+      ]
+    },
+    {
+      "area": "steamboat-ski-touring-center",
+      "name": "Steamboat Ski Touring Center parking",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.8063578,40.4671868,-106.8010442,40.4712292/900x900.jpg?collection=naip&item=co_m_4010634_ne_13_030_20230926_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "c491989b08389cc9fbb8acd3203988d0d5068db38bc59ed09457770cd81d6920",
+        "captured": "2023-09-26"
+      },
+      "observation": "The parked vehicles form two rows south of the roundabout. The outline covers part of the clubhouse-side row, clear of the golf course and through aisle.",
+      "additionalViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-11889537.355,4934158.676,-11889129.865,4934566.166&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "c55fa208d86eb244a07e9d9dcf94ac3747e146be6d343a1174545308c43a54fb"
+        }
+      ],
+      "pixel": [
+        460,
+        452
+      ],
+      "boundary": [
+        [
+          448,
+          438
+        ],
+        [
+          458,
+          434
+        ],
+        [
+          472,
+          464
+        ],
+        [
+          462,
+          468
+        ],
+        [
+          448,
+          438
+        ]
+      ]
+    },
+    {
+      "area": "turpin-meadow-ranch",
+      "name": "Turpin Meadow Ranch Nordic parking",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.2751306,43.8520382,-110.2695248,43.8560806/900x900.jpg?collection=naip&item=wy_m_4311014_ne_12_060_20240801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "3e9f0f1ef8bc0c5700542ddce136ee250448eb6ab515b7442547d797fdee52cc",
+        "captured": "2024-08-01"
+      },
+      "observation": "The named Nordic parking point is in the turning space. The marked section follows the parked vehicles on the south side of the ranch drive, away from the barns.",
+      "additionalViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-12275674.315,5442670.298,-12275244.421,5443100.193&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "6cd484669aa8313a1e1f688326cb25687d601c47fb9b4c1c7c26d9b2b4d5c13a"
+        }
+      ],
+      "guide": {
+        "sha256": "654e4600804f1edccee3052ce11c242f758d73af3e77f1a4177f4cd2d877d0ac",
+        "url": "https://turpinmeadowranch.com/adventures/nordic-ski/"
+      },
+      "pixel": [
+        520,
+        462
+      ],
+      "boundary": [
+        [
+          488,
+          462
+        ],
+        [
+          556,
+          448
+        ],
+        [
+          560,
+          460
+        ],
+        [
+          490,
+          474
+        ],
+        [
+          488,
+          462
+        ]
+      ]
+    },
+    {
+      "area": "williams-lake-cross-country-ski-club",
+      "name": "Lodge lot",
+      "checkedOn": "2026-12-24",
+      "method": "site",
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13595966.367,6843654.057,-13595460.108,6844160.316&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "e86d3b36e3d923b82044761c3cdd6c045568542bf9e73dbfb2faf87eff3a53bc"
+      },
+      "observation": "The eastern parking apron is beside the lodge trail. The marker moves east of the through lane, away from the separate western lot. The older trail plan predates the new lodge.",
+      "nextCheck": "Check a winter layout after the 2023 lodge opening for the current public rows and trail crossing.",
+      "guide": {
+        "sha256": "32248e80a808138e20b3614f0db239dc7081aee4b4e88350d4ad29eaef52f2d9",
+        "url": "https://wlnordic.ca/about"
+      },
+      "pixel": [
+        287,
+        253
+      ]
+    },
+    {
+      "area": "zuers-am-arlberg",
+      "name": "Trittkopf day car park",
+      "checkedOn": "2026-12-24",
+      "method": "mapped",
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1131225.654,5969215.578,1131681.631,5969671.555&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "005b0349c2d59e51a3b05b2ce222a04dcb7f2203d3b6f7e686a5b0471707e895"
+      },
+      "observation": "The visitor guide confirms Trittkopf day parking. This surveyed eastern strip has two visible rows south of the lift. The road, median and western strip are excluded.",
+      "extract": {
+        "sha256": "c2b28bd566c11fcfb7100707bab29e33960fae261cab9f31d5d7207768b12bac",
+        "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=10.1591982,47.1641372,10.1688438,47.1706948"
+      },
+      "feature": "way/122998755",
+      "additionalViews": [
+        {
+          "provider": "basemap.at",
+          "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46011/69236.jpeg",
+          "sha256": "497a34a5ded54eff600763afb9291432cfb96333d301643634f6ae11d09f88e1",
+          "code": "AT",
+          "zoom": 17
+        }
+      ],
+      "guide": {
+        "sha256": "bd8efd5487709ff9dfda54d32bb4dfdb1242d6d04f9ca0440b45b98f0e747a61",
+        "url": "https://www.skiarlberg.at/de/lech-zuers/anreise-parken"
+      },
+      "pixel": [
+        292,
+        300
+      ]
+    }
+  ]
+}

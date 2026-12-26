@@ -1,0 +1,1087 @@
+{
+  "manifest": "manifests/20261224T083535Z.json",
+  "areas": [
+    {
+      "area": "homewood-mountain-resort",
+      "checkedOn": "2026-12-24",
+      "review": "Parked vehicles occupy the paved bank between the access drive and main road.",
+      "sources": {
+        "=0": {
+          "url": "https://skihomewood.com/parking/",
+          "accessName": "North Base Main Parking Lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "b9f180c15d3bc9b2ad9231e920b8d2f3939d810eac998849a5c57254bd094304"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "North Base Main Parking Lot",
+          "sector": "North Base",
+          "source": "=0",
+          "observation": "Parked vehicles occupy the paved bank between the access drive and main road.",
+          "view": "86c062e4bf28412889e812dfa2637aeaba589bf69b4c9c7562db285ec7f3adad",
+          "osm": "way/598966432",
+          "point": [
+            -120.1606463,
+            39.0849316
+          ],
+          "group": "na11",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -120.16031,
+              39.0854063
+            ],
+            [
+              -120.1608369,
+              39.085275
+            ],
+            [
+              -120.1608181,
+              39.0852375
+            ],
+            [
+              -120.1610005,
+              39.0850543
+            ],
+            [
+              -120.1611722,
+              39.0849773
+            ],
+            [
+              -120.161207,
+              39.0849294
+            ],
+            [
+              -120.1611882,
+              39.0848378
+            ],
+            [
+              -120.1610595,
+              39.0844568
+            ],
+            [
+              -120.1608533,
+              39.0845456
+            ],
+            [
+              -120.1605843,
+              39.08465
+            ],
+            [
+              -120.1605861,
+              39.084672
+            ],
+            [
+              -120.1605684,
+              39.0846946
+            ],
+            [
+              -120.1605436,
+              39.0847063
+            ],
+            [
+              -120.1605012,
+              39.084709
+            ],
+            [
+              -120.1601605,
+              39.084709
+            ],
+            [
+              -120.160118,
+              39.0847138
+            ],
+            [
+              -120.160088,
+              39.0847269
+            ],
+            [
+              -120.1600623,
+              39.0847509
+            ],
+            [
+              -120.1600411,
+              39.0847805
+            ],
+            [
+              -120.1600349,
+              39.0848031
+            ],
+            [
+              -120.1600402,
+              39.084834
+            ],
+            [
+              -120.1600649,
+              39.0848842
+            ],
+            [
+              -120.16031,
+              39.0854063
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "mt-rose-ski-tahoe",
+      "checkedOn": "2026-12-24",
+      "review": "The elongated paved bay follows the slope beside the main lodge approach. The broad paved parking fan ends just above the lodge roof.",
+      "sources": {
+        "=": {
+          "url": "https://skirose.com/getting-here/",
+          "accessName": "Main Lodge and Winters Creek lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "6f09fce84d634eb28e693c762007cf09dba4b58884c75332bc1b6a39ae178570"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main Lodge parking",
+          "sector": "Main Lodge",
+          "source": "=",
+          "observation": "The elongated paved bay follows the slope beside the main lodge approach.",
+          "view": "a1f50e9fe21691c7c84b845688a0c8e7732c64d0f8875ab43b35ac5ca2c629f1",
+          "osm": "way/388782209",
+          "point": [
+            -119.8868064,
+            39.3274465
+          ],
+          "group": "na11",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -119.8864727,
+              39.3282851
+            ],
+            [
+              -119.8861869,
+              39.3282014
+            ],
+            [
+              -119.8860883,
+              39.3281614
+            ],
+            [
+              -119.8861021,
+              39.3281268
+            ],
+            [
+              -119.8860667,
+              39.3280686
+            ],
+            [
+              -119.8860796,
+              39.3280071
+            ],
+            [
+              -119.8862834,
+              39.3276793
+            ],
+            [
+              -119.8871616,
+              39.3266079
+            ],
+            [
+              -119.8873677,
+              39.3266959
+            ],
+            [
+              -119.887399,
+              39.3268027
+            ],
+            [
+              -119.8875676,
+              39.3269029
+            ],
+            [
+              -119.8869894,
+              39.3276356
+            ],
+            [
+              -119.886616,
+              39.3281465
+            ],
+            [
+              -119.8865496,
+              39.3282375
+            ],
+            [
+              -119.8864727,
+              39.3282851
+            ]
+          ],
+          "precision": "lot"
+        },
+        {
+          "kind": "Parking",
+          "name": "Winters Creek Lodge parking",
+          "sector": "Winters Creek",
+          "source": "=",
+          "observation": "The broad paved parking fan ends just above the lodge roof.",
+          "view": "caa133ea911ec89163c13b4808e32e11cf93e10f66fcb8b7985a6513ed2f5a8e",
+          "osm": "way/38790327",
+          "point": [
+            -119.8707445,
+            39.3197967
+          ],
+          "group": "na11",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -119.8713305,
+              39.3210616
+            ],
+            [
+              -119.8707125,
+              39.321055
+            ],
+            [
+              -119.8707469,
+              39.3206699
+            ],
+            [
+              -119.8705666,
+              39.3205371
+            ],
+            [
+              -119.8705151,
+              39.3200789
+            ],
+            [
+              -119.8700516,
+              39.3196606
+            ],
+            [
+              -119.8699177,
+              39.3195635
+            ],
+            [
+              -119.8696397,
+              39.3193286
+            ],
+            [
+              -119.8698457,
+              39.3191227
+            ],
+            [
+              -119.8699775,
+              39.318909
+            ],
+            [
+              -119.8700259,
+              39.3188306
+            ],
+            [
+              -119.8703177,
+              39.3186181
+            ],
+            [
+              -119.870867,
+              39.3185318
+            ],
+            [
+              -119.8712533,
+              39.3190364
+            ],
+            [
+              -119.871382,
+              39.3193418
+            ],
+            [
+              -119.871279,
+              39.3195809
+            ],
+            [
+              -119.8713305,
+              39.3210616
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "solitude-mountain-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The parking apron runs northwest of Moonbeam Lodge to the Entry 1 access. The pin represents the apron.",
+      "sources": {
+        "=0": {
+          "url": "https://www.solitudemountain.com/discover-solitude/getting-here-parking",
+          "accessName": "Moonbeam Lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "b1661ab2381c30381e4111ea03186f1e946290c2cb4f75665cb2f408d709e55d"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Moonbeam Lot",
+          "sector": "Entry 1 – Moonbeam",
+          "source": "=0",
+          "observation": "The parking apron runs northwest of Moonbeam Lodge to the Entry 1 access. The pin represents the apron.",
+          "view": "30aaa60fa6f26d311ae3cddd4ed877d9db4bf9a2a57255a8a17a35aab301fe30",
+          "point": [
+            -111.599036,
+            40.624353
+          ],
+          "pixel": [
+            147,
+            160
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "thredbo",
+      "checkedOn": "2026-12-24",
+      "review": "A long marked day parking bank runs between two parallel parking aisles. The lower marked bay follows the river side of the parking complex.",
+      "sources": {
+        "=0": {
+          "url": "https://www.thredbo.com.au/about-thredbo/getting-here/parking/",
+          "accessName": "Friday Flat parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "c63d1b38d75da59856c0c8f4af19e0f47c7965d6bab9e33c62414ba955304c66"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Friday Flat day parking",
+          "sector": "Friday Flat",
+          "source": "=0",
+          "observation": "A long marked day parking bank runs between two parallel parking aisles.",
+          "view": "6cd3a10c2ac0424841147fdbf45009c2ca9876fa3b63c32d5df33bba453251de",
+          "osm": "way/230922344",
+          "point": [
+            148.3138263,
+            -36.4982758
+          ],
+          "group": "oc0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              148.3122861,
+              -36.4989979
+            ],
+            [
+              148.3129115,
+              -36.4990951
+            ],
+            [
+              148.3145366,
+              -36.4981715
+            ],
+            [
+              148.3145452,
+              -36.4985648
+            ],
+            [
+              148.3146324,
+              -36.4985568
+            ],
+            [
+              148.3146679,
+              -36.4984667
+            ],
+            [
+              148.3146547,
+              -36.4974565
+            ],
+            [
+              148.3136159,
+              -36.4980875
+            ],
+            [
+              148.3122512,
+              -36.4988997
+            ],
+            [
+              148.3122861,
+              -36.4989979
+            ]
+          ],
+          "precision": "lot"
+        },
+        {
+          "kind": "Parking",
+          "name": "P4 Parking",
+          "sector": "Friday Flat",
+          "source": "=0",
+          "observation": "The lower marked bay follows the river side of the parking complex.",
+          "view": "79003c67da07618e9ab4eb53e5e4a1bd72681c83f1a070faa5e8b1e7bfb6fd73",
+          "osm": "way/846633138",
+          "point": [
+            148.3140551,
+            -36.498803
+          ],
+          "group": "oc0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              148.3129115,
+              -36.4990951
+            ],
+            [
+              148.3134824,
+              -36.499185
+            ],
+            [
+              148.3136569,
+              -36.4992105
+            ],
+            [
+              148.3138963,
+              -36.4994346
+            ],
+            [
+              148.3147178,
+              -36.4989582
+            ],
+            [
+              148.3146324,
+              -36.4985568
+            ],
+            [
+              148.3145452,
+              -36.4985648
+            ],
+            [
+              148.3145366,
+              -36.4981715
+            ],
+            [
+              148.3129115,
+              -36.4990951
+            ]
+          ],
+          "mappedName": "P4 Parking",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "monarch-mountain",
+      "checkedOn": "2026-12-24",
+      "review": "The outline follows the dark oval parking surface between the lodge and the highway, with snow at its margins.",
+      "sources": {
+        "=": {
+          "url": "https://skimonarch.com/parking/",
+          "accessName": "Monarch day lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "fb9fb7950dbf955a7d0fb0e6c2b223d1de9c394a744b716f52a045d45dffe9c7"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Monarch Lodge parking",
+          "sector": "Main lodge",
+          "source": "=",
+          "observation": "The outline follows the dark oval parking surface between the lodge and the highway, with snow at its margins.",
+          "view": "ffd106d714e318a9a044a940de4977e93214b108af5f18bfaf70ab160ba1a037",
+          "osm": "way/171886617",
+          "point": [
+            -106.3319011,
+            38.5128641
+          ],
+          "group": "na12",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -106.3325125,
+              38.5131855
+            ],
+            [
+              -106.332479,
+              38.5130496
+            ],
+            [
+              -106.3322657,
+              38.5127087
+            ],
+            [
+              -106.3320085,
+              38.5124159
+            ],
+            [
+              -106.3316906,
+              38.5120792
+            ],
+            [
+              -106.3315421,
+              38.51196
+            ],
+            [
+              -106.3314668,
+              38.511937
+            ],
+            [
+              -106.3314375,
+              38.5119662
+            ],
+            [
+              -106.3314396,
+              38.5129973
+            ],
+            [
+              -106.331517,
+              38.5132294
+            ],
+            [
+              -106.3316822,
+              38.5136226
+            ],
+            [
+              -106.3317387,
+              38.5137167
+            ],
+            [
+              -106.3318401,
+              38.5137912
+            ],
+            [
+              -106.3320098,
+              38.5136644
+            ],
+            [
+              -106.3322197,
+              38.5135076
+            ],
+            [
+              -106.3324414,
+              38.5133549
+            ],
+            [
+              -106.3325041,
+              38.5132503
+            ],
+            [
+              -106.3325125,
+              38.5131855
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "apex-mountain-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The broad gravel lot lies between the two branches of the approach at the village edge.",
+      "sources": {
+        "=": {
+          "url": "https://apexresort.com/getting-here/",
+          "accessName": "Apex Mountain public base parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Apex Main Parking Lot",
+          "sector": "Main base",
+          "source": "=",
+          "observation": "The broad gravel lot lies between the two branches of the approach at the village edge.",
+          "view": "7fcb991e568909dc6dd985a2a2fd1c652a8927bd6b70242f7690b607f6b6deaa",
+          "osm": "way/171556772",
+          "point": [
+            -119.9039905,
+            49.3913621
+          ],
+          "group": "na12",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -119.9033755,
+              49.3921692
+            ],
+            [
+              -119.9035922,
+              49.3922531
+            ],
+            [
+              -119.9040174,
+              49.3920549
+            ],
+            [
+              -119.9046072,
+              49.3915389
+            ],
+            [
+              -119.9044481,
+              49.3914585
+            ],
+            [
+              -119.9045249,
+              49.3913353
+            ],
+            [
+              -119.9050434,
+              49.3909014
+            ],
+            [
+              -119.9050571,
+              49.3908139
+            ],
+            [
+              -119.9049913,
+              49.3907407
+            ],
+            [
+              -119.9044207,
+              49.3904711
+            ],
+            [
+              -119.9042698,
+              49.3905733
+            ],
+            [
+              -119.903977,
+              49.3909198
+            ],
+            [
+              -119.9034735,
+              49.3913021
+            ],
+            [
+              -119.903466,
+              49.3920103
+            ],
+            [
+              -119.9034468,
+              49.3920889
+            ],
+            [
+              -119.9033755,
+              49.3921692
+            ]
+          ],
+          "mappedName": "Apex Main Parking Lot",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "falls-creek",
+      "checkedOn": "2026-12-24",
+      "review": "The curved bay behind the Gully building shows striped parking rows at the village perimeter.",
+      "sources": {
+        "=0": {
+          "url": "https://www.skifalls.com.au/discover-falls-creek/plan-your-trip/parking",
+          "accessName": "The Gully, Slalom and Windy Corner day lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "6e86baf8ecb3a4592a439732cb49788e910d34e9f7a7b6eca23c84a7aa337d2b"
+        },
+        "#2": {
+          "url": "https://www.fallscreek.com.au/wp-content/uploads/sites/67/2023/08/Falls-Village-Map-Update-2023_FINAL.pdf",
+          "label": "2023 map",
+          "sha256": "b6d5e3ddad26e2f374b7a658f86cb2c3969d85d23e18d3d28d1c543be186b19d"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "The Gully day parking",
+          "sector": "The Gully",
+          "source": "=0",
+          "observation": "The curved bay behind the Gully building shows striped parking rows at the village perimeter.",
+          "view": "181c2a7251d6c68cccc8ba71fb35b52e656489629fa7697c61bc625f99369aa8",
+          "osm": "way/332873602",
+          "point": [
+            147.2773649,
+            -36.8615904
+          ],
+          "group": "oc0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              147.2768088,
+              -36.8613991
+            ],
+            [
+              147.2769531,
+              -36.8612519
+            ],
+            [
+              147.2769794,
+              -36.8611805
+            ],
+            [
+              147.2770302,
+              -36.8611091
+            ],
+            [
+              147.2770788,
+              -36.8610748
+            ],
+            [
+              147.2771371,
+              -36.8610406
+            ],
+            [
+              147.2772977,
+              -36.8610073
+            ],
+            [
+              147.2774395,
+              -36.8610321
+            ],
+            [
+              147.2775666,
+              -36.8610804
+            ],
+            [
+              147.2776727,
+              -36.8611627
+            ],
+            [
+              147.277725,
+              -36.8612567
+            ],
+            [
+              147.2777296,
+              -36.8613737
+            ],
+            [
+              147.2776872,
+              -36.8615395
+            ],
+            [
+              147.2776673,
+              -36.861743
+            ],
+            [
+              147.2781615,
+              -36.8620043
+            ],
+            [
+              147.2781467,
+              -36.8621735
+            ],
+            [
+              147.2775676,
+              -36.8619309
+            ],
+            [
+              147.2772195,
+              -36.8617074
+            ],
+            [
+              147.2770889,
+              -36.8616235
+            ],
+            [
+              147.2768088,
+              -36.8613991
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "the-remarkables",
+      "checkedOn": "2026-12-24",
+      "review": "The triangular parking terrace contains a short row of vehicles and is bounded by a hairpin.",
+      "sources": {
+        "=0": {
+          "url": "https://www.theremarkables.co.nz/getting-here-guide",
+          "accessName": "Car parks 1–5",
+          "accessIndex": 0,
+          "label": "Winter parking guide"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "P1 parking",
+          "sector": "Base building",
+          "source": "=0",
+          "observation": "The triangular parking terrace contains a short row of vehicles and is bounded by a hairpin.",
+          "view": "53bd9e06506cf7707ce18c3199109b54ef2d67b2c463497e990b694a5c528325",
+          "osm": "way/41874334",
+          "point": [
+            168.8136346,
+            -45.052305
+          ],
+          "group": "oc0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              168.8144387,
+              -45.0526599
+            ],
+            [
+              168.8145801,
+              -45.0526583
+            ],
+            [
+              168.8146871,
+              -45.052611
+            ],
+            [
+              168.8147029,
+              -45.0525388
+            ],
+            [
+              168.8146803,
+              -45.0524806
+            ],
+            [
+              168.8146061,
+              -45.0524224
+            ],
+            [
+              168.8144409,
+              -45.0523691
+            ],
+            [
+              168.8142498,
+              -45.0523067
+            ],
+            [
+              168.8140512,
+              -45.0521878
+            ],
+            [
+              168.8138581,
+              -45.0520521
+            ],
+            [
+              168.8134014,
+              -45.0519443
+            ],
+            [
+              168.8131684,
+              -45.0518274
+            ],
+            [
+              168.812958,
+              -45.052515
+            ],
+            [
+              168.8130011,
+              -45.0526645
+            ],
+            [
+              168.8130614,
+              -45.0527594
+            ],
+            [
+              168.8132391,
+              -45.0527826
+            ],
+            [
+              168.8135718,
+              -45.0527632
+            ],
+            [
+              168.8138586,
+              -45.0527432
+            ],
+            [
+              168.814283,
+              -45.0526623
+            ],
+            [
+              168.8144387,
+              -45.0526599
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "ordino-arcalis",
+      "checkedOn": "2026-12-24",
+      "review": "The broad wedge of parking rows lies east of the lift terminal across the bend from the smaller forecourt.",
+      "sources": {
+        "=0": {
+          "url": "https://www.ordinoarcalis.com/en/resort/how-to-arrive-park",
+          "accessName": "Ordino Arcalís public parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "0dff8c88a3ad7ffc0e13690328eb3778cacf3957e4d5bf975b09c51600ce081a"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "L’Hortell parking",
+          "sector": "L’Hortell",
+          "source": "=0",
+          "observation": "The broad wedge of parking rows lies east of the lift terminal across the bend from the smaller forecourt.",
+          "view": "780a6601ed32125185046df5d73b5e12087213f607a3c323c438a59a4d0f2b67",
+          "osm": "way/371470843",
+          "point": [
+            1.5022028,
+            42.6315196
+          ],
+          "group": "eu1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              1.5014266,
+              42.6318248
+            ],
+            [
+              1.5021518,
+              42.6318477
+            ],
+            [
+              1.5022475,
+              42.6318215
+            ],
+            [
+              1.5024166,
+              42.6318428
+            ],
+            [
+              1.5036301,
+              42.6317392
+            ],
+            [
+              1.5038159,
+              42.6317233
+            ],
+            [
+              1.5038426,
+              42.6316906
+            ],
+            [
+              1.5025923,
+              42.6312765
+            ],
+            [
+              1.501658,
+              42.63108
+            ],
+            [
+              1.5014355,
+              42.6310457
+            ],
+            [
+              1.5012931,
+              42.6311111
+            ],
+            [
+              1.5012064,
+              42.6311766
+            ],
+            [
+              1.5011752,
+              42.6312814
+            ],
+            [
+              1.5011307,
+              42.6314352
+            ],
+            [
+              1.501064,
+              42.6315449
+            ],
+            [
+              1.5009505,
+              42.631648
+            ],
+            [
+              1.5008259,
+              42.6316955
+            ],
+            [
+              1.5008037,
+              42.6319934
+            ],
+            [
+              1.5010528,
+              42.6319197
+            ],
+            [
+              1.5012086,
+              42.6318641
+            ],
+            [
+              1.5013042,
+              42.6317969
+            ],
+            [
+              1.5013267,
+              42.631802
+            ],
+            [
+              1.5014266,
+              42.6318248
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "brighton-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The wide apron beside Brighton Center matches the parking area at the bottom of the trail plan. The pin is approximate.",
+      "sources": {
+        "=0": {
+          "url": "https://www.brightonresort.com/getting-here-and-parking",
+          "accessName": "Main lot and snow ramps",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "d8fc482fb7dfcb505de4ad0d156b9593b3e836421843cc13c169f22a36a43053"
+        },
+        "#1": {
+          "url": "https://cdn.sanity.io/files/8ts88bij/brighton/7a60b52290517a5b6860095dd1817cac3f36e622.jpeg",
+          "label": "Resort map",
+          "sha256": "aa96c9eae243f509fd15ac14bad64c3119d4f070b0789c7e111755f8454b926d"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Brighton main parking",
+          "sector": "Brighton Center",
+          "source": "=0",
+          "observation": "The wide apron beside Brighton Center matches the parking area at the bottom of the trail plan. The pin is approximate.",
+          "view": "8e9f2d630a9f5de7544cdbf3d185a5aa45ac25a01a8d8697683de8afca3fd32f",
+          "point": [
+            -111.584778,
+            40.598499
+          ],
+          "pixel": [
+            269,
+            362
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    }
+  ]
+}

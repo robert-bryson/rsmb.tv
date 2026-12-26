@@ -1,3 +1,8 @@
+declare module 'virtual:ski-place-files' {
+    const files: Readonly<Record<string, string | undefined>>;
+    export default files;
+}
+
 declare module 'virtual:ski-feature-directory' {
     const directory: string | import('../shared/skiFeatureDirectory').FeatureDirectory;
     export default directory;

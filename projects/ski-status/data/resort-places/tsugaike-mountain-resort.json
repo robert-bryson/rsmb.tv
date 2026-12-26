@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "tsugaike-mountain-resort-0-p1": "https://www.tsugaike.gr.jp/winter/wp-content/uploads/2025/03/2024-25season_ol.pdf"
+    "tsugaike-mountain-resort-0-p1": "https://www.tsugaike.gr.jp/winter/wp-content/uploads/2025/03/2024-25season_ol.pdf",
+    "large-area-parking-1": "https://www.tsugaike.gr.jp/faq"
   },
   "sourceLabels": {
-    "tsugaike-mountain-resort-0-p1": "2024/25 map · p. 1"
+    "tsugaike-mountain-resort-0-p1": "2024/25 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,88 @@
         "provider": "GSI Japan",
         "url": "https://maps.gsi.go.jp/#18/36.7491708/137.8715273/&base=seamlessphoto&ls=seamlessphoto&disp=1"
       }
+    },
+    {
+      "name": "Tsugaike Central parking",
+      "kind": "Parking",
+      "osm": "way/330360146",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        137.8713356,
+        36.7486538
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.7486538/137.8713356/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-24",
+        "observation": "The named central parking area fills a rectangular block on the village side of the main road."
+      },
+      "outline": [
+        [
+          137.8711849,
+          36.7491949
+        ],
+        [
+          137.8710432,
+          36.7490658
+        ],
+        [
+          137.8712828,
+          36.7489098
+        ],
+        [
+          137.8707128,
+          36.7484179
+        ],
+        [
+          137.8710686,
+          36.7481127
+        ],
+        [
+          137.8711176,
+          36.7481475
+        ],
+        [
+          137.8711987,
+          36.7481565
+        ],
+        [
+          137.8712288,
+          36.7481747
+        ],
+        [
+          137.8712549,
+          36.7481905
+        ],
+        [
+          137.8712287,
+          36.7482405
+        ],
+        [
+          137.8712983,
+          36.7482988
+        ],
+        [
+          137.8713705,
+          36.7483182
+        ],
+        [
+          137.8714929,
+          36.7482798
+        ],
+        [
+          137.8717774,
+          36.7488338
+        ],
+        [
+          137.8711849,
+          36.7491949
+        ]
+      ],
+      "sector": "Gondola base"
     }
   ]
 }

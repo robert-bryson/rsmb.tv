@@ -7,7 +7,9 @@ from html import escape
 from pathlib import Path
 from statistics import median
 
-from visitor_facilities import AUDIT, CACHE, DATA, PLACES, photo_bounds, read, require, require_https, rows
+from visitor_facilities import AUDIT, CACHE, DATA, photo_bounds, read, require, require_https, rows
+from visitor_snapshots import before_area_parking
+from visitor_winter_parking import baseline
 
 FOLDER = AUDIT / 'aerial-review'
 STYLE = """
@@ -102,10 +104,12 @@ Blue shading shows an outlined lot. Other parking pins indicate the general area
 to {median(float(r['afterRoofM']) for r in sample):.1f} m. Roof centers are visual estimates. They do not measure door or GPS accuracy.
 For Canada and Japan, open the linked imagery to inspect the base.</p>
 <nav><b>Jump to corrections</b>{jumps}</nav></header>"""
+    originals = baseline()
     for index, row in enumerate(scores):
         area = row['area']
         entry = audit[area]
-        data = read(PLACES / (area + '.json'))
+        data = before_area_parking(area, originals)
+        require(len(data['places']) == int(row['pins']), f'Changed aerial inventory at {area}')
         image = entry['imagery']
         if index % 10 == 0:
             yield f'<h2>Batch {int(row["group"])}</h2>'

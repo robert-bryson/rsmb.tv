@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.powderking.com/contact/getting-here"
+    "lodges0": "https://www.powderking.com/contact/getting-here",
+    "large-area-parking-1": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/all-seasons-resorts/pk_master_plan_update-210908-signed.pdf#page=17"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,64 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.611332,55.36423&level=17"
       }
+    },
+    {
+      "name": "Powder King main parking",
+      "kind": "Parking",
+      "point": [
+        -122.611595,
+        55.363311
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.611595,55.363311&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "This gravel terrace is within the provincial plan’s day parking area. The road loop and separate storage strip bound the lot. Follow winter signs for the open terraces.",
+        "result": "aligned"
+      },
+      "sector": "Public base",
+      "osm": "way/101261003",
+      "osmTimestamp": "2011-02-23T20:34:24Z",
+      "outline": [
+        [
+          -122.6118198,
+          55.3635301
+        ],
+        [
+          -122.6119391,
+          55.3633455
+        ],
+        [
+          -122.6120518,
+          55.3630705
+        ],
+        [
+          -122.6118728,
+          55.3629499
+        ],
+        [
+          -122.6117005,
+          55.3628972
+        ],
+        [
+          -122.611548,
+          55.3631006
+        ],
+        [
+          -122.6113757,
+          55.3634058
+        ],
+        [
+          -122.6115215,
+          55.3634887
+        ],
+        [
+          -122.6118198,
+          55.3635301
+        ]
+      ]
     }
   ]
 }

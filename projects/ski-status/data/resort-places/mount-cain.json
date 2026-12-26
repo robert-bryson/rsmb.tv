@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "mount-cain-base4-p1": "https://www.mountcain.com/wp-content/uploads/2021/10/mount_cain_village_map.jpg"
+    "mount-cain-base4-p1": "https://www.mountcain.com/wp-content/uploads/2021/10/mount_cain_village_map.jpg",
+    "large-area-parking-1": "https://www.mountcain.com/getting-to-cain/"
   },
   "sourceLabels": {
-    "mount-cain-base4-p1": "Undated map · p. 1"
+    "mount-cain-base4-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -48,6 +50,49 @@
         "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/44328/19532",
         "observation": "The clearer view separates the small square booth from the long building east of it."
       }
+    },
+    {
+      "name": "Main Parking Lot",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        -126.35408,
+        50.218809
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "Province of British Columbia",
+        "url": "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-126.3555541,50.2178658,-126.3526059,50.2197522",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "This section is on the downhill side of Main Parking between the long-vehicle area and staff parking near Cain Lodge. Check the plowing notice and follow signs on arrival.",
+        "result": "aligned",
+        "support": "https://www.mountcain.com/wp-content/uploads/2026/11/parking-lot-map-980x385-1.jpg"
+      },
+      "sector": "L1 base",
+      "outline": [
+        [
+          -126.3544716,
+          50.2189048
+        ],
+        [
+          -126.3539994,
+          50.2188201
+        ],
+        [
+          -126.3539994,
+          50.2187795
+        ],
+        [
+          -126.3544716,
+          50.2188643
+        ],
+        [
+          -126.3544716,
+          50.2189048
+        ]
+      ]
     }
   ]
 }

@@ -291,7 +291,8 @@ describe('ski-status map layers', () => {
         expect(result.layers[0].minzoom).toBe(3);
         expect(base.layers[0].minzoom).toBe(1);
         expect(skiGlobeStyle(undefined, { ...base, sources: {}, layers: [] })).toMatchObject({
-            layers: [], projection: { type: 'globe' },
+            layers: [],
+            projection: { type: ['interpolate', ['linear'], ['zoom'], 7.5, 'vertical-perspective', 8.5, 'mercator'] },
         });
     });
 

@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "cooper-0-p1": "https://www.skicooper.com/wp-content/uploads/2025/01/historic-ski-cooper.jpg"
+    "cooper-0-p1": "https://www.skicooper.com/wp-content/uploads/2025/01/historic-ski-cooper.jpg",
+    "large-area-parking-1": "https://www.skicooper.com/wp-content/uploads/2025/01/historic-ski-cooper.jpg"
   },
   "sourceLabels": {
-    "cooper-0-p1": "Undated map · p. 1"
+    "cooper-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,188 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.3045195,39.3581828,-106.2992911,39.3622252/900x900.jpg?collection=naip&item=co_m_3910646_ne_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2023-09-07"
       }
+    },
+    {
+      "name": "Cooper day lot",
+      "kind": "Parking",
+      "osm": "way/1326049704",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -106.3020039,
+        39.3603997
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-106.3020039,39.3603997&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The road-end parking apron branches around the base buildings and tree edge."
+      },
+      "outline": [
+        [
+          -106.3061062,
+          39.3612
+        ],
+        [
+          -106.3062463,
+          39.3613336
+        ],
+        [
+          -106.3061851,
+          39.3615245
+        ],
+        [
+          -106.3058955,
+          39.3615426
+        ],
+        [
+          -106.30569,
+          39.3616401
+        ],
+        [
+          -106.3053071,
+          39.3616184
+        ],
+        [
+          -106.3048915,
+          39.3615354
+        ],
+        [
+          -106.3044432,
+          39.3615426
+        ],
+        [
+          -106.3041723,
+          39.3616365
+        ],
+        [
+          -106.3038267,
+          39.3616328
+        ],
+        [
+          -106.3032616,
+          39.3615029
+        ],
+        [
+          -106.3028087,
+          39.3612754
+        ],
+        [
+          -106.3024491,
+          39.3611165
+        ],
+        [
+          -106.3021595,
+          39.3609793
+        ],
+        [
+          -106.3020809,
+          39.3607478
+        ],
+        [
+          -106.3019354,
+          39.3606452
+        ],
+        [
+          -106.3017875,
+          39.3606505
+        ],
+        [
+          -106.3015717,
+          39.3607048
+        ],
+        [
+          -106.301332,
+          39.3607015
+        ],
+        [
+          -106.301225,
+          39.3606618
+        ],
+        [
+          -106.3012079,
+          39.3605691
+        ],
+        [
+          -106.301332,
+          39.3604235
+        ],
+        [
+          -106.3016016,
+          39.3603176
+        ],
+        [
+          -106.3017428,
+          39.3601125
+        ],
+        [
+          -106.3018662,
+          39.3600907
+        ],
+        [
+          -106.3019328,
+          39.3596163
+        ],
+        [
+          -106.3019971,
+          39.3591594
+        ],
+        [
+          -106.3022136,
+          39.3591827
+        ],
+        [
+          -106.3023591,
+          39.3595699
+        ],
+        [
+          -106.3025816,
+          39.3597916
+        ],
+        [
+          -106.3026201,
+          39.3604897
+        ],
+        [
+          -106.3027742,
+          39.360804
+        ],
+        [
+          -106.3029068,
+          39.3608901
+        ],
+        [
+          -106.3036044,
+          39.3609033
+        ],
+        [
+          -106.3040841,
+          39.3610122
+        ],
+        [
+          -106.3042008,
+          39.3610158
+        ],
+        [
+          -106.3045511,
+          39.3609183
+        ],
+        [
+          -106.3050087,
+          39.3609147
+        ],
+        [
+          -106.3055831,
+          39.3610303
+        ],
+        [
+          -106.3061062,
+          39.3612
+        ]
+      ],
+      "sector": "Base Lodge"
     }
   ]
 }

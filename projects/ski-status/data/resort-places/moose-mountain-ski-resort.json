@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://shredthemoose.com/moose-mountain-maps/"
+    "lodges0": "https://shredthemoose.com/moose-mountain-maps/",
+    "large-area-parking-1": "https://shredthemoose.com/wp-content/uploads/2017/09/Moose-Mtn-Trail-Map-Color.pdf"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,68 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-147.991241,64.940449&level=17"
       }
+    },
+    {
+      "name": "Base Lodge lot",
+      "kind": "Parking",
+      "osm": "way/907155052",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -147.9911885,
+        64.9396044
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-147.9911885,64.9396044&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The long narrow cleared parking strip follows the lodge approach through the trees."
+      },
+      "outline": [
+        [
+          -147.9917193,
+          64.9401202
+        ],
+        [
+          -147.9912257,
+          64.9401611
+        ],
+        [
+          -147.9909682,
+          64.9397702
+        ],
+        [
+          -147.9908824,
+          64.9392772
+        ],
+        [
+          -147.9909253,
+          64.9391181
+        ],
+        [
+          -147.9910111,
+          64.9390681
+        ],
+        [
+          -147.9911453,
+          64.9390477
+        ],
+        [
+          -147.9912525,
+          64.9392999
+        ],
+        [
+          -147.991671,
+          64.9399884
+        ],
+        [
+          -147.9917193,
+          64.9401202
+        ]
+      ],
+      "sector": "Base Lodge"
     }
   ]
 }

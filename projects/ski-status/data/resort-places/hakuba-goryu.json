@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "hakuba-goryu-0-p1": "https://www.hakubagoryu.jp/wp/wp-content/uploads/2026/10/342137c0adfef59f1c7a0a2a14633dfe.pdf",
-    "hakuba-goryu-2-p1": "https://www.hakubagoryu.jp/wp/wp-content/uploads/2026/08/Goryu-carparking-map.pdf#page=1"
+    "hakuba-goryu-2-p1": "https://www.hakubagoryu.jp/wp/wp-content/uploads/2026/08/Goryu-carparking-map.pdf#page=1",
+    "large-area-parking-1": "https://www.hakubagoryu.jp/en/getting-here-en/"
   },
   "sourceLabels": {
     "hakuba-goryu-0-p1": "2026/27 map · p. 1",
-    "hakuba-goryu-2-p1": "2026/27 map · p. 1"
+    "hakuba-goryu-2-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -44,6 +46,64 @@
         "provider": "GSI Japan",
         "url": "https://maps.gsi.go.jp/#18/36.663025/137.836479/&base=seamlessphoto&ls=seamlessphoto&disp=1"
       }
+    },
+    {
+      "name": "Goryu base parking",
+      "kind": "Parking",
+      "osm": "way/700439943",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        137.8362287,
+        36.6639651
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.6639651/137.8362287/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-24",
+        "observation": "The tile shows vehicles in the parking court next to the large valley station buildings."
+      },
+      "outline": [
+        [
+          137.836872,
+          36.6638423
+        ],
+        [
+          137.8362598,
+          36.6646478
+        ],
+        [
+          137.8359503,
+          36.6646395
+        ],
+        [
+          137.8354654,
+          36.664303
+        ],
+        [
+          137.8358712,
+          36.6636602
+        ],
+        [
+          137.8365934,
+          36.6635527
+        ],
+        [
+          137.8366691,
+          36.6633071
+        ],
+        [
+          137.8368857,
+          36.6632823
+        ],
+        [
+          137.836872,
+          36.6638423
+        ]
+      ],
+      "sector": "Goryu"
     }
   ]
 }

@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "rauriser-hochalmbahnen-0-p1": "https://www.hochalmbahnen.at/hochalmbahnen/PDFs/RHA_Winterfolder_Legende_2026_27.pdf"
+    "rauriser-hochalmbahnen-0-p1": "https://www.hochalmbahnen.at/hochalmbahnen/PDFs/RHA_Winterfolder_Legende_2026_27.pdf",
+    "large-area-parking-1": "https://www.hochalmbahnen.at/hochalmbahnen/PDFs/RHA_Winterfolder_Legende_2026_27.pdf"
   },
   "sourceLabels": {
-    "rauriser-hochalmbahnen-0-p1": "2026/27 map · p. 1"
+    "rauriser-hochalmbahnen-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -47,6 +49,64 @@
         "outcome": "confirmed",
         "note": "The inn sits on the roadside wing in both geometry layers."
       }
+    },
+    {
+      "name": "Hochalmbahn valley-station parking",
+      "kind": "Parking",
+      "osm": "way/769098225",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        12.9908198,
+        47.223688
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.9908198,47.223688&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "A paved parking bank meets the station approach immediately above the roof."
+      },
+      "outline": [
+        [
+          12.9910101,
+          47.223808
+        ],
+        [
+          12.9909914,
+          47.2237498
+        ],
+        [
+          12.9910988,
+          47.2237194
+        ],
+        [
+          12.9910085,
+          47.223568
+        ],
+        [
+          12.9907999,
+          47.2236204
+        ],
+        [
+          12.9906812,
+          47.2235935
+        ],
+        [
+          12.9905304,
+          47.2236295
+        ],
+        [
+          12.9905994,
+          47.2237684
+        ],
+        [
+          12.9910101,
+          47.223808
+        ]
+      ],
+      "sector": "Hochalmbahn"
     }
   ]
 }

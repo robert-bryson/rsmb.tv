@@ -5,10 +5,16 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "buffalo-ski-club-0-p1": "https://www.buffaloskicenter.com/wp-content/uploads/2019/11/BSC-map-111319.pdf"
+    "buffalo-ski-club-0-p1": "https://www.buffaloskicenter.com/wp-content/uploads/2019/11/BSC-map-111319.pdf",
+    "large-area-parking-1": "https://www.buffaloskicenter.com/trail-map/",
+    "large-area-parking-2": "https://www.buffaloskicenter.com/trail-map/",
+    "large-area-parking-3": "https://www.buffaloskicenter.com/trail-map/"
   },
   "sourceLabels": {
-    "buffalo-ski-club-0-p1": "2019 map · p. 1"
+    "buffalo-ski-club-0-p1": "2019 map · p. 1",
+    "large-area-parking-1": "Winter parking guide",
+    "large-area-parking-2": "Winter parking guide",
+    "large-area-parking-3": "Winter parking guide"
   },
   "places": [
     {
@@ -61,6 +67,144 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-78.6934376,42.680037,-78.6879386,42.6840794/900x900.jpg?collection=naip&item=ny_m_4207819_sw_17_060_20240531&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-05-31"
       }
+    },
+    {
+      "name": "Tamarack Lodge parking",
+      "kind": "Parking",
+      "osm": "way/256338174",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -78.6910634,
+        42.6827369
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-78.6910634,42.6827369&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "A wide gravel parking apron fronts the lodge at the northern base."
+      },
+      "outline": [
+        [
+          -78.6908052,
+          42.6831922
+        ],
+        [
+          -78.6905587,
+          42.6823587
+        ],
+        [
+          -78.6910208,
+          42.6822817
+        ],
+        [
+          -78.6911133,
+          42.6825807
+        ],
+        [
+          -78.6913597,
+          42.6825309
+        ],
+        [
+          -78.6916124,
+          42.6830699
+        ],
+        [
+          -78.6908052,
+          42.6831922
+        ]
+      ],
+      "sector": "Tamarack Lodge"
+    },
+    {
+      "name": "Sitzmarker Lodge parking",
+      "kind": "Parking",
+      "osm": "way/256338169",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -78.7000909,
+        42.6770895
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-78.7000909,42.6770895&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The smaller gravel bay immediately west of Sitzmarker is separated from the roadside overflow by buildings."
+      },
+      "outline": [
+        [
+          -78.700393,
+          42.6768992
+        ],
+        [
+          -78.7004246,
+          42.6772435
+        ],
+        [
+          -78.699793,
+          42.6772798
+        ],
+        [
+          -78.6997533,
+          42.6769324
+        ],
+        [
+          -78.700393,
+          42.6768992
+        ]
+      ],
+      "sector": "Sitzmarker Lodge"
+    },
+    {
+      "name": "Buffalo Lodge parking",
+      "kind": "Parking",
+      "osm": "way/256338171",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -78.7004897,
+        42.6730096
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-3",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-78.7004897,42.6730096&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "A long east–west parking strip on the southern approach leads toward Buffalo Lodge."
+      },
+      "outline": [
+        [
+          -78.701088,
+          42.6731456
+        ],
+        [
+          -78.7010901,
+          42.673017
+        ],
+        [
+          -78.701092,
+          42.6729035
+        ],
+        [
+          -78.6998846,
+          42.6728736
+        ],
+        [
+          -78.6998927,
+          42.6731157
+        ],
+        [
+          -78.701088,
+          42.6731456
+        ]
+      ],
+      "sector": "Buffalo Lodge"
     }
   ]
 }

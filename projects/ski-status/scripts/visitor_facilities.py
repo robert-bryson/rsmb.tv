@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import math
+import os
 import re
 import unicodedata
 from collections import Counter, defaultdict
@@ -18,7 +19,7 @@ RESEARCH = ROOT / 'research'
 AUDIT = RESEARCH / 'visitor-facilities'
 CACHE = ROOT.parents[1] / '.cache/ski-status-facilities'
 PLACES = DATA / 'resort-places'
-ASSETS = CACHE.parent / 'ski-status-nas/assets'
+ASSETS = Path(os.environ.get('SKI_ASSETS_ROOT') or CACHE.parent / 'ski-status-nas/assets')
 
 
 def read(path):
@@ -271,19 +272,31 @@ def evidence_path(root, relative):
     return path
 
 
+def evidence_index(assets, manifest):
+    """Index a review manifest without accepting ambiguous keys or paths outside the archive."""
+    files = {}
+    for item in read(evidence_path(assets, manifest))['files']:
+        key = item['areaId'], item['sha256']
+        require(key not in files, f'Duplicate archive entry {key}')
+        require_https(item['source'])
+        evidence_path(assets, item['relativePath'])
+        files[key] = item
+    return files
+
+
 def checked_sources(cache, sheets, assets):
     checked = set()
     for name, record in sheets.items():
         digest = record['sha']
         if not digest or digest in checked:
             continue
-        blob = assets / record['asset']
+        blob = evidence_path(assets, record['asset'])
         require(hashlib.sha256(blob.read_bytes()).hexdigest() == digest, f'Changed map {name}')
         require(len(list((cache / 'text' / digest).glob('*.json'))) == int(record['pages']), f'OCR gap {name}')
         checked.add(digest)
     stamps = set()
     for group, entry in read(AUDIT / 'geography.json')['groups'].items():
-        data = cache / 'geo' / (group + '.json')
+        data = evidence_path(cache, f'geo/{group}.json')
         require(hashlib.sha256(data.read_bytes()).hexdigest() == entry['sha'], f'Geography changed for {group}')
         stamps.add(entry['timestamp'])
     require(len(stamps) == 1, 'Mixed OSM snapshots')
@@ -691,10 +704,7 @@ def aerial_batches(results):
 
 
 def run(cache, write, date, batch=None, suggest=None, assets=ASSETS):
-    from visitor_expansion import Expansion
-    from visitor_followup import FollowUp
-    from visitor_precision import Precision
-    from visitor_site_review import SiteReview
+    from visitor_snapshots import PositionReviews
     from visitor_catalog_checks import catalog_checks
     from visitor_catalog_review import CatalogReview
     from visitor_winter_review import WinterReview
@@ -705,7 +715,6 @@ def run(cache, write, date, batch=None, suggest=None, assets=ASSETS):
     records = inventory()
     maps = {x['sheet']: x for x in rows(AUDIT / 'maps.csv')}
     catalog = CatalogReview(read(DATA / 'resort-lodges.json')['lodges'])
-    primary = catalog.primary.copy()
     networks = read(DATA / 'resort-mountains.json')
     decisions = defaultdict(list)
     for row in rows(AUDIT / 'review.csv'):
@@ -713,12 +722,8 @@ def run(cache, write, date, batch=None, suggest=None, assets=ASSETS):
     require(set(decisions) <= records.keys() and {s['id'] for s in maps.values()} == records.keys(),
             'Map inventory changed. Refresh the batch queue before publishing.')
     aerial = read(AUDIT / 'aerial-review/review.json')
-    expansion = Expansion(primary, aerial, cache)
-    followup = FollowUp(expansion)
-    precision = Precision(followup)
-    site_review = SiteReview(precision)
-    access_review = SiteReview(precision, site_review)
-    field_review = SiteReview(precision, access_review)
+    reviews = PositionReviews(catalog, aerial, cache)
+    expansion = reviews.expansion
     primary = expansion.primary
     expected = {area for area in records if decisions[area]} | {i for i, review in aerial.items() if review['places']}
     stale = {f.stem for f in PLACES.glob('*.json') if f.stem in records and f.stem not in expected}
@@ -806,34 +811,22 @@ def run(cache, write, date, batch=None, suggest=None, assets=ASSETS):
                                 terrain='network' if area in networks else 'base', **stats))
     if not batch:
         reports.extend([('aerial-review/coverage', results), ('aerial-review/batches', list(aerial_batches(results)))])
+    import visitor_area_parking
+    import visitor_parking_precision
+    import visitor_winter_parking
     # The hand-edited pilot starts with current data. Restore moved points for the historical checks.
     for area in expansion.order:
         path = PLACES / (area + '.json')
         if area not in records and not batch:
-            outputs[path] = read(path)
-            catalog.restore(area, outputs[path])
-            field_review.restore_pilot(area, outputs[path])
-            access_review.restore_pilot(area, outputs[path])
-            site_review.restore_pilot(area, outputs[path])
-            precision.restore_pilot(area, outputs[path])
+            outputs[path] = reviews.pilot(area)
         if path in outputs:
-            expansion.apply(area, outputs[path], decisions[area])
-            followup.apply(area, outputs[path], maps, assets, networks[area])
-            precision.apply(area, outputs[path], networks[area], maps, assets)
-            site_review.apply(area, outputs[path], networks[area])
-            access_review.apply(area, outputs[path], networks[area])
-            field_review.apply(area, outputs[path], networks[area])
-            if area in current and area in followup.review:
+            reviews.apply(area, outputs[path], decisions[area], maps, assets, networks[area])
+            if area in current and area in reviews.followup.review:
                 kinds = Counter(site['precision'] for site in outputs[path]['places'])
                 current[area].update(buildings=kinds['building'], points=kinds['point'], sites=kinds['site'])
     reports.extend([('coverage', coverage), ('controls', controls), ('batches', batches(coverage))])
     if not batch:
-        reports.extend(expansion.reports())
-        reports.extend(followup.reports())
-        reports.extend(precision.reports())
-        reports.extend(site_review.reports())
-        reports.extend(access_review.reports())
-        reports.extend(field_review.reports())
+        reports.extend(reviews.reports())
         reports.extend(catalog_checks(outputs, expansion, anchors, features, closeups, catalog.primary))
     catalog.apply(outputs, partial=bool(batch))
     if not batch:
@@ -849,6 +842,11 @@ def run(cache, write, date, batch=None, suggest=None, assets=ASSETS):
         reports.extend(entrances.reports())
         reports.extend(arrivals.reports())
     reports.extend(visitor_large_areas.apply(outputs, networks, cache, assets, partial=bool(batch)))
+    by_area = {path.stem: data for path, data in outputs.items()}
+    reports.extend(visitor_area_parking.apply(by_area, cache, assets, partial=bool(batch)))
+    reports.extend(visitor_parking_precision.apply(by_area, assets, partial=bool(batch)))
+    for folder in visitor_winter_parking.REVIEWS:
+        reports.extend(visitor_winter_parking.apply(by_area, assets, partial=bool(batch), folder=folder))
     for path, data in outputs.items():
         if write:
             if not path.exists() or data != read(path):

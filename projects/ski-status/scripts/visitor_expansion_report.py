@@ -8,10 +8,12 @@ from urllib.parse import parse_qs, urlsplit
 
 from visitor_checks import fit
 from visitor_expansion import Expansion, FOLDER, live_view, statistics
-from visitor_facilities import AUDIT, CACHE, DATA, PLACES, distance, evidence_path, photo_bounds, read, require, rows
+from visitor_facilities import AUDIT, CACHE, DATA, distance, evidence_path, photo_bounds, read, require, rows
 from visitor_followup import FOLDER as FOLLOWUP, FollowUp, summary
 from visitor_precision import FOLDER as PRECISION, checked_file, summary as position_summary, sweref99
 from visitor_site_review import ACCESS, FIELD, FOLDER as SITES, offset, roof_samples, samples
+from visitor_snapshots import before_area_parking
+from visitor_winter_parking import baseline
 
 
 def report(cache):
@@ -29,10 +31,12 @@ def report(cache):
     counts = Counter()
     scores = rows(FOLDER / 'coverage.csv')
     require([r['area'] for r in scores] == audit.order, 'Refresh aerial scorecards before rendering')
+    originals = baseline()
     for score in scores:
         area = score['area']
-        data = read(PLACES / (area + '.json'))
-        sites = {s['osm']: s for s in data['places']}
+        data = before_area_parking(area, originals)
+        # Later base reviews added pins without OSM features and tenants on existing hosts.
+        sites = {s['osm']: s for s in data['places'] if not s['sheet'].startswith('large-')}
         results = []
         for row in audit.review[area]:
             ident = row['feature']
@@ -46,7 +50,8 @@ def report(cache):
             name = change['lodge']['name'] if change else row['name']
             latest = current.get((area, ident))
             site = sites.get(latest['currentFeature'] if latest else ident, {})
-            labels = [*site.get('services', []), *site.get('food', [])]
+            labels = [name for field in ('services', 'food') for name in site.get(field, [])
+                      if not site.get('tenantSheets', {}).get(name, '').startswith('large-')]
             record = dict(name=name, primary=row['primary'] == '1', point=ref, note=row['note'], kind=row['kind'],
                           status=status, photo=photo, source=source, labels=labels, outline=site.get('outline'))
             if row['esriRecheck']:

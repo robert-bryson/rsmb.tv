@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "garnet-hill-xc-0-p1": "https://www.garnet-hill.com/wp-content/uploads/2025/12/Ski-Map-Dec-18-2025.pdf"
+    "garnet-hill-xc-0-p1": "https://www.garnet-hill.com/wp-content/uploads/2025/12/Ski-Map-Dec-18-2025.pdf",
+    "large-area-parking-1": "https://www.garnet-hill.com/about/"
   },
   "sourceLabels": {
-    "garnet-hill-xc-0-p1": "2025 map · p. 1"
+    "garnet-hill-xc-0-p1": "2025 map · p. 1",
+    "large-area-parking-1": "Winter parking reference"
   },
   "places": [
     {
@@ -61,6 +63,80 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.0809424,43.7223648,-74.0753486,43.7264072/900x900.jpg?collection=naip&item=ny_m_4307424_nw_18_060_20241004&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-10-04"
       }
+    },
+    {
+      "name": "Garnet Hill Lodge parking",
+      "kind": "Parking",
+      "osm": "way/1089338206",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -74.1068528,
+        43.7123647
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-74.1068528,43.7123647&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "A row of cars lines the lodge forecourt. The lodge describes this as its main parking lot, separate from the ski shop."
+      },
+      "outline": [
+        [
+          -74.1070796,
+          43.7120732
+        ],
+        [
+          -74.1068895,
+          43.7120476
+        ],
+        [
+          -74.1066239,
+          43.7121155
+        ],
+        [
+          -74.1067031,
+          43.7124043
+        ],
+        [
+          -74.1068303,
+          43.7123673
+        ],
+        [
+          -74.1069969,
+          43.7126359
+        ],
+        [
+          -74.1070597,
+          43.7126818
+        ],
+        [
+          -74.1072423,
+          43.7126636
+        ],
+        [
+          -74.1070129,
+          43.7123688
+        ],
+        [
+          -74.10702,
+          43.712304
+        ],
+        [
+          -74.1070129,
+          43.7122133
+        ],
+        [
+          -74.1070475,
+          43.712186
+        ],
+        [
+          -74.1070796,
+          43.7120732
+        ]
+      ],
+      "sector": "Log House"
     }
   ]
 }

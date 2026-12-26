@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "lodges0": "https://granbyranch.com/directions-granby-ranch/",
-    "granby-ranch-0-p1": "https://granbyranch.com/wp-content/uploads/2026/10/GRANBY-RANCH-alpine-02.8-11072025WEB.jpg"
+    "granby-ranch-0-p1": "https://granbyranch.com/wp-content/uploads/2026/10/GRANBY-RANCH-alpine-02.8-11072025WEB.jpg",
+    "large-area-parking-1": "https://granbyranch.com/know-before-you-go/"
   },
   "sourceLabels": {
     "lodges0": "2026/27 directory",
-    "granby-ranch-0-p1": "Undated map · p. 1"
+    "granby-ranch-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -46,6 +48,72 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.9085754,40.042757,-105.9032949,40.0467995/900x900.jpg?collection=naip&item=co_m_4010557_se_13_030_20230926_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2023-09-26"
       }
+    },
+    {
+      "name": "Main day lot",
+      "kind": "Parking",
+      "osm": "way/1131209193",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -105.9075199,
+        40.0470422
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-105.9075199,40.0470422&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The broad gravel day lot is separated from the smaller poolside accommodation parking by the access road."
+      },
+      "outline": [
+        [
+          -105.9080718,
+          40.047693
+        ],
+        [
+          -105.907825,
+          40.0468348
+        ],
+        [
+          -105.9079645,
+          40.0463256
+        ],
+        [
+          -105.9077928,
+          40.0463707
+        ],
+        [
+          -105.9075621,
+          40.0464734
+        ],
+        [
+          -105.9072349,
+          40.0467609
+        ],
+        [
+          -105.9071545,
+          40.0470442
+        ],
+        [
+          -105.90731,
+          40.0472331
+        ],
+        [
+          -105.9075461,
+          40.0474426
+        ],
+        [
+          -105.9076694,
+          40.0477588
+        ],
+        [
+          -105.9080718,
+          40.047693
+        ]
+      ],
+      "sector": "Main base"
     }
   ]
 }

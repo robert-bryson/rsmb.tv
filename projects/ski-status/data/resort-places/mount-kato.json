@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://mountkato.com/"
+    "lodges0": "https://mountkato.com/",
+    "large-area-parking-1": "https://www.openstreetmap.org/way/1109119380"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -32,6 +34,104 @@
         "outcome": "confirmed",
         "note": "Both outlines include the long chalet at the edge of the lot."
       }
+    },
+    {
+      "name": "Mount Kato visitor parking",
+      "kind": "Parking",
+      "osm": "way/1109119380",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -94.032022,
+        44.1334328
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-94.032022,44.1334328&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The operator-tagged customer field is north of the lodge approach. The smaller polygon crossing the roof is excluded."
+      },
+      "outline": [
+        [
+          -94.0317991,
+          44.1332143
+        ],
+        [
+          -94.0317234,
+          44.1332039
+        ],
+        [
+          -94.0316204,
+          44.1332039
+        ],
+        [
+          -94.0313226,
+          44.1330119
+        ],
+        [
+          -94.0313642,
+          44.1334759
+        ],
+        [
+          -94.0313825,
+          44.1335342
+        ],
+        [
+          -94.0316044,
+          44.1335908
+        ],
+        [
+          -94.0325613,
+          44.1338537
+        ],
+        [
+          -94.0327588,
+          44.1338084
+        ],
+        [
+          -94.0328378,
+          44.1337221
+        ],
+        [
+          -94.0328668,
+          44.1336346
+        ],
+        [
+          -94.0328338,
+          44.133522
+        ],
+        [
+          -94.0327865,
+          44.1334808
+        ],
+        [
+          -94.0326392,
+          44.133412
+        ],
+        [
+          -94.0324465,
+          44.1333462
+        ],
+        [
+          -94.0322805,
+          44.1333028
+        ],
+        [
+          -94.0319697,
+          44.1332605
+        ],
+        [
+          -94.031854,
+          44.1332292
+        ],
+        [
+          -94.0317991,
+          44.1332143
+        ]
+      ],
+      "sector": "Chalet"
     }
   ]
 }

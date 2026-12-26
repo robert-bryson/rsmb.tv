@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "bergbahnen-hohsaas-1-p2": "https://www.saas-fee.ch/fileadmin/user_upload/documents/Broschueren/Karten/Erlebniskarte-Winter-26-27-DE_kompr.pdf#page=2"
+    "bergbahnen-hohsaas-1-p2": "https://www.saas-fee.ch/fileadmin/user_upload/documents/Broschueren/Karten/Erlebniskarte-Winter-26-27-DE_kompr.pdf#page=2",
+    "large-area-parking-1": "https://www.saas-fee.ch/de/anreise/parkplaetze-saastal"
   },
   "sourceLabels": {
-    "bergbahnen-hohsaas-1-p2": "2026/27 map · p. 2"
+    "bergbahnen-hohsaas-1-p2": "2026/27 map · p. 2",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,84 @@
         "provider": "swisstopo",
         "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68440/46554.jpeg"
       }
+    },
+    {
+      "name": "Bergbahnen valley-station car park",
+      "kind": "Parking",
+      "osm": "way/222026794",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        7.9391468,
+        46.1274131
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.9391468,46.1274131&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Dense parking rows occupy the rectangular lot between the courts and wooded edge beside the station."
+      },
+      "outline": [
+        [
+          7.9388247,
+          46.1279895
+        ],
+        [
+          7.939203,
+          46.1279888
+        ],
+        [
+          7.9392617,
+          46.1277514
+        ],
+        [
+          7.9394763,
+          46.1275153
+        ],
+        [
+          7.9394931,
+          46.1274703
+        ],
+        [
+          7.9395088,
+          46.1274312
+        ],
+        [
+          7.9395701,
+          46.1273647
+        ],
+        [
+          7.9395786,
+          46.1270742
+        ],
+        [
+          7.9393747,
+          46.1270705
+        ],
+        [
+          7.9393824,
+          46.1268368
+        ],
+        [
+          7.9387574,
+          46.1269427
+        ],
+        [
+          7.9387762,
+          46.1277625
+        ],
+        [
+          7.938814,
+          46.1279682
+        ],
+        [
+          7.9388247,
+          46.1279895
+        ]
+      ],
+      "sector": "Saas-Grund"
     }
   ]
 }

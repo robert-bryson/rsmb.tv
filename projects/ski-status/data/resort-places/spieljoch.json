@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.spieljochbahn.at/service/kontakt-anreise/"
+    "lodges0": "https://www.spieljochbahn.at/service/kontakt-anreise/",
+    "large-area-parking-1": "https://www.spieljochbahn.at/parken/"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,92 @@
         "provider": "basemap.at",
         "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45919/69847.jpeg"
       }
+    },
+    {
+      "name": "Spieljochbahn valley-station parking",
+      "kind": "Parking",
+      "osm": "way/591672964",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8430435,
+        47.3382487
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8430435,47.3382487&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Multiple vehicle rows surround the base buildings on the inside of the road bend."
+      },
+      "outline": [
+        [
+          11.8425067,
+          47.3382293
+        ],
+        [
+          11.8426448,
+          47.3381638
+        ],
+        [
+          11.842905,
+          47.337854
+        ],
+        [
+          11.8434186,
+          47.3380492
+        ],
+        [
+          11.8436425,
+          47.3377838
+        ],
+        [
+          11.8436875,
+          47.3378047
+        ],
+        [
+          11.8438341,
+          47.3379841
+        ],
+        [
+          11.8433959,
+          47.3384801
+        ],
+        [
+          11.8433234,
+          47.3386137
+        ],
+        [
+          11.8430673,
+          47.3385564
+        ],
+        [
+          11.8429291,
+          47.3387136
+        ],
+        [
+          11.8425321,
+          47.33856
+        ],
+        [
+          11.8424596,
+          47.3385668
+        ],
+        [
+          11.8423531,
+          47.3385155
+        ],
+        [
+          11.8423713,
+          47.3383601
+        ],
+        [
+          11.8425067,
+          47.3382293
+        ]
+      ],
+      "sector": "Spieljochbahn"
     }
   ]
 }

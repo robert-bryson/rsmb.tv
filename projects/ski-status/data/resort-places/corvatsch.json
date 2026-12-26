@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.corvatsch-diavolezza.ch/en/tickets-and-fares/parking"
+    "lodges0": "https://www.corvatsch-diavolezza.ch/en/tickets-and-fares/parking",
+    "large-area-parking-1": "https://www.corvatsch-diavolezza.ch/en/tickets-and-fares/parking"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,120 @@
         "provider": "swisstopo",
         "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69109/46391.jpeg"
       }
+    },
+    {
+      "name": "Corvatsch Surlej outdoor parking",
+      "kind": "Parking",
+      "osm": "way/235361070",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        9.8136932,
+        46.4562487
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=9.8136932,46.4562487&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Parked cars line the open apron at the roundabout north of the station. The underground garage is separate."
+      },
+      "outline": [
+        [
+          9.8132908,
+          46.4562987
+        ],
+        [
+          9.8134495,
+          46.4564479
+        ],
+        [
+          9.8134947,
+          46.4564403
+        ],
+        [
+          9.8138595,
+          46.4564732
+        ],
+        [
+          9.8139634,
+          46.456364
+        ],
+        [
+          9.8141434,
+          46.4560733
+        ],
+        [
+          9.8141336,
+          46.4560619
+        ],
+        [
+          9.8139069,
+          46.4560439
+        ],
+        [
+          9.8132862,
+          46.4560242
+        ],
+        [
+          9.8132458,
+          46.4560251
+        ],
+        [
+          9.8132142,
+          46.456032
+        ],
+        [
+          9.8131958,
+          46.4560412
+        ],
+        [
+          9.8131824,
+          46.4560628
+        ],
+        [
+          9.8131739,
+          46.456095
+        ],
+        [
+          9.8131791,
+          46.4561128
+        ],
+        [
+          9.8131929,
+          46.4561304
+        ],
+        [
+          9.8132237,
+          46.4561489
+        ],
+        [
+          9.8132578,
+          46.4561625
+        ],
+        [
+          9.8132947,
+          46.4561699
+        ],
+        [
+          9.8133563,
+          46.4561735
+        ],
+        [
+          9.8133621,
+          46.4562321
+        ],
+        [
+          9.8133327,
+          46.4562782
+        ],
+        [
+          9.8132908,
+          46.4562987
+        ]
+      ],
+      "sector": "Surlej"
     }
   ]
 }

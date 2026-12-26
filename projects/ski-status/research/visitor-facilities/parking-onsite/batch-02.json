@@ -1,0 +1,240 @@
+{
+  "manifest": "manifests/20261224T220331Z.json",
+  "reviews": [
+    {
+      "area": "asessippi-ski-area-resort",
+      "source": "https://asessippi.com/wp-content/uploads/2025/11/Asessippi-Trail-Map-Informational-2025-26-Compressed.pdf",
+      "before": {
+        "name": "Day Lodge parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -101.339976,
+          50.951816
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-101.339976,50.951816&level=18",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "Use the day lodge approach. The resort directions end at the building. Check the signs for the visitor rows south of the buses.",
+          "result": "site",
+          "support": "https://maps.app.goo.gl/UupXktkRpUSB3eLz9"
+        },
+        "sector": "Day Lodge"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-11281333.764,6612618.233,-11280936.92,6613015.077&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "8a36c705c34931bb63896ae8622dc3843a25628aa403ac2e7734a702959c43db"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://asessippi.com/wp-content/uploads/2025/11/Asessippi-Trail-Map-Informational-2025-26-Compressed.pdf",
+          "sha256": "463e5e64e5b451fa7434dff8b4b5496da6b0129a64392b6548e92662b5893c58"
+        },
+        {
+          "url": "https://asessippi.com/wp-content/uploads/2021/06/Bus-Info-Sheet.pdf",
+          "sha256": "142f17258c179d3cc9425c053b5e4fb345923300e1c2d488fd29d8e3bbb3a428"
+        },
+        {
+          "url": "https://asessippi.com/wp-json/wp/v2/pages?slug=getting-here",
+          "sha256": "6302dce07d137521ffc84e74415529811242035ce86eb17dbf860b2d45e891d5"
+        },
+        {
+          "url": "https://asessippi.com/wp-json/wp/v2/media?search=IMG_9553",
+          "sha256": "bcb20c20a87e851aac30fc00723b694d6f3fe0ea6326f1b94ccdfbfccaa3f1db"
+        },
+        {
+          "url": "https://asessippi.com/wp-json/wp/v2/pages?slug=contact-us",
+          "sha256": "c521523fddf8239a950990ea400b69aab1eeaffd0a934f2e32a40051a576a6b2"
+        }
+      ],
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-11281313.128,6612638.869,-11280957.556,6612994.441&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "fa06160b53a31c183478d0c771dc3a99bb8dd090f88a44151a478247201cc404"
+      },
+      "otherViews": [
+        {
+          "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26120/17/43907/28639",
+          "sha256": "a7d7cb8ce7b772b6e7182666e81207ca20501602e235fa55b43a07dc978821d3",
+          "provider": "Esri Wayback",
+          "release": "2021-12-21"
+        },
+        {
+          "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/4756/17/43907/28639",
+          "sha256": "4f1e8e3e5470613434e976efcc6699a5cf5c2a8eb023defccd74b5ad11634277",
+          "provider": "Esri Wayback",
+          "release": "2019-12-12"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-101.3436566,50.9498511,-101.3366694,50.9542529/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260110T175619_R141_T13UGS_20260110T212422&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "42dcda4fd1e2661e8e8a5b0453bb2e5a6236900b5e21b2b1cc7448dd74633cce",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-01-10"
+        }
+      ],
+      "operatorSource": "https://asessippi.com/wp-content/uploads/2025/11/Asessippi-Trail-Map-Informational-2025-26-Compressed.pdf",
+      "contact": "https://asessippi.com/wp-json/wp/v2/pages?slug=contact-us",
+      "question": "Could you mark the visitor car rows at the day lodge on a winter photo? Where does the school bus lane start?",
+      "photos": [
+        {
+          "image": {
+            "url": "https://asessippi.com/wp-content/uploads/2026/03/IMG_9553.jpg",
+            "sha256": "cfe887bf79e0bac0db0ddf3068583aa0208dc2c2ffec6cd73c40340f8868d0ed"
+          },
+          "page": "https://asessippi.com/wp-content/uploads/2026/03/IMG_9553.jpg",
+          "timing": "December 31, 2025 · original camera date",
+          "credit": "Asessippi Ski Area & Resort",
+          "caption": "The day lodge frontage and snow-covered gathering area are visible. The building obscures the parking apron.",
+          "alt": "Skiers gather on snow in front of a row of gables."
+        }
+      ],
+      "observation": "Use the day lodge approach and follow the parking signs. The marker is near the car row south of the bus area. Keep bus access clear.",
+      "onsiteEvidence": "The operator map identifies parking at the village. The school sheet and travel directions leave the division of the apron open. A December photo looks across the ski side of the building. It cannot confirm the winter car row on the opposite side. Historical aerial views remain the best evidence of separation from the buses.",
+      "nextCheck": "Get a signed winter arrival view from the road side of the lodge or a marked visitor row from the operator."
+    },
+    {
+      "area": "alpe-cimbra",
+      "source": "https://maestridiscifolgaria.it/area-club/",
+      "before": {
+        "name": "Fondo Piccolo base parking",
+        "kind": "Parking",
+        "point": [
+          11.1980235,
+          45.882073
+        ],
+        "precision": "site",
+        "sheet": "large-parking-32-3",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.1980235,45.882073&level=18",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "Use the mixed apron near the lifts. The marker stays north of the diagonal aisle. Check the signs for car, camper and ski bus space.",
+          "result": "site",
+          "support": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/aree-sosta-camper/250-0.html"
+        },
+        "sector": "Fondo Piccolo",
+        "aerialPoint": true
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1246398.405,5761238.334,1246757.527,5761597.456&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "c9cbfc40b648d3d93ab9897593a01d34b8c9c00944146f4c858faf5089bf722e"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/aree-sosta-camper/250-0.html",
+          "sha256": "23fb6e5720d27d3f29f243b9ba58826325856748416d517bf7d2f9c640d6b8c8"
+        },
+        {
+          "url": "https://www.alpecimbrabike.it/en/accomodations/grizzly/",
+          "sha256": "230836a27c9e457beb465e99dd571850f77a262bf7b3476ba24995ef8953d35a"
+        },
+        {
+          "url": "https://www.alpecimbra.it/it/scopri-l-alpe-cimbra/enogastronomia/self-service-grizzly/60-1961.html",
+          "sha256": "b800de39239772f99bdcf57057836709c75e4b99d45ca75388c30574c0bca0bf"
+        },
+        {
+          "url": "https://www.provincia.tn.it/fr/ocmultibinary/download/25877/500792/5/4c91d9d5cdf859b7436c49984b57cf86.pdf/file/Deliberazione_n_3274_di_data_20_novembre_2023%252B%2525281%252529.pdf",
+          "sha256": "78fce94d5debc4f014682d49e577f565e8b654a26745c860c0ad91dc91a73b6a"
+        },
+        {
+          "url": "https://www.provincia.tn.it/es/ocmultibinary/download/25887/501242/4/53d35f65472ef7d751347689f140dda9.pdf/file/Deliberazione_n_3343_di_data_10_giugno_2024.pdf",
+          "sha256": "1b03ec28ac2387d520659d440af93ac5ede18b74066f79863e8e3452ac6f5e50"
+        },
+        {
+          "url": "https://www.alpecimbra.it/media/Mobilit%C3%A0/inverno%202026-2027/SKIBUS_04%20-18%20.12.2026.pdf?v=20261130124217",
+          "sha256": "28464f420604cdb11355e0c60de141a14cb07fc1e86068be0854873293c3ee8e"
+        },
+        {
+          "url": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/seggiovie-fondo-piccolo-srl/458-3308.html",
+          "sha256": "8272292b98ec034dea7f0d07fc5f9eb466a143afe2c101264b8ced44bed1c00f"
+        }
+      ],
+      "view": {
+        "url": "https://siat.provincia.tn.it/geoserver/stem/ecw-rgb-2015/wms?FORMAT=image/jpeg&VERSION=1.3.0&SERVICE=WMS&REQUEST=GetMap&LAYERS=stem:ecw-rgb-2015&STYLES=&CRS=EPSG:3857&WIDTH=512&HEIGHT=512&BBOX=1246448.682,5761288.611,1246707.25,5761547.179",
+        "sha256": "db4a9ef98e334df2f8035d98319307845c0607b8b3c8492371208de305253d2d",
+        "provider": "Trentino 2015"
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1246448.682,5761288.611,1246707.25,5761547.179&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "75961f3c27873d3394537781122351df251958d0fe67d2d75c1602477ae0f90b"
+        },
+        {
+          "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10/16/23346/34806",
+          "sha256": "5316ebf9c70c9b140f5f5e7169c0e7eec6ced2377ffee917ede5d5b1772e32bc",
+          "provider": "Esri Wayback",
+          "release": "2014-02-20"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/11.1950389,45.8795373,11.2013619,45.8839391/512x512.jpg?collection=sentinel-2-l2a&item=S2C_MSIL2A_20260107T101421_R022_T32TPR_20260107T140910&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "b23fba9f74717c34a3d7655dd8a186c40f49f5a3168b3424fb1dffb4f81ae1b6",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-01-07"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/11.1950389,45.8795373,11.2013619,45.8839391/512x512.jpg?collection=sentinel-2-l2a&item=S2C_MSIL2A_20260226T101031_R022_T32TPR_20260226T154713&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "139f12744097cc59d02be8235551db736d09d30c009e8ac9c83eb15cb96f0314",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-02-26"
+        }
+      ],
+      "operatorSource": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/aree-sosta-camper/250-0.html",
+      "contact": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/seggiovie-fondo-piccolo-srl/458-3308.html",
+      "question": "Potreste segnare su una foto invernale le file per le auto degli sciatori dopo la variante del 2024? Dove sono gli stalli riservati, la sosta camper e la fermata dello skibus?",
+      "photos": [
+        {
+          "image": {
+            "url": "https://resc.deskline.net/images/TRN/1/dc677da0-de5e-4ef9-8846-fc5da6c9f34a/99/image.jpg",
+            "sha256": "61f0c6f39b9cc92ca050df8dae7a0129e7465619cc3d11064d2e66dfc846716b"
+          },
+          "page": "https://www.alpecimbrabike.it/en/accomodations/grizzly/",
+          "timing": "Winter · undated",
+          "credit": "Hotel Grizzly · Alpe Cimbra",
+          "caption": "A coach stands near the road bend. Car rows extend across the apron closer to the chalets.",
+          "alt": "A road bends past a coach toward parked cars below two chalets."
+        },
+        {
+          "image": {
+            "url": "https://www.alpecimbra.it/images/content/99558_12048_2_S_1920_1080_0_6234499/win-grizzly-a-sx-baita-a-dx.jpg",
+            "sha256": "96a33dcf05c8830567dcc1e95c551a83e66182826c1ba7493695b4e12446b8c0"
+          },
+          "page": "https://www.alpecimbra.it/it/scopri-l-alpe-cimbra/enogastronomia/self-service-grizzly/60-1961.html",
+          "timing": "Winter · undated",
+          "credit": "Alpe Cimbra tourism office",
+          "caption": "Grizzly on the left and Baita on the right locate the rows above the diagonal lane.",
+          "alt": "Rows of parked vehicles run diagonally below the roofs of two chalets."
+        },
+        {
+          "image": {
+            "url": "https://resc.deskline.net/images/TRN/1/5fc60be1-6f72-43ed-a5d6-ebc03c412e52/99/image.jpg",
+            "sha256": "885c3e3371e272a10ac31ef379d802424f5e20778ac14ad5934780a49a420703"
+          },
+          "page": "https://www.alpecimbrabike.it/en/accomodations/grizzly/",
+          "timing": "Winter · undated",
+          "credit": "Hotel Grizzly · Alpe Cimbra",
+          "caption": "A ground view shows cars, the rental sign and temporary barriers beside the chalet.",
+          "alt": "Snow covers the parking rows between two chalets and a red barrier."
+        }
+      ],
+      "observation": "Look for the signed visitor rows on the apron in front of Hotel Grizzly. Leave the bus approach at the bend clear and check for reserved and camper spaces.",
+      "onsiteEvidence": "The downhill view shows a coach at the road bend and several car rows closer to the two chalets. The rental sign and the two roofs locate the same apron from ground level. Move toward the rows southwest of Grizzly and stay north of the diagonal aisle. Trento decisions 3274 and 3343 authorize paving, new access lanes and some reserved spaces. The undated photos cannot establish the current division of the stalls.",
+      "pixel": [
+        295,
+        186
+      ],
+      "nextCheck": "Request the current signed layout from Seggiovie Fondo Piccolo and compare it with the May 2024 TAV03 variant, PiTre 393216/2024 A06."
+    }
+  ]
+}

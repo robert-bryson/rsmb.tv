@@ -36,6 +36,13 @@
     outline: 2px solid #1186ad;
     transform: scale(1.18);
 }
+/* Keep small parking outlines visible through the selected marker. Retain the full hit area. */
+.ski-place-pin[data-outline][aria-pressed="true"] svg {
+    background: radial-gradient(circle, white 2px, #073251 2px 3px, transparent 3px);
+    color: white;
+    stroke: none;
+    outline-color: #073251;
+}
 .ski-place-card {
     background: var(--ski-panel);
     border: 1px solid var(--ski-line);
@@ -52,6 +59,7 @@
 .ski-place-card h3 { color: var(--ski-text); font-size: 1rem; font-weight: 650; }
 .ski-place-card :is(p, small) { color: var(--ski-muted); }
 .ski-place-card small { font-size: 0.75rem; }
+.ski-place-card time { white-space: nowrap; }
 .ski-place-card button { float: right; margin: -0.25rem -0.5rem 0 0; }
 .ski-lodging-buildings { margin-block: 0.375rem; border: 0; padding: 0; }
 .ski-lodging-buildings legend { color: var(--ski-muted); }

@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.corvatsch-diavolezza.ch/en/tickets-and-fares/parking"
+    "lodges0": "https://www.corvatsch-diavolezza.ch/en/tickets-and-fares/parking",
+    "large-area-parking-1": "https://www.corvatsch-diavolezza.ch/en/tickets-and-fares/parking"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,56 @@
         "provider": "swisstopo",
         "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/69170/46398.jpeg"
       }
+    },
+    {
+      "name": "Lagalb valley car park",
+      "kind": "Parking",
+      "osm": "way/86518330",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        9.9938749,
+        46.4369021
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=9.9938749,46.4369021&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The broad parking apron adjoins the Lagalb station across from the railway. Diavolezza’s camper site is excluded."
+      },
+      "outline": [
+        [
+          9.9946551,
+          46.4368818
+        ],
+        [
+          9.9932384,
+          46.4373919
+        ],
+        [
+          9.9927378,
+          46.4370802
+        ],
+        [
+          9.9942876,
+          46.4364123
+        ],
+        [
+          9.9944048,
+          46.436562
+        ],
+        [
+          9.9944191,
+          46.4365803
+        ],
+        [
+          9.9946551,
+          46.4368818
+        ]
+      ],
+      "sector": "Lagalb"
     }
   ]
 }

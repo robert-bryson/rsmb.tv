@@ -1,6 +1,7 @@
-import { BrowserRouter as Router, Navigate, Routes, Route, useLocation, useSearchParams } from 'react-router-dom';
+import { BrowserRouter as Router, Navigate, Routes, Route, useLocation, useMatch, useSearchParams } from 'react-router-dom';
 import { Suspense, lazy, useEffect, useLayoutEffect } from 'react';
-import { pageLoaders } from './navigation/pageLoaders';
+import { loadSkiStatusRoute, pageLoaders } from './navigation/pageLoaders';
+import { usePageModule } from './hooks/usePageModule';
 import { intentPrefetch } from './navigation/intentPrefetch';
 import { Layout } from './components/Layout';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -34,7 +35,6 @@ const Aborg = lazy(pageLoaders['/projects/aborg']);
 const Parc = lazy(pageLoaders['/projects/parc']);
 const StatusDashboard = lazy(pageLoaders['/projects/status-dashboard']);
 const AdvAtlas = lazy(pageLoaders['/projects/adv-atlas/map']);
-const SkiStatus = lazy(pageLoaders['/projects/ski-status/map']);
 const PinsOfInaccessibilityAbout = lazy(pageLoaders['/projects/pins-of-inaccessibility']);
 const PinsOfInaccessibility = lazy(pageLoaders['/projects/pins-of-inaccessibility/map']);
 
@@ -85,6 +85,8 @@ function ExternalRedirect({ href }: { href: string }) {
 
 function AppRoutes() {
   const location = useLocation();
+  const skiMap = useMatch(siteAliases['/projects/ski-status']);
+  const SkiStatus = usePageModule(skiMap ? loadSkiStatusRoute : undefined)?.default;
   const cleanPath = canonicalPathname(location.pathname);
   const pathname = shortLinkTarget(cleanPath, getPostBySlug) ?? cleanPath;
   if (pathname.startsWith('https://')) {
@@ -94,7 +96,9 @@ function AppRoutes() {
     return <Navigate to={{ pathname, search: location.search, hash: location.hash }} state={location.state} replace />;
   }
 
-  return (
+  // Keep the route marker out of the DOM until the page can receive focus.
+  if (skiMap && !SkiStatus) return <LoadingFallback />;
+  return (<>
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/about" element={<About />} />
@@ -107,7 +111,7 @@ function AppRoutes() {
       <Route path="/projects/adv-atlas" element={<AdvAtlasRedirect />} />
       <Route path="/projects/adv-atlas/map" element={<AdvAtlas />} />
       <Route path="/projects/ski-status" element={<ProjectMapRedirect to={siteAliases['/projects/ski-status']} />} />
-      <Route path="/projects/ski-status/map" element={<SkiStatus />} />
+      <Route path="/projects/ski-status/map" element={SkiStatus && <SkiStatus />} />
       <Route path="/projects/pins-of-inaccessibility" element={<PinsOfInaccessibilityAbout />} />
       <Route path="/projects/pins-of-inaccessibility/map" element={<PinsOfInaccessibility />} />
       <Route path="/projects/motorcycle-trips" element={<AdvAtlasRedirect />} />
@@ -128,7 +132,8 @@ function AppRoutes() {
       <Route path="/projects/status-dashboard" element={<StatusDashboard />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
-  );
+    <span hidden data-route-path={location.pathname} />
+  </>);
 }
 
 function PageContent() {
@@ -142,7 +147,6 @@ function PageContent() {
       <ErrorBoundary key={location.pathname}>
         <Suspense fallback={<LoadingFallback />}>
           <AppRoutes />
-          <span hidden data-route-path={location.pathname} />
         </Suspense>
       </ErrorBoundary>
     </Layout>

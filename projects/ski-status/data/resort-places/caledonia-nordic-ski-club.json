@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://caledonianordic.com/our-club/hours-contact/"
+    "lodges0": "https://caledonianordic.com/our-club/hours-contact/",
+    "large-area-parking-1": "https://caledonianordic.com/trails-facilities/trails/winter-trails/"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,48 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.873984,53.970703&level=17"
       }
+    },
+    {
+      "name": "Otway Day Lodge parking",
+      "kind": "Parking",
+      "osm": "way/640783398",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -122.8730881,
+        53.9705132
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.8730881,53.9705132&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The broad paved parking bay lies between the entrance road and lodge buildings."
+      },
+      "outline": [
+        [
+          -122.8725757,
+          53.9705984
+        ],
+        [
+          -122.8729405,
+          53.9701566
+        ],
+        [
+          -122.8737023,
+          53.9706173
+        ],
+        [
+          -122.8735038,
+          53.9708697
+        ],
+        [
+          -122.8725757,
+          53.9705984
+        ]
+      ],
+      "sector": "Day Lodge"
     }
   ]
 }

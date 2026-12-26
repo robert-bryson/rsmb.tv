@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "mt-t-1-p1": "https://tanigawadake-joch.com/cms/wp-content/themes/joch/common/images/home_map.png"
+    "mt-t-1-p1": "https://tanigawadake-joch.com/cms/wp-content/themes/joch/common/images/home_map.png",
+    "large-area-parking-1": "https://tanigawadake-joch.com/en/mt-t/route/"
   },
   "sourceLabels": {
-    "mt-t-1-p1": "Undated map · p. 1"
+    "mt-t-1-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,28 @@
         "provider": "GSI Japan",
         "url": "https://maps.gsi.go.jp/#18/36.836358/138.961899/&base=seamlessphoto&ls=seamlessphoto&disp=1"
       }
+    },
+    {
+      "name": "Base Plaza indoor parking",
+      "kind": "Parking",
+      "point": [
+        138.962674,
+        36.836922
+      ],
+      "precision": "point",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=138.962674,36.836922&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The red-arrow approach leads to covered parking on levels 1–5 of the six-storey Base Plaza. The pin marks the building. Follow the height signs for indoor access.",
+        "result": "aligned",
+        "support": "https://tanigawadake-joch.com/access/"
+      },
+      "sector": "Base Plaza",
+      "osm": "way/1196213702",
+      "osmTimestamp": "2023-08-09T01:57:04Z",
+      "parkingPoint": "garage"
     }
   ]
 }

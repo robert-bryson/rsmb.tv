@@ -7,12 +7,16 @@
   "sources": {
     "mount-snow-0-p1": "https://www.mountsnow.com/-/aemasset/sitecore/mount-snow/maps/winter-2025-2026/20251103_SO_winter-trail_map_001.pdf",
     "lodges1": "https://www.mountsnow.com/explore-the-resort/about-the-resort/hours-of-operation",
-    "mount-snow-1-p1": "https://scene7.vailresorts.com/is/image/vailresorts/MountSnowBaseArea2324?hei=1242&resMode=sharp2&wid=1920"
+    "mount-snow-1-p1": "https://scene7.vailresorts.com/is/image/vailresorts/MountSnowBaseArea2324?hei=1242&resMode=sharp2&wid=1920",
+    "large-area-parking-1": "https://www.mountsnow.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "large-area-parking-2": "https://www.mountsnow.com/explore-the-resort/about-the-resort/getting-here.aspx"
   },
   "sourceLabels": {
     "mount-snow-0-p1": "2025/26 map · p. 1",
     "lodges1": "2026/27 directory",
-    "mount-snow-1-p1": "2023/24 map · p. 1"
+    "mount-snow-1-p1": "2023/24 map · p. 1",
+    "large-area-parking-1": "Winter parking guide",
+    "large-area-parking-2": "Winter parking guide"
   },
   "places": [
     {
@@ -146,6 +150,166 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.8980944,42.966393,-72.89257,42.9704354/900x900.jpg?collection=naip&item=vt_m_4207201_ne_18_030_20250810&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2025-08-10"
       }
+    },
+    {
+      "name": "Lot D",
+      "kind": "Parking",
+      "osm": "way/255724672",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -72.8957155,
+        42.9717749
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.8957155,42.9717749&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The triangular north entrance lot sits beside the tiered parking rows shown on the base plan."
+      },
+      "outline": [
+        [
+          -72.897173,
+          42.971142
+        ],
+        [
+          -72.8969025,
+          42.9711265
+        ],
+        [
+          -72.8965935,
+          42.9712277
+        ],
+        [
+          -72.8962682,
+          42.9712693
+        ],
+        [
+          -72.8957966,
+          42.9712217
+        ],
+        [
+          -72.8955608,
+          42.9711146
+        ],
+        [
+          -72.8953494,
+          42.9711087
+        ],
+        [
+          -72.8950893,
+          42.9712039
+        ],
+        [
+          -72.8949592,
+          42.9713824
+        ],
+        [
+          -72.8949348,
+          42.9716798
+        ],
+        [
+          -72.8949998,
+          42.972007
+        ],
+        [
+          -72.895231,
+          42.972441
+        ],
+        [
+          -72.895485,
+          42.972329
+        ],
+        [
+          -72.8958287,
+          42.9721528
+        ],
+        [
+          -72.895955,
+          42.972088
+        ],
+        [
+          -72.896208,
+          42.971943
+        ],
+        [
+          -72.896455,
+          42.97179
+        ],
+        [
+          -72.896698,
+          42.971626
+        ],
+        [
+          -72.896811,
+          42.971539
+        ],
+        [
+          -72.896901,
+          42.971463
+        ],
+        [
+          -72.897025,
+          42.971344
+        ],
+        [
+          -72.897106,
+          42.971239
+        ],
+        [
+          -72.897173,
+          42.971142
+        ]
+      ],
+      "sector": "Main Base Area"
+    },
+    {
+      "name": "Lot E",
+      "kind": "Parking",
+      "osm": "way/439406205",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -72.8906424,
+        42.9656551
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.8906424,42.9656551&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The large rectangular bay occupies the south end of the parking strip beside the water."
+      },
+      "outline": [
+        [
+          -72.8913644,
+          42.9658113
+        ],
+        [
+          -72.8905955,
+          42.9650965
+        ],
+        [
+          -72.8904039,
+          42.9650172
+        ],
+        [
+          -72.8900211,
+          42.9657912
+        ],
+        [
+          -72.8909638,
+          42.966293
+        ],
+        [
+          -72.8913644,
+          42.9658113
+        ]
+      ],
+      "sector": "Main Base Area"
     }
   ]
 }

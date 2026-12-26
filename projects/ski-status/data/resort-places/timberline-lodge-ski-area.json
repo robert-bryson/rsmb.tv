@@ -5,10 +5,14 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "timberline-lodge-ski-area-0-p1": "https://timberlinelodge.com/site/assets/files/6776/timberline_winter_trail_map.pdf#page=1"
+    "timberline-lodge-ski-area-0-p1": "https://timberlinelodge.com/site/assets/files/6776/timberline_winter_trail_map.pdf#page=1",
+    "large-area-parking-1": "https://timberlinelodge.com/plan-your-trip/parking-ev-charging/",
+    "large-area-parking-2": "https://timberlinelodge.com/plan-your-trip/parking-ev-charging/"
   },
   "sourceLabels": {
-    "timberline-lodge-ski-area-0-p1": "Undated map · p. 1"
+    "timberline-lodge-ski-area-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide",
+    "large-area-parking-2": "Winter parking guide"
   },
   "places": [
     {
@@ -61,6 +65,266 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.7123596,45.3425793,-121.706608,45.3466217/900x900.jpg?collection=naip&item=or_m_4512143_nw_10_060_20240828&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-08-28"
       }
+    },
+    {
+      "name": "Main Lot",
+      "kind": "Parking",
+      "osm": "way/44553837",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -121.7083393,
+        45.3297788
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-121.7083393,45.3297788&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The curved main lot contains several continuous rows of parked vehicles."
+      },
+      "outline": [
+        [
+          -121.7090827,
+          45.3305568
+        ],
+        [
+          -121.7088818,
+          45.330152
+        ],
+        [
+          -121.7088011,
+          45.3298885
+        ],
+        [
+          -121.7087975,
+          45.3295126
+        ],
+        [
+          -121.7088352,
+          45.3292768
+        ],
+        [
+          -121.7089177,
+          45.329133
+        ],
+        [
+          -121.7090235,
+          45.3290208
+        ],
+        [
+          -121.7089661,
+          45.3289237
+        ],
+        [
+          -121.7087778,
+          45.3289615
+        ],
+        [
+          -121.7086091,
+          45.3289666
+        ],
+        [
+          -121.7082701,
+          45.3289565
+        ],
+        [
+          -121.7080782,
+          45.3289212
+        ],
+        [
+          -121.7079956,
+          45.3288808
+        ],
+        [
+          -121.70794,
+          45.3288796
+        ],
+        [
+          -121.7078808,
+          45.3293449
+        ],
+        [
+          -121.7078773,
+          45.330007
+        ],
+        [
+          -121.707906,
+          45.3301609
+        ],
+        [
+          -121.7079665,
+          45.3302957
+        ],
+        [
+          -121.7082329,
+          45.3304865
+        ],
+        [
+          -121.7083077,
+          45.3305382
+        ],
+        [
+          -121.7084136,
+          45.3305858
+        ],
+        [
+          -121.7086443,
+          45.3306576
+        ],
+        [
+          -121.7088352,
+          45.3306779
+        ],
+        [
+          -121.7090199,
+          45.3306338
+        ],
+        [
+          -121.7090827,
+          45.3305568
+        ]
+      ],
+      "sector": "Wy’East Day Lodge"
+    },
+    {
+      "name": "Salmon River Lot",
+      "kind": "Parking",
+      "osm": "way/56007731",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -121.7076951,
+        45.3312535
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-121.7076951,45.3312535&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Two vehicle rows line the narrow separate arm opposite the Main Lot."
+      },
+      "outline": [
+        [
+          -121.7082112,
+          45.3307891
+        ],
+        [
+          -121.7081922,
+          45.3307187
+        ],
+        [
+          -121.7079686,
+          45.3306232
+        ],
+        [
+          -121.7077916,
+          45.330507
+        ],
+        [
+          -121.7076888,
+          45.3303809
+        ],
+        [
+          -121.7075512,
+          45.330973
+        ],
+        [
+          -121.7074741,
+          45.3313024
+        ],
+        [
+          -121.7073481,
+          45.3315373
+        ],
+        [
+          -121.7072691,
+          45.3316887
+        ],
+        [
+          -121.7071816,
+          45.3318753
+        ],
+        [
+          -121.7071426,
+          45.3320112
+        ],
+        [
+          -121.707158,
+          45.3320732
+        ],
+        [
+          -121.7072315,
+          45.3321199
+        ],
+        [
+          -121.7072854,
+          45.3321262
+        ],
+        [
+          -121.707323,
+          45.3320884
+        ],
+        [
+          -121.7075239,
+          45.3317718
+        ],
+        [
+          -121.7075526,
+          45.3317542
+        ],
+        [
+          -121.7076657,
+          45.3317517
+        ],
+        [
+          -121.7077356,
+          45.3317252
+        ],
+        [
+          -121.7077749,
+          45.33164
+        ],
+        [
+          -121.7078217,
+          45.3315385
+        ],
+        [
+          -121.7077661,
+          45.3314931
+        ],
+        [
+          -121.7077356,
+          45.3314578
+        ],
+        [
+          -121.7077697,
+          45.3313759
+        ],
+        [
+          -121.7078684,
+          45.331333
+        ],
+        [
+          -121.7080011,
+          45.3310417
+        ],
+        [
+          -121.7080465,
+          45.3309617
+        ],
+        [
+          -121.7081188,
+          45.3308436
+        ],
+        [
+          -121.7082112,
+          45.3307891
+        ]
+      ],
+      "sector": "Wy’East Day Lodge"
     }
   ]
 }

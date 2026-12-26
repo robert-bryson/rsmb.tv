@@ -42,7 +42,18 @@
     "large-pair-10-3": "https://www.grandvalira.com/en/services/ski-lockers",
     "large-pair-10-4": "https://www.grandvalira.com/sites/default/files/document/2026-02/MAPA_GV_ANG.pdf",
     "large-pair-10-5": "https://www.grandvalira.com/en/services/medical-centre",
-    "large-pair-10-6": "https://www.grandvalira.com/en/resort/how-to-arrive-park"
+    "large-pair-10-6": "https://www.grandvalira.com/en/resort/how-to-arrive-park",
+    "large-parking-5-1": "https://www.caranva.app/en/parking-esqui/grandvalira",
+    "large-parking-5-2": "https://canillo.ad/parquing-i-abonaments",
+    "large-parking-5-3": "https://www.grandvalira.com/en/resort/how-to-arrive-park",
+    "large-parking-5-4": "https://www.grandvalira.com/sites/default/files/document/2024-12/accessos_adaptats_engv2_compressed%20%281%29.pdf#page=1",
+    "large-parking-6-1": "https://www.grandvalira.com/en/resort/how-to-arrive-park",
+    "large-parking-6-2": "https://www.grandvalira.com/sites/default/files/document/2024-12/accessos_adaptats_engv2_compressed%20%281%29.pdf#page=1",
+    "large-parking-7-1": "https://irp.cdn-website.com/4d0d03c1/files/uploaded/Pas_de_la_Casa_Resort_Map.pdf",
+    "large-parking-7-2": "https://descubreandorra.com/aparcar-pas-de-la-casa/",
+    "large-parking-7-3": "https://www.grandvalira.com/en/resort/how-to-arrive-park",
+    "large-parking-7-4": "https://www.comuencamp.ad/el-pas-de-la-casa/directori-dequipaments/abelletes",
+    "large-parking-access-3846275572": "https://www.grandvalira.com/en/ski-adapte"
   },
   "sourceLabels": {
     "grandvalira-0-p1": "Undated map · p. 1",
@@ -82,7 +93,18 @@
     "large-pair-10-3": "Visitor guide",
     "large-pair-10-4": "Undated map",
     "large-pair-10-5": "Visitor guide",
-    "large-pair-10-6": "Visitor guide"
+    "large-pair-10-6": "Visitor guide",
+    "large-parking-5-1": "Visitor guide",
+    "large-parking-5-2": "Visitor guide",
+    "large-parking-5-3": "Visitor guide",
+    "large-parking-5-4": "Visitor plan",
+    "large-parking-6-1": "Visitor guide",
+    "large-parking-6-2": "Visitor plan",
+    "large-parking-7-1": "Visitor plan",
+    "large-parking-7-2": "Visitor guide",
+    "large-parking-7-3": "Visitor guide",
+    "large-parking-7-4": "Visitor guide",
+    "large-parking-access-3846275572": "Vehicle approach to Avet parking"
   },
   "places": [
     {
@@ -825,6 +847,266 @@
         "observation": "The terminal in the meadow matches the lower end of the Pic Blanc lift line. It is south of the car park."
       },
       "sector": "Grau Roig"
+    },
+    {
+      "name": "Plaça Major parking",
+      "kind": "Parking",
+      "osm": "way/1306874596",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        1.5999633,
+        42.5665855
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-5-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.5999633,42.5665855&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The small paved bay fronts the square beside the crossing. Check accessible-space signs and time limits at the plaza."
+      },
+      "outline": [
+        [
+          1.5998633,
+          42.5666135
+        ],
+        [
+          1.5999083,
+          42.5666254
+        ],
+        [
+          1.5999874,
+          42.5666327
+        ],
+        [
+          1.6000428,
+          42.5666341
+        ],
+        [
+          1.6000472,
+          42.5666046
+        ],
+        [
+          1.6000304,
+          42.5665668
+        ],
+        [
+          1.6000028,
+          42.566537
+        ],
+        [
+          1.5999372,
+          42.5665846
+        ],
+        [
+          1.599916,
+          42.5665687
+        ],
+        [
+          1.5998831,
+          42.5665883
+        ],
+        [
+          1.5998633,
+          42.5666135
+        ]
+      ],
+      "sector": "Canillo"
+    },
+    {
+      "name": "Basers parking (Bassers Grandvalira)",
+      "kind": "Parking",
+      "osm": "node/8964053327",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        1.6691093,
+        42.5759698
+      ],
+      "precision": "point",
+      "sheet": "large-parking-6-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.6691093,42.5759698&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The garage point is under the station complex beside the main road. Follow the Basers signs for the ramp."
+      },
+      "parkingPoint": "garage",
+      "sector": "Soldeu"
+    },
+    {
+      "name": "Avet parking",
+      "kind": "Parking",
+      "osm": "way/1287191066",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        1.6681856,
+        42.5754805
+      ],
+      "precision": "point",
+      "sheet": "large-parking-6-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.6681856,42.5754805&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The garage lies beneath the edge of the ski platform. The operator’s driving waypoint is northwest of this building pin. Follow signs for vehicle entry."
+      },
+      "parkingPoint": "garage",
+      "sector": "Soldeu",
+      "parkingAccess": {
+        "checkedOn": "2026-12-23",
+        "note": "For P5 Avet, follow signs at the west end of the parking aisle toward the bridge. The approach marks the turn. Check signs for the entry lane.",
+        "target": "Avet P5 parking approach",
+        "source": "https://www.grandvalira.com/en/ski-adapte"
+      }
+    },
+    {
+      "name": "Plaça dels Coprínceps parking",
+      "kind": "Parking",
+      "osm": "way/6181327",
+      "osmTimestamp": "2026-12-19T21:20:56Z",
+      "point": [
+        1.7328715,
+        42.5430262
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-7-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.7328715,42.5430262&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "Marked rows fill the town square west of the building frontage. This is town parking with a walk to the lifts."
+      },
+      "outline": [
+        [
+          1.7324725,
+          42.5428693
+        ],
+        [
+          1.7325322,
+          42.5428501
+        ],
+        [
+          1.7325609,
+          42.5427357
+        ],
+        [
+          1.7326093,
+          42.5427175
+        ],
+        [
+          1.732686,
+          42.5427033
+        ],
+        [
+          1.7327454,
+          42.5426922
+        ],
+        [
+          1.7327872,
+          42.5426756
+        ],
+        [
+          1.7328707,
+          42.5426781
+        ],
+        [
+          1.7329316,
+          42.54268
+        ],
+        [
+          1.7330515,
+          42.5426836
+        ],
+        [
+          1.7331141,
+          42.5426855
+        ],
+        [
+          1.7332363,
+          42.5426892
+        ],
+        [
+          1.7333002,
+          42.5426911
+        ],
+        [
+          1.7333156,
+          42.5427012
+        ],
+        [
+          1.7333147,
+          42.5427325
+        ],
+        [
+          1.7333572,
+          42.5427463
+        ],
+        [
+          1.733329,
+          42.5431394
+        ],
+        [
+          1.7332373,
+          42.5431829
+        ],
+        [
+          1.7331111,
+          42.5431906
+        ],
+        [
+          1.7328932,
+          42.5432251
+        ],
+        [
+          1.7328136,
+          42.543242
+        ],
+        [
+          1.7325823,
+          42.5433066
+        ],
+        [
+          1.7324144,
+          42.5433692
+        ],
+        [
+          1.7323937,
+          42.5433769
+        ],
+        [
+          1.7322781,
+          42.5433265
+        ],
+        [
+          1.7324725,
+          42.5428693
+        ]
+      ],
+      "sector": "Pas de la Casa"
+    },
+    {
+      "name": "Avet P5 parking approach",
+      "kind": "Access",
+      "osm": "node/3846275572",
+      "osmTimestamp": "2024-09-26T14:15:24Z",
+      "point": [
+        1.6666193,
+        42.5763898
+      ],
+      "precision": "junction",
+      "sheet": "large-parking-access-3846275572",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.6666193,42.5763898&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The paved approach leaves the parking aisle toward the bridge. This point marks the turn. Follow P5 signs for the entrance."
+      },
+      "sector": "Soldeu"
     }
   ]
 }

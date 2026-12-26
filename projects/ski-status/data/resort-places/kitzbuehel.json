@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "kitzbuehel-0-p2": "https://www.kitzski.at/media/blaetterkataloge/winterinfoplan/KitzSKi-WinterinfoPlan-2026-27-DE-WEB-750x318-75x1063mm-1.pdf#page=2",
-    "kitzbuehel-0-p1": "https://www.kitzski.at/media/blaetterkataloge/winterinfoplan/KitzSKi-WinterinfoPlan-2026-27-DE-WEB-750x318-75x1063mm-1.pdf#page=1"
+    "kitzbuehel-0-p1": "https://www.kitzski.at/media/blaetterkataloge/winterinfoplan/KitzSKi-WinterinfoPlan-2026-27-DE-WEB-750x318-75x1063mm-1.pdf#page=1",
+    "large-area-parking-1": "https://www.kitzski.at/de/service-info/anreiseinformationen.html"
   },
   "sourceLabels": {
     "kitzbuehel-0-p2": "2026/27 map · p. 2",
-    "kitzbuehel-0-p1": "2026/27 map · p. 1"
+    "kitzbuehel-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -267,6 +269,92 @@
         "outcome": "confirmed",
         "note": "Both shapes support the chalet at the edge of the trees."
       }
+    },
+    {
+      "name": "P5 Hornbahn parking",
+      "kind": "Parking",
+      "osm": "way/142759511",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        12.3949894,
+        47.4507416
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.3949894,47.4507416&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Marked parking rows and scattered cars flank a central aisle by the valley station. The Hahnenkamm view shows construction so it is excluded."
+      },
+      "outline": [
+        [
+          12.3943619,
+          47.4509276
+        ],
+        [
+          12.3952095,
+          47.4512414
+        ],
+        [
+          12.3954884,
+          47.4508986
+        ],
+        [
+          12.3954802,
+          47.45087
+        ],
+        [
+          12.3957407,
+          47.4505557
+        ],
+        [
+          12.3952846,
+          47.450369
+        ],
+        [
+          12.3952202,
+          47.450427
+        ],
+        [
+          12.3951773,
+          47.4504705
+        ],
+        [
+          12.3950799,
+          47.4505074
+        ],
+        [
+          12.3950561,
+          47.4505068
+        ],
+        [
+          12.3943915,
+          47.4502417
+        ],
+        [
+          12.3943325,
+          47.4504141
+        ],
+        [
+          12.3944075,
+          47.4505957
+        ],
+        [
+          12.3944155,
+          47.4506664
+        ],
+        [
+          12.3943404,
+          47.4509077
+        ],
+        [
+          12.3943619,
+          47.4509276
+        ]
+      ],
+      "sector": "Kitzbühel – Hornbahn"
     }
   ]
 }

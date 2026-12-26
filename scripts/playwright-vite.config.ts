@@ -16,6 +16,20 @@ const terrainFixture: Plugin = {
     },
 };
 
+// WebKit starts several MapLibre workers per map. Vite would append the
+// vendor source maps to every response, including each copy of the worker.
+const omitDependencyMaps: Plugin = {
+    name: 'playwright-omit-dependency-maps',
+    enforce: 'post',
+    transform: {
+        filter: { id: /\/node_modules\/.*\.m?js(?:\?|$)/ },
+        handler(code) {
+            // Vite retains the original map if the transformed code is byte-identical.
+            return { code: code + '\n', map: { mappings: '' } };
+        },
+    },
+};
+
 export default defineConfig(env => mergeConfig(siteConfig(env), {
-    plugins: hasSkiAsset(skiTerrainAsset) ? [] : [terrainFixture],
+    plugins: [omitDependencyMaps, !hasSkiAsset(skiTerrainAsset) && terrainFixture],
 }));

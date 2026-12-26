@@ -8,7 +8,7 @@ import type { MapCamera } from '../../maps/mapCamera';
 import * as maplibre from '../../maps/maplibre';
 import { recoverBasemap, type BasemapState } from '../../maps/recoverBasemap';
 import { distanceSquared, type TooltipPoint } from '../../maps/screenGeometry';
-import { filterSkiAreasInMapArea, skiAreaBounds, type SkiPassSelection, type SkiUnits } from './browse';
+import { filterSkiAreasInMapArea, normalizeSkiSearch, skiAreaBounds, type SkiPassSelection, type SkiUnits } from './browse';
 import { skiAreaMapPoint, skiAreas, type SkiArea } from './catalog';
 import type { Conditions, ResortStatus } from './conditions';
 import { drivingHit, drivingMapData, mapDrivingLabel, syncDrivingMap, visibleDrivingZoom } from './drivingMapLayers';
@@ -19,7 +19,7 @@ import { markerLegend, type MarkerMode } from './mapAppearance';
 import { skiMapAttribution } from './mapAttribution';
 import { connectMapPreviews, lineUnderPin, type MapPreview } from './mapPreview';
 import { markerFacts } from './markerFacts';
-import { mountainCamera, mountainTargets, mountainWeight, zoomPitch, type MountainMode, type MountainTarget } from './mountainView';
+import { fitMountainOutline, mountainCamera, mountainTargets, mountainWeight, zoomPitch, type MountainMode, type MountainTarget } from './mountainView';
 import type { FeatureRow } from '../../../shared/skiFeatureDirectory';
 import { mountainZoom } from './mountainZoom';
 import { groupSkiAreas, regionZoom, splitInterval } from './skiGroupLayout';
@@ -32,10 +32,10 @@ import { mountainZoomTransition, resortDetailMinZoom, resortPreviewMinZoom, reso
 import { matchesSkiLocation, skiRegionName } from './skiGeography';
 import { captureSkiMapArea, encodeSkiMapArea, encodeSkiMapCamera, readSkiMapArea, skiMapAreaContains, skiMapMaxZoom, skiMapMinZoom, type SkiMapArea } from './skiMapArea';
 import { addAreaLayers, addPassBadges, addResortImages, areaFeatures, filterPassBadges, loadPassImages, loadResortImages, markerLayers,
-    pointLayer, resortIconLayer, selectionSource, sourceId } from './skiMapLayers';
+    pointLayer, resortIconLayer, selectionSource, sourceId, visibleResortIcons } from './skiMapLayers';
 import { imagerySource, naipDetailSource, reliefMinZoom, reliefSource, revealSkiMapOverlay, snowDepthMaxZoom, snowDepthMinZoom, snowDepthSource, surfaceSource, syncSkiMapOverlays,
     watchImagery, type SkiMapOverlaySource } from './skiMapOverlays';
-import { addHighwayShieldImages, regionalRoadLayer, skiGlobeStyle, stateBoundaryLayer } from './skiMapStyle';
+import { addHighwayShieldImages, regionalRoadLayer, skiBrowseProjection, skiGlobeStyle, stateBoundaryLayer } from './skiMapStyle';
 import { isPeakLayer, peakLabel, peakHits, peakSource, syncPeakLayers } from './skiPeakLayers';
 import { MountainCameraPreview } from './SkiCameraPins';
 import { SkiMapPreview } from './SkiMapPreview';
@@ -234,7 +234,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
     const mapRef = useRef<maplibre.Map | null>(null);
     const recoveryRef = useRef<ReturnType<typeof recoverBasemap> | null>(null);
     const passImages = useRef<ReturnType<typeof loadPassImages> | undefined>(undefined);
-    const resortImages = useRef<{ archive?: SkiArchive; loading: ReturnType<typeof loadResortImages> }>(undefined);
+    const resortImages = useRef<{ archive?: SkiArchive; requested: Set<string> }>(undefined);
     const passLayers = useRef(false);
     const previews = useRef<ReturnType<typeof connectMapPreviews>>(undefined);
     const [preview, setPreview] = useState<MapPreview>();
@@ -418,8 +418,10 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
         }
         // Use the same projection for the draped tiles and projected landmarks,
         // including at intermediate zooms where the globe still distorts the map.
-        const projection = mountainMode || tilted ? 'mercator' : 'globe';
-        if (map.getProjection().type !== projection) map.setProjection({ type: projection });
+        const fixedMercator = Boolean(mountainMode || tilted);
+        if ((map.getProjection().type === 'mercator') !== fixedMercator) {
+            map.setProjection(fixedMercator ? { type: 'mercator' } : skiBrowseProjection);
+        }
         // Constrain keyboard and touch pitch as well as cameras from shared links.
         const overhead = !wants3d && Boolean(mountainMode || localArea);
         if ((map.getMaxPitch() === 0) !== overhead) map.setMaxPitch(overhead ? 0 : null);
@@ -497,15 +499,18 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
         });
     });
     const syncResortIcons = useEffectEvent((map: maplibre.Map) => {
-        // Load the map and fallback markers before requesting the catalog artwork.
+        if (!visible || !viewport || hideMarkers || map.isMoving()) return;
         if (!ready || basemap === 'loading' || coverage || colors !== 'default' || !map.getLayer(resortIconLayer)) return;
         if (!resortImages.current || resortImages.current.archive !== archive) {
-            resortImages.current = { archive, loading: loadResortImages(archive) };
+            resortImages.current = { archive, requested: new Set() };
         }
-        const request = resortImages.current;
-        void request.loading.then(images => {
-            if (resortImages.current === request && mapRef.current === map
-                && current().colors === 'default' && map.getLayer(resortIconLayer)) addResortImages(map, images);
+        const cache = resortImages.current;
+        const ids = visibleResortIcons(areasById.values(), viewport.area, grouping?.appear).filter(id => !cache.requested.has(id));
+        if (!ids.length) return;
+        // Remember misses until a new archive or style provides a reason to retry.
+        for (const id of ids) cache.requested.add(id);
+        void loadResortImages(ids, archive).then(images => {
+            if (resortImages.current === cache && mapRef.current === map && map.getLayer(resortIconLayer)) addResortImages(map, images);
         });
     });
     const zoomControl = useRef<ReturnType<typeof mountainZoom>>(undefined);
@@ -967,8 +972,9 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
     }, [colors, selected]);
 
     useEffect(() => {
-        if (mapRef.current) syncResortIcons(mapRef.current);
-    }, [ready, basemap, colors, archive, coverage]);
+        // An interrupted pan can settle on the same viewport after the markers changed.
+        if (mapRef.current && !moving) syncResortIcons(mapRef.current);
+    }, [ready, basemap, colors, archive, coverage, visible, viewport, moving, hideMarkers, areasById, grouping]);
 
     const closeLayers = useCallback(() => {
         setLayersOpen(false);
@@ -1100,10 +1106,11 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
         setSite('place' in feature ? { ...feature, opener } : undefined);
         if ('place' in feature) {
             setShowPlaces(true);
-            const lot = feature.place.outline;
-            const zoom = lot ? mountainCamera({ ...mountain, outline: lot }, clientWidth, clientHeight, mountainMode, map.getBearing()).zoom : 16.5;
-            map.easeTo({ center: feature.building?.point ?? feature.place.point,
-                zoom: Math.max(detailZoom.current, feature.building ? 17.5 : zoom), duration });
+            const outline = feature.building?.outline ?? feature.place.outline;
+            const fit = outline
+                ? fitMountainOutline(outline, clientWidth, clientHeight, map.getBearing())
+                : { center: feature.building?.point ?? feature.place.point, zoom: skiMapMaxZoom };
+            map.easeTo({ center: fit.center, zoom: Math.max(detailZoom.current, fit.zoom), duration });
             return;
         }
         if ('point' in feature) {
@@ -1137,7 +1144,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
             target = { name, landmark: { kind: kind === 'Peak' ? 'peak' : 'base', name, title: kind, point: location.point } };
         } else if (location?.segment !== undefined) {
             const line = (kind === 'Lift' ? mountain.lifts : [...mountain.runs, ...mountain.trails])[location.segment];
-            if (line && !line.name.trim()) target = { name, type: kind === 'Lift' ? 'lift' : 'trail', paths: [line.path] };
+            if (line && !normalizeSkiSearch(line.name)) target = { name, type: kind === 'Lift' ? 'lift' : 'trail', paths: [line.path] };
         } else {
             const type = kind === 'Lift' ? 'lift' : 'trail';
             target = mountainTargets(mountain, true, true).flatMap(group => group.items)

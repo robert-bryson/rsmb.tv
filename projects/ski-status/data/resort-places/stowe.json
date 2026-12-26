@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "stowe-0s1-p1": "https://www.stowe.com/-/aemasset/digital-experience-assets-library/regional-east-resorts/stowe/mountain-operations/winter-2026-2027/20261030_ST_main-base-winter_map_001.pdf",
-    "stowe-0s0-p1": "https://www.stowe.com/-/aemasset/digital-experience-assets-library/regional-east-resorts/stowe/mountain-operations/winter-2026-2027/20261116_ST_WinterTrailMap-2page_001.pdf#page=1"
+    "stowe-0s0-p1": "https://www.stowe.com/-/aemasset/digital-experience-assets-library/regional-east-resorts/stowe/mountain-operations/winter-2026-2027/20261116_ST_WinterTrailMap-2page_001.pdf#page=1",
+    "large-area-parking-1": "https://www.stowe.com/explore-the-resort/about-the-resort/getting-here"
   },
   "sourceLabels": {
     "stowe-0s1-p1": "2026/27 map · p. 1",
-    "stowe-0s0-p1": "2026/27 map · p. 1"
+    "stowe-0s0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -187,6 +189,164 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.7823152,44.5265025,-72.7766449,44.5305449/900x900.jpg?collection=naip&item=vt_m_4407226_se_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2025-08-15"
       }
+    },
+    {
+      "name": "Gondola parking",
+      "kind": "Parking",
+      "osm": "way/448607849",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -72.7895891,
+        44.5319793
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.7895891,44.5319793&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The parking bays are divided by narrow islands just west of the gondola base."
+      },
+      "outline": [
+        [
+          -72.7896435,
+          44.532451
+        ],
+        [
+          -72.7899278,
+          44.5323746
+        ],
+        [
+          -72.7900136,
+          44.5322713
+        ],
+        [
+          -72.790019,
+          44.5321566
+        ],
+        [
+          -72.7900297,
+          44.5320801
+        ],
+        [
+          -72.7900082,
+          44.5319272
+        ],
+        [
+          -72.7898473,
+          44.5317512
+        ],
+        [
+          -72.7896005,
+          44.5316786
+        ],
+        [
+          -72.7891982,
+          44.5316365
+        ],
+        [
+          -72.7891499,
+          44.5318621
+        ],
+        [
+          -72.7891821,
+          44.5321566
+        ],
+        [
+          -72.7890716,
+          44.5322627
+        ],
+        [
+          -72.7889085,
+          44.5322866
+        ],
+        [
+          -72.7887798,
+          44.5315524
+        ],
+        [
+          -72.7883238,
+          44.5314797
+        ],
+        [
+          -72.7882509,
+          44.5315629
+        ],
+        [
+          -72.7883345,
+          44.532214
+        ],
+        [
+          -72.7886457,
+          44.5322751
+        ],
+        [
+          -72.788651,
+          44.5323096
+        ],
+        [
+          -72.7881039,
+          44.5322254
+        ],
+        [
+          -72.7879483,
+          44.5315371
+        ],
+        [
+          -72.7876586,
+          44.5315141
+        ],
+        [
+          -72.7874494,
+          44.5315333
+        ],
+        [
+          -72.7874762,
+          44.5318927
+        ],
+        [
+          -72.7878357,
+          44.5321681
+        ],
+        [
+          -72.787908,
+          44.532252
+        ],
+        [
+          -72.788054,
+          44.5322828
+        ],
+        [
+          -72.788254,
+          44.532325
+        ],
+        [
+          -72.788613,
+          44.532351
+        ],
+        [
+          -72.789338,
+          44.532352
+        ],
+        [
+          -72.789415,
+          44.532356
+        ],
+        [
+          -72.78951,
+          44.532386
+        ],
+        [
+          -72.7895572,
+          44.5324789
+        ],
+        [
+          -72.7896435,
+          44.532451
+        ]
+      ],
+      "sector": "Gondola Base"
     }
   ]
 }

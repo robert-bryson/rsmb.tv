@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "gunstock-mountain-resort-base6-p1": "https://www.gunstock.com/upload/photos/page_140_trailmap_winter19.pdf"
+    "gunstock-mountain-resort-base6-p1": "https://www.gunstock.com/upload/photos/page_140_trailmap_winter19.pdf",
+    "large-area-parking-1": "https://www.gunstock.com/winter/first-timers-guide/"
   },
   "sourceLabels": {
-    "gunstock-mountain-resort-base6-p1": "2019 map · p. 1"
+    "gunstock-mountain-resort-base6-p1": "2019 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -49,6 +51,72 @@
         "outcome": "confirmed",
         "note": "The named connector between the two larger buildings matches the roof on both images."
       }
+    },
+    {
+      "name": "Main Parking Lot",
+      "kind": "Parking",
+      "osm": "way/219690843",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -71.3646189,
+        43.5408235
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-71.3646189,43.5408235&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Long marked aisles occupy the large rounded lot inside the perimeter road."
+      },
+      "outline": [
+        [
+          -71.3654469,
+          43.5415138
+        ],
+        [
+          -71.3643365,
+          43.5415799
+        ],
+        [
+          -71.3636605,
+          43.5409577
+        ],
+        [
+          -71.3633655,
+          43.5404289
+        ],
+        [
+          -71.3635372,
+          43.5402928
+        ],
+        [
+          -71.364256,
+          43.5400867
+        ],
+        [
+          -71.3646208,
+          43.5400672
+        ],
+        [
+          -71.3653021,
+          43.5401295
+        ],
+        [
+          -71.3656454,
+          43.5407788
+        ],
+        [
+          -71.3657151,
+          43.5412416
+        ],
+        [
+          -71.3654469,
+          43.5415138
+        ]
+      ],
+      "sector": "Main base"
     }
   ]
 }

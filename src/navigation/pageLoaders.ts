@@ -28,3 +28,14 @@ export const pageLoaders = {
 };
 
 export type PageLoaderKey = keyof typeof pageLoaders;
+
+export const loadSkiStatusMap = moduleLoader(() => import('../features/ski-status/SkiStatusMap'));
+
+// Start the renderer on navigation, never on link hover. Keep the page
+// independent so filters and results still work if the renderer fails.
+export function loadSkiStatusRoute() {
+    const page = pageLoaders['/projects/ski-status/map']();
+    const view = new URLSearchParams(window.location.search).get('view');
+    if (view === null || view === 'map') void loadSkiStatusMap();
+    return page;
+}

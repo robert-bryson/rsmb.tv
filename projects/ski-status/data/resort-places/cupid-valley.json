@@ -3,11 +3,13 @@
   "checkedOn": "2026-12-18",
   "sources": {
     "cupid-valley-base72-p1": "https://www.yukidaruma-kogen.com/cms/wp-content/themes/cupidValley2022/images/winter/facilities-parking_img03.jpg",
-    "operator-53406c5aa4c4": "https://www.yukidaruma-kogen.com/winter/facility.html"
+    "operator-53406c5aa4c4": "https://www.yukidaruma-kogen.com/winter/facility.html",
+    "large-area-parking-1": "https://www.yukidaruma-kogen.com/winter/facility.html"
   },
   "sourceLabels": {
     "cupid-valley-base72-p1": "Undated map · p. 1",
-    "operator-53406c5aa4c4": "Visitor information"
+    "operator-53406c5aa4c4": "Visitor information",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -35,6 +37,53 @@
         "Rentals",
         "Ski school desk",
         "Shop"
+      ]
+    },
+    {
+      "name": "Center House parking",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        138.483618,
+        37.05441
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/37.05441/138.483618/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The winter diagram and parking photo place visitor rows beside the Center House approach. This section is between the stream and road, south of the footbridge and clear of the small structure. Check posted priority signs.",
+        "result": "aligned",
+        "support": "https://www.yukidaruma-kogen.com/cms/wp-content/themes/cupidValley2022/images/winter/facilities-parking_img03.jpg"
+      },
+      "sector": "Center House",
+      "outline": [
+        [
+          138.4834546,
+          37.0545649
+        ],
+        [
+          138.4837335,
+          37.0545649
+        ],
+        [
+          138.4837335,
+          37.0543594
+        ],
+        [
+          138.4834117,
+          37.0543594
+        ],
+        [
+          138.4834117,
+          37.0544622
+        ],
+        [
+          138.4834546,
+          37.0545649
+        ]
       ]
     }
   ],

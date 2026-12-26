@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "aspen-highlands-0-p1": "https://www.aspensnowmass.com/-/media/aspen-snowmass/documents/pdfs/2026-2027/2627-trail-maps/2627highlands-map-layeredfinalweb.pdf"
+    "aspen-highlands-0-p1": "https://www.aspensnowmass.com/-/media/aspen-snowmass/documents/pdfs/2026-2027/2627-trail-maps/2627highlands-map-layeredfinalweb.pdf",
+    "large-area-parking-1": "https://www.aspensnowmass.com/visit/parking-and-getting-around"
   },
   "sourceLabels": {
-    "aspen-highlands-0-p1": "2026/27 map · p. 1"
+    "aspen-highlands-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -49,6 +51,27 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.8684329,39.1575115,-106.8632195,39.1615539/900x900.jpg?collection=naip&item=co_m_3910650_sw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2023-09-07"
       }
+    },
+    {
+      "name": "Aspen Highlands Base Village Parking Garage",
+      "kind": "Parking",
+      "osm": "way/151179419",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -106.8567063,
+        39.1823322
+      ],
+      "precision": "point",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-106.8567063,39.1823322&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The mapped multi-storey structure shows parked cars on its upper deck next to the village. This is the building location."
+      },
+      "parkingPoint": "garage",
+      "sector": "Highlands Base Village"
     }
   ]
 }

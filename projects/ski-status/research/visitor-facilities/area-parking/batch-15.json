@@ -1,0 +1,1078 @@
+{
+  "manifest": "manifests/20261224T084327Z.json",
+  "areas": [
+    {
+      "area": "harper-mountain",
+      "checkedOn": "2026-12-24",
+      "review": "The curved parking spur follows the tree line above the lodge access.",
+      "sources": {
+        "=": {
+          "url": "https://harpermountain.com/wp-content/uploads/2020/10/Map-Only-Web-Download.pdf",
+          "accessName": "Lodge day parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "c5d7685cae29d0313b9eedcee601516594227268db956765bef18b738b3adeba"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Lodge day parking",
+          "sector": "Lodge",
+          "source": "=",
+          "observation": "The curved parking spur follows the tree line above the lodge access.",
+          "view": "0002de2e0c1bfb38e3773221cc14ba0484dda7916d8d7b89a4e0607fd41cffbf",
+          "osm": "way/206422153",
+          "point": [
+            -120.1386289,
+            50.7242453
+          ],
+          "group": "na23",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -120.1381604,
+              50.7237896
+            ],
+            [
+              -120.1382474,
+              50.7239316
+            ],
+            [
+              -120.1383813,
+              50.7241075
+            ],
+            [
+              -120.1385554,
+              50.724347
+            ],
+            [
+              -120.1386559,
+              50.7245145
+            ],
+            [
+              -120.1389438,
+              50.7246077
+            ],
+            [
+              -120.1393925,
+              50.724701
+            ],
+            [
+              -120.139724,
+              50.7246205
+            ],
+            [
+              -120.1398211,
+              50.7245675
+            ],
+            [
+              -120.1398244,
+              50.7244912
+            ],
+            [
+              -120.1393892,
+              50.7245039
+            ],
+            [
+              -120.1391213,
+              50.7244763
+            ],
+            [
+              -120.1389338,
+              50.7243788
+            ],
+            [
+              -120.1387563,
+              50.7242283
+            ],
+            [
+              -120.1386191,
+              50.7240884
+            ],
+            [
+              -120.1385186,
+              50.7239507
+            ],
+            [
+              -120.1384416,
+              50.723851
+            ],
+            [
+              -120.138455,
+              50.7238044
+            ],
+            [
+              -120.1382728,
+              50.723822
+            ],
+            [
+              -120.1381604,
+              50.7237896
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "jay-peak-resort",
+      "checkedOn": "2026-12-24",
+      "review": "Long vehicle rows beside the base buildings occupy the west edge of the broad gravel lot. Vehicles line the hotel frontage across from the road. Use the general site because the surface and covered areas overlap.",
+      "sources": {
+        "=2": {
+          "url": "https://jaypeakresort.com/first-timers-guide",
+          "accessName": "Main Stateside lot",
+          "accessIndex": 2,
+          "label": "Winter parking guide",
+          "sha256": "5a68caafc612291934e71dc7116b3ebf81f80addf3ec0c43038eeca646fa40e2"
+        },
+        "#2": {
+          "url": "https://jaypeakresort.com/sites/default/files/2025-04/Base%2BHotel-Map_Website_0.pdf",
+          "label": "Resort map",
+          "sha256": "83de56cb1349143a3051aaec32babe2c04fec29edccee04f3fa87c5b7783bf0a"
+        },
+        "=0": {
+          "url": "https://jaypeakresort.com/first-timers-guide",
+          "accessName": "Main Hotel Jay lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "5a68caafc612291934e71dc7116b3ebf81f80addf3ec0c43038eeca646fa40e2"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main Stateside lot",
+          "sector": "Stateside",
+          "source": "=2",
+          "observation": "Long vehicle rows beside the base buildings occupy the west edge of the broad gravel lot.",
+          "view": "40f40a104c3a7ea2ba526dedb812182677d64a2979f74bc6fba716387b28e568",
+          "osm": "way/255673977",
+          "point": [
+            -72.502776,
+            44.930202
+          ],
+          "group": "na23",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -72.5038031,
+              44.9296395
+            ],
+            [
+              -72.5036817,
+              44.9295711
+            ],
+            [
+              -72.5033847,
+              44.9295977
+            ],
+            [
+              -72.503095,
+              44.9295113
+            ],
+            [
+              -72.5027637,
+              44.9294581
+            ],
+            [
+              -72.5025545,
+              44.9294391
+            ],
+            [
+              -72.5024284,
+              44.9294676
+            ],
+            [
+              -72.5023279,
+              44.9295616
+            ],
+            [
+              -72.5021415,
+              44.9297767
+            ],
+            [
+              -72.5020671,
+              44.9299197
+            ],
+            [
+              -72.5020544,
+              44.9301064
+            ],
+            [
+              -72.5021054,
+              44.9302749
+            ],
+            [
+              -72.5021508,
+              44.9304218
+            ],
+            [
+              -72.5020529,
+              44.9306041
+            ],
+            [
+              -72.5020382,
+              44.9306734
+            ],
+            [
+              -72.5021213,
+              44.9307247
+            ],
+            [
+              -72.5023976,
+              44.9307788
+            ],
+            [
+              -72.5025264,
+              44.9308379
+            ],
+            [
+              -72.5026833,
+              44.9309649
+            ],
+            [
+              -72.5028187,
+              44.9309193
+            ],
+            [
+              -72.5030601,
+              44.9307437
+            ],
+            [
+              -72.5031956,
+              44.9305348
+            ],
+            [
+              -72.5034249,
+              44.9302614
+            ],
+            [
+              -72.503559,
+              44.9300791
+            ],
+            [
+              -72.5038326,
+              44.9298835
+            ],
+            [
+              -72.5039855,
+              44.9297686
+            ],
+            [
+              -72.5039627,
+              44.929723
+            ],
+            [
+              -72.5038031,
+              44.9296395
+            ]
+          ],
+          "precision": "lot"
+        },
+        {
+          "kind": "Parking",
+          "name": "Main Hotel Jay lot",
+          "sector": "Tramside",
+          "source": "=0",
+          "observation": "Vehicles line the hotel frontage across from the road. Use the general site because the surface and covered areas overlap.",
+          "view": "1a6a82f69f96f6a38d6c3188802530af02f288035b498de21abf19a1f06031f1",
+          "osm": "way/304462836",
+          "point": [
+            -72.504197,
+            44.9384926
+          ],
+          "group": "na23",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -72.5051388,
+              44.9387963
+            ],
+            [
+              -72.5049728,
+              44.9386713
+            ],
+            [
+              -72.5047268,
+              44.9385213
+            ],
+            [
+              -72.5045911,
+              44.9384679
+            ],
+            [
+              -72.5043564,
+              44.9384495
+            ],
+            [
+              -72.5041498,
+              44.938417
+            ],
+            [
+              -72.5036556,
+              44.9382173
+            ],
+            [
+              -72.503099,
+              44.9379306
+            ],
+            [
+              -72.5025263,
+              44.9381356
+            ],
+            [
+              -72.502588,
+              44.9382135
+            ],
+            [
+              -72.5024258,
+              44.938353
+            ],
+            [
+              -72.5030816,
+              44.938579
+            ],
+            [
+              -72.5031273,
+              44.9385228
+            ],
+            [
+              -72.503368,
+              44.9382953
+            ],
+            [
+              -72.504482,
+              44.938886
+            ],
+            [
+              -72.5047727,
+              44.9390546
+            ],
+            [
+              -72.5051388,
+              44.9387963
+            ]
+          ],
+          "parkingPoint": "area",
+          "precision": "site"
+        }
+      ]
+    },
+    {
+      "area": "titus-mountain",
+      "checkedOn": "2026-12-24",
+      "review": "The parallel gravel tiers at the Johnson Road entrance meet just above the lower base buildings.",
+      "sources": {
+        "=": {
+          "url": "https://www.titusmountain.com/trail-map",
+          "accessName": "Lower base lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "1f5bb33571b4dddbf0f2380ca0f3bf68c6149a5933f9e9b5d521b834de3ac85b"
+        },
+        "#0": {
+          "url": "https://static.wixstatic.com/media/7205d4_153592e4fd304f62bd5b1f8f5579b9eb~mv2.jpg",
+          "label": "Resort map",
+          "sha256": "42c0006f93aa583a5924a4c77fbdb5012c36e0b0c2419ff1518abd40959437dc"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Lower base lot",
+          "sector": "Lower base",
+          "source": "=",
+          "observation": "The parallel gravel tiers at the Johnson Road entrance meet just above the lower base buildings.",
+          "view": "08064e7ca4ee135ea34250af7358a3dae6e44263087f747c8577879a22e5b292",
+          "point": [
+            -74.236386,
+            44.764112
+          ],
+          "pixel": [
+            177,
+            178
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "beito-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The long parking bank below the resort hotel is the largest in the lower cluster identified by the operator.",
+      "sources": {
+        "=0": {
+          "url": "https://beito.com/hvordan-reise-til-beitostolen/",
+          "accessName": "P7 Skiparkering nedre",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "ae01bf38e0e9a11aac35607c5fed183d25977457f2c1f9265cae517a3dd6b9bb"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "P7 Skiparkering nedre",
+          "sector": "Beito Resort Hotel",
+          "source": "=0",
+          "observation": "The long parking bank below the resort hotel is the largest in the lower cluster identified by the operator.",
+          "view": "0952910fdb53fc33dae56379b489642d24778040e36b24d1a661a5b14f0f245e",
+          "osm": "way/672353584",
+          "point": [
+            8.90084,
+            61.2484259
+          ],
+          "group": "eu2",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              8.9009869,
+              61.2486219
+            ],
+            [
+              8.9008336,
+              61.2485939
+            ],
+            [
+              8.900291,
+              61.2485473
+            ],
+            [
+              8.9002696,
+              61.248506
+            ],
+            [
+              8.9000201,
+              61.2484828
+            ],
+            [
+              8.8999021,
+              61.2483551
+            ],
+            [
+              8.899945,
+              61.2482686
+            ],
+            [
+              8.9001301,
+              61.2482299
+            ],
+            [
+              8.9010616,
+              61.2483149
+            ],
+            [
+              8.9011582,
+              61.24832
+            ],
+            [
+              8.9013459,
+              61.2483349
+            ],
+            [
+              8.9016477,
+              61.2483587
+            ],
+            [
+              8.9016852,
+              61.24836
+            ],
+            [
+              8.9017148,
+              61.2483587
+            ],
+            [
+              8.9017349,
+              61.2483574
+            ],
+            [
+              8.9017523,
+              61.2483581
+            ],
+            [
+              8.9017697,
+              61.2483594
+            ],
+            [
+              8.9017818,
+              61.2483626
+            ],
+            [
+              8.9017912,
+              61.2483678
+            ],
+            [
+              8.9017986,
+              61.2483721
+            ],
+            [
+              8.9018046,
+              61.2483787
+            ],
+            [
+              8.9018059,
+              61.2483852
+            ],
+            [
+              8.9018046,
+              61.2483903
+            ],
+            [
+              8.9018006,
+              61.2483955
+            ],
+            [
+              8.9017912,
+              61.2484
+            ],
+            [
+              8.9017805,
+              61.2484045
+            ],
+            [
+              8.9017523,
+              61.2484136
+            ],
+            [
+              8.9017241,
+              61.2484207
+            ],
+            [
+              8.9017054,
+              61.248429
+            ],
+            [
+              8.9016879,
+              61.2484407
+            ],
+            [
+              8.9016772,
+              61.2484523
+            ],
+            [
+              8.9016678,
+              61.2484632
+            ],
+            [
+              8.9016557,
+              61.2484742
+            ],
+            [
+              8.9016764,
+              61.2484996
+            ],
+            [
+              8.9016799,
+              61.2485238
+            ],
+            [
+              8.9016222,
+              61.2485483
+            ],
+            [
+              8.9009869,
+              61.2486219
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "levi-ski-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The named lot follows the pond edge and has vehicles along the west end.",
+      "sources": {
+        "=0": {
+          "url": "https://www.levi.fi/en/info/general/parking/",
+          "accessName": "Zero Point parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "0fb12622e37c1dfadeb1aa3a6a226532aa2ca07b67d09d6fc92b12b6102b77f8"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Levi Zero Point parking",
+          "sector": "Zero Point",
+          "source": "=0",
+          "observation": "The named lot follows the pond edge and has vehicles along the west end.",
+          "view": "ccf1782d0b17f85e61495ae2824677639aa3ed7c97ca54ca6072575045b55405",
+          "osm": "way/23448288",
+          "point": [
+            24.8102971,
+            67.8044757
+          ],
+          "group": "eu2",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              24.8129181,
+              67.8049778
+            ],
+            [
+              24.8131946,
+              67.8047229
+            ],
+            [
+              24.8132494,
+              67.8046724
+            ],
+            [
+              24.8131363,
+              67.8046515
+            ],
+            [
+              24.8127,
+              67.804577
+            ],
+            [
+              24.8121228,
+              67.8044818
+            ],
+            [
+              24.811622,
+              67.8045483
+            ],
+            [
+              24.8111296,
+              67.8045208
+            ],
+            [
+              24.8104204,
+              67.804393
+            ],
+            [
+              24.8099492,
+              67.8042162
+            ],
+            [
+              24.8098523,
+              67.8040966
+            ],
+            [
+              24.8098809,
+              67.8040003
+            ],
+            [
+              24.8095589,
+              67.8039737
+            ],
+            [
+              24.8091764,
+              67.8041
+            ],
+            [
+              24.8088366,
+              67.8043373
+            ],
+            [
+              24.8125837,
+              67.8049278
+            ],
+            [
+              24.8129181,
+              67.8049778
+            ]
+          ],
+          "mappedName": "Levi Zero Point parking",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "white-pine-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The broad gravel apron extends west of the lodge. The isolated small parking polygon farther away is excluded.",
+      "sources": {
+        "=": {
+          "url": "https://www.whitepineresort.com/plan#conditions",
+          "accessName": "Base lodge parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "9406ba533ff7216c0c62f0179a7f66f979a2919837605d0068a99ea85b12122e"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Base lodge parking",
+          "sector": "Base lodge",
+          "source": "=",
+          "observation": "The broad gravel apron extends west of the lodge. The isolated small parking polygon farther away is excluded.",
+          "view": "0ba24309697d87c4eaf11343d2484c7028dd19dbc5f5c24e18d3df002c2d47ba",
+          "point": [
+            -109.759361,
+            42.977674
+          ],
+          "pixel": [
+            142,
+            261
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "manning-park",
+      "checkedOn": "2026-12-24",
+      "review": "The named Main Lot follows the building frontage above the lower parallel parking bay.",
+      "sources": {
+        "=0": {
+          "url": "https://manningpark.com/winter-activities/",
+          "accessName": "Alpine ski parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "b551b7c0bee6c94a16d3f66d7166a1de9ae656f0830991cf742a3a3a091b6751"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Alpine ski parking",
+          "sector": "Alpine base",
+          "source": "=0",
+          "observation": "The named Main Lot follows the building frontage above the lower parallel parking bay.",
+          "view": "7fab0b2d39848339491746f2146415dd152bd27f71df884bd6323d43e6261bdd",
+          "osm": "way/332370286",
+          "point": [
+            -120.9174148,
+            49.0678626
+          ],
+          "group": "na24",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -120.9164064,
+              49.0683403
+            ],
+            [
+              -120.9165821,
+              49.0683465
+            ],
+            [
+              -120.9167264,
+              49.0684298
+            ],
+            [
+              -120.917007,
+              49.0682142
+            ],
+            [
+              -120.917187,
+              49.068076
+            ],
+            [
+              -120.9184194,
+              49.0676276
+            ],
+            [
+              -120.9185386,
+              49.0673765
+            ],
+            [
+              -120.918491,
+              49.0672954
+            ],
+            [
+              -120.9182623,
+              49.067323
+            ],
+            [
+              -120.9181491,
+              49.0673646
+            ],
+            [
+              -120.9181049,
+              49.0673808
+            ],
+            [
+              -120.9170861,
+              49.0678406
+            ],
+            [
+              -120.9164064,
+              49.0683403
+            ]
+          ],
+          "mappedName": "Main Lot",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "togari-onsen-snow-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The paved bank follows the approach beside Nozomi no Yu, across the divider from the bath building.",
+      "sources": {
+        "=1": {
+          "url": "https://togari.jp/winter/access/",
+          "accessName": "Sky Dragon Field parking",
+          "accessIndex": 1,
+          "label": "Winter parking guide",
+          "sha256": "6248f6784aec8dfdbb4296986e83ae20d6aaba70555b95f30aa9ef7239ab2de3"
+        },
+        "#0": {
+          "url": "https://togari.jp/winter/core_w/wp-content/uploads/2025/12/TOGARI_Field-Map-2025_EN.pdf",
+          "label": "2025/26 map",
+          "sha256": "f1a06e81d931223435200b32a05244451e99276833f98f3df140a9741e4a1037"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Sky Dragon Field parking",
+          "sector": "Sky Dragon Field",
+          "source": "=1",
+          "observation": "The paved bank follows the approach beside Nozomi no Yu, across the divider from the bath building.",
+          "view": "ec9a37c569a086ae5a301ee052c4572ab2fb743eb9cc28318be71043ff52dbb6",
+          "imagery": "GSI Japan",
+          "osm": "way/706114961",
+          "point": [
+            138.3934026,
+            36.9381286
+          ],
+          "group": "as1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              138.3938226,
+              36.9384492
+            ],
+            [
+              138.3939058,
+              36.9383591
+            ],
+            [
+              138.393887,
+              36.9382112
+            ],
+            [
+              138.3929965,
+              36.9378081
+            ],
+            [
+              138.392857,
+              36.9380204
+            ],
+            [
+              138.3938226,
+              36.9384492
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "kaunertal-glacier",
+      "checkedOn": "2026-12-24",
+      "review": "Cars are visible in the open apron around the glacier restaurant at the road end.",
+      "sources": {
+        "=0": {
+          "url": "https://www.kaunertaler-gletscher.at/en/kaunertal-glacier/service-und-informations/faq.html",
+          "accessName": "Glacier Centre lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "cb72f658c35ee0f8688b3393a429676d09c81126e6c79bfce37f56e6e2f98138"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Glacier Centre parking",
+          "sector": "Glacier Centre",
+          "source": "=0",
+          "observation": "Cars are visible in the open apron around the glacier restaurant at the road end.",
+          "view": "31197c48df5da5f302d5b81e1bef8eac96a15fdcd10f2b186bbbefbc8cd30d30",
+          "osm": "way/39434823",
+          "point": [
+            10.7135386,
+            46.8637702
+          ],
+          "group": "eu3",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              10.7133793,
+              46.8641778
+            ],
+            [
+              10.7135375,
+              46.864109
+            ],
+            [
+              10.7136687,
+              46.864248
+            ],
+            [
+              10.7141748,
+              46.8640736
+            ],
+            [
+              10.7138134,
+              46.8635979
+            ],
+            [
+              10.7132532,
+              46.8631229
+            ],
+            [
+              10.7131474,
+              46.8632681
+            ],
+            [
+              10.7130929,
+              46.8635241
+            ],
+            [
+              10.7130646,
+              46.8636358
+            ],
+            [
+              10.7131358,
+              46.8637655
+            ],
+            [
+              10.7130504,
+              46.8639088
+            ],
+            [
+              10.7127384,
+              46.8640161
+            ],
+            [
+              10.7125392,
+              46.8639743
+            ],
+            [
+              10.7124639,
+              46.8638718
+            ],
+            [
+              10.712226,
+              46.8639418
+            ],
+            [
+              10.7125483,
+              46.8644175
+            ],
+            [
+              10.7133793,
+              46.8641778
+            ]
+          ],
+          "mappedName": "Gletscherrestaurant",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "station-touristique-stoneham",
+      "checkedOn": "2026-12-24",
+      "review": "The broad rectangular area with parallel grass dividers lies on the main village approach beside the hotel.",
+      "sources": {
+        "=": {
+          "url": "https://ski-stoneham.com/wp-content/uploads/2020/11/sto_carte_sto_2021.pdf",
+          "accessName": "Day parking at the ski base",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "ad22716e83c2794353a97bd2953dc5d662e21cc6d54103e6d7dd66d45454e343"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Stoneham base parking",
+          "sector": "Main base",
+          "source": "=",
+          "observation": "The broad rectangular area with parallel grass dividers lies on the main village approach beside the hotel.",
+          "view": "be24639113017709e2b110e021430aa965fd80df672057c6767096481d5d0f11",
+          "osm": "way/231008472",
+          "point": [
+            -71.3818416,
+            47.028068
+          ],
+          "group": "na24",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -71.3815643,
+              47.0266504
+            ],
+            [
+              -71.3809796,
+              47.0269759
+            ],
+            [
+              -71.3806124,
+              47.0274788
+            ],
+            [
+              -71.3808884,
+              47.0279997
+            ],
+            [
+              -71.3817872,
+              47.0290512
+            ],
+            [
+              -71.3822208,
+              47.0296465
+            ],
+            [
+              -71.3830081,
+              47.0296392
+            ],
+            [
+              -71.3836396,
+              47.0294772
+            ],
+            [
+              -71.3832324,
+              47.0286175
+            ],
+            [
+              -71.3824009,
+              47.0276962
+            ],
+            [
+              -71.3829695,
+              47.0275079
+            ],
+            [
+              -71.3823794,
+              47.0264895
+            ],
+            [
+              -71.3818003,
+              47.0266797
+            ],
+            [
+              -71.3815643,
+              47.0266504
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    }
+  ]
+}

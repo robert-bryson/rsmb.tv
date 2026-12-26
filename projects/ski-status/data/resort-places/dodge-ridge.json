@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "dodge-ridge-0-p1": "https://dodgeridge.b-cdn.net/wp-content/uploads/2025/12/DodgeRidge_TrailMap_freestyle-update-12-4-LRG-min-scaled.jpg"
+    "dodge-ridge-0-p1": "https://dodgeridge.b-cdn.net/wp-content/uploads/2025/12/DodgeRidge_TrailMap_freestyle-update-12-4-LRG-min-scaled.jpg",
+    "large-area-parking-1": "https://dodgeridge.com/preferred-parking/"
   },
   "sourceLabels": {
-    "dodge-ridge-0-p1": "Undated map · p. 1"
+    "dodge-ridge-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,72 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.9593356,38.1876818,-119.9541924,38.1917242/900x900.jpg?collection=naip&item=ca_m_3811949_nw_11_060_20240730&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-07-30"
       }
+    },
+    {
+      "name": "Main Lower Lot",
+      "kind": "Parking",
+      "osm": "way/244869934",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -119.9496331,
+        38.1901785
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.9496331,38.1901785&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Parked cars line the lower wooded bay on the direct approach to the lift base."
+      },
+      "outline": [
+        [
+          -119.9493447,
+          38.1899062
+        ],
+        [
+          -119.9492987,
+          38.1899871
+        ],
+        [
+          -119.9493204,
+          38.1902168
+        ],
+        [
+          -119.9494286,
+          38.1903381
+        ],
+        [
+          -119.9495937,
+          38.1904295
+        ],
+        [
+          -119.9496993,
+          38.1904508
+        ],
+        [
+          -119.9499077,
+          38.190438
+        ],
+        [
+          -119.9501053,
+          38.1904104
+        ],
+        [
+          -119.9502054,
+          38.1903104
+        ],
+        [
+          -119.9498752,
+          38.1901402
+        ],
+        [
+          -119.9493447,
+          38.1899062
+        ]
+      ],
+      "sector": "Base area"
     }
   ]
 }

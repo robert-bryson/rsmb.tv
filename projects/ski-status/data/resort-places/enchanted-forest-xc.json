@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "enchanted-forest-xc-0-p1": "https://static.wixstatic.com/media/dce917_28be88a14e2d4111ab9e752d80bf3242~mv2.webp"
+    "enchanted-forest-xc-0-p1": "https://static.wixstatic.com/media/dce917_28be88a14e2d4111ab9e752d80bf3242~mv2.webp",
+    "large-area-parking-1": "https://static.wixstatic.com/media/dce917_28be88a14e2d4111ab9e752d80bf3242~mv2.webp"
   },
   "sourceLabels": {
-    "enchanted-forest-xc-0-p1": "Undated map · p. 1"
+    "enchanted-forest-xc-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter trail map · Day Lodge and parking"
   },
   "places": [
     {
@@ -27,6 +29,52 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.3504449,36.6981268,-105.3454031,36.7021692/900x900.jpg?collection=naip&item=nm_m_3610522_nw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-07-04"
       }
+    },
+    {
+      "name": "Day Lodge parking",
+      "kind": "Parking",
+      "point": [
+        -105.347535,
+        36.7001569
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.3500559,36.6981357,-105.3450141,36.7021781/900x900.jpg?collection=naip&item=nm_m_3610522_nw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-07-04",
+        "checkedOn": "2026-12-24",
+        "observation": "Two flights show the gravel apron east of the Day Lodge where the ski map marks parking. The address is on the lodge. Follow signs for the winter limits.",
+        "result": "aligned"
+      },
+      "sector": "Day Lodge",
+      "aerialPoint": true,
+      "outline": [
+        [
+          -105.3477255,
+          36.7001838
+        ],
+        [
+          -105.3475126,
+          36.7001928
+        ],
+        [
+          -105.3474566,
+          36.7001389
+        ],
+        [
+          -105.3475574,
+          36.700112
+        ],
+        [
+          -105.3477367,
+          36.700112
+        ],
+        [
+          -105.3477255,
+          36.7001838
+        ]
+      ]
     }
   ]
 }

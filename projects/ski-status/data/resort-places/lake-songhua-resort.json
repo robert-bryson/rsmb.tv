@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://jl.gov.cn/yaowen/202611/t20261109_3684988.html"
+    "lodges0": "https://jl.gov.cn/yaowen/202611/t20261109_3684988.html",
+    "large-area-parking-1": "https://m.ly.com/scenery_1/detailIntro/?sid=226710"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking reference"
   },
   "places": [
     {
@@ -27,6 +29,52 @@
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=126.619449,43.683642&level=18",
         "observation": "The connected east wing of the west sector hall follows the mapped outline by lift C."
       }
+    },
+    {
+      "name": "Lake Songhua resort parking",
+      "kind": "Parking",
+      "osm": "way/906745558",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        126.6177363,
+        43.6857792
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=126.6177363,43.6857792&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Long vehicle rows fill the two halves of the cleared lot on the visitor center approach. The winter report and visitor listing confirm resort parking."
+      },
+      "outline": [
+        [
+          126.6165277,
+          43.68615
+        ],
+        [
+          126.6166947,
+          43.6852013
+        ],
+        [
+          126.6189448,
+          43.6854086
+        ],
+        [
+          126.6187779,
+          43.686357
+        ],
+        [
+          126.617793,
+          43.6862664
+        ],
+        [
+          126.6165277,
+          43.68615
+        ]
+      ],
+      "sector": "Visitor center"
     }
   ]
 }

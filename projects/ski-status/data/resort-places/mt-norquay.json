@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "mt-norquay-0-p1": "https://banffnorquay.com/wp-content/uploads/2026/01/25-26_trailmap.pdf"
+    "mt-norquay-0-p1": "https://banffnorquay.com/wp-content/uploads/2026/01/25-26_trailmap.pdf",
+    "large-area-parking-1": "https://banffnorquay.com/getting-here/"
   },
   "sourceLabels": {
-    "mt-norquay-0-p1": "2025/26 map · p. 1"
+    "mt-norquay-0-p1": "2025/26 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -47,6 +49,168 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.598171,51.203744&level=17"
       }
+    },
+    {
+      "name": "Norquay base lot",
+      "kind": "Parking",
+      "osm": "way/23302423",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -115.5967654,
+        51.2017805
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.5967654,51.2017805&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The long parking terrace lies on the valley side of the approach beside the wooded slope."
+      },
+      "outline": [
+        [
+          -115.5951659,
+          51.2003378
+        ],
+        [
+          -115.5952649,
+          51.2006379
+        ],
+        [
+          -115.5952759,
+          51.2006713
+        ],
+        [
+          -115.5953255,
+          51.2007469
+        ],
+        [
+          -115.595402,
+          51.2008318
+        ],
+        [
+          -115.5954918,
+          51.2009158
+        ],
+        [
+          -115.5964789,
+          51.201867
+        ],
+        [
+          -115.5965459,
+          51.2019124
+        ],
+        [
+          -115.5965942,
+          51.2019595
+        ],
+        [
+          -115.5975772,
+          51.2030745
+        ],
+        [
+          -115.597596,
+          51.2030981
+        ],
+        [
+          -115.5976523,
+          51.2031796
+        ],
+        [
+          -115.5976637,
+          51.2031981
+        ],
+        [
+          -115.5976751,
+          51.2032102
+        ],
+        [
+          -115.5976926,
+          51.2032186
+        ],
+        [
+          -115.5977161,
+          51.2032224
+        ],
+        [
+          -115.5977348,
+          51.2032233
+        ],
+        [
+          -115.597757,
+          51.2032233
+        ],
+        [
+          -115.5977824,
+          51.2032182
+        ],
+        [
+          -115.5978751,
+          51.2031837
+        ],
+        [
+          -115.5980115,
+          51.2031329
+        ],
+        [
+          -115.5981307,
+          51.2030884
+        ],
+        [
+          -115.5982491,
+          51.2030443
+        ],
+        [
+          -115.5982719,
+          51.2030308
+        ],
+        [
+          -115.5982921,
+          51.203004
+        ],
+        [
+          -115.5982921,
+          51.2029762
+        ],
+        [
+          -115.59828,
+          51.2029477
+        ],
+        [
+          -115.5959491,
+          51.2005578
+        ],
+        [
+          -115.5958794,
+          51.2005007
+        ],
+        [
+          -115.5958177,
+          51.2004578
+        ],
+        [
+          -115.59576,
+          51.2004326
+        ],
+        [
+          -115.5956769,
+          51.2004049
+        ],
+        [
+          -115.5955897,
+          51.2003847
+        ],
+        [
+          -115.5952948,
+          51.2003521
+        ],
+        [
+          -115.5951659,
+          51.2003378
+        ]
+      ],
+      "sector": "Cascade Lodge"
     }
   ]
 }

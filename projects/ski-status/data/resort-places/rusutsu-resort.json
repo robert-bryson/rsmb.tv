@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "rusutsu-resort-0-p1": "https://rusutsu.com/wp-content/uploads/trailmap_en-1.pdf#page=1",
-    "rusutsu-resort-0-p2": "https://rusutsu.com/wp-content/uploads/trailmap_en-1.pdf#page=2"
+    "rusutsu-resort-0-p2": "https://rusutsu.com/wp-content/uploads/trailmap_en-1.pdf#page=2",
+    "large-area-parking-1": "https://rusutsu.com/wp-content/uploads/trailmap_en-1.pdf"
   },
   "sourceLabels": {
     "rusutsu-resort-0-p1": "Undated map · p. 1",
-    "rusutsu-resort-0-p2": "Undated map · p. 2"
+    "rusutsu-resort-0-p2": "Undated map · p. 2",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -44,6 +46,64 @@
         "provider": "GSI Japan",
         "url": "https://maps.gsi.go.jp/#17/42.7476294/140.9052947/&base=seamlessphoto&ls=seamlessphoto&disp=1"
       }
+    },
+    {
+      "name": "West Mountain resort parking",
+      "kind": "Parking",
+      "osm": "way/1361082145",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        140.9033765,
+        42.753678
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=140.9033765,42.753678&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Several long parking aisles with parked cars sit next to the hotel complex on the west side of Route 230."
+      },
+      "outline": [
+        [
+          140.9039503,
+          42.7523939
+        ],
+        [
+          140.9020551,
+          42.7533464
+        ],
+        [
+          140.903589,
+          42.7549621
+        ],
+        [
+          140.9047157,
+          42.7540294
+        ],
+        [
+          140.9042562,
+          42.7535438
+        ],
+        [
+          140.9045909,
+          42.7529318
+        ],
+        [
+          140.9043744,
+          42.7526578
+        ],
+        [
+          140.9041635,
+          42.7527354
+        ],
+        [
+          140.9039503,
+          42.7523939
+        ]
+      ],
+      "sector": "West Mountain"
     }
   ]
 }

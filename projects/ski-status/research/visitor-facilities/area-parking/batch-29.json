@@ -1,0 +1,637 @@
+{
+  "manifest": "manifests/20261224T094032Z.json",
+  "areas": [
+    {
+      "area": "canmore-ski-village",
+      "checkedOn": "2026-12-24",
+      "review": "The mapped surface parking bank has vehicles directly beside the ski center at the bottom of the winter map.",
+      "sources": {
+        "#0": {
+          "url": "https://files.skimap.org/eemni2qhkml3qkfbjzsxdj4sb0o7",
+          "label": "2025/26 map",
+          "sha256": "b994da12f6e5b8a16025b43ee28eb570d1e4ae2a2b17382defc304d3dfd45f3b"
+        },
+        "=0": {
+          "url": "https://www.openstreetmap.org/way/487987984",
+          "accessName": "Canmore Ski Center parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "77296656612515f16d3dd8f1085e18205ffb29941f979fd6f8de9eeb5db702d4"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Canmore Ski Center parking",
+          "sector": "Ski Center",
+          "source": "#0",
+          "observation": "The mapped surface parking bank has vehicles directly beside the ski center at the bottom of the winter map.",
+          "view": "7ac2f4bf97b54506d2a3328ed312e6a6b418e31e767b51400650e40a8998dba7",
+          "osm": "way/487987984",
+          "point": [
+            142.5343693,
+            43.7290232
+          ],
+          "group": "as5",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              142.534803,
+              43.7290872
+            ],
+            [
+              142.5344662,
+              43.7290843
+            ],
+            [
+              142.5344637,
+              43.7292402
+            ],
+            [
+              142.5343678,
+              43.7292729
+            ],
+            [
+              142.5342029,
+              43.7290956
+            ],
+            [
+              142.5340319,
+              43.729186
+            ],
+            [
+              142.533908,
+              43.7290625
+            ],
+            [
+              142.5344951,
+              43.7287736
+            ],
+            [
+              142.5345408,
+              43.7288159
+            ],
+            [
+              142.5347081,
+              43.7289708
+            ],
+            [
+              142.534803,
+              43.7290872
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "murray-ridge-ski-area",
+      "checkedOn": "2026-12-24",
+      "review": "The provincial resort plan specifies parking south and east of the lodge. The image shows a gravel apron on those sides. Check daily snow opening status.",
+      "sources": {
+        "mu282_0": {
+          "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/all-seasons-resorts/murray_ridge_master_plan_final.pdf",
+          "label": "Winter parking reference",
+          "sha256": "980c08d76e58d80e4f823a64bfd15cd57ff049d984c3200717e9a6b13495653b"
+        },
+        "#0": {
+          "url": "https://images.squarespace-cdn.com/content/v1/585331e89f7456e64f22ade9/1481861656787-93S9Q2EK37Y83LJ4IOW9/image-asset.jpeg",
+          "label": "Resort map",
+          "sha256": "b08b3ae7a3c501caa496fdb119aa94c125ba00006546b8c0d86be7f97072fe40"
+        },
+        "ap282_0": {
+          "url": "https://www.murrayridge.com/",
+          "label": "Winter parking reference",
+          "sha256": "90cd3972537e382def357ad6dc2730f435bbb498b2a46a151cc6d6f53f4ac754"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Murray Ridge lodge parking",
+          "sector": "Day lodge",
+          "source": "mu282_0",
+          "observation": "The provincial resort plan specifies parking south and east of the lodge. The image shows a gravel apron on those sides. Check daily snow opening status.",
+          "view": "225d1832c8e9a181f91ff1075b38328d34f88573759f29f59d7fa79da5862361",
+          "point": [
+            -124.209388,
+            54.516838
+          ],
+          "pixel": [
+            285,
+            311
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "quarry-road-trails",
+      "checkedOn": "2026-12-24",
+      "review": "The event parking field lies just north of the Outdoor Center at the end of the lower slope on the trail plan.",
+      "sources": {
+        "=0": {
+          "url": "https://quarryroad.org/s/Quarry-Road-Trail-Map-2027-for-Web.pdf",
+          "accessName": "Event Parking Lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "6ae0e5ae42d454a158fd065be2a99e9ac616f2691e07eff81afc7c54ae9b3e90"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Event Parking Lot",
+          "sector": "Outdoor Center",
+          "source": "=0",
+          "observation": "The event parking field lies just north of the Outdoor Center at the end of the lower slope on the trail plan.",
+          "view": "a15771895f90cc4d0fcdeafbc6e535bce3a8dbda053c90aeb017842498c107b1",
+          "osm": "way/1362432607",
+          "point": [
+            -69.6579654,
+            44.583041
+          ],
+          "group": "na42",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -69.6584364,
+              44.5829818
+            ],
+            [
+              -69.6581631,
+              44.5831199
+            ],
+            [
+              -69.6577068,
+              44.5833505
+            ],
+            [
+              -69.6574735,
+              44.5831136
+            ],
+            [
+              -69.6577009,
+              44.5829941
+            ],
+            [
+              -69.6582004,
+              44.5827315
+            ],
+            [
+              -69.6584364,
+              44.5829818
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "bear-valley-adventure-company",
+      "checkedOn": "2026-12-24",
+      "review": "The elongated parking bank lies on the village side of Highway 4 across from the trailhead approach on the winter plan.",
+      "sources": {
+        "=": {
+          "url": "https://www.bvadventures.com/s/BearValleyWinterMap.pdf",
+          "accessName": "Meadow Trailhead parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "35112957ae6aa297e97501ea5fe7e0c7e87f0a1923885b8e7b768161b1f74b4f"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Meadow Trailhead parking",
+          "sector": "Meadow Trailhead",
+          "source": "=",
+          "observation": "The elongated parking bank lies on the village side of Highway 4 across from the trailhead approach on the winter plan.",
+          "view": "6373966ed048bcba71acf95e4aa5771d5c7d68f94c4c4d76adaa89329288f97c",
+          "osm": "way/474167725",
+          "point": [
+            -120.0403244,
+            38.4625657
+          ],
+          "group": "na38",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -120.0396877,
+              38.4628138
+            ],
+            [
+              -120.0396635,
+              38.4625374
+            ],
+            [
+              -120.0397831,
+              38.462421
+            ],
+            [
+              -120.0405135,
+              38.4623176
+            ],
+            [
+              -120.0408076,
+              38.4623228
+            ],
+            [
+              -120.0410579,
+              38.4626697
+            ],
+            [
+              -120.0396877,
+              38.4628138
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "bethel-village-trails",
+      "checkedOn": "2026-12-24",
+      "review": "Cars occupy the paved bank beside the resort buildings and approach road.",
+      "sources": {
+        "=": {
+          "url": "https://woodsandtrails.org/wp-content/uploads/2023/08/Bethel-Village-Trails-Winter-Use-Emergency-Access-Directory-8_23.pdf",
+          "accessName": "Bethel Village Winter Trail Center parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "d7cd43b7f382e0f54171b2d1f6dee8dfa9f30733b6a53bb403be0828a8d51b09"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Bethel Village Winter Trail Center parking",
+          "sector": "Winter Trail Center",
+          "source": "=",
+          "observation": "Cars occupy the paved bank beside the resort buildings and approach road.",
+          "view": "704651b77b37545dd9ad886a31cbcacce609b27d71ec98147e0481eb317780ad",
+          "osm": "way/1534571546",
+          "point": [
+            -70.7898453,
+            44.4023291
+          ],
+          "group": "na38",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -70.7897871,
+              44.4026378
+            ],
+            [
+              -70.7902321,
+              44.4024727
+            ],
+            [
+              -70.7899744,
+              44.4021181
+            ],
+            [
+              -70.7898102,
+              44.4021791
+            ],
+            [
+              -70.7896949,
+              44.4020204
+            ],
+            [
+              -70.7894141,
+              44.4021245
+            ],
+            [
+              -70.7897871,
+              44.4026378
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "black-jack-cross-country-ski-club",
+      "checkedOn": "2026-12-24",
+      "review": "Parking rows line the open clearing beside the trailhead buildings.",
+      "sources": {
+        "=0": {
+          "url": "https://www.skiblackjack.ca/",
+          "accessName": "Main trailhead parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "b61b0ccf397aec546c5e21e6d122e62505a2ce1514d7ba0e1b21590f6a6cf693"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main trailhead parking",
+          "sector": "Main trailhead",
+          "source": "=0",
+          "observation": "Parking rows line the open clearing beside the trailhead buildings.",
+          "view": "bafe4ce1949ffd97a2ec50610f0b2641208b1843d3537ced1b0d7d8da65a6d84",
+          "osm": "way/306746504",
+          "point": [
+            -117.8136616,
+            49.1135426
+          ],
+          "group": "na38",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -117.8138395,
+              49.1137674
+            ],
+            [
+              -117.8133165,
+              49.1137639
+            ],
+            [
+              -117.8133674,
+              49.1136181
+            ],
+            [
+              -117.8134104,
+              49.1135268
+            ],
+            [
+              -117.8134425,
+              49.1134285
+            ],
+            [
+              -117.8134506,
+              49.1133197
+            ],
+            [
+              -117.8139653,
+              49.1133181
+            ],
+            [
+              -117.814038,
+              49.1133179
+            ],
+            [
+              -117.8140004,
+              49.1134426
+            ],
+            [
+              -117.8139173,
+              49.1135462
+            ],
+            [
+              -117.8138717,
+              49.1137463
+            ],
+            [
+              -117.8138395,
+              49.1137674
+            ]
+          ],
+          "mappedName": "Black Jack Ski Club Main Parking",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "caledonia-nordic-ski-club",
+      "checkedOn": "2026-12-24",
+      "review": "The broad paved parking bay lies between the entrance road and lodge buildings.",
+      "sources": {
+        "=0": {
+          "url": "https://caledonianordic.com/trails-facilities/trails/winter-trails/",
+          "accessName": "Otway Day Lodge parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "6add80db2db5e2e89396a1a93e767322bd0fc9bae002eaee0f40ba9e58e5ab41"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Otway Day Lodge parking",
+          "sector": "Day Lodge",
+          "source": "=0",
+          "observation": "The broad paved parking bay lies between the entrance road and lodge buildings.",
+          "view": "138fbece3c98fd809ed3576b9ef186e937be27abac361534ac69a96305d29882",
+          "osm": "way/640783398",
+          "point": [
+            -122.8730881,
+            53.9705132
+          ],
+          "group": "na39",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -122.8725757,
+              53.9705984
+            ],
+            [
+              -122.8729405,
+              53.9701566
+            ],
+            [
+              -122.8737023,
+              53.9706173
+            ],
+            [
+              -122.8735038,
+              53.9708697
+            ],
+            [
+              -122.8725757,
+              53.9705984
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "carters-xc-ski-center",
+      "checkedOn": "2026-12-24",
+      "review": "The gravel bank lies just off the driveway beside the lodge and ski shop. The distant mountain lot is excluded.",
+      "sources": {
+        "=0": {
+          "url": "https://images.squarespace-cdn.com/content/v1/5f4fed6d23ecef4d6b3aa7e4/aa82573e-28cf-414c-9195-46bb1e539344/CarterXCskiTrails_small.jpg",
+          "accessName": "Willowbrook Lodge lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "63ca71cae460875740745ae3ff950bf6dbb56441b9a156da5a639dadc5de7503"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Willowbrook Lodge lot",
+          "sector": "Willowbrook Lodge",
+          "source": "=0",
+          "observation": "The gravel bank lies just off the driveway beside the lodge and ski shop. The distant mountain lot is excluded.",
+          "view": "b335281cac8fb1d3ea50fad94b30f45d15f20034f6bb35c7476c6f779d9a5f50",
+          "point": [
+            -70.785111,
+            44.465807
+          ],
+          "pixel": [
+            331,
+            321
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "dryden-ski-club-nordic",
+      "checkedOn": "2026-12-24",
+      "review": "The visible portion of the gravel parking bank follows the wooded edge on the chalet approach.",
+      "sources": {
+        "=0": {
+          "url": "https://www.skidryden.com/_files/ugd/b89dfb_f74e9101e228424f80fbd46f585b8c5f.pdf",
+          "accessName": "Chalet lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "2b3931f48a276278b210ec5619e35827fc5c3c921ca82755775df7e43a4b4aec"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Chalet lot",
+          "sector": "Chalet",
+          "source": "=0",
+          "observation": "The visible portion of the gravel parking bank follows the wooded edge on the chalet approach.",
+          "view": "fcb85b4412f13a6d41c7ca802f3551184df47c05a0f966d6c185e11607ef67ad",
+          "osm": "way/851662578",
+          "point": [
+            -92.7859159,
+            49.9018074
+          ],
+          "group": "na40",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -92.786502,
+              49.902201
+            ],
+            [
+              -92.786296,
+              49.9022668
+            ],
+            [
+              -92.7859887,
+              49.9019917
+            ],
+            [
+              -92.7857576,
+              49.9018877
+            ],
+            [
+              -92.7855644,
+              49.9018008
+            ],
+            [
+              -92.7855504,
+              49.9017633
+            ],
+            [
+              -92.7855613,
+              49.901723
+            ],
+            [
+              -92.7860384,
+              49.9013481
+            ],
+            [
+              -92.7861585,
+              49.9014638
+            ],
+            [
+              -92.7861792,
+              49.9016833
+            ],
+            [
+              -92.7863654,
+              49.9019975
+            ],
+            [
+              -92.786502,
+              49.902201
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "enchanted-forest-xc",
+      "checkedOn": "2026-12-24",
+      "review": "A December change of operator supersedes the earlier closure announcement. The operator lists a weather-dependent 2026–27 opening. The trail map shows parking east of the Day Lodge. The gravel apron is at the end of the drive from Sangre de Cristo Drive, beside the green roof. Follow winter signs for the usable area.",
+      "sources": {
+        "ap290_0": {
+          "url": "https://www.redrivernm.net/article-archive/after-40-years-enchanted-forest-cross-country-ski-area-will-sit-out-2026-27-winter",
+          "label": "Earlier suspension announcement, superseded in December",
+          "sha256": "17d42a8fe69b05542b4ff520d1c1d8a69268fe9be00be6a65c87b267026a1e96"
+        },
+        "#0": {
+          "url": "https://static.wixstatic.com/media/dce917_28be88a14e2d4111ab9e752d80bf3242~mv2.webp",
+          "label": "Winter trail map · Day Lodge and parking",
+          "sha256": "8f05cd6933b14449b65524cf04d953f4a8e49807f456bb692617ce6635889b69"
+        },
+        "operator": {
+          "url": "https://www.enchantedforestxc.com/",
+          "label": "Operator winter opening plan and day lodge address",
+          "sha256": "29ea811ad65c425241989010b3c664918385d50783906666dfc92dc7b9848914"
+        },
+        "reopening": {
+          "url": "https://redrivernm.net/article-archive/enchanted-forest-will-open-after-all-beloved-winter-tradition-returns",
+          "label": "December update on the change of operator",
+          "sha256": "231b3edff6bcf2ef4e91b264adb3ec6c60333a64653be4b8a0efa79b439d3a7d"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Day Lodge parking",
+          "sector": "Day Lodge",
+          "source": "#0",
+          "observation": "The trail map shows parking east of the Day Lodge. The gravel apron is at the end of the drive from Sangre de Cristo Drive, beside the green roof. Follow winter signs for the usable area.",
+          "view": "b6370fd0e8b6ca30f41a0f498e65a0d573ecadd8284fdc25e5a327c8e2ca0e48",
+          "osm": "node/144366094",
+          "point": [
+            -105.347535,
+            36.7001569
+          ],
+          "group": "na40",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "parkingPoint": "area",
+          "precision": "site"
+        }
+      ],
+      "otherViews": [
+        {
+          "sha256": "6578f72f1f40aa851c999112f4f7e13371698ffe6d8b339c009cfad2fbe8f5d8",
+          "point": [
+            -105.347924,
+            36.700148
+          ],
+          "provider": "Esri World Imagery"
+        }
+      ]
+    }
+  ]
+}

@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.visitvaldisole.it/it/ski-train"
+    "lodges0": "https://www.visitvaldisole.it/it/ski-train",
+    "large-area-parking-1": "https://www.visitvaldisole.it/it/activity/traillapredan__710-9866"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,80 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.8362018,46.3191792&level=17"
       }
+    },
+    {
+      "name": "Daolasa gondola parking",
+      "kind": "Parking",
+      "osm": "way/323265593",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.8376528,
+        46.3196337
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.8376528,46.3196337&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Rows of vehicles occupy the wedge between the terminal approach and railway."
+      },
+      "outline": [
+        [
+          10.8386761,
+          46.3201842
+        ],
+        [
+          10.8387484,
+          46.3200465
+        ],
+        [
+          10.838044,
+          46.3195514
+        ],
+        [
+          10.8378162,
+          46.3193827
+        ],
+        [
+          10.8375525,
+          46.3192136
+        ],
+        [
+          10.8373419,
+          46.3191386
+        ],
+        [
+          10.8370822,
+          46.3190831
+        ],
+        [
+          10.8368498,
+          46.3195552
+        ],
+        [
+          10.8371289,
+          46.3196231
+        ],
+        [
+          10.837555,
+          46.3199128
+        ],
+        [
+          10.8376044,
+          46.3198935
+        ],
+        [
+          10.8378369,
+          46.3199891
+        ],
+        [
+          10.8386761,
+          46.3201842
+        ]
+      ],
+      "sector": "Daolasa"
     }
   ]
 }

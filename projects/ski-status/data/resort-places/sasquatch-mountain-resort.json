@@ -5,10 +5,14 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "sasquatch-mountain-resort-0-p1": "https://sasquatchmountain.ca/newsite/wp-content/uploads/2025/05/Trail-Map.pdf"
+    "sasquatch-mountain-resort-0-p1": "https://sasquatchmountain.ca/newsite/wp-content/uploads/2025/05/Trail-Map.pdf",
+    "large-area-parking-1": "https://sasquatchmountain.ca/getting-here/",
+    "large-area-parking-2": "https://sasquatchmountain.ca/getting-here/"
   },
   "sourceLabels": {
-    "sasquatch-mountain-resort-0-p1": "Undated map · p. 1"
+    "sasquatch-mountain-resort-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide",
+    "large-area-parking-2": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +30,326 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-121.936307,49.380101&level=17"
       }
+    },
+    {
+      "name": "P1 Parking Lot",
+      "kind": "Parking",
+      "osm": "way/1240927760",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -121.9340207,
+        49.3791053
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-121.9340207,49.3791053&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The roadside bay follows the outside of the access bend on the lodge side of P2."
+      },
+      "outline": [
+        [
+          -121.9352489,
+          49.3798897
+        ],
+        [
+          -121.9356769,
+          49.3796691
+        ],
+        [
+          -121.9353256,
+          49.3794528
+        ],
+        [
+          -121.934886,
+          49.3792693
+        ],
+        [
+          -121.9347478,
+          49.3792012
+        ],
+        [
+          -121.9344697,
+          49.3790432
+        ],
+        [
+          -121.9341794,
+          49.3788718
+        ],
+        [
+          -121.934002,
+          49.3787636
+        ],
+        [
+          -121.9337631,
+          49.3786184
+        ],
+        [
+          -121.9334336,
+          49.3784252
+        ],
+        [
+          -121.9333244,
+          49.3783706
+        ],
+        [
+          -121.9331907,
+          49.3783321
+        ],
+        [
+          -121.9330848,
+          49.3783209
+        ],
+        [
+          -121.93303,
+          49.3783317
+        ],
+        [
+          -121.9329672,
+          49.3783714
+        ],
+        [
+          -121.9329265,
+          49.3784159
+        ],
+        [
+          -121.9328921,
+          49.3784825
+        ],
+        [
+          -121.9328767,
+          49.3785843
+        ],
+        [
+          -121.9328945,
+          49.3786649
+        ],
+        [
+          -121.9329696,
+          49.3787704
+        ],
+        [
+          -121.9330854,
+          49.3789099
+        ],
+        [
+          -121.9331772,
+          49.3789761
+        ],
+        [
+          -121.9335073,
+          49.3791256
+        ],
+        [
+          -121.9337536,
+          49.3792607
+        ],
+        [
+          -121.934262,
+          49.3794734
+        ],
+        [
+          -121.9344198,
+          49.3795145
+        ],
+        [
+          -121.9346303,
+          49.3795912
+        ],
+        [
+          -121.9348643,
+          49.3797129
+        ],
+        [
+          -121.9350252,
+          49.3797785
+        ],
+        [
+          -121.9351609,
+          49.3798605
+        ],
+        [
+          -121.9352489,
+          49.3798897
+        ]
+      ],
+      "sector": "Day Lodge"
+    },
+    {
+      "name": "P2 Parking Lot",
+      "kind": "Parking",
+      "osm": "way/1240927759",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -121.9338096,
+        49.3799555
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-121.9338096,49.3799555&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The broader parking bank shares the approach with the narrower P1 bay."
+      },
+      "outline": [
+        [
+          -121.9343592,
+          49.379661
+        ],
+        [
+          -121.934267,
+          49.3796289
+        ],
+        [
+          -121.9341641,
+          49.3796107
+        ],
+        [
+          -121.9339046,
+          49.3795102
+        ],
+        [
+          -121.9336639,
+          49.379417
+        ],
+        [
+          -121.9334103,
+          49.3793479
+        ],
+        [
+          -121.9332832,
+          49.3793277
+        ],
+        [
+          -121.9331811,
+          49.3793392
+        ],
+        [
+          -121.9331328,
+          49.379368
+        ],
+        [
+          -121.9330875,
+          49.3794673
+        ],
+        [
+          -121.9330358,
+          49.3795021
+        ],
+        [
+          -121.9329428,
+          49.3795362
+        ],
+        [
+          -121.932898,
+          49.3796623
+        ],
+        [
+          -121.9328327,
+          49.3798118
+        ],
+        [
+          -121.9326357,
+          49.3801248
+        ],
+        [
+          -121.9324976,
+          49.3803522
+        ],
+        [
+          -121.9326263,
+          49.3803627
+        ],
+        [
+          -121.9327758,
+          49.3803876
+        ],
+        [
+          -121.9330835,
+          49.3804128
+        ],
+        [
+          -121.9333049,
+          49.3804616
+        ],
+        [
+          -121.9336143,
+          49.3805834
+        ],
+        [
+          -121.9337756,
+          49.3804812
+        ],
+        [
+          -121.9342125,
+          49.3803962
+        ],
+        [
+          -121.9344802,
+          49.380366
+        ],
+        [
+          -121.9347885,
+          49.3803556
+        ],
+        [
+          -121.9352314,
+          49.3803505
+        ],
+        [
+          -121.9352632,
+          49.3802881
+        ],
+        [
+          -121.9352621,
+          49.3802282
+        ],
+        [
+          -121.9352399,
+          49.3801856
+        ],
+        [
+          -121.9351666,
+          49.3801283
+        ],
+        [
+          -121.9349983,
+          49.3800134
+        ],
+        [
+          -121.9348433,
+          49.3799395
+        ],
+        [
+          -121.934757,
+          49.3798978
+        ],
+        [
+          -121.9346927,
+          49.3799006
+        ],
+        [
+          -121.9346134,
+          49.3798785
+        ],
+        [
+          -121.9344649,
+          49.3797679
+        ],
+        [
+          -121.9343977,
+          49.3797074
+        ],
+        [
+          -121.9343592,
+          49.379661
+        ]
+      ],
+      "sector": "Day Lodge"
     }
   ]
 }

@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "pajarito-mountain-0-p1": "https://www.pajarito.ski/wp-content/uploads/sites/8/2024/12/Pajarito-Trail-Map_2024.pdf",
-    "lodges0": "https://www.pajarito.ski/wp-content/uploads/sites/8/2024/12/Pajarito-Trail-Map_2024.pdf"
+    "lodges0": "https://www.pajarito.ski/wp-content/uploads/sites/8/2024/12/Pajarito-Trail-Map_2024.pdf",
+    "large-area-parking-1": "https://www.pajarito.ski/pajarito-transformation-2026/"
   },
   "sourceLabels": {
     "pajarito-mountain-0-p1": "2024 map · p. 1",
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -65,6 +67,160 @@
         "captured": "2022-06-14",
         "observation": "The oblong roof matches the school footprint near the beginner lift. Confirm the lesson meeting point with the resort."
       }
+    },
+    {
+      "name": "Pajarito parking lot",
+      "kind": "Parking",
+      "osm": "way/331240129",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -106.3891908,
+        35.8947113
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-106.3891908,35.8947113&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The long narrow cleared bank follows the approach above the lodge buildings."
+      },
+      "outline": [
+        [
+          -106.3916868,
+          35.8958239
+        ],
+        [
+          -106.3914831,
+          35.8958162
+        ],
+        [
+          -106.3911807,
+          35.8958703
+        ],
+        [
+          -106.3904518,
+          35.8957595
+        ],
+        [
+          -106.3898788,
+          35.8954965
+        ],
+        [
+          -106.389083,
+          35.8948776
+        ],
+        [
+          -106.3884496,
+          35.8944624
+        ],
+        [
+          -106.3881568,
+          35.8944573
+        ],
+        [
+          -106.3874183,
+          35.8944392
+        ],
+        [
+          -106.3859572,
+          35.8941195
+        ],
+        [
+          -106.385292,
+          35.8938564
+        ],
+        [
+          -106.3852824,
+          35.8936269
+        ],
+        [
+          -106.3854256,
+          35.8935522
+        ],
+        [
+          -106.3859572,
+          35.8937481
+        ],
+        [
+          -106.3875424,
+          35.8941117
+        ],
+        [
+          -106.3880931,
+          35.8941865
+        ],
+        [
+          -106.3883414,
+          35.8941349
+        ],
+        [
+          -106.3885981,
+          35.8941481
+        ],
+        [
+          -106.3886383,
+          35.8941502
+        ],
+        [
+          -106.3890767,
+          35.8943309
+        ],
+        [
+          -106.3894077,
+          35.8945836
+        ],
+        [
+          -106.3897929,
+          35.894924
+        ],
+        [
+          -106.3904168,
+          35.8953288
+        ],
+        [
+          -106.3910025,
+          35.8954836
+        ],
+        [
+          -106.3914417,
+          35.895597
+        ],
+        [
+          -106.3916166,
+          35.8955891
+        ],
+        [
+          -106.3917855,
+          35.8955815
+        ],
+        [
+          -106.3921673,
+          35.8956406
+        ],
+        [
+          -106.3922789,
+          35.895695
+        ],
+        [
+          -106.3922789,
+          35.8957904
+        ],
+        [
+          -106.392228,
+          35.8958317
+        ],
+        [
+          -106.3919829,
+          35.8958523
+        ],
+        [
+          -106.3916868,
+          35.8958239
+        ]
+      ],
+      "sector": "Main lodge"
     }
   ]
 }

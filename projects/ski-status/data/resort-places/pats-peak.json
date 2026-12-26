@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.patspeak.com/the-mountain/mountain-info/trail-map/"
+    "lodges0": "https://www.patspeak.com/the-mountain/mountain-info/trail-map/",
+    "large-area-parking-1": "https://www.patspeak.com/plan-your-visit/planning-tools/beginners-guide/"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,108 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.798963,43.1604468,-71.793421,43.1644892/900x900.jpg?collection=naip&item=nh_m_4307150_se_19_060_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2025-08-11"
       }
+    },
+    {
+      "name": "Main ski area parking",
+      "kind": "Parking",
+      "osm": "way/255614748",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -71.7968105,
+        43.1630306
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-71.7968105,43.1630306&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Parking rows extend across the lodge frontage beside the pond and road fork."
+      },
+      "outline": [
+        [
+          -71.7969311,
+          43.1634937
+        ],
+        [
+          -71.7970805,
+          43.1634188
+        ],
+        [
+          -71.7971531,
+          43.1633562
+        ],
+        [
+          -71.797272,
+          43.1632008
+        ],
+        [
+          -71.7973887,
+          43.1631054
+        ],
+        [
+          -71.7974495,
+          43.16301
+        ],
+        [
+          -71.7974868,
+          43.162884
+        ],
+        [
+          -71.7975048,
+          43.162591
+        ],
+        [
+          -71.7974058,
+          43.1625676
+        ],
+        [
+          -71.7973202,
+          43.1625709
+        ],
+        [
+          -71.7966196,
+          43.162703
+        ],
+        [
+          -71.7965785,
+          43.1626411
+        ],
+        [
+          -71.7961465,
+          43.1627307
+        ],
+        [
+          -71.7962353,
+          43.1628806
+        ],
+        [
+          -71.7965295,
+          43.162809
+        ],
+        [
+          -71.7965575,
+          43.1628669
+        ],
+        [
+          -71.7961419,
+          43.1629964
+        ],
+        [
+          -71.79638,
+          43.1631871
+        ],
+        [
+          -71.7965341,
+          43.1631531
+        ],
+        [
+          -71.7969311,
+          43.1634937
+        ]
+      ],
+      "sector": "Base lodge"
     }
   ]
 }

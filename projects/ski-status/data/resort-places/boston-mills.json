@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "boston-mills-new107-p1": "https://www.bmbw.com/-/aemasset/sitecore/boston-mills-brandywine/maps/boston_mills_base_area2022_final1_outl_flt.pdf"
+    "boston-mills-new107-p1": "https://www.bmbw.com/-/aemasset/sitecore/boston-mills-brandywine/maps/boston_mills_base_area2022_final1_outl_flt.pdf",
+    "large-area-parking-1": "https://www.bmbw.com/explore-the-resort/about-the-resort/getting-here.aspx"
   },
   "sourceLabels": {
-    "boston-mills-new107-p1": "2022 map · p. 1"
+    "boston-mills-new107-p1": "2022 map · p. 1",
+    "large-area-parking-1": "Winter parking reference"
   },
   "places": [
     {
@@ -27,6 +29,48 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-81.566936,41.2628128,-81.561558,41.2668552/900x900.jpg?collection=naip&item=oh_m_4108144_sw_17_060_20250602&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2025-06-02"
       }
+    },
+    {
+      "name": "Boston Mills lodge parking",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        -81.563334,
+        41.265243
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-81.566023,41.2632218,-81.560645,41.2672642/900x900.jpg?collection=naip&item=oh_m_4108144_sw_17_060_20250602&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-06-02",
+        "checkedOn": "2026-12-24",
+        "observation": "This middle bank is between the main lodge and Riverview Road. The strips beside the entry aisles and the opposite shoulder are excluded.",
+        "result": "aligned"
+      },
+      "sector": "Boston Mills",
+      "outline": [
+        [
+          -81.5637403,
+          41.2653418
+        ],
+        [
+          -81.5631786,
+          41.2655035
+        ],
+        [
+          -81.5629635,
+          41.2651172
+        ],
+        [
+          -81.5634774,
+          41.2649555
+        ],
+        [
+          -81.5637403,
+          41.2653418
+        ]
+      ]
     }
   ]
 }

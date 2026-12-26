@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.skimountbaldy.ca/trail-map"
+    "lodges0": "https://www.skimountbaldy.ca/trail-map",
+    "large-area-parking-1": "https://www.openstreetmap.org/way/1327937933"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,76 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-89.127934,48.525993&level=17"
       }
+    },
+    {
+      "name": "Chalet parking",
+      "kind": "Parking",
+      "osm": "way/1327937933",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -89.1288074,
+        48.5258507
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-89.1288074,48.5258507&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The mapped gravel parking area abuts the long roof at the trail plan’s lower chalet. The separate approach lot is excluded."
+      },
+      "outline": [
+        [
+          -89.1288299,
+          48.5262844
+        ],
+        [
+          -89.1290684,
+          48.5260146
+        ],
+        [
+          -89.129202,
+          48.5259808
+        ],
+        [
+          -89.1293324,
+          48.5257319
+        ],
+        [
+          -89.129293,
+          48.525647
+        ],
+        [
+          -89.1284017,
+          48.5254169
+        ],
+        [
+          -89.1283082,
+          48.5255919
+        ],
+        [
+          -89.1283529,
+          48.5259096
+        ],
+        [
+          -89.1281307,
+          48.5261422
+        ],
+        [
+          -89.1281481,
+          48.5262314
+        ],
+        [
+          -89.1285548,
+          48.526194
+        ],
+        [
+          -89.1288299,
+          48.5262844
+        ]
+      ],
+      "sector": "Base Chalet"
     }
   ]
 }

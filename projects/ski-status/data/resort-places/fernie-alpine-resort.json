@@ -5,7 +5,8 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "1": "https://skifernie.com/wp-content/uploads/2023/10/Fernie-Base-Area-Map_Working-File-22-01.jpg"
+    "1": "https://skifernie.com/wp-content/uploads/2023/10/Fernie-Base-Area-Map_Working-File-22-01.jpg",
+    "large-area-parking-1": "https://skifernie.com/wp-content/uploads/2024/06/5611790172-Fernie-Base-Area-Map_Working-File-GENERIC.pdf"
   },
   "places": [
     {
@@ -137,6 +138,92 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.0850509,49.4627811&level=17"
       }
+    },
+    {
+      "name": "Village parking",
+      "kind": "Parking",
+      "osm": "way/171808812",
+      "osmTimestamp": "2012-07-16T18:38:42Z",
+      "point": [
+        -115.0852128,
+        49.4618095
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.0852128,49.4618095&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The elongated lot lies below the village on the arrival road. Follow signs for day parking."
+      },
+      "outline": [
+        [
+          -115.0851121,
+          49.4623738
+        ],
+        [
+          -115.0852767,
+          49.4625468
+        ],
+        [
+          -115.0855017,
+          49.4626199
+        ],
+        [
+          -115.0858857,
+          49.4625343
+        ],
+        [
+          -115.0856471,
+          49.4617533
+        ],
+        [
+          -115.0855319,
+          49.4614912
+        ],
+        [
+          -115.0853234,
+          49.4611703
+        ],
+        [
+          -115.085156,
+          49.4610437
+        ],
+        [
+          -115.0850216,
+          49.4609991
+        ],
+        [
+          -115.0848515,
+          49.4610205
+        ],
+        [
+          -115.0846869,
+          49.4611275
+        ],
+        [
+          -115.0845991,
+          49.4612416
+        ],
+        [
+          -115.0845882,
+          49.4614181
+        ],
+        [
+          -115.0846869,
+          49.4616677
+        ],
+        [
+          -115.0848104,
+          49.4619031
+        ],
+        [
+          -115.0851121,
+          49.4623738
+        ]
+      ],
+      "sector": "Griz Day Lodge"
     }
   ]
 }

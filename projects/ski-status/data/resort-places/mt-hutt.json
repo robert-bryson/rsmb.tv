@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.mthutt.co.nz/mountain-info"
+    "lodges0": "https://www.mthutt.co.nz/mountain-info",
+    "large-area-parking-1": "https://www.mthutt.co.nz/getting-here-guide"
   },
   "sourceLabels": {
-    "lodges0": "2026 directory"
+    "lodges0": "2026 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,92 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=171.539756,-43.495474&level=17"
       }
+    },
+    {
+      "name": "Mount Hutt base parking",
+      "kind": "Parking",
+      "osm": "way/627674880",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        171.5393283,
+        -43.4958403
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=171.5393283,-43.4958403&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The mapped parking strip follows the long bend directly below the base buildings."
+      },
+      "outline": [
+        [
+          171.5405001,
+          -43.4962332
+        ],
+        [
+          171.5404344,
+          -43.4959374
+        ],
+        [
+          171.5386648,
+          -43.495552
+        ],
+        [
+          171.5381873,
+          -43.495298
+        ],
+        [
+          171.5372004,
+          -43.4953163
+        ],
+        [
+          171.5368381,
+          -43.4953444
+        ],
+        [
+          171.5366279,
+          -43.4954108
+        ],
+        [
+          171.5364541,
+          -43.4954772
+        ],
+        [
+          171.5363654,
+          -43.4955507
+        ],
+        [
+          171.5363813,
+          -43.4956822
+        ],
+        [
+          171.5372728,
+          -43.4955699
+        ],
+        [
+          171.5376568,
+          -43.4956118
+        ],
+        [
+          171.5381882,
+          -43.4957145
+        ],
+        [
+          171.5392722,
+          -43.4959987
+        ],
+        [
+          171.5405332,
+          -43.4963825
+        ],
+        [
+          171.5405001,
+          -43.4962332
+        ]
+      ],
+      "sector": "Base building"
     }
   ]
 }

@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "terry-peak-0-p1": "https://terrypeak.com/client_media/images/tp_map_2026.png"
+    "terry-peak-0-p1": "https://terrypeak.com/client_media/images/tp_map_2026.png",
+    "large-area-parking-1": "https://terrypeak.com/client_media/images/tp_map_2026.png"
   },
   "sourceLabels": {
-    "terry-peak-0-p1": "Undated map · p. 1"
+    "terry-peak-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,84 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-103.8431598,44.3325878,-103.8375082,44.3366302/900x900.jpg?collection=naip&item=sd_m_4410342_nw_13_030_20250820&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2025-08-20"
       }
+    },
+    {
+      "name": "Stewart Lodge lot",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        -103.840947,
+        44.335071
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-103.8437728,44.3330498,-103.8381212,44.3370922/900x900.jpg?collection=naip&item=sd_m_4410342_nw_13_030_20250820&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-20",
+        "checkedOn": "2026-12-24",
+        "observation": "The traced section northwest of Stewart Lodge stops short of the buildings. Parking rows are visible on the uphill side of the approach.",
+        "result": "aligned"
+      },
+      "sector": "Stewart Lodge",
+      "outline": [
+        [
+          -103.8418513,
+          44.3349722
+        ],
+        [
+          -103.8417633,
+          44.3350351
+        ],
+        [
+          -103.8409344,
+          44.3354663
+        ],
+        [
+          -103.8399548,
+          44.3358435
+        ],
+        [
+          -103.8397036,
+          44.3357537
+        ],
+        [
+          -103.8396283,
+          44.3354842
+        ],
+        [
+          -103.8399674,
+          44.3351698
+        ],
+        [
+          -103.8403442,
+          44.3348464
+        ],
+        [
+          -103.840633,
+          44.3348195
+        ],
+        [
+          -103.8406707,
+          44.3347835
+        ],
+        [
+          -103.8411103,
+          44.3347925
+        ],
+        [
+          -103.8412107,
+          44.3346039
+        ],
+        [
+          -103.8416754,
+          44.334559
+        ],
+        [
+          -103.8418513,
+          44.3349722
+        ]
+      ]
     }
   ]
 }

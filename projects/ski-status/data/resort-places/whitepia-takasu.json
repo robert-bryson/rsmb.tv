@@ -4,12 +4,14 @@
   "sources": {
     "lodges0": "https://whitepia.jp/floorguide/",
     "whitepia-takasu-base3-p1": "https://whitepia.jp/wp-content/themes/whitepia%20wp/img/floor-guide-1f-map.png?1699919109",
-    "whitepia-takasu-base7-p1": "https://whitepia.jp/wp-content/themes/whitepia%20wp/img/floor-guide-2f-map.png?1699919110"
+    "whitepia-takasu-base7-p1": "https://whitepia.jp/wp-content/themes/whitepia%20wp/img/floor-guide-2f-map.png?1699919110",
+    "large-area-parking-1": "https://whitepia.jp/access/"
   },
   "sourceLabels": {
     "lodges0": "2026/27 directory",
     "whitepia-takasu-base3-p1": "Undated map · p. 1",
-    "whitepia-takasu-base7-p1": "Undated map · p. 1"
+    "whitepia-takasu-base7-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -38,6 +40,48 @@
       "services": [
         "Service counter",
         "Ski school desk"
+      ]
+    },
+    {
+      "name": "Main resort parking",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        136.9339639,
+        35.9575221
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/35.9575221/136.9339639/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "Painted bays run diagonally along the wooded terrace. The marker moves into the striped rows away from the unmarked edge. Other levels and the bus side are excluded.",
+        "result": "aligned"
+      },
+      "sector": "Day center",
+      "outline": [
+        [
+          136.9337708,
+          35.9576568
+        ],
+        [
+          136.9340014,
+          35.9577783
+        ],
+        [
+          136.9342107,
+          35.9575048
+        ],
+        [
+          136.9339746,
+          35.9573745
+        ],
+        [
+          136.9337708,
+          35.9576568
+        ]
       ]
     }
   ],

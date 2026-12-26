@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "lodges0": "https://skihomewood.com/parking/",
-    "lodges1": "https://skihomewood.com/wp-content/uploads/2026/12/Homewood-Trail-Map-2026-2027-full.jpg"
+    "lodges1": "https://skihomewood.com/wp-content/uploads/2026/12/Homewood-Trail-Map-2026-2027-full.jpg",
+    "large-area-parking-1": "https://skihomewood.com/parking/"
   },
   "sourceLabels": {
     "lodges0": "2026/27 directory",
-    "lodges1": "2026/27 directory"
+    "lodges1": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -56,6 +58,120 @@
         "note": "The resort directs children’s lessons to the Quail Village Children’s Center at 105 Tahoe Ski Bowl Way. Adult lessons meet at Madden Village. The public walk-in route here is unverified.",
         "source": "https://skihomewood.com/lessons/childrens-lessons/"
       }
+    },
+    {
+      "name": "North Base Main Parking Lot",
+      "kind": "Parking",
+      "osm": "way/598966432",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -120.1606463,
+        39.0849316
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.1606463,39.0849316&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Parked vehicles occupy the paved bank between the access drive and main road."
+      },
+      "outline": [
+        [
+          -120.16031,
+          39.0854063
+        ],
+        [
+          -120.1608369,
+          39.085275
+        ],
+        [
+          -120.1608181,
+          39.0852375
+        ],
+        [
+          -120.1610005,
+          39.0850543
+        ],
+        [
+          -120.1611722,
+          39.0849773
+        ],
+        [
+          -120.161207,
+          39.0849294
+        ],
+        [
+          -120.1611882,
+          39.0848378
+        ],
+        [
+          -120.1610595,
+          39.0844568
+        ],
+        [
+          -120.1608533,
+          39.0845456
+        ],
+        [
+          -120.1605843,
+          39.08465
+        ],
+        [
+          -120.1605861,
+          39.084672
+        ],
+        [
+          -120.1605684,
+          39.0846946
+        ],
+        [
+          -120.1605436,
+          39.0847063
+        ],
+        [
+          -120.1605012,
+          39.084709
+        ],
+        [
+          -120.1601605,
+          39.084709
+        ],
+        [
+          -120.160118,
+          39.0847138
+        ],
+        [
+          -120.160088,
+          39.0847269
+        ],
+        [
+          -120.1600623,
+          39.0847509
+        ],
+        [
+          -120.1600411,
+          39.0847805
+        ],
+        [
+          -120.1600349,
+          39.0848031
+        ],
+        [
+          -120.1600402,
+          39.084834
+        ],
+        [
+          -120.1600649,
+          39.0848842
+        ],
+        [
+          -120.16031,
+          39.0854063
+        ]
+      ],
+      "sector": "North Base"
     }
   ]
 }

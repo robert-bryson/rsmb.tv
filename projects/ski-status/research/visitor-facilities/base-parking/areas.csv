@@ -1,0 +1,15 @@
+area,batch,bases,mapped,destinationsBefore,destinations,pinsAdded,lotsAdded,garages,entrances,sitesAdded,withheld,islands,comparisons,medianOffsetM
+palisades-tahoe,1,2,2,24,26,2,2,0,0,0,1,3,0,
+big-sky-resort,1,2,0,14,14,0,0,0,0,0,3,0,0,
+grandvalira,1,3,3,20,24,4,2,2,0,0,2,0,2,73.5
+deer-valley-resort,1,2,2,9,11,2,2,0,0,0,2,4,0,
+ischgl-samnaun,2,2,2,11,13,2,0,1,0,1,2,0,2,30.0
+kronplatz,2,3,2,17,19,2,1,0,0,1,4,0,0,
+shiga-kogen-mountain-resort,3,6,6,41,47,6,3,0,0,3,2,0,2,34.6
+zao-onsen-ski-resort,3,4,4,32,37,5,1,0,0,4,2,0,1,15.5
+portes-du-soleil,4,1,1,5,6,1,1,0,0,0,1,0,1,17.7
+skiwelt,4,2,2,11,13,2,1,0,0,1,2,0,1,33.8
+mayrhofen,4,1,1,5,6,1,0,1,0,0,1,0,1,70.7
+alta-badia,4,1,1,6,8,2,2,0,0,0,1,0,2,6.1
+val-di-fassa-carezza,4,2,2,8,10,2,0,0,0,2,2,0,1,29.5
+alpe-cimbra,4,3,3,19,22,3,1,0,0,2,1,0,0,

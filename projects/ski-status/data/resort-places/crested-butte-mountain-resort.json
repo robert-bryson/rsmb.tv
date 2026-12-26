@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "crested-butte-mountain-resort-0-p1": "https://www.skicb.com/-/aemasset/sitecore/crested-butte/maps/winter-2025-2026/20251103_CB_winter-trail_map_001.pdf#page=1",
-    "crested-butte-mountain-resort-0-p2": "https://www.skicb.com/-/aemasset/sitecore/crested-butte/maps/winter-2025-2026/20251103_CB_winter-trail_map_001.pdf#page=2"
+    "crested-butte-mountain-resort-0-p2": "https://www.skicb.com/-/aemasset/sitecore/crested-butte/maps/winter-2025-2026/20251103_CB_winter-trail_map_001.pdf#page=2",
+    "large-area-parking-1": "https://www.skicb.com/explore-the-resort/about-the-resort/getting-here.aspx"
   },
   "sourceLabels": {
     "crested-butte-mountain-resort-0-p1": "2025/26 map · p. 1",
-    "crested-butte-mountain-resort-0-p2": "2025/26 map · p. 2"
+    "crested-butte-mountain-resort-0-p2": "2025/26 map · p. 2",
+    "large-area-parking-1": "Winter parking reference"
   },
   "places": [
     {
@@ -188,6 +190,85 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9687709,38.897168,-106.9635766,38.9012104/900x900.jpg?collection=naip&item=co_m_3810601_sw_13_030_20230925_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2023-09-25"
       }
+    },
+    {
+      "name": "Main Lot",
+      "kind": "Parking",
+      "point": [
+        -106.9681562,
+        38.9024341
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9709496,38.9001973,-106.9657552,38.9042397/900x900.jpg?collection=naip&item=co_m_3810601_sw_13_030_20230925_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-25",
+        "checkedOn": "2026-12-24",
+        "observation": "This open section of Main Lot excludes the roof at the southwest edge. The published address is on the Emmons Road side. Check paid parking rules.",
+        "result": "aligned",
+        "support": "https://www.parkcrestedbutte.com/crestedbuttemountainresort"
+      },
+      "sector": "Mount Crested Butte",
+      "aerialPoint": true,
+      "outline": [
+        [
+          -106.9691835,
+          38.9029371
+        ],
+        [
+          -106.9690912,
+          38.9029821
+        ],
+        [
+          -106.9687218,
+          38.9029192
+        ],
+        [
+          -106.9683639,
+          38.9029192
+        ],
+        [
+          -106.9680176,
+          38.9027665
+        ],
+        [
+          -106.9674059,
+          38.9020748
+        ],
+        [
+          -106.9680523,
+          38.9018232
+        ],
+        [
+          -106.9682139,
+          38.9020209
+        ],
+        [
+          -106.9680407,
+          38.9020658
+        ],
+        [
+          -106.9683639,
+          38.9021377
+        ],
+        [
+          -106.968641,
+          38.902506
+        ],
+        [
+          -106.969195,
+          38.9023802
+        ],
+        [
+          -106.9692412,
+          38.9025778
+        ],
+        [
+          -106.9691835,
+          38.9029371
+        ]
+      ]
     }
   ]
 }

@@ -1,5 +1,8 @@
 # Visitor facilities at the 24 bases that started with two destinations
 
+These totals precede the [winter parking review](../base-parking/README.md). The [base study](../base-parking/sectors.csv) and [access review](../parking-access/sectors.csv) record later additions.
+See the [current visitor inventory](../parking-snow/current.csv) for all areas.
+
 December 23, 2026 · [Results by base](bases.csv) · [Parking](parking.csv) · [Destinations and sources](destinations.csv) · [Position checks](locations.csv) · [Open questions](followups.csv)
 
 **48 → 179 destinations on 39 → 101 pins.** Every reviewed base gained at least three destinations and now has five to twelve across three to five categories. Of 131 additions, 62 have new pins and 69 share an existing or new host. No earlier pins moved.

@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "bruson-basev-p1": "https://www.verbier.ch/app/uploads/ot-verbier/2026/07/PLAN-A3-VAL-DE-BAGNES-26-27_BAT-3_FINAL.pdf#page=1",
-    "bruson-basev-p2": "https://www.verbier.ch/app/uploads/ot-verbier/2026/07/PLAN-A3-VAL-DE-BAGNES-26-27_BAT-3_FINAL.pdf#page=2"
+    "bruson-basev-p2": "https://www.verbier.ch/app/uploads/ot-verbier/2026/07/PLAN-A3-VAL-DE-BAGNES-26-27_BAT-3_FINAL.pdf#page=2",
+    "large-area-parking-1": "https://www.verbier.ch/pratique/shop-magasins-et-boutique/parking-de-curala-le-chable-fr-2793482/"
   },
   "sourceLabels": {
     "bruson-basev-p1": "2026/27 map · p. 1",
-    "bruson-basev-p2": "2026/27 map · p. 2"
+    "bruson-basev-p2": "2026/27 map · p. 2",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -257,6 +259,49 @@
         "provider": "swisstopo",
         "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68164/46590.jpeg"
       }
+    },
+    {
+      "name": "Curala parking P3",
+      "kind": "Parking",
+      "point": [
+        7.2151583,
+        46.0781093
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/18/136325/93178.jpeg",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The municipality lists 45 places for P3. The tourism point and mapped P3 both fall by the aisle. The marker moves to the adjacent row. Only part of that row is shown.",
+        "result": "aligned",
+        "support": "https://www.valdebagnes.ch/mobilite/48695"
+      },
+      "sector": "Le Châble",
+      "outline": [
+        [
+          7.215035,
+          46.0780758
+        ],
+        [
+          7.2152388,
+          46.0781688
+        ],
+        [
+          7.2152603,
+          46.0781316
+        ],
+        [
+          7.2150618,
+          46.0780423
+        ],
+        [
+          7.215035,
+          46.0780758
+        ]
+      ],
+      "aerialPoint": true
     }
   ]
 }

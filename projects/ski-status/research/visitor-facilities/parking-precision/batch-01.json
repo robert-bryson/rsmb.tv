@@ -1,0 +1,439 @@
+{
+  "manifest": "manifests/20261224T173435Z.json",
+  "reviews": [
+    {
+      "area": "les-7-laux",
+      "name": "Prapoutel parking",
+      "checkedOn": "2026-12-24",
+      "method": "mapped",
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=667293.429,5661916.637,667733.818,5662357.026&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "e853e6fc698cf927b9b907388c352fbcb3cd421a66c87371662cafc6e19ffc7c"
+      },
+      "observation": "The long Prapoutel strip sits between two roads at the hairpin. The pin is set back from the uphill road. Follow signs for the individual bays.",
+      "extract": {
+        "sha256": "7d89de56fbb995cffeeb8b42682d96a5021cc2f95115d6fb64eb05ad12df5e88",
+        "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=5.991719,45.254131,6.0010348,45.2606886"
+      },
+      "feature": "way/48425594",
+      "additionalViews": [
+        {
+          "provider": "IGN France",
+          "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=16&TILEROW=23508&TILECOL=33859&FORMAT=image/jpeg",
+          "sha256": "3e5e40101a4d809d1178a702199e540fa4393b0d9ea2e87838d9c3b2ca25457c",
+          "code": "FR",
+          "zoom": 16
+        }
+      ],
+      "pixel": [
+        256,
+        267
+      ]
+    },
+    {
+      "area": "bogus-basin",
+      "name": "Bogus Creek Lodge parking",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.111834,43.7641243,-116.1062364,43.7681667/900x900.jpg?collection=naip&item=id_m_4311616_sw_11_030_20250618&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "381258a7c6c6a0cfe6513778830b1586d4dc78b1b177f82203b79d65209a2b98",
+        "captured": "2025-06-18"
+      },
+      "observation": "The outline follows the lower bend of the parking rows for Bogus Creek Lodge. The narrow wooded connector to the north is excluded.",
+      "guide": {
+        "sha256": "80923c2a0aa5ff3f328dc86591a93d4abaf939289c3a9d700ec97918a9c3c70b",
+        "url": "https://media.bogusbasin.org/uploads/2025/11/24193534/RGB_ParkingLotMap_2025.pdf"
+      },
+      "pixel": [
+        484,
+        718
+      ],
+      "boundary": [
+        [
+          452,
+          554
+        ],
+        [
+          496,
+          554
+        ],
+        [
+          492,
+          680
+        ],
+        [
+          516,
+          724
+        ],
+        [
+          576,
+          764
+        ],
+        [
+          574,
+          790
+        ],
+        [
+          462,
+          792
+        ],
+        [
+          448,
+          760
+        ],
+        [
+          452,
+          554
+        ]
+      ]
+    },
+    {
+      "area": "snowbird",
+      "name": "Gad Valley parking near Creekside",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.6690432,40.5767278,-111.6637208,40.5807702/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "0a463a9df99425f7e15deede27d6cfd491d6fb6e2559cfa247fc4bb24c6989a1",
+        "captured": "2024-08-16"
+      },
+      "observation": "This section is on the Creekside side of the divider. The parking plan separates carpool and reservation spaces. Check the signs for your row.",
+      "boundary": [
+        [
+          372,
+          432
+        ],
+        [
+          428,
+          394
+        ],
+        [
+          488,
+          382
+        ],
+        [
+          610,
+          380
+        ],
+        [
+          516,
+          484
+        ],
+        [
+          362,
+          482
+        ],
+        [
+          372,
+          432
+        ]
+      ]
+    },
+    {
+      "area": "discovery-ski-area",
+      "name": "Discovery day lodge parking",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-113.2431438,46.2472498,-113.2372982,46.2512922/900x900.jpg?collection=naip&item=mt_m_4611355_nw_12_030_20250918&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "636e5d749fc0ab907382e223fc552b4c823707e9b5c736d2a7fce414af68ed66",
+        "captured": "2025-09-18"
+      },
+      "observation": "The lower terrace southwest of Discovery Day Lodge has parked vehicles and a clear forest edge. Only this section is outlined.",
+      "pixel": [
+        468,
+        682
+      ],
+      "boundary": [
+        [
+          338,
+          774
+        ],
+        [
+          490,
+          634
+        ],
+        [
+          538,
+          614
+        ],
+        [
+          574,
+          642
+        ],
+        [
+          388,
+          794
+        ],
+        [
+          346,
+          804
+        ],
+        [
+          338,
+          774
+        ]
+      ]
+    },
+    {
+      "area": "montana-snowbowl",
+      "name": "Snowbowl day parking",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-114.0025364,47.0111808,-113.9966076,47.0152232/900x900.jpg?collection=naip&item=mt_m_4711357_sw_12_030_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "b92c124e75376691bf8b65409d1640076094c80c43f2aaa3290f25674f6d7eae",
+        "captured": "2025-09-20"
+      },
+      "observation": "The west parking bank below the lodge follows the base plan. The separate approach east of the wooded median is excluded.",
+      "pixel": [
+        410,
+        342
+      ],
+      "boundary": [
+        [
+          422,
+          264
+        ],
+        [
+          462,
+          270
+        ],
+        [
+          490,
+          372
+        ],
+        [
+          464,
+          402
+        ],
+        [
+          422,
+          420
+        ],
+        [
+          402,
+          500
+        ],
+        [
+          390,
+          634
+        ],
+        [
+          354,
+          638
+        ],
+        [
+          348,
+          512
+        ],
+        [
+          366,
+          410
+        ],
+        [
+          422,
+          264
+        ]
+      ]
+    },
+    {
+      "area": "marmot-basin",
+      "name": "Park and Ski lots 1–4",
+      "checkedOn": "2026-12-24",
+      "method": "mapped",
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13146102.232,6946338.654,-13145175.916,6947264.97&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "4deb792b4a730adef2b00afa73ad48f2e13616dff672fcd7baf013873ebe18b8"
+      },
+      "observation": "The outline shows P3 within the four Park and Ski lots. Tree belts separate the parallel strips. Premium reservations apply to part of P1.",
+      "extract": {
+        "sha256": "402871ff923b993a64b1372cd606353a8ed47be0f8d10e190065abb4ec133623",
+        "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-118.0947086,52.8005942,-118.0838614,52.8071518"
+      },
+      "feature": "relation/20724863",
+      "guide": {
+        "sha256": "6455785a573e2d62798bf41c3f6740b6dc765d78fabc31dbfc18fb456d016c05",
+        "url": "https://www.skimarmot.com/new-updates/reserved-parking-available-now/"
+      },
+      "additionalViews": [
+        {
+          "provider": "Esri Clarity",
+          "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/16/21407/11270",
+          "sha256": "eb94ea923590faa3bc24f3aac39ee16a020b2d65cd98823871550c0ac34937ce",
+          "code": "CL",
+          "zoom": 16
+        }
+      ]
+    },
+    {
+      "area": "crested-butte-mountain-resort",
+      "name": "Main Lot",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.9709496,38.9001973,-106.9657552,38.9042397/900x900.jpg?collection=naip&item=co_m_3810601_sw_13_030_20230925_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "a879b233e0376b47d3a961c8e6347f4479e7267b49a3d6f3912c5758cc0d9c4a",
+        "captured": "2023-09-25"
+      },
+      "observation": "This open section of Main Lot excludes the roof at the southwest edge. The published address is on the Emmons Road side. Check paid parking rules.",
+      "guide": {
+        "sha256": "8104cf5da094b2903ef8dcb3dce210a969d9ce0df0c6a1e6fb2606bece5896ab",
+        "url": "https://www.parkcrestedbutte.com/crestedbuttemountainresort"
+      },
+      "pixel": [
+        484,
+        402
+      ],
+      "boundary": [
+        [
+          306,
+          290
+        ],
+        [
+          322,
+          280
+        ],
+        [
+          386,
+          294
+        ],
+        [
+          448,
+          294
+        ],
+        [
+          508,
+          328
+        ],
+        [
+          614,
+          482
+        ],
+        [
+          502,
+          538
+        ],
+        [
+          474,
+          494
+        ],
+        [
+          504,
+          484
+        ],
+        [
+          448,
+          468
+        ],
+        [
+          400,
+          386
+        ],
+        [
+          304,
+          414
+        ],
+        [
+          296,
+          370
+        ],
+        [
+          306,
+          290
+        ]
+      ]
+    },
+    {
+      "area": "great-divide-ski-area",
+      "name": "Base Lodge day lots",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.315078,46.7505708,-112.309178,46.7546132/900x900.jpg?collection=naip&item=mt_m_4611214_sw_12_030_20250901&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "1d77b0e417214e36820c868b8e1a96e8721e91a13f87a3faccc4e22fb35d74bf",
+        "captured": "2025-09-01"
+      },
+      "observation": "The outlined section is on a middle terrace east of Base Lodge. Low banks separate the tiers. Follow the attendant to an open row.",
+      "pixel": [
+        426,
+        458
+      ],
+      "boundary": [
+        [
+          414,
+          412
+        ],
+        [
+          440,
+          402
+        ],
+        [
+          438,
+          444
+        ],
+        [
+          442,
+          518
+        ],
+        [
+          418,
+          514
+        ],
+        [
+          410,
+          472
+        ],
+        [
+          414,
+          412
+        ]
+      ]
+    },
+    {
+      "area": "june-mountain",
+      "name": "Lower J1 lot",
+      "checkedOn": "2026-12-24",
+      "method": "mapped",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.0935689,37.7675408,-119.0884551,37.7715832/900x900.jpg?collection=naip&item=ca_m_3711916_sw_11_060_20240913&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "a0d5f35efd29eef580f557151f93599b5569c4be6b231dc4f4b6ea7417d5c350",
+        "captured": "2024-09-13"
+      },
+      "observation": "The loop above the lower J1 terminal matches the lot in both views. The central brush island is excluded.",
+      "extract": {
+        "sha256": "2f8cfddb51fc79ea666b38efffea80d2248c31477679152b1d5876428f03569e",
+        "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-119.0962903,37.7654182,-119.0857097,37.7737818"
+      },
+      "feature": "relation/8049941"
+    },
+    {
+      "area": "solitude-mountain-resort",
+      "name": "Moonbeam Lot",
+      "checkedOn": "2026-12-24",
+      "method": "mapped",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.601699,40.6223318,-111.596373,40.6263742/900x900.jpg?collection=naip&item=ut_m_4011128_nw_12_060_20240830&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "431fb7f2f09f37d6104e8308e8067f307233706376d75d4c0929a1fb9ad7423d",
+        "captured": "2024-08-30"
+      },
+      "observation": "The two connected mapped edges enclose the Moonbeam lot at Entry 1. The narrow southeast end runs beside the base buildings.",
+      "extract": {
+        "sha256": "7d25f55c0af4e21df2c7d76ab1b91f9953816aae284c865dbcc644b8cefd8669",
+        "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-111.603356,40.6210742,-111.594716,40.6276318"
+      },
+      "feature": "relation/16029644"
+    }
+  ]
+}

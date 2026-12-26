@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.hgp.co.jp/hakuba/"
+    "lodges0": "https://www.hgp.co.jp/hakuba/",
+    "large-area-parking-1": "https://www.nori-cor.com/"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,64 @@
         "provider": "GSI Japan",
         "url": "https://maps.gsi.go.jp/#18/36.7755471/137.8876045/&base=seamlessphoto&ls=seamlessphoto&disp=1"
       }
+    },
+    {
+      "name": "Hotel Green Plaza Hakuba parking",
+      "kind": "Parking",
+      "osm": "way/454962213",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        137.8887846,
+        36.7745867
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=137.8887846,36.7745867&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Marked rows and parked cars fill the paved apron in front of the red-roofed hotel."
+      },
+      "outline": [
+        [
+          137.8887438,
+          36.773506
+        ],
+        [
+          137.889865,
+          36.7738948
+        ],
+        [
+          137.8895404,
+          36.7746597
+        ],
+        [
+          137.8889584,
+          36.7755663
+        ],
+        [
+          137.8888216,
+          36.7756673
+        ],
+        [
+          137.8879472,
+          36.7750099
+        ],
+        [
+          137.8880035,
+          36.7745394
+        ],
+        [
+          137.8883549,
+          36.7742687
+        ],
+        [
+          137.8887438,
+          36.773506
+        ]
+      ],
+      "sector": "Hotel Green Plaza"
     }
   ]
 }

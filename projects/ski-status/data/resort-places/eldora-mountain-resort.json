@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "lodges0": "https://www.eldora.com/tickets-passes/tickets/",
-    "eldora-mountain-resort-0-p1": "https://cms.eldora.com/sites/default/files/2025-11/Eldora_25.26_Alpine%20Map_Web.pdf"
+    "eldora-mountain-resort-0-p1": "https://cms.eldora.com/sites/default/files/2025-11/Eldora_25.26_Alpine%20Map_Web.pdf",
+    "large-area-parking-1": "https://www.eldora.com/the-mountain/mountain-info/getting-to-eldora"
   },
   "sourceLabels": {
     "lodges0": "2026/27 directory",
-    "eldora-mountain-resort-0-p1": "2025/26 map · p. 1"
+    "eldora-mountain-resort-0-p1": "2025/26 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -51,6 +53,216 @@
         "outcome": "confirmed",
         "note": "Both outlines include the isolated Nordic building beside the lot."
       }
+    },
+    {
+      "name": "Eldora base parking",
+      "kind": "Parking",
+      "osm": "way/154719906",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -105.5802877,
+        39.9367941
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-105.5802877,39.9367941&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The lower parking tier splits around the wooded dividers below the larger upper apron."
+      },
+      "outline": [
+        [
+          -105.5832999,
+          39.9379257
+        ],
+        [
+          -105.5833301,
+          39.9376183
+        ],
+        [
+          -105.5833318,
+          39.9375436
+        ],
+        [
+          -105.5833314,
+          39.9375144
+        ],
+        [
+          -105.583119,
+          39.9374832
+        ],
+        [
+          -105.5827299,
+          39.9374737
+        ],
+        [
+          -105.5825016,
+          39.937468
+        ],
+        [
+          -105.582359,
+          39.9374609
+        ],
+        [
+          -105.5820792,
+          39.9372378
+        ],
+        [
+          -105.5819222,
+          39.9370224
+        ],
+        [
+          -105.5817486,
+          39.9371686
+        ],
+        [
+          -105.5816069,
+          39.9369764
+        ],
+        [
+          -105.581443,
+          39.9366198
+        ],
+        [
+          -105.5814589,
+          39.9363853
+        ],
+        [
+          -105.5815098,
+          39.9362222
+        ],
+        [
+          -105.581415,
+          39.9361171
+        ],
+        [
+          -105.5812056,
+          39.9359982
+        ],
+        [
+          -105.5810962,
+          39.9358738
+        ],
+        [
+          -105.580809,
+          39.9357935
+        ],
+        [
+          -105.580151,
+          39.9356861
+        ],
+        [
+          -105.5799261,
+          39.9356626
+        ],
+        [
+          -105.579893,
+          39.9357684
+        ],
+        [
+          -105.5797794,
+          39.9358569
+        ],
+        [
+          -105.5795307,
+          39.9360041
+        ],
+        [
+          -105.5793594,
+          39.9360228
+        ],
+        [
+          -105.5789697,
+          39.9361706
+        ],
+        [
+          -105.5788013,
+          39.9364276
+        ],
+        [
+          -105.5787573,
+          39.9366326
+        ],
+        [
+          -105.5788605,
+          39.9367158
+        ],
+        [
+          -105.579029,
+          39.9366373
+        ],
+        [
+          -105.5795812,
+          39.9365634
+        ],
+        [
+          -105.5792835,
+          39.9366505
+        ],
+        [
+          -105.5789525,
+          39.9368561
+        ],
+        [
+          -105.5781708,
+          39.937329
+        ],
+        [
+          -105.5788558,
+          39.9372483
+        ],
+        [
+          -105.5795383,
+          39.9370209
+        ],
+        [
+          -105.5798309,
+          39.9368826
+        ],
+        [
+          -105.5800932,
+          39.9368581
+        ],
+        [
+          -105.580671,
+          39.9369859
+        ],
+        [
+          -105.581036,
+          39.9371134
+        ],
+        [
+          -105.58132,
+          39.9373807
+        ],
+        [
+          -105.581721,
+          39.9375827
+        ],
+        [
+          -105.581996,
+          39.9377057
+        ],
+        [
+          -105.582259,
+          39.9378085
+        ],
+        [
+          -105.582386,
+          39.9378459
+        ],
+        [
+          -105.5830875,
+          39.937922
+        ],
+        [
+          -105.5832999,
+          39.9379257
+        ]
+      ],
+      "sector": "Main base"
     }
   ]
 }

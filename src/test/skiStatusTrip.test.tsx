@@ -87,6 +87,12 @@ it.each([
     expect(screen.getByText(term)).toBeVisible();
 });
 
+it('distinguishes a mapped visitor lot from verified seasonal access', () => {
+    render(<SkiShortlist {...shortlist} areas={[resort('steamboat-ski-touring-center')]} />);
+    expect(screen.getByText('No parking details in the access guide')).toBeVisible();
+    expect(screen.queryByText('Steamboat Ski Touring Center parking')).toBeNull();
+});
+
 it('keeps the last route bulletin during an outage and does not assign an unrelated lot to Stagecoach', () => {
     const stevens = resort('stevens-pass');
     const heavenly = resort('heavenly');
@@ -105,6 +111,6 @@ it('keeps the last route bulletin during an outage and does not assign an unrela
     expect(screen.getByText('Packed snow')).toBeVisible();
     const parking = within(screen.getByRole('row', { name: /^Parking/ })).getAllByRole('cell')[1];
     expect(within(parking).getByText('California Lodge lot')).not.toBeVisible();
-    fireEvent.click(within(parking).getByText('All resort lots'));
+    fireEvent.click(within(parking).getByText('Lots in the access guide'));
     expect(within(parking).getByRole('link', { name: /Stagecoach Lodge/ })).toBeVisible();
 });

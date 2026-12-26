@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lake-louise-0-p1": "https://www.skilouise.com/wp-content/uploads/2025/12/llsr-front-side-and-larch-trail-map-25-26-v1.jpg"
+    "lake-louise-0-p1": "https://www.skilouise.com/wp-content/uploads/2025/12/llsr-front-side-and-larch-trail-map-25-26-v1.jpg",
+    "large-area-parking-1": "https://www.skilouise.com/getting-here/by-car/free-parking/"
   },
   "sourceLabels": {
-    "lake-louise-0-p1": "2025/26 map · p. 1"
+    "lake-louise-0-p1": "2025/26 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -63,6 +65,96 @@
         "outcome": "confirmed",
         "note": "Both outlines include the lodge near the terrace."
       }
+    },
+    {
+      "name": "Lake Louise ski parking",
+      "kind": "Parking",
+      "osm": "way/262311608",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -116.1660577,
+        51.4445863
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-116.1660577,51.4445863&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Parallel rows of cars fill the long southern lot on the approach to the day lodges. Overnight parking is prohibited."
+      },
+      "outline": [
+        [
+          -116.1679175,
+          51.4456673
+        ],
+        [
+          -116.1677679,
+          51.4457411
+        ],
+        [
+          -116.1683473,
+          51.4463095
+        ],
+        [
+          -116.1673874,
+          51.4466567
+        ],
+        [
+          -116.1662927,
+          51.4456007
+        ],
+        [
+          -116.1660218,
+          51.4453349
+        ],
+        [
+          -116.1657429,
+          51.4450875
+        ],
+        [
+          -116.1653271,
+          51.4447381
+        ],
+        [
+          -116.1648336,
+          51.4443435
+        ],
+        [
+          -116.1646485,
+          51.4442081
+        ],
+        [
+          -116.1644474,
+          51.4440744
+        ],
+        [
+          -116.1642382,
+          51.4439557
+        ],
+        [
+          -116.1634266,
+          51.4432903
+        ],
+        [
+          -116.1651395,
+          51.4425159
+        ],
+        [
+          -116.1675346,
+          51.4452128
+        ],
+        [
+          -116.1677545,
+          51.4454753
+        ],
+        [
+          -116.1679175,
+          51.4456673
+        ]
+      ],
+      "sector": "Whitehorn Road"
     }
   ]
 }

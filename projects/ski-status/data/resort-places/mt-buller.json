@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "mt-buller-basesight-p1": "https://www.mtbuller.com.au/hubfs/arv_buller_sightseer_map_2025_online-1.pdf?hsLang=en-au",
-    "mt-buller-0-p2": "https://www.mtbuller.com.au/hubfs/2026_mountain_map_wo_overlays.pdf?hsLang=en-au#page=2"
+    "mt-buller-0-p2": "https://www.mtbuller.com.au/hubfs/2026_mountain_map_wo_overlays.pdf?hsLang=en-au#page=2",
+    "large-area-parking-1": "https://www.mtbuller.com.au/winter/resort-entry"
   },
   "sourceLabels": {
     "mt-buller-basesight-p1": "2025 map · p. 1",
-    "mt-buller-0-p2": "2026 map · p. 2"
+    "mt-buller-0-p2": "2026 map · p. 2",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -76,6 +78,120 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=146.4490478,-37.1462152&level=17"
       }
+    },
+    {
+      "name": "Horse Hill Carpark",
+      "kind": "Parking",
+      "osm": "way/166090615",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        146.4549797,
+        -37.1396523
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=146.4549797,-37.1396523&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The outer parking terrace at the hairpin wraps around a tree island. Follow staff assignments on arrival."
+      },
+      "outline": [
+        [
+          146.4561373,
+          -37.140887
+        ],
+        [
+          146.456391,
+          -37.1407259
+        ],
+        [
+          146.4563971,
+          -37.1404932
+        ],
+        [
+          146.45615,
+          -37.140249
+        ],
+        [
+          146.4560556,
+          -37.1400096
+        ],
+        [
+          146.4559104,
+          -37.1397467
+        ],
+        [
+          146.4556133,
+          -37.1394129
+        ],
+        [
+          146.4553568,
+          -37.1390054
+        ],
+        [
+          146.4551044,
+          -37.1387484
+        ],
+        [
+          146.4548953,
+          -37.1386378
+        ],
+        [
+          146.454591,
+          -37.1385273
+        ],
+        [
+          146.4544149,
+          -37.1384177
+        ],
+        [
+          146.4542862,
+          -37.1385327
+        ],
+        [
+          146.4540409,
+          -37.138783
+        ],
+        [
+          146.4539795,
+          -37.1389833
+        ],
+        [
+          146.4540485,
+          -37.1394722
+        ],
+        [
+          146.4541737,
+          -37.139739
+        ],
+        [
+          146.4543583,
+          -37.1396825
+        ],
+        [
+          146.45454,
+          -37.1398513
+        ],
+        [
+          146.4547687,
+          -37.1400345
+        ],
+        [
+          146.4554946,
+          -37.1405679
+        ],
+        [
+          146.4558879,
+          -37.1408504
+        ],
+        [
+          146.4561373,
+          -37.140887
+        ]
+      ],
+      "sector": "Horse Hill"
     }
   ]
 }

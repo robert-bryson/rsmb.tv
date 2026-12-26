@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://bluewood.com/indy-pass-at-bluewood"
+    "lodges0": "https://bluewood.com/indy-pass-at-bluewood",
+    "large-area-parking-1": "https://bluewood.com/parking-guide"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,64 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-117.854014,46.0804638,-117.848186,46.0845062/900x900.jpg?collection=naip&item=wa_m_4611758_nw_11_060_20230715_20230911&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2023-07-15"
       }
+    },
+    {
+      "name": "Bluewood base parking",
+      "kind": "Parking",
+      "osm": "way/338032554",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -117.851233,
+        46.0839028
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.851233,46.0839028&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The gravel parking bank widens along the road through the trees to the base building."
+      },
+      "outline": [
+        [
+          -117.8521361,
+          46.0849222
+        ],
+        [
+          -117.8516928,
+          46.0851525
+        ],
+        [
+          -117.8512345,
+          46.0847428
+        ],
+        [
+          -117.8508259,
+          46.0837011
+        ],
+        [
+          -117.8505608,
+          46.0829619
+        ],
+        [
+          -117.850886,
+          46.082653
+        ],
+        [
+          -117.8510879,
+          46.0827132
+        ],
+        [
+          -117.8518584,
+          46.0846506
+        ],
+        [
+          -117.8521361,
+          46.0849222
+        ]
+      ],
+      "sector": "Main lodge"
     }
   ]
 }

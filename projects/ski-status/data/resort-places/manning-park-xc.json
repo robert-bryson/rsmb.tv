@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "manning-park-xc-0-p2": "https://manningpark.com/wp-content/uploads/2026/04/Nordic-Trail-Map-2020-21.pdf#page=2"
+    "manning-park-xc-0-p2": "https://manningpark.com/wp-content/uploads/2026/04/Nordic-Trail-Map-2020-21.pdf#page=2",
+    "large-area-parking-1": "https://manningpark.com/wp-content/uploads/2026/04/Nordic-Trail-Map-2020-21.pdf"
   },
   "sourceLabels": {
-    "manning-park-xc-0-p2": "2020/21 map · p. 2"
+    "manning-park-xc-0-p2": "2020/21 map · p. 2",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -31,6 +33,76 @@
         "outcome": "confirmed",
         "note": "Both outlines cover the narrow building beside the access road."
       }
+    },
+    {
+      "name": "Nordic Centre and Main Lodge parking",
+      "kind": "Parking",
+      "osm": "way/379505947",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -120.7870214,
+        49.0631881
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.7870214,49.0631881&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The winter-serviced customer parking bay fronts the long building inside the resort entrance."
+      },
+      "outline": [
+        [
+          -120.7873947,
+          49.0634522
+        ],
+        [
+          -120.7872894,
+          49.0634365
+        ],
+        [
+          -120.7869131,
+          49.0632717
+        ],
+        [
+          -120.7869484,
+          49.063237
+        ],
+        [
+          -120.7868808,
+          49.0632072
+        ],
+        [
+          -120.7868455,
+          49.0632417
+        ],
+        [
+          -120.7866446,
+          49.0631532
+        ],
+        [
+          -120.786689,
+          49.0631099
+        ],
+        [
+          -120.7865802,
+          49.063062
+        ],
+        [
+          -120.7867088,
+          49.0629239
+        ],
+        [
+          -120.7875657,
+          49.0632949
+        ],
+        [
+          -120.7873947,
+          49.0634522
+        ]
+      ],
+      "sector": "Nordic Centre"
     }
   ]
 }

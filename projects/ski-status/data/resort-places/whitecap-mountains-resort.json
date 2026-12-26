@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "whitecap-mountains-resort-access12-p1": "https://whitecapresort.com/images//WhitecapMountains-Big.pdf"
+    "whitecap-mountains-resort-access12-p1": "https://whitecapresort.com/images//WhitecapMountains-Big.pdf",
+    "large-area-parking-1": "https://whitecapresort.com/images//WhitecapMountains-Big.pdf"
   },
   "sourceLabels": {
-    "whitecap-mountains-resort-access12-p1": "Undated map · p. 1"
+    "whitecap-mountains-resort-access12-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -28,6 +30,50 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.3998771,46.405022,-90.3940145,46.4090644/900x900.jpg?collection=naip&item=wi_m_4609037_se_15_060_20240909&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-09-09"
       }
+    },
+    {
+      "name": "Whitecap base parking",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        -90.3945132,
+        46.4079981
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.3980813,46.4058788,-90.3922187,46.4099212/900x900.jpg?collection=naip&item=wi_m_4609037_se_15_060_20240909&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-09",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The outlined section is in the front lot by the curved rental building. Use the posted visitor spaces. Leave the approach on the east side clear.",
+        "result": "aligned",
+        "support": "https://www.whitecapresort.com/winter/group"
+      },
+      "sector": "Base area",
+      "outline": [
+        [
+          -90.394668,
+          46.4080482
+        ],
+        [
+          -90.3944139,
+          46.4080527
+        ],
+        [
+          -90.3943488,
+          46.4079269
+        ],
+        [
+          -90.3945963,
+          46.407909
+        ],
+        [
+          -90.394668,
+          46.4080482
+        ]
+      ]
     }
   ]
 }

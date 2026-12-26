@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.kappl-see.com/en/tickets-prices/operating-times-prices"
+    "lodges0": "https://www.kappl-see.com/en/tickets-prices/operating-times-prices",
+    "large-area-parking-1": "https://www.kappl-see.com/en/plan-your-trip/mobility"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,156 @@
         "provider": "basemap.at",
         "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46057/69345.jpeg"
       }
+    },
+    {
+      "name": "Medrigjochbahn parking",
+      "kind": "Parking",
+      "osm": "way/137171324",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.4639711,
+        47.0809863
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.4639711,47.0809863&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The angled parking banks are visible beside the curving valley road near the lift."
+      },
+      "outline": [
+        [
+          10.4626186,
+          47.0802262
+        ],
+        [
+          10.4627013,
+          47.0802975
+        ],
+        [
+          10.4628501,
+          47.0804364
+        ],
+        [
+          10.4629912,
+          47.0805515
+        ],
+        [
+          10.463177,
+          47.080703
+        ],
+        [
+          10.4633242,
+          47.0808231
+        ],
+        [
+          10.4635177,
+          47.0809494
+        ],
+        [
+          10.4635888,
+          47.0809957
+        ],
+        [
+          10.4637432,
+          47.0810783
+        ],
+        [
+          10.4638038,
+          47.0811984
+        ],
+        [
+          10.4638639,
+          47.0812676
+        ],
+        [
+          10.4639636,
+          47.0813824
+        ],
+        [
+          10.4641511,
+          47.0815175
+        ],
+        [
+          10.4643771,
+          47.0815776
+        ],
+        [
+          10.464559,
+          47.0816264
+        ],
+        [
+          10.4647189,
+          47.0818215
+        ],
+        [
+          10.4649338,
+          47.0816226
+        ],
+        [
+          10.4647693,
+          47.0814833
+        ],
+        [
+          10.4647299,
+          47.0814499
+        ],
+        [
+          10.4646307,
+          47.081311
+        ],
+        [
+          10.4645149,
+          47.0812435
+        ],
+        [
+          10.4645259,
+          47.0811722
+        ],
+        [
+          10.464344,
+          47.0809582
+        ],
+        [
+          10.464322,
+          47.0808719
+        ],
+        [
+          10.4642172,
+          47.0808043
+        ],
+        [
+          10.4639747,
+          47.0805978
+        ],
+        [
+          10.4637376,
+          47.0805152
+        ],
+        [
+          10.4635392,
+          47.0804477
+        ],
+        [
+          10.4631478,
+          47.0801999
+        ],
+        [
+          10.4629879,
+          47.0801511
+        ],
+        [
+          10.4628281,
+          47.0801511
+        ],
+        [
+          10.4626186,
+          47.0802262
+        ]
+      ],
+      "sector": "Medrigjochbahn"
     }
   ]
 }

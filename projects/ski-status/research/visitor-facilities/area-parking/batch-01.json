@@ -1,0 +1,1467 @@
+{
+  "manifest": "manifests/20261224T082507Z.json",
+  "areas": [
+    {
+      "area": "la-thuile-espace-san-bernardo",
+      "checkedOn": "2026-12-24",
+      "review": "The long striped lot lies beside the lift buildings in Entrèves. Check the pedestrian zone signs before entering.",
+      "sources": {
+        "#1": {
+          "url": "https://cms.lathuile.it/uploads/Cartina_A3_2024_12_DEF_2_f1709d56e1.pdf",
+          "label": "2024 map",
+          "sha256": "5362aba8b930601cdb2f5b37bc1302c58da1a612f16d802e06222a3ee434328e"
+        },
+        "ar1_1": {
+          "url": "https://www.comune.la-thuile.ao.it/it/news/6466357",
+          "label": "Winter parking reference",
+          "sha256": "ed364e6dca7fb5340566eead13149014d11327bb3fdc2ef4b709b013d655aa21"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Funivie parking",
+          "sector": "La Thuile",
+          "source": "#1",
+          "observation": "The long striped lot lies beside the lift buildings in Entrèves. Check the pedestrian zone signs before entering.",
+          "view": "f4df869a12156cfc9fb1248a84626ae001a7fa06b70e53a5b0fa0bc7ce4eac24",
+          "osm": "way/93862011",
+          "point": [
+            6.9495938,
+            45.7124795
+          ],
+          "group": "eu0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              6.9492046,
+              45.7133444
+            ],
+            [
+              6.9496077,
+              45.713389
+            ],
+            [
+              6.949969,
+              45.71165
+            ],
+            [
+              6.9494365,
+              45.71157
+            ],
+            [
+              6.9494822,
+              45.7116947
+            ],
+            [
+              6.9494847,
+              45.7117959
+            ],
+            [
+              6.9494817,
+              45.7120191
+            ],
+            [
+              6.9493928,
+              45.712471
+            ],
+            [
+              6.9492046,
+              45.7133444
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "park-city-mountain",
+      "checkedOn": "2026-12-24",
+      "review": "The diagram places Main south of Shadow Ridge. Rows of vehicles follow the long lot along the road. The broad lot on the lift side of Lowell Avenue includes carpool spaces. Check the reservation rules. The short triangular section lies across Lowell Avenue from First Time. Check peak dates for reservations.",
+      "sources": {
+        "pcmv": {
+          "url": "https://www.parkcitymountain.com/-/aemasset/sitecore/park-city/maps/11072022_PC_MVparking_v1.pdf",
+          "label": "Winter parking reference",
+          "sha256": "45ca4e3d5240cafef50acd1aeb1de2d0298a79bbcc3ce507c7bc1a2411867d9f"
+        },
+        "aa2_0": {
+          "url": "https://www.parkcitymountain.com/explore-the-resort/about-the-resort/getting-here.aspx",
+          "label": "Winter parking reference",
+          "sha256": "c4fd95535da7b02aa7354d1ae5ac5732b1ae49b04f8482ff7385c0af568af3db"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main Lot",
+          "sector": "Mountain Village",
+          "source": "pcmv",
+          "observation": "The diagram places Main south of Shadow Ridge. Rows of vehicles follow the long lot along the road.",
+          "view": "49bb23cbf1b8ab9580a441644b00bad55d09fdf5af8bf5831008374c1176f3c1",
+          "osm": "way/31773178",
+          "point": [
+            -111.5064042,
+            40.6524953
+          ],
+          "group": "na0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -111.5062333,
+              40.6533641
+            ],
+            [
+              -111.5055693,
+              40.6519141
+            ],
+            [
+              -111.5055654,
+              40.651847
+            ],
+            [
+              -111.5058652,
+              40.6516803
+            ],
+            [
+              -111.5060675,
+              40.6516266
+            ],
+            [
+              -111.5061894,
+              40.6516574
+            ],
+            [
+              -111.5070627,
+              40.6525913
+            ],
+            [
+              -111.5071299,
+              40.6527569
+            ],
+            [
+              -111.5070713,
+              40.6528908
+            ],
+            [
+              -111.5062333,
+              40.6533641
+            ]
+          ],
+          "precision": "lot"
+        },
+        {
+          "kind": "Parking",
+          "name": "First Time Lot",
+          "sector": "Mountain Village",
+          "source": "pcmv",
+          "observation": "The broad lot on the lift side of Lowell Avenue includes carpool spaces. Check the reservation rules.",
+          "view": "2aab285895e3cec2152620ef946d6aee525ab5b5a14de0fd8cf58342c8823f17",
+          "osm": "way/31773108",
+          "point": [
+            -111.508595,
+            40.6536688
+          ],
+          "group": "na0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -111.5094703,
+              40.6540148
+            ],
+            [
+              -111.5095553,
+              40.6543357
+            ],
+            [
+              -111.5091828,
+              40.654382
+            ],
+            [
+              -111.5088137,
+              40.6544797
+            ],
+            [
+              -111.5086849,
+              40.6543429
+            ],
+            [
+              -111.5085061,
+              40.6542315
+            ],
+            [
+              -111.5073993,
+              40.6531034
+            ],
+            [
+              -111.5073112,
+              40.6529619
+            ],
+            [
+              -111.5075329,
+              40.6528645
+            ],
+            [
+              -111.5081609,
+              40.6530257
+            ],
+            [
+              -111.5082729,
+              40.6530536
+            ],
+            [
+              -111.5086873,
+              40.6528579
+            ],
+            [
+              -111.5089709,
+              40.6532774
+            ],
+            [
+              -111.5094703,
+              40.6540148
+            ]
+          ],
+          "precision": "lot"
+        },
+        {
+          "kind": "Parking",
+          "name": "Silver King Lot",
+          "sector": "Mountain Village",
+          "source": "pcmv",
+          "observation": "The short triangular section lies across Lowell Avenue from First Time. Check peak dates for reservations.",
+          "view": "0a87cfff1e5631d2356d186d80fa596feaa416e07ab4751ff82ed046c6cf4143",
+          "osm": "way/31773166",
+          "point": [
+            -111.507986,
+            40.6543686
+          ],
+          "group": "na0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -111.5084952,
+              40.6546891
+            ],
+            [
+              -111.5075262,
+              40.6548313
+            ],
+            [
+              -111.5073941,
+              40.654547
+            ],
+            [
+              -111.5078069,
+              40.6540996
+            ],
+            [
+              -111.507879,
+              40.6539147
+            ],
+            [
+              -111.5080186,
+              40.6539058
+            ],
+            [
+              -111.5084857,
+              40.6544535
+            ],
+            [
+              -111.5084952,
+              40.6546891
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "vail-mountain",
+      "checkedOn": "2026-12-24",
+      "review": "The long parking structure follows the frontage road beside the transportation center. Use the signed garage entrance. The parking deck beside the west frontage road has marked rows on its roof. Follow the garage signs.",
+      "sources": {
+        "=0": {
+          "url": "https://discovervail.com/parking-in-vail/",
+          "accessName": "Vail Village Parking Structure",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "0660ac505fe0aabea3850d02a9390582f43d9f0d49da15ad7195aeef282fcd01"
+        },
+        "=1": {
+          "url": "https://discovervail.com/parking-in-vail/",
+          "accessName": "Lionshead Parking Structure",
+          "accessIndex": 1,
+          "label": "Winter parking guide",
+          "sha256": "0660ac505fe0aabea3850d02a9390582f43d9f0d49da15ad7195aeef282fcd01"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Vail Village Parking Structure",
+          "sector": "Vail Village",
+          "source": "=0",
+          "observation": "The long parking structure follows the frontage road beside the transportation center. Use the signed garage entrance.",
+          "view": "94c760acd5111875d775bd62f7342bc8aa49eee9dcb68530075db94865b54219",
+          "osm": "way/432160774",
+          "point": [
+            -106.3726641,
+            39.642241
+          ],
+          "group": "na0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -106.3727458,
+              39.6420795
+            ],
+            [
+              -106.3744319,
+              39.6423287
+            ],
+            [
+              -106.3744225,
+              39.6423665
+            ],
+            [
+              -106.3743616,
+              39.6426107
+            ],
+            [
+              -106.3743496,
+              39.6426588
+            ],
+            [
+              -106.3726669,
+              39.6424101
+            ],
+            [
+              -106.371673,
+              39.6422666
+            ],
+            [
+              -106.3706845,
+              39.6421286
+            ],
+            [
+              -106.3707564,
+              39.6418231
+            ],
+            [
+              -106.3716826,
+              39.6419524
+            ],
+            [
+              -106.3718575,
+              39.6419769
+            ],
+            [
+              -106.3718626,
+              39.6419557
+            ],
+            [
+              -106.3727458,
+              39.6420795
+            ]
+          ],
+          "mappedName": "Vail Parking Structure",
+          "parkingPoint": "garage",
+          "precision": "point"
+        },
+        {
+          "kind": "Parking",
+          "name": "Lionshead Parking Structure",
+          "sector": "Lionshead",
+          "source": "=1",
+          "observation": "The parking deck beside the west frontage road has marked rows on its roof. Follow the garage signs.",
+          "view": "d6374f7f9a78325b7b4ae6d8d2a3d82e7522066614a74f3b757f4d3022982ca1",
+          "osm": "way/208190099",
+          "point": [
+            -106.3859954,
+            39.644687
+          ],
+          "group": "na0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -106.3867472,
+              39.6450593
+            ],
+            [
+              -106.3867469,
+              39.6450068
+            ],
+            [
+              -106.3868549,
+              39.6450065
+            ],
+            [
+              -106.3868522,
+              39.644415
+            ],
+            [
+              -106.3868517,
+              39.6443103
+            ],
+            [
+              -106.3868071,
+              39.6443104
+            ],
+            [
+              -106.3863924,
+              39.6443115
+            ],
+            [
+              -106.3851357,
+              39.644315
+            ],
+            [
+              -106.3851359,
+              39.6443518
+            ],
+            [
+              -106.3851363,
+              39.6444422
+            ],
+            [
+              -106.3851382,
+              39.6448577
+            ],
+            [
+              -106.3851388,
+              39.6449808
+            ],
+            [
+              -106.3851392,
+              39.6450637
+            ],
+            [
+              -106.3867472,
+              39.6450593
+            ]
+          ],
+          "parkingPoint": "garage",
+          "precision": "point"
+        }
+      ]
+    },
+    {
+      "area": "powder-mountain",
+      "checkedOn": "2026-12-24",
+      "review": "The long gravel apron fronts Timberline Lodge. Keep the lodge drop-off clear. The graded lot is next to Hidden Lake Lodge and the lift. Check current restrictions.",
+      "sources": {
+        "aa4_0": {
+          "url": "https://powdermountain.com/parking",
+          "label": "Winter parking reference",
+          "sha256": "3e6dabfc7d35e24928ee54127e54ce616c5f6d64f1fd2821078e25dc50a7934f"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Timberline parking",
+          "sector": "Timberline",
+          "source": "aa4_0",
+          "observation": "The long gravel apron fronts Timberline Lodge. Keep the lodge drop-off clear.",
+          "view": "fb8751fc2e0905401323f9249159f6c83798b6c78bc49fe7b9e133344480bd9e",
+          "osm": "way/263423449",
+          "point": [
+            -111.7812727,
+            41.3801124
+          ],
+          "group": "na0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -111.7819617,
+              41.3811921
+            ],
+            [
+              -111.7818011,
+              41.3805803
+            ],
+            [
+              -111.7815168,
+              41.3795016
+            ],
+            [
+              -111.7812968,
+              41.3790105
+            ],
+            [
+              -111.7811571,
+              41.3790105
+            ],
+            [
+              -111.780717,
+              41.3791796
+            ],
+            [
+              -111.7806263,
+              41.3793406
+            ],
+            [
+              -111.7807548,
+              41.3798156
+            ],
+            [
+              -111.781082,
+              41.3806769
+            ],
+            [
+              -111.7813071,
+              41.3812144
+            ],
+            [
+              -111.7819617,
+              41.3811921
+            ]
+          ],
+          "mappedName": "Upper Lot",
+          "precision": "lot"
+        },
+        {
+          "kind": "Parking",
+          "name": "Hidden Lake parking",
+          "sector": "Hidden Lake",
+          "source": "aa4_0",
+          "observation": "The graded lot is next to Hidden Lake Lodge and the lift. Check current restrictions.",
+          "view": "104c733862eb25ad18ca5350162f084e9ebaa945bb3d6075593fc196e299e0e5",
+          "osm": "way/276095934",
+          "point": [
+            -111.7641265,
+            41.3692578
+          ],
+          "group": "na0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -111.7650591,
+              41.369298
+            ],
+            [
+              -111.7650339,
+              41.3690692
+            ],
+            [
+              -111.7647958,
+              41.3689468
+            ],
+            [
+              -111.7638276,
+              41.3687962
+            ],
+            [
+              -111.7636398,
+              41.368767
+            ],
+            [
+              -111.7633851,
+              41.3688862
+            ],
+            [
+              -111.7632563,
+              41.3691209
+            ],
+            [
+              -111.7631248,
+              41.3694317
+            ],
+            [
+              -111.7633787,
+              41.3696866
+            ],
+            [
+              -111.7638898,
+              41.3697485
+            ],
+            [
+              -111.7643013,
+              41.3696139
+            ],
+            [
+              -111.7644383,
+              41.3695691
+            ],
+            [
+              -111.7650591,
+              41.369298
+            ]
+          ],
+          "mappedName": "Hidden Lake Parking",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "heavenly",
+      "checkedOn": "2026-12-24",
+      "review": "The large paved section follows the bend below the California base. The lodge forecourt is separate.",
+      "sources": {
+        "=0": {
+          "url": "https://www.skiheavenly.com/explore-the-resort/about-the-resort/getting-here-and-parking.aspx",
+          "accessName": "California Lodge lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "02e34fec04af9154a2dfbc11069be8313e5a9289ce122e5d6f7764d484267e93"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "California Lodge lot",
+          "sector": "California Lodge",
+          "source": "=0",
+          "observation": "The large paved section follows the bend below the California base. The lodge forecourt is separate.",
+          "view": "7d77914449dbfbe78751a472da5787a478246191744bb8ad8511d805afe41964",
+          "osm": "way/38796505",
+          "point": [
+            -119.9412783,
+            38.9363843
+          ],
+          "group": "na1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -119.9406711,
+              38.9359303
+            ],
+            [
+              -119.9399244,
+              38.9355765
+            ],
+            [
+              -119.9388343,
+              38.936658
+            ],
+            [
+              -119.9394008,
+              38.9369385
+            ],
+            [
+              -119.9389631,
+              38.9373791
+            ],
+            [
+              -119.9387657,
+              38.9371521
+            ],
+            [
+              -119.9384052,
+              38.9373524
+            ],
+            [
+              -119.9386884,
+              38.937793
+            ],
+            [
+              -119.9387752,
+              38.9376977
+            ],
+            [
+              -119.942053,
+              38.9363176
+            ],
+            [
+              -119.9423706,
+              38.9360238
+            ],
+            [
+              -119.9420701,
+              38.9354897
+            ],
+            [
+              -119.9416667,
+              38.9349756
+            ],
+            [
+              -119.941435,
+              38.9350023
+            ],
+            [
+              -119.9412805,
+              38.9352026
+            ],
+            [
+              -119.941229,
+              38.9353962
+            ],
+            [
+              -119.94092,
+              38.9358702
+            ],
+            [
+              -119.9406282,
+              38.9361974
+            ],
+            [
+              -119.9407655,
+              38.9362775
+            ],
+            [
+              -119.9402677,
+              38.9367916
+            ],
+            [
+              -119.9399244,
+              38.9369451
+            ],
+            [
+              -119.9400617,
+              38.936618
+            ],
+            [
+              -119.940508,
+              38.9361774
+            ],
+            [
+              -119.9406711,
+              38.9359303
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "corralco-resort-de-montana",
+      "checkedOn": "2026-12-24",
+      "review": "The 2026 plan identifies parking at Cafetería 1600. The snow-free aerial shows dark ground and equipment beside the building. Obtain the winter plowing limits before choosing a site.",
+      "sources": {
+        "#0": {
+          "url": "https://corralco.com/wp-content/uploads/2026/06/Mapa-de-Pistas_2026_OK_02.pdf",
+          "label": "2026 map",
+          "sha256": "817b4fb377b9c57a586164da7b53f7cd9745bafcb0b9cfcbcec8b595f304ea0e"
+        },
+        "aa6_1": {
+          "url": "https://recarga.corralco.com/estacionamientos_1600/",
+          "label": "Winter parking reference",
+          "sha256": "752f4b5825bd1d99caff1e090b5aeff9c5ca7a5deafbed6b087fdd064a0b1d00"
+        }
+      },
+      "extracts": {},
+      "additions": [],
+      "nextCheck": "The 2026 plan identifies parking at Cafetería 1600. The snow-free aerial shows dark ground and equipment beside the building. Obtain the winter plowing limits before choosing a site.",
+      "otherViews": [
+        {
+          "sha256": "a739a924eb801b1e62fc2b9a522abeebf3f1fc2c83588ddf2a4717d17ac02062",
+          "point": [
+            -71.5528235,
+            -38.3981651
+          ],
+          "provider": "Esri World Imagery"
+        }
+      ]
+    },
+    {
+      "area": "mt-bachelor",
+      "checkedOn": "2026-12-24",
+      "review": "The main apron lies between the Nordic Center and the alpine base. Check signs for premium and overnight sections. A long parking section follows the inside of the loop beside Sunrise Lodge. Bus lanes and drop-off areas have separate rules.",
+      "sources": {
+        "bp7a": {
+          "url": "https://cms.mtbachelor.com/sites/default/files/2025-01/W2425BaseArea_ParkingMaps_-02_0.jpg",
+          "label": "Winter parking reference",
+          "sha256": "c6922c1058bfd6336655527c7203d5ac4fad06c2feac93ae50e832ffb07e0ebe"
+        },
+        "aa7_0": {
+          "url": "https://www.mtbachelor.com/the-mountain/winter-maps/base-areas/",
+          "label": "Winter parking reference",
+          "sha256": "61a688cb5b6bcd2ac5e7fdf68137763bc42439f5c790a5ac559f85aeec28d752"
+        },
+        "bp7b": {
+          "url": "https://cms.mtbachelor.com/sites/default/files/2025-01/W2425BaseArea_ParkingMaps_-01_0.jpg",
+          "label": "Winter parking reference",
+          "sha256": "88c2fe515019d96200f6f4d8970cb0504541679ccbae888908461bb6244e2631"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "West Village parking",
+          "sector": "West Village",
+          "source": "bp7a",
+          "observation": "The main apron lies between the Nordic Center and the alpine base. Check signs for premium and overnight sections.",
+          "view": "42254eef6baebf435f2163a83ba34556383acad777f4e46ad65ecb71899d4bde",
+          "osm": "way/307528092",
+          "point": [
+            -121.6808963,
+            44.0044213
+          ],
+          "group": "na1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -121.678405,
+              44.0038975
+            ],
+            [
+              -121.6796835,
+              44.0038918
+            ],
+            [
+              -121.6797276,
+              44.0032273
+            ],
+            [
+              -121.6809141,
+              44.0032806
+            ],
+            [
+              -121.6818241,
+              44.0033382
+            ],
+            [
+              -121.6826155,
+              44.0034512
+            ],
+            [
+              -121.6828882,
+              44.0035429
+            ],
+            [
+              -121.6831046,
+              44.0036921
+            ],
+            [
+              -121.6833951,
+              44.004159
+            ],
+            [
+              -121.683561,
+              44.0046195
+            ],
+            [
+              -121.6835373,
+              44.004918
+            ],
+            [
+              -121.6833002,
+              44.0052272
+            ],
+            [
+              -121.682986,
+              44.0055534
+            ],
+            [
+              -121.6826955,
+              44.0056152
+            ],
+            [
+              -121.6822687,
+              44.0055661
+            ],
+            [
+              -121.6819071,
+              44.0054766
+            ],
+            [
+              -121.6815395,
+              44.0053487
+            ],
+            [
+              -121.6812164,
+              44.0053402
+            ],
+            [
+              -121.6801049,
+              44.0052527
+            ],
+            [
+              -121.6796959,
+              44.0051717
+            ],
+            [
+              -121.679269,
+              44.0050459
+            ],
+            [
+              -121.6788155,
+              44.0049287
+            ],
+            [
+              -121.6785725,
+              44.0048199
+            ],
+            [
+              -121.6784006,
+              44.0046942
+            ],
+            [
+              -121.678285,
+              44.0045406
+            ],
+            [
+              -121.6782938,
+              44.0044682
+            ],
+            [
+              -121.678405,
+              44.0038975
+            ]
+          ],
+          "precision": "lot"
+        },
+        {
+          "kind": "Parking",
+          "name": "Sunrise parking",
+          "sector": "Sunrise",
+          "source": "bp7b",
+          "observation": "A long parking section follows the inside of the loop beside Sunrise Lodge. Bus lanes and drop-off areas have separate rules.",
+          "view": "e2f29ac00c0b7b41193f430974b830b74fe7611444ea982e2515c714ca02e194",
+          "osm": "way/307527024",
+          "point": [
+            -121.6611055,
+            43.9930252
+          ],
+          "group": "na1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -121.663047,
+              43.9939495
+            ],
+            [
+              -121.6618565,
+              43.993219
+            ],
+            [
+              -121.6612951,
+              43.9928746
+            ],
+            [
+              -121.6611205,
+              43.9926998
+            ],
+            [
+              -121.6610438,
+              43.9925575
+            ],
+            [
+              -121.661029,
+              43.9924638
+            ],
+            [
+              -121.6610752,
+              43.9924079
+            ],
+            [
+              -121.6611168,
+              43.9923494
+            ],
+            [
+              -121.6610595,
+              43.9921593
+            ],
+            [
+              -121.6610346,
+              43.9921627
+            ],
+            [
+              -121.6609976,
+              43.992047
+            ],
+            [
+              -121.6608923,
+              43.9920071
+            ],
+            [
+              -121.6607232,
+              43.9919732
+            ],
+            [
+              -121.6605997,
+              43.991954
+            ],
+            [
+              -121.6604968,
+              43.9919745
+            ],
+            [
+              -121.6604164,
+              43.9920171
+            ],
+            [
+              -121.660373,
+              43.9920676
+            ],
+            [
+              -121.6604044,
+              43.9921899
+            ],
+            [
+              -121.6604294,
+              43.9924651
+            ],
+            [
+              -121.6604746,
+              43.9927995
+            ],
+            [
+              -121.6605208,
+              43.9929105
+            ],
+            [
+              -121.6606751,
+              43.9930288
+            ],
+            [
+              -121.6608507,
+              43.9931425
+            ],
+            [
+              -121.6613811,
+              43.9934449
+            ],
+            [
+              -121.6624557,
+              43.9940684
+            ],
+            [
+              -121.6625647,
+              43.9940964
+            ],
+            [
+              -121.6627135,
+              43.9940851
+            ],
+            [
+              -121.6628197,
+              43.9940665
+            ],
+            [
+              -121.6629265,
+              43.9940688
+            ],
+            [
+              -121.6629831,
+              43.9940128
+            ],
+            [
+              -121.663047,
+              43.9939495
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "lake-louise",
+      "checkedOn": "2026-12-24",
+      "review": "Parallel rows of cars fill the long southern lot on the approach to the day lodges. Overnight parking is prohibited.",
+      "sources": {
+        "=0": {
+          "url": "https://www.skilouise.com/getting-here/by-car/free-parking/",
+          "accessName": "Main visitor lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "5ce88714205452e2eb26662e8a2a56119ba7b0c733d793e49f21d6f4c550e9cc"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Lake Louise ski parking",
+          "sector": "Whitehorn Road",
+          "source": "=0",
+          "observation": "Parallel rows of cars fill the long southern lot on the approach to the day lodges. Overnight parking is prohibited.",
+          "view": "454f231b9c4f5d4b64379ac1e35b5a815090f446074388524102d114da3fe530",
+          "osm": "way/262311608",
+          "point": [
+            -116.1660577,
+            51.4445863
+          ],
+          "group": "na1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -116.1679175,
+              51.4456673
+            ],
+            [
+              -116.1677679,
+              51.4457411
+            ],
+            [
+              -116.1683473,
+              51.4463095
+            ],
+            [
+              -116.1673874,
+              51.4466567
+            ],
+            [
+              -116.1662927,
+              51.4456007
+            ],
+            [
+              -116.1660218,
+              51.4453349
+            ],
+            [
+              -116.1657429,
+              51.4450875
+            ],
+            [
+              -116.1653271,
+              51.4447381
+            ],
+            [
+              -116.1648336,
+              51.4443435
+            ],
+            [
+              -116.1646485,
+              51.4442081
+            ],
+            [
+              -116.1644474,
+              51.4440744
+            ],
+            [
+              -116.1642382,
+              51.4439557
+            ],
+            [
+              -116.1634266,
+              51.4432903
+            ],
+            [
+              -116.1651395,
+              51.4425159
+            ],
+            [
+              -116.1675346,
+              51.4452128
+            ],
+            [
+              -116.1677545,
+              51.4454753
+            ],
+            [
+              -116.1679175,
+              51.4456673
+            ]
+          ],
+          "mappedName": "Lake Louise Ski Parking",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "red-mountain-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The detached apron is north of Granite Mountain Road. The winter plan designated it for season pass holders. Check current eligibility before using this access.",
+      "sources": {
+        "ar9_1": {
+          "url": "https://www.redresort.com/season-passholder-update/",
+          "label": "Winter parking reference",
+          "sha256": "0a600cec546dfe43997f94a4d9510ef5bc5233e13b5b649bffd6d611568729ad"
+        },
+        "top9": {
+          "url": "https://rr-assets.b-cdn.net/wp-content/uploads/2020/11/base_area_map.jpg",
+          "label": "Winter parking reference",
+          "sha256": "3efd981f3e3a043ad9ff3d0a9d9c158517852a5b58ddeb72d269dee7e13798e3"
+        },
+        "#1": {
+          "url": "https://rr-assets.b-cdn.net/wp-content/uploads/2024/10/redresort-base-area-facilities-map-2425-web.jpg",
+          "label": "2024/25 map",
+          "sha256": "da65ec90c58cc43ae4e3592d421c895509108f852f82b9f87e1a60ccf8c74bc8"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Topping Creek parking",
+          "sector": "Topping Creek",
+          "source": "ar9_1",
+          "observation": "The detached apron is north of Granite Mountain Road. The winter plan designated it for season pass holders. Check current eligibility before using this access.",
+          "view": "aa020fc5b9d132da0306a117791fe9670e658fc2be34fb2b795ef2f6af898360",
+          "osm": "way/1550911166",
+          "point": [
+            -117.8277992,
+            49.1150031
+          ],
+          "group": "na1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -117.828113,
+              49.115811
+            ],
+            [
+              -117.8266227,
+              49.1144983
+            ],
+            [
+              -117.8272717,
+              49.1141952
+            ],
+            [
+              -117.8278304,
+              49.1144989
+            ],
+            [
+              -117.8288904,
+              49.1154329
+            ],
+            [
+              -117.828113,
+              49.115811
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "les-7-laux",
+      "checkedOn": "2026-12-24",
+      "review": "A long parking strip follows the upper hairpin by the village. The road runs alongside the bays. The broad parking aisle follows the base buildings along the edge of the meadow.",
+      "sources": {
+        "7laux": {
+          "url": "https://www.les7laux.com/app/uploads/les-sept-laux/2026/10/2021-plansituationprovisoire-web2.pdf",
+          "label": "Winter parking reference",
+          "sha256": "099b1fabdd7d321f4444dc229beb1ec63ecb5a10794503fec0f514ad92abccfa"
+        },
+        "aa10_0": {
+          "url": "https://www.les7laux.com/hiver/la-station/presentation/plan-de-station/",
+          "label": "Winter parking reference",
+          "sha256": "9453bffa0e883e4c679d9daa4619a029e83548389486da94efc36703378342a1"
+        },
+        "=2": {
+          "url": "https://www.les7laux.com/hiver/pourquoi-choisir-les-7-laux-en-famille/",
+          "accessName": "Le Pleynet base parking",
+          "accessIndex": 2,
+          "label": "Winter parking guide",
+          "sha256": "bb6db097a5ffbcd629518a939983e31cb1df20909fc93fa9a5ab13a39755848a"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Prapoutel parking",
+          "sector": "Prapoutel",
+          "source": "7laux",
+          "observation": "A long parking strip follows the upper hairpin by the village. The road runs alongside the bays.",
+          "view": "a58b237fdfc024ea936af660c784d1674cebca67ea2137eb3f74fc3d3b8049d0",
+          "osm": "way/48425594",
+          "point": [
+            5.9963769,
+            45.2574098
+          ],
+          "group": "eu0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              5.9940309,
+              45.2573996
+            ],
+            [
+              5.9938415,
+              45.2572992
+            ],
+            [
+              5.9938079,
+              45.2571656
+            ],
+            [
+              5.993855,
+              45.2570851
+            ],
+            [
+              5.9940773,
+              45.2570307
+            ],
+            [
+              5.9955394,
+              45.2570767
+            ],
+            [
+              5.9968521,
+              45.2571482
+            ],
+            [
+              5.9970837,
+              45.2571573
+            ],
+            [
+              5.9972988,
+              45.2571941
+            ],
+            [
+              5.9979924,
+              45.2573957
+            ],
+            [
+              5.998112,
+              45.2574426
+            ],
+            [
+              5.9981815,
+              45.257487
+            ],
+            [
+              5.9981856,
+              45.2575385
+            ],
+            [
+              5.9981847,
+              45.2575996
+            ],
+            [
+              5.9981591,
+              45.2576473
+            ],
+            [
+              5.998051,
+              45.2577889
+            ],
+            [
+              5.997026,
+              45.2575266
+            ],
+            [
+              5.9963365,
+              45.2574383
+            ],
+            [
+              5.9956175,
+              45.2574229
+            ],
+            [
+              5.9940309,
+              45.2573996
+            ]
+          ],
+          "parkingPoint": "area",
+          "precision": "site"
+        },
+        {
+          "kind": "Parking",
+          "name": "Le Pleynet parking",
+          "sector": "Le Pleynet",
+          "source": "7laux",
+          "observation": "The broad parking aisle follows the base buildings along the edge of the meadow.",
+          "view": "5f872f820490c8076dc5ec2163282fc72b070032f1151b5e3a2ed19a730db069",
+          "osm": "way/31669313",
+          "point": [
+            6.0554069,
+            45.2714225
+          ],
+          "group": "eu0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              6.0552818,
+              45.2721931
+            ],
+            [
+              6.0552443,
+              45.2720299
+            ],
+            [
+              6.0553758,
+              45.2719941
+            ],
+            [
+              6.0552951,
+              45.2718037
+            ],
+            [
+              6.0551968,
+              45.2715464
+            ],
+            [
+              6.0552726,
+              45.2715171
+            ],
+            [
+              6.0552291,
+              45.2713688
+            ],
+            [
+              6.055204,
+              45.2713368
+            ],
+            [
+              6.0550357,
+              45.2707899
+            ],
+            [
+              6.054881,
+              45.2706687
+            ],
+            [
+              6.054916,
+              45.2704735
+            ],
+            [
+              6.0550592,
+              45.2703931
+            ],
+            [
+              6.0552524,
+              45.2704627
+            ],
+            [
+              6.0554287,
+              45.2706245
+            ],
+            [
+              6.0555593,
+              45.2713182
+            ],
+            [
+              6.0556199,
+              45.2719667
+            ],
+            [
+              6.0557648,
+              45.2721523
+            ],
+            [
+              6.0559388,
+              45.2722781
+            ],
+            [
+              6.0559364,
+              45.2723458
+            ],
+            [
+              6.055887,
+              45.2724518
+            ],
+            [
+              6.0556621,
+              45.2724387
+            ],
+            [
+              6.0556036,
+              45.2723952
+            ],
+            [
+              6.0554694,
+              45.2722953
+            ],
+            [
+              6.0552818,
+              45.2721931
+            ]
+          ],
+          "mappedName": "Voie-Parking",
+          "precision": "lot"
+        }
+      ]
+    }
+  ]
+}

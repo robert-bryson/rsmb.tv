@@ -1,0 +1,1548 @@
+{
+  "manifest": "manifests/20261224T083340Z.json",
+  "areas": [
+    {
+      "area": "pal-arinsal",
+      "checkedOn": "2026-12-24",
+      "review": "The narrow parking terrace follows the wooded slope above the main buildings.",
+      "sources": {
+        "=0": {
+          "url": "https://www.palarinsal.com/es/estacion/parking",
+          "accessName": "La Caubella",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "2022fa6dd34eb9ba03998b0fe6711baa5682f716139361e66c2a7f95ae07f286"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "La Caubella parking",
+          "sector": "Pal – La Caubella",
+          "source": "=0",
+          "observation": "The narrow parking terrace follows the wooded slope above the main buildings.",
+          "view": "eb0846227218ecf0d4dc21c497632cf220794407e985f413122f5a4b64de2629",
+          "osm": "way/225312745",
+          "point": [
+            1.4921564,
+            42.5386795
+          ],
+          "group": "eu0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              1.4933298,
+              42.5397834
+            ],
+            [
+              1.4935334,
+              42.5397503
+            ],
+            [
+              1.4935238,
+              42.5399074
+            ],
+            [
+              1.4933715,
+              42.5399334
+            ],
+            [
+              1.4930925,
+              42.5398531
+            ],
+            [
+              1.4929146,
+              42.5397987
+            ],
+            [
+              1.4927687,
+              42.5396995
+            ],
+            [
+              1.492493,
+              42.5395034
+            ],
+            [
+              1.4924352,
+              42.5394385
+            ],
+            [
+              1.4923358,
+              42.539214
+            ],
+            [
+              1.49223,
+              42.538992
+            ],
+            [
+              1.4921162,
+              42.5388006
+            ],
+            [
+              1.4919383,
+              42.5385655
+            ],
+            [
+              1.4916545,
+              42.5382821
+            ],
+            [
+              1.4914397,
+              42.5380116
+            ],
+            [
+              1.4913579,
+              42.5378374
+            ],
+            [
+              1.4913243,
+              42.5377659
+            ],
+            [
+              1.4912137,
+              42.5375379
+            ],
+            [
+              1.4913082,
+              42.5374257
+            ],
+            [
+              1.4915647,
+              42.5375284
+            ],
+            [
+              1.4916703,
+              42.5377509
+            ],
+            [
+              1.4918857,
+              42.5381952
+            ],
+            [
+              1.4920603,
+              42.5384258
+            ],
+            [
+              1.4922054,
+              42.538556
+            ],
+            [
+              1.4924253,
+              42.5388835
+            ],
+            [
+              1.49255,
+              42.5391257
+            ],
+            [
+              1.4926611,
+              42.5394097
+            ],
+            [
+              1.4928969,
+              42.5396452
+            ],
+            [
+              1.4933298,
+              42.5397834
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "marmot-basin",
+      "checkedOn": "2026-12-24",
+      "review": "The four parallel parking fingers connect to the chalet road and ski runs. The pin represents the group.",
+      "sources": {
+        "=0": {
+          "url": "https://www.skimarmot.com/plan-your-visit/getting-here/",
+          "accessName": "Park and Ski lots 1–4",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "26beb693ca1e725de63ad49f110fbd33a89bcc7e891b228a77dfe38d92a7faf8"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Park and Ski lots 1–4",
+          "sector": "Caribou Chalet",
+          "source": "=0",
+          "observation": "The four parallel parking fingers connect to the chalet road and ski runs. The pin represents the group.",
+          "view": "8936148ddc59fac6d86ba6fb5d7465c235de3c1e705b2883405458d6ec1dd176",
+          "point": [
+            -118.089285,
+            52.803873
+          ],
+          "pixel": [
+            144,
+            173
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "valle-nevado",
+      "checkedOn": "2026-12-24",
+      "review": "The customer lot adjoins the lower plaza at the top of the switchbacks, separate from the hotel platform.",
+      "sources": {
+        "ap43_0": {
+          "url": "https://www.vallenevado.com/es/preguntas-frecuentes/",
+          "label": "Winter parking reference",
+          "sha256": "bdda53a635cd847cbd558fa626009ce592120715710e2f73b067520dc21824e1"
+        },
+        "#0": {
+          "url": "https://www.vallenevado.com/wp-content/uploads/2026/05/3MAPA_compressed.pdf",
+          "label": "2026 map",
+          "sha256": "d860820a4c5f299124853fd9aaf38e25bd1890394924ef71bc0b3412a127fa1e"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Plaza La Góndola parking",
+          "sector": "Plaza La Góndola",
+          "source": "ap43_0",
+          "observation": "The customer lot adjoins the lower plaza at the top of the switchbacks, separate from the hotel platform.",
+          "view": "57f414f5a39baac026c0a8d748a1bae531a1766ac78ea325d9c09cfc83003748",
+          "osm": "way/354612260",
+          "point": [
+            -70.2526897,
+            -33.3565749
+          ],
+          "group": "sa0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -70.253002,
+              -33.3563763
+            ],
+            [
+              -70.2529031,
+              -33.3561752
+            ],
+            [
+              -70.2523735,
+              -33.3561775
+            ],
+            [
+              -70.2523801,
+              -33.3569745
+            ],
+            [
+              -70.2527777,
+              -33.3569696
+            ],
+            [
+              -70.253004,
+              -33.3569668
+            ],
+            [
+              -70.253002,
+              -33.3563763
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "mt-spokane-ski-snowboard-park",
+      "checkedOn": "2026-12-24",
+      "review": "Two plowed arms form a junction beside the main lodge on the winter image.",
+      "sources": {
+        "=0": {
+          "url": "https://www.mtspokane.com/Facilities",
+          "accessName": "Lodge 2 skier lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "a59b95298a78b5b7ff64ccfaeae64883169a7df69a6a325652a2739f03ee5267"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Lodge 2 skier lot",
+          "sector": "Lodge 2",
+          "source": "=0",
+          "observation": "Two plowed arms form a junction beside the main lodge on the winter image.",
+          "view": "556b39e40bf959bf4948c84ad5a5cf106e1937cebaafb363672b561039d72fb1",
+          "osm": "way/422166320",
+          "point": [
+            -117.0945084,
+            47.9213999
+          ],
+          "group": "na8",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -117.0948608,
+              47.9218873
+            ],
+            [
+              -117.0949003,
+              47.9213033
+            ],
+            [
+              -117.0967232,
+              47.9210606
+            ],
+            [
+              -117.0972298,
+              47.9209933
+            ],
+            [
+              -117.0971279,
+              47.9207524
+            ],
+            [
+              -117.0966531,
+              47.9207219
+            ],
+            [
+              -117.0949359,
+              47.9209921
+            ],
+            [
+              -117.0947079,
+              47.9210101
+            ],
+            [
+              -117.0944504,
+              47.9208537
+            ],
+            [
+              -117.0942788,
+              47.9208376
+            ],
+            [
+              -117.0942225,
+              47.9209202
+            ],
+            [
+              -117.0941152,
+              47.9214379
+            ],
+            [
+              -117.0942788,
+              47.9220131
+            ],
+            [
+              -117.0943458,
+              47.9220634
+            ],
+            [
+              -117.094496,
+              47.9220778
+            ],
+            [
+              -117.0948608,
+              47.9218873
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "mount-washington-alpine-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The tapered parking aisle is one of the parallel vehicle rows below the lodge.",
+      "sources": {
+        "=0": {
+          "url": "https://www.mountwashington.ca/stay/camping/",
+          "accessName": "Alpine Lodge lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "73a454e64b16d8cf49afad158f272307d21e3a99a8efeb1d9edce20de8179004"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Alpine Lodge parking",
+          "sector": "Alpine Lodge",
+          "source": "=0",
+          "observation": "The tapered parking aisle is one of the parallel vehicle rows below the lodge.",
+          "view": "e97b39450a317392c5962b4a9d57bb5eff7adc42145f506b03ed317942742f1d",
+          "osm": "way/425070732",
+          "point": [
+            -125.3012334,
+            49.741127
+          ],
+          "group": "na8",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -125.3027489,
+              49.7415705
+            ],
+            [
+              -125.3003595,
+              49.7411298
+            ],
+            [
+              -125.2994991,
+              49.7409765
+            ],
+            [
+              -125.2990202,
+              49.7407628
+            ],
+            [
+              -125.2990753,
+              49.7406834
+            ],
+            [
+              -125.2996348,
+              49.7407847
+            ],
+            [
+              -125.3003891,
+              49.7408368
+            ],
+            [
+              -125.3021564,
+              49.7411326
+            ],
+            [
+              -125.3026621,
+              49.7410985
+            ],
+            [
+              -125.3030578,
+              49.7411355
+            ],
+            [
+              -125.3030303,
+              49.7413967
+            ],
+            [
+              -125.3027489,
+              49.7415705
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "timberline-lodge-ski-area",
+      "checkedOn": "2026-12-24",
+      "review": "The curved main lot contains several continuous rows of parked vehicles. Two vehicle rows line the narrow separate arm opposite the Main Lot.",
+      "sources": {
+        "=0": {
+          "url": "https://timberlinelodge.com/plan-your-trip/parking-ev-charging/",
+          "accessName": "Main Lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "4d65f7e688b9b41db5fa15e7f62c8b26f462af8649539a7de3c568a1432bf4da"
+        },
+        "=1": {
+          "url": "https://timberlinelodge.com/plan-your-trip/parking-ev-charging/",
+          "accessName": "Salmon River Lot",
+          "accessIndex": 1,
+          "label": "Winter parking guide",
+          "sha256": "4d65f7e688b9b41db5fa15e7f62c8b26f462af8649539a7de3c568a1432bf4da"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main Lot",
+          "sector": "Wy’East Day Lodge",
+          "source": "=0",
+          "observation": "The curved main lot contains several continuous rows of parked vehicles.",
+          "view": "9d7651dcac7135cd75203270c7007fd13ec306b636fced7b9b9a421179a02903",
+          "osm": "way/44553837",
+          "point": [
+            -121.7083393,
+            45.3297788
+          ],
+          "group": "na8",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -121.7090827,
+              45.3305568
+            ],
+            [
+              -121.7088818,
+              45.330152
+            ],
+            [
+              -121.7088011,
+              45.3298885
+            ],
+            [
+              -121.7087975,
+              45.3295126
+            ],
+            [
+              -121.7088352,
+              45.3292768
+            ],
+            [
+              -121.7089177,
+              45.329133
+            ],
+            [
+              -121.7090235,
+              45.3290208
+            ],
+            [
+              -121.7089661,
+              45.3289237
+            ],
+            [
+              -121.7087778,
+              45.3289615
+            ],
+            [
+              -121.7086091,
+              45.3289666
+            ],
+            [
+              -121.7082701,
+              45.3289565
+            ],
+            [
+              -121.7080782,
+              45.3289212
+            ],
+            [
+              -121.7079956,
+              45.3288808
+            ],
+            [
+              -121.70794,
+              45.3288796
+            ],
+            [
+              -121.7078808,
+              45.3293449
+            ],
+            [
+              -121.7078773,
+              45.330007
+            ],
+            [
+              -121.707906,
+              45.3301609
+            ],
+            [
+              -121.7079665,
+              45.3302957
+            ],
+            [
+              -121.7082329,
+              45.3304865
+            ],
+            [
+              -121.7083077,
+              45.3305382
+            ],
+            [
+              -121.7084136,
+              45.3305858
+            ],
+            [
+              -121.7086443,
+              45.3306576
+            ],
+            [
+              -121.7088352,
+              45.3306779
+            ],
+            [
+              -121.7090199,
+              45.3306338
+            ],
+            [
+              -121.7090827,
+              45.3305568
+            ]
+          ],
+          "precision": "lot"
+        },
+        {
+          "kind": "Parking",
+          "name": "Salmon River Lot",
+          "sector": "Wy’East Day Lodge",
+          "source": "=1",
+          "observation": "Two vehicle rows line the narrow separate arm opposite the Main Lot.",
+          "view": "e93a0265eee9794ee8bc86df30cf3b77866725912e0acafc72e3702abe917bcb",
+          "osm": "way/56007731",
+          "point": [
+            -121.7076951,
+            45.3312535
+          ],
+          "group": "na8",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -121.7082112,
+              45.3307891
+            ],
+            [
+              -121.7081922,
+              45.3307187
+            ],
+            [
+              -121.7079686,
+              45.3306232
+            ],
+            [
+              -121.7077916,
+              45.330507
+            ],
+            [
+              -121.7076888,
+              45.3303809
+            ],
+            [
+              -121.7075512,
+              45.330973
+            ],
+            [
+              -121.7074741,
+              45.3313024
+            ],
+            [
+              -121.7073481,
+              45.3315373
+            ],
+            [
+              -121.7072691,
+              45.3316887
+            ],
+            [
+              -121.7071816,
+              45.3318753
+            ],
+            [
+              -121.7071426,
+              45.3320112
+            ],
+            [
+              -121.707158,
+              45.3320732
+            ],
+            [
+              -121.7072315,
+              45.3321199
+            ],
+            [
+              -121.7072854,
+              45.3321262
+            ],
+            [
+              -121.707323,
+              45.3320884
+            ],
+            [
+              -121.7075239,
+              45.3317718
+            ],
+            [
+              -121.7075526,
+              45.3317542
+            ],
+            [
+              -121.7076657,
+              45.3317517
+            ],
+            [
+              -121.7077356,
+              45.3317252
+            ],
+            [
+              -121.7077749,
+              45.33164
+            ],
+            [
+              -121.7078217,
+              45.3315385
+            ],
+            [
+              -121.7077661,
+              45.3314931
+            ],
+            [
+              -121.7077356,
+              45.3314578
+            ],
+            [
+              -121.7077697,
+              45.3313759
+            ],
+            [
+              -121.7078684,
+              45.331333
+            ],
+            [
+              -121.7080011,
+              45.3310417
+            ],
+            [
+              -121.7080465,
+              45.3309617
+            ],
+            [
+              -121.7081188,
+              45.3308436
+            ],
+            [
+              -121.7082112,
+              45.3307891
+            ]
+          ],
+          "mappedName": "Salmon River Parking",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "bear-valley-mountain-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The winding terraces double back beside the day lodge.",
+      "sources": {
+        "=": {
+          "url": "https://www.bearvalley.com/parking-shuttles",
+          "accessName": "Main base parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "af8a92be8a97f504aaaf1babe45b3ed1bd1e47171bb5dac1e881876be68ce38c"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main base parking",
+          "sector": "Day Lodge",
+          "source": "=",
+          "observation": "The winding terraces double back beside the day lodge.",
+          "view": "5ace5a2ecd0aefcf293a98d11232a4f96c125c3a13be548d5b18c0472e2d4c2e",
+          "osm": "way/1229145654",
+          "point": [
+            -120.0427291,
+            38.4929432
+          ],
+          "group": "na8",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -120.0429398,
+              38.4944182
+            ],
+            [
+              -120.0437725,
+              38.4941231
+            ],
+            [
+              -120.0443336,
+              38.4938586
+            ],
+            [
+              -120.0445357,
+              38.4936131
+            ],
+            [
+              -120.0445176,
+              38.4932447
+            ],
+            [
+              -120.0443049,
+              38.4931824
+            ],
+            [
+              -120.0442218,
+              38.4929517
+            ],
+            [
+              -120.0440229,
+              38.4929779
+            ],
+            [
+              -120.0439144,
+              38.4927561
+            ],
+            [
+              -120.0435794,
+              38.4928787
+            ],
+            [
+              -120.0433079,
+              38.4931644
+            ],
+            [
+              -120.0430907,
+              38.4933203
+            ],
+            [
+              -120.0428101,
+              38.4934076
+            ],
+            [
+              -120.0426834,
+              38.4933722
+            ],
+            [
+              -120.0426261,
+              38.4932683
+            ],
+            [
+              -120.0427317,
+              38.4931526
+            ],
+            [
+              -120.0429549,
+              38.4929732
+            ],
+            [
+              -120.0432234,
+              38.4926497
+            ],
+            [
+              -120.0434406,
+              38.4922483
+            ],
+            [
+              -120.0435267,
+              38.4920164
+            ],
+            [
+              -120.0433339,
+              38.4916006
+            ],
+            [
+              -120.0431522,
+              38.4915309
+            ],
+            [
+              -120.0430622,
+              38.4914964
+            ],
+            [
+              -120.0429882,
+              38.4914681
+            ],
+            [
+              -120.0426584,
+              38.4914832
+            ],
+            [
+              -120.0424903,
+              38.4915588
+            ],
+            [
+              -120.0423184,
+              38.4917076
+            ],
+            [
+              -120.0422761,
+              38.4918634
+            ],
+            [
+              -120.0422671,
+              38.4923333
+            ],
+            [
+              -120.0424451,
+              38.4923427
+            ],
+            [
+              -120.0424753,
+              38.4921255
+            ],
+            [
+              -120.0425507,
+              38.4919437
+            ],
+            [
+              -120.0426593,
+              38.4918327
+            ],
+            [
+              -120.0427619,
+              38.4917784
+            ],
+            [
+              -120.0429036,
+              38.4917926
+            ],
+            [
+              -120.0430032,
+              38.4918634
+            ],
+            [
+              -120.0430424,
+              38.4919555
+            ],
+            [
+              -120.0430334,
+              38.4920854
+            ],
+            [
+              -120.0429217,
+              38.4922813
+            ],
+            [
+              -120.0427498,
+              38.4925434
+            ],
+            [
+              -120.0424903,
+              38.4929236
+            ],
+            [
+              -120.0423727,
+              38.4931172
+            ],
+            [
+              -120.0422973,
+              38.4933651
+            ],
+            [
+              -120.0423093,
+              38.4935139
+            ],
+            [
+              -120.0423938,
+              38.4937288
+            ],
+            [
+              -120.0425869,
+              38.4938327
+            ],
+            [
+              -120.0428131,
+              38.4938185
+            ],
+            [
+              -120.0430937,
+              38.4937713
+            ],
+            [
+              -120.04332,
+              38.4936768
+            ],
+            [
+              -120.0435492,
+              38.4935163
+            ],
+            [
+              -120.0437303,
+              38.493377
+            ],
+            [
+              -120.04386,
+              38.493299
+            ],
+            [
+              -120.0439505,
+              38.4932565
+            ],
+            [
+              -120.0440893,
+              38.4932542
+            ],
+            [
+              -120.0441466,
+              38.4933203
+            ],
+            [
+              -120.0441858,
+              38.4934124
+            ],
+            [
+              -120.0441647,
+              38.4935257
+            ],
+            [
+              -120.0440319,
+              38.4936556
+            ],
+            [
+              -120.0437695,
+              38.4937736
+            ],
+            [
+              -120.0432958,
+              38.4939956
+            ],
+            [
+              -120.0428493,
+              38.4942648
+            ],
+            [
+              -120.0429398,
+              38.4944182
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "sugar-bowl-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The dark paved bay lies along the west side of the divided lodge lots. Parked vehicles and buildings flank the eastern bay across from West Bay.",
+      "sources": {
+        "=0": {
+          "url": "https://www.sugarbowl.com/directions",
+          "accessName": "Main Lodge lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "7471eef79efd2f803694dc7346c7edf7ef5b53bfeae2fc59e5bbbe22f89fb97b"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "West Bay parking",
+          "sector": "Mt. Judah",
+          "source": "=0",
+          "observation": "The dark paved bay lies along the west side of the divided lodge lots.",
+          "view": "4ded89884fcfefc728a38285cd4a93bee0853d9507bc0077d48365f938bf14e2",
+          "osm": "way/51939874",
+          "point": [
+            -120.3344262,
+            39.3078705
+          ],
+          "group": "na9",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -120.3338742,
+              39.3093855
+            ],
+            [
+              -120.3339332,
+              39.3093316
+            ],
+            [
+              -120.3339876,
+              39.3092792
+            ],
+            [
+              -120.3340261,
+              39.3092018
+            ],
+            [
+              -120.3341878,
+              39.3088621
+            ],
+            [
+              -120.3342726,
+              39.3086856
+            ],
+            [
+              -120.3343465,
+              39.30857
+            ],
+            [
+              -120.3344206,
+              39.3085127
+            ],
+            [
+              -120.3347453,
+              39.3085483
+            ],
+            [
+              -120.3350888,
+              39.3073057
+            ],
+            [
+              -120.3351444,
+              39.3073156
+            ],
+            [
+              -120.3352498,
+              39.3073344
+            ],
+            [
+              -120.3353224,
+              39.3071085
+            ],
+            [
+              -120.3353348,
+              39.3070387
+            ],
+            [
+              -120.33531,
+              39.3069894
+            ],
+            [
+              -120.3352375,
+              39.306951
+            ],
+            [
+              -120.3344858,
+              39.3068142
+            ],
+            [
+              -120.3343785,
+              39.3072375
+            ],
+            [
+              -120.3343162,
+              39.3072366
+            ],
+            [
+              -120.3342873,
+              39.3070217
+            ],
+            [
+              -120.3342497,
+              39.3069221
+            ],
+            [
+              -120.3341907,
+              39.3068059
+            ],
+            [
+              -120.3341264,
+              39.3067581
+            ],
+            [
+              -120.3340405,
+              39.3067166
+            ],
+            [
+              -120.3335416,
+              39.3063555
+            ],
+            [
+              -120.33337,
+              39.3064593
+            ],
+            [
+              -120.3337616,
+              39.3067374
+            ],
+            [
+              -120.3339118,
+              39.3068744
+            ],
+            [
+              -120.3339708,
+              39.3069864
+            ],
+            [
+              -120.3340083,
+              39.3071525
+            ],
+            [
+              -120.3340265,
+              39.3073446
+            ],
+            [
+              -120.3340083,
+              39.3075883
+            ],
+            [
+              -120.3336328,
+              39.3087837
+            ],
+            [
+              -120.333429,
+              39.3093399
+            ],
+            [
+              -120.3338742,
+              39.3093855
+            ]
+          ],
+          "mappedName": "West Bay",
+          "precision": "lot"
+        },
+        {
+          "kind": "Parking",
+          "name": "East Bay parking",
+          "sector": "Mt. Judah",
+          "source": "=0",
+          "observation": "Parked vehicles and buildings flank the eastern bay across from West Bay.",
+          "view": "f5ffb376e116911dcd16fc051272992a83532fca53f75941b22a8cc4384e9908",
+          "osm": "way/51939777",
+          "point": [
+            -120.3332126,
+            39.3082098
+          ],
+          "group": "na9",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -120.3331774,
+              39.3094632
+            ],
+            [
+              -120.3334285,
+              39.3087198
+            ],
+            [
+              -120.3335332,
+              39.3083539
+            ],
+            [
+              -120.3336543,
+              39.3079453
+            ],
+            [
+              -120.333607,
+              39.3078828
+            ],
+            [
+              -120.3334443,
+              39.3078543
+            ],
+            [
+              -120.3335396,
+              39.3074639
+            ],
+            [
+              -120.3335765,
+              39.3073419
+            ],
+            [
+              -120.3336387,
+              39.3072367
+            ],
+            [
+              -120.333783,
+              39.3070155
+            ],
+            [
+              -120.3336248,
+              39.3069564
+            ],
+            [
+              -120.333504,
+              39.3070617
+            ],
+            [
+              -120.3334252,
+              39.3071777
+            ],
+            [
+              -120.3333223,
+              39.3071423
+            ],
+            [
+              -120.3332384,
+              39.3071187
+            ],
+            [
+              -120.3331075,
+              39.3072682
+            ],
+            [
+              -120.3330376,
+              39.3072731
+            ],
+            [
+              -120.3329092,
+              39.3078946
+            ],
+            [
+              -120.332866,
+              39.3081582
+            ],
+            [
+              -120.3328253,
+              39.3082841
+            ],
+            [
+              -120.3327706,
+              39.3084237
+            ],
+            [
+              -120.3327363,
+              39.3085112
+            ],
+            [
+              -120.3324205,
+              39.309398
+            ],
+            [
+              -120.3326423,
+              39.3094553
+            ],
+            [
+              -120.3327872,
+              39.3090914
+            ],
+            [
+              -120.3328113,
+              39.3090728
+            ],
+            [
+              -120.3328444,
+              39.3090728
+            ],
+            [
+              -120.3329969,
+              39.3091121
+            ],
+            [
+              -120.3330274,
+              39.3091337
+            ],
+            [
+              -120.3330325,
+              39.309174
+            ],
+            [
+              -120.3329499,
+              39.3094209
+            ],
+            [
+              -120.3331774,
+              39.3094632
+            ]
+          ],
+          "mappedName": "East Bay",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "purgatory-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The long village lot has parked rows beside the base road above the larger lower parking area.",
+      "sources": {
+        "=0": {
+          "url": "https://www.purgatory.ski/transportation-and-shuttle-services/",
+          "accessName": "Main Village lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "0c04c39eb6ca8d3d45514651fd541e70cfccf0d653662fa71ae74f4f7901bae9"
+        },
+        "=2": {
+          "url": "https://www.purgatory.ski/wp-content/uploads/sites/2/2022/07/EV-Area-Map-2.pdf",
+          "accessName": "Upper and Lower Columbine lots",
+          "accessIndex": 2,
+          "label": "Winter parking guide",
+          "sha256": "2cdc815d9af1e62d0764d23687885fbee44d3e4f8757f025d5799739d6984e38"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main Village lot",
+          "sector": "Purgatory Village",
+          "source": "=0",
+          "observation": "The long village lot has parked rows beside the base road above the larger lower parking area.",
+          "view": "f42d913cf7b44bc521746b7d27518375a008c0c26095e577436849c7846c7cd0",
+          "osm": "way/339465701",
+          "point": [
+            -107.812607,
+            37.6319234
+          ],
+          "group": "na9",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -107.8133781,
+              37.6316192
+            ],
+            [
+              -107.8134143,
+              37.6315009
+            ],
+            [
+              -107.8134103,
+              37.6314443
+            ],
+            [
+              -107.8133507,
+              37.6313907
+            ],
+            [
+              -107.8133109,
+              37.6313403
+            ],
+            [
+              -107.8132831,
+              37.6312742
+            ],
+            [
+              -107.8132712,
+              37.6311829
+            ],
+            [
+              -107.8132433,
+              37.631101
+            ],
+            [
+              -107.8131837,
+              37.6311262
+            ],
+            [
+              -107.8123368,
+              37.6318221
+            ],
+            [
+              -107.8119432,
+              37.6321496
+            ],
+            [
+              -107.8118473,
+              37.6322401
+            ],
+            [
+              -107.8118849,
+              37.632323
+            ],
+            [
+              -107.8118634,
+              37.6324462
+            ],
+            [
+              -107.8116864,
+              37.6327457
+            ],
+            [
+              -107.811812,
+              37.6327101
+            ],
+            [
+              -107.8122014,
+              37.6325418
+            ],
+            [
+              -107.8126867,
+              37.6322315
+            ],
+            [
+              -107.8129093,
+              37.6320457
+            ],
+            [
+              -107.8129968,
+              37.6319292
+            ],
+            [
+              -107.8130962,
+              37.6316552
+            ],
+            [
+              -107.8132036,
+              37.6315293
+            ],
+            [
+              -107.8132632,
+              37.6314537
+            ],
+            [
+              -107.813299,
+              37.6314505
+            ],
+            [
+              -107.813295,
+              37.6314978
+            ],
+            [
+              -107.813128,
+              37.6317906
+            ],
+            [
+              -107.8130828,
+              37.631993
+            ],
+            [
+              -107.8133781,
+              37.6316192
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "red-lodge-mountain",
+      "checkedOn": "2026-12-24",
+      "review": "The gravel fan has cars along its upper edge between the trees and approach drive.",
+      "sources": {
+        "=": {
+          "url": "https://www.redlodgemountain.com/getting-here/",
+          "accessName": "Main Lodge base parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "01f41db809285033514503ff7127bf24d7d6358a8249d07216737d97c360666d"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main Lodge base parking",
+          "sector": "Main Lodge",
+          "source": "=",
+          "observation": "The gravel fan has cars along its upper edge between the trees and approach drive.",
+          "view": "d1bfce71f82676f497dfd4bbe6b88b1b5d8565ab1e7d7e07302cf7bdabf0f269",
+          "osm": "way/334246999",
+          "point": [
+            -109.334213,
+            45.1903178
+          ],
+          "group": "na9",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -109.3350336,
+              45.1906889
+            ],
+            [
+              -109.334448,
+              45.1906959
+            ],
+            [
+              -109.3334449,
+              45.1905976
+            ],
+            [
+              -109.3337614,
+              45.1899398
+            ],
+            [
+              -109.3347469,
+              45.1902545
+            ],
+            [
+              -109.3350422,
+              45.1904421
+            ],
+            [
+              -109.3350726,
+              45.1905373
+            ],
+            [
+              -109.3351059,
+              45.190638
+            ],
+            [
+              -109.3350336,
+              45.1906889
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    }
+  ]
+}

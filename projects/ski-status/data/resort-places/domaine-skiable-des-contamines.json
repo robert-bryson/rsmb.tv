@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "domaine-skiable-des-contamines-0-p1": "https://www.lescontamines.com/sites/lescontamines/files/content/files/26_contamines_plan-pistes-1-1.pdf#page=1"
+    "domaine-skiable-des-contamines-0-p1": "https://www.lescontamines.com/sites/lescontamines/files/content/files/26_contamines_plan-pistes-1-1.pdf#page=1",
+    "large-area-parking-1": "https://www.lescontamines.com/sites/lescontamines/files/content/files/26_contamines_plan-pistes-1-1.pdf"
   },
   "sourceLabels": {
-    "domaine-skiable-des-contamines-0-p1": "2026/27 map · p. 1"
+    "domaine-skiable-des-contamines-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -79,6 +81,64 @@
         "provider": "IGN France",
         "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46741&TILECOL=67973&FORMAT=image/jpeg"
       }
+    },
+    {
+      "name": "Le Pontet parking",
+      "kind": "Parking",
+      "osm": "way/143044098",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        6.7209416,
+        45.8006241
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.7209416,45.8006241&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The marked parking grid fills the rectangle facing the gondola approach."
+      },
+      "outline": [
+        [
+          6.7205426,
+          45.8010834
+        ],
+        [
+          6.7202458,
+          45.800423
+        ],
+        [
+          6.72132,
+          45.8001648
+        ],
+        [
+          6.7216444,
+          45.8008209
+        ],
+        [
+          6.7213336,
+          45.8010004
+        ],
+        [
+          6.720964,
+          45.801082
+        ],
+        [
+          6.7209387,
+          45.801041
+        ],
+        [
+          6.7206624,
+          45.801057
+        ],
+        [
+          6.7205426,
+          45.8010834
+        ]
+      ],
+      "sector": "La Gorge"
     }
   ]
 }

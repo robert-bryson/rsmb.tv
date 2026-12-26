@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges1": "https://www.datocms-assets.com/166861/1765557839-4735_mas_cartepistes2025_web_1290x700.png"
+    "lodges1": "https://www.datocms-assets.com/166861/1765557839-4735_mas_cartepistes2025_web_1290x700.png",
+    "large-area-parking-1": "https://massifdusud.net/fr/frequently-asked-questions"
   },
   "sourceLabels": {
-    "lodges1": "2026/27 directory"
+    "lodges1": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,48 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-70.489664,46.621461&level=17"
       }
+    },
+    {
+      "name": "Main station parking",
+      "kind": "Parking",
+      "osm": "way/772232754",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -70.4873651,
+        46.6214569
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-70.4873651,46.6214569&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The long parking rectangle follows the approach road through a break in the trees."
+      },
+      "outline": [
+        [
+          -70.4890302,
+          46.621331
+        ],
+        [
+          -70.48885,
+          46.6209185
+        ],
+        [
+          -70.4857647,
+          46.6215636
+        ],
+        [
+          -70.4859966,
+          46.6219953
+        ],
+        [
+          -70.4890302,
+          46.621331
+        ]
+      ],
+      "sector": "Main station"
     }
   ]
 }

@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "sunday-river-0-p1": "https://cdn.sanity.io/files/k8yfdmw9/sunday-river/78ea8affe8a94b5bcd3257e17f6f17db4adca4eb.pdf"
+    "sunday-river-0-p1": "https://cdn.sanity.io/files/k8yfdmw9/sunday-river/78ea8affe8a94b5bcd3257e17f6f17db4adca4eb.pdf",
+    "large-area-parking-1": "https://www.sundayriver.com/the-mountain/parking-and-shuttles"
   },
   "sourceLabels": {
-    "sunday-river-0-p1": "Undated map · p. 1"
+    "sunday-river-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -30,6 +32,88 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-70.8597525,44.4715938,-70.8540875,44.4756362/900x900.jpg?collection=naip&item=me_m_4407034_nw_19_030_20230927_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2023-09-27"
       }
+    },
+    {
+      "name": "South Ridge parking",
+      "kind": "Parking",
+      "osm": "way/255119267",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -70.8556782,
+        44.4736724
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-70.8556782,44.4736724&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Cars occupy several rows of the triangular lot adjoining the base buildings."
+      },
+      "outline": [
+        [
+          -70.856163,
+          44.474102
+        ],
+        [
+          -70.8564051,
+          44.4737772
+        ],
+        [
+          -70.8562685,
+          44.4735676
+        ],
+        [
+          -70.8560507,
+          44.4734214
+        ],
+        [
+          -70.8558222,
+          44.473363
+        ],
+        [
+          -70.8555188,
+          44.4733307
+        ],
+        [
+          -70.8547981,
+          44.4732606
+        ],
+        [
+          -70.8545563,
+          44.4732427
+        ],
+        [
+          -70.8545671,
+          44.4733125
+        ],
+        [
+          -70.8545487,
+          44.4733565
+        ],
+        [
+          -70.8544994,
+          44.4733829
+        ],
+        [
+          -70.8544267,
+          44.4734201
+        ],
+        [
+          -70.854752,
+          44.4735675
+        ],
+        [
+          -70.8556548,
+          44.4739215
+        ],
+        [
+          -70.856163,
+          44.474102
+        ]
+      ],
+      "sector": "South Ridge"
     }
   ]
 }

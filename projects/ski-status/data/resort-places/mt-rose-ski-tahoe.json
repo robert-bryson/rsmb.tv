@@ -5,10 +5,14 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "mt-rose-ski-tahoe-3-p1": "https://skirose.com/wp-content/uploads/2022/06/MtROSE-slide-bowl-2023.pdf"
+    "mt-rose-ski-tahoe-3-p1": "https://skirose.com/wp-content/uploads/2022/06/MtROSE-slide-bowl-2023.pdf",
+    "large-area-parking-1": "https://skirose.com/getting-here/",
+    "large-area-parking-2": "https://skirose.com/getting-here/"
   },
   "sourceLabels": {
-    "mt-rose-ski-tahoe-3-p1": "2023 map · p. 1"
+    "mt-rose-ski-tahoe-3-p1": "2023 map · p. 1",
+    "large-area-parking-1": "Winter parking guide",
+    "large-area-parking-2": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +31,178 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.8723982,39.3163485,-119.867173,39.3203909/900x900.jpg?collection=naip&item=nv_m_3911942_nw_11_060_20240611&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-06-11"
       }
+    },
+    {
+      "name": "Main Lodge parking",
+      "kind": "Parking",
+      "osm": "way/388782209",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -119.8868064,
+        39.3274465
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.8868064,39.3274465&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The elongated paved bay follows the slope beside the main lodge approach."
+      },
+      "outline": [
+        [
+          -119.8864727,
+          39.3282851
+        ],
+        [
+          -119.8861869,
+          39.3282014
+        ],
+        [
+          -119.8860883,
+          39.3281614
+        ],
+        [
+          -119.8861021,
+          39.3281268
+        ],
+        [
+          -119.8860667,
+          39.3280686
+        ],
+        [
+          -119.8860796,
+          39.3280071
+        ],
+        [
+          -119.8862834,
+          39.3276793
+        ],
+        [
+          -119.8871616,
+          39.3266079
+        ],
+        [
+          -119.8873677,
+          39.3266959
+        ],
+        [
+          -119.887399,
+          39.3268027
+        ],
+        [
+          -119.8875676,
+          39.3269029
+        ],
+        [
+          -119.8869894,
+          39.3276356
+        ],
+        [
+          -119.886616,
+          39.3281465
+        ],
+        [
+          -119.8865496,
+          39.3282375
+        ],
+        [
+          -119.8864727,
+          39.3282851
+        ]
+      ],
+      "sector": "Main Lodge"
+    },
+    {
+      "name": "Winters Creek Lodge parking",
+      "kind": "Parking",
+      "osm": "way/38790327",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -119.8707445,
+        39.3197967
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.8707445,39.3197967&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The broad paved parking fan ends just above the lodge roof."
+      },
+      "outline": [
+        [
+          -119.8713305,
+          39.3210616
+        ],
+        [
+          -119.8707125,
+          39.321055
+        ],
+        [
+          -119.8707469,
+          39.3206699
+        ],
+        [
+          -119.8705666,
+          39.3205371
+        ],
+        [
+          -119.8705151,
+          39.3200789
+        ],
+        [
+          -119.8700516,
+          39.3196606
+        ],
+        [
+          -119.8699177,
+          39.3195635
+        ],
+        [
+          -119.8696397,
+          39.3193286
+        ],
+        [
+          -119.8698457,
+          39.3191227
+        ],
+        [
+          -119.8699775,
+          39.318909
+        ],
+        [
+          -119.8700259,
+          39.3188306
+        ],
+        [
+          -119.8703177,
+          39.3186181
+        ],
+        [
+          -119.870867,
+          39.3185318
+        ],
+        [
+          -119.8712533,
+          39.3190364
+        ],
+        [
+          -119.871382,
+          39.3193418
+        ],
+        [
+          -119.871279,
+          39.3195809
+        ],
+        [
+          -119.8713305,
+          39.3210616
+        ]
+      ],
+      "sector": "Winters Creek"
     }
   ]
 }

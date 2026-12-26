@@ -1,0 +1,8 @@
+batch,areas,moved,mappedLots,tracedSections,garages,retained,approximate,cumulativeReviewed,cumulativeMoved,approaches,minMarginM,medianMarginM,remainingApproximate
+1,10,6,4,6,0,0,0,10,6,0,6.4,13.6,50
+2,10,3,1,4,1,0,4,20,9,0,10.0,20.3,44
+3,10,3,0,6,0,0,4,30,12,0,11.8,19.6,38
+4,10,5,2,2,0,0,6,40,17,0,8.1,21.0,34
+5,10,1,0,2,1,5,2,50,18,2,6.0,19.8,31
+6,10,5,2,3,1,0,4,60,23,0,3.9,5.0,25
+7,5,5,1,2,0,0,2,65,28,0,2.5,2.9,22

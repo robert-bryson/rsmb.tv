@@ -1,0 +1,432 @@
+{
+  "manifest": "manifests/20261224T194043Z.json",
+  "reviews": [
+    {
+      "area": "alpe-cimbra",
+      "source": "https://maestridiscifolgaria.it/area-club/",
+      "before": {
+        "name": "Fondo Piccolo base parking",
+        "kind": "Parking",
+        "osm": "way/96586128",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.1982004,
+          45.8817382
+        ],
+        "precision": "site",
+        "sheet": "large-parking-32-3",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.1982004,45.8817382&level=18",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "The earlier provincial flight shows a through lane between open halves of the apron. Another view shows ground works. The winter map and tourism guide confirm the site but do not separate camper spaces.",
+          "result": "site",
+          "support": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/aree-sosta-camper/250-0.html"
+        },
+        "parkingPoint": "area",
+        "sector": "Fondo Piccolo"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1246398.405,5761238.334,1246757.527,5761597.456&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "c9cbfc40b648d3d93ab9897593a01d34b8c9c00944146f4c858faf5089bf722e"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.viaggiapiccoli.com/folgaria-in-camper/",
+          "sha256": "1d8866cd494b9724fb5412fc558cfb83847d5bc766f619bb57ef35cb1caf6957"
+        },
+        {
+          "url": "https://www.viaggiapiccoli.com/wp-content/uploads/2023/01/folgaria-camper.jpg",
+          "sha256": "b905174b88bd045962756daef55097a70aa813565506ee4193b74f914a5e2fa9"
+        },
+        {
+          "url": "https://www.alpecimbra.it/media/Mobilit%C3%A0/inverno%202026-2027/SKIBUS_04%20-18%20.12.2026.pdf?v=20261130124217",
+          "sha256": "28464f420604cdb11355e0c60de141a14cb07fc1e86068be0854873293c3ee8e"
+        },
+        {
+          "url": "https://www.visittrentino.info/it/guida/servizi/aree-sosta-camper/area-sosta-camper-fondo-piccolo_md_84754023",
+          "sha256": "a755a028fb04ee31d96133a7c5168b51989162ebf9a1129dbc00b4b9a8284a95"
+        },
+        {
+          "url": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/aree-sosta-camper/250-0.html",
+          "sha256": "7100a26150a2f333404b017bed87db40aa61817cb2f483babbe74759f009ccc2"
+        },
+        {
+          "url": "https://www.alpecimbra.it/files/content/99577_12053_2_0/tpi-folgarialavarone092026-web-midq.pdf",
+          "sha256": "c8072504bf3804f140ada9bc041787ceeebd244b6a4d9b19a4aa6e727e6ff2e5"
+        },
+        {
+          "url": "https://maestridiscifolgaria.it/area-club/",
+          "sha256": "b1d3aff3dc587cd97552cbc88697c2e286144a874b2592dba2b94478b49b83ed"
+        }
+      ],
+      "view": {
+        "url": "https://siat.provincia.tn.it/geoserver/stem/ecw-rgb-2015/wms?FORMAT=image/jpeg&VERSION=1.3.0&SERVICE=WMS&REQUEST=GetMap&LAYERS=stem:ecw-rgb-2015&STYLES=&CRS=EPSG:3857&WIDTH=512&HEIGHT=512&BBOX=1246448.682,5761288.611,1246707.25,5761547.179",
+        "sha256": "db4a9ef98e334df2f8035d98319307845c0607b8b3c8492371208de305253d2d",
+        "provider": "Trentino 2015"
+      },
+      "otherViews": [
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/11.1950389,45.8795373,11.2013619,45.8839391/512x512.jpg?collection=sentinel-2-l2a&item=S2C_MSIL2A_20260107T101421_R022_T32TPR_20260107T140910&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "b23fba9f74717c34a3d7655dd8a186c40f49f5a3168b3424fb1dffb4f81ae1b6",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-01-07"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/11.1950389,45.8795373,11.2013619,45.8839391/512x512.jpg?collection=sentinel-2-l2a&item=S2C_MSIL2A_20260226T101031_R022_T32TPR_20260226T154713&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "139f12744097cc59d02be8235551db736d09d30c009e8ac9c83eb15cb96f0314",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-02-26"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/11.1959035,45.8801392,11.2004973,45.8833372/512x512.jpg?collection=sentinel-2-l2a&item=S2A_MSIL2A_20260320T101051_R022_T32TPR_20260320T171910&assets=B04&assets=B03&assets=B02&rescale=0,15300",
+          "sha256": "f70c57586981a793d3a3c32b3e3bef2296414cd2f70a1e78277f09baa8302d46",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-03-20"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1246448.682,5761288.611,1246707.25,5761547.179&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "75961f3c27873d3394537781122351df251958d0fe67d2d75c1602477ae0f90b"
+        },
+        {
+          "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10/16/23346/34806",
+          "sha256": "5316ebf9c70c9b140f5f5e7169c0e7eec6ced2377ffee917ede5d5b1772e32bc",
+          "provider": "Esri Wayback",
+          "release": "2014-02-20"
+        }
+      ],
+      "observation": "The marker moves away from the diagonal access lane into the open half of the apron on the building side. Cars and campers share the winter parking area. Follow signs for the current rows.",
+      "winterEvidence": "A winter photograph shows cars and campers on either side of a cleared aisle. January and February scenes show an open apron between the pistes. Earthworks in a different view leave the current edges uncertain.",
+      "nextCheck": "Obtain an overhead winter view after construction or a plan separating the ski bus, car rows and camper pitches.",
+      "pixel": [
+        217,
+        150
+      ]
+    },
+    {
+      "area": "alpe-cimbra",
+      "source": "https://www.alpecimbra.it/files/content/99577_12053_2_0/tpi-folgarialavarone092026-web-midq.pdf",
+      "before": {
+        "name": "Fiorentini Coston parking",
+        "kind": "Parking",
+        "osm": "way/1180440658",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.2591742,
+          45.8997186
+        ],
+        "precision": "site",
+        "sheet": "large-parking-34-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.2591742,45.8997186&level=18",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "The winter plan marks parking at Fiorentini. The current clearing extends farther into the slope than the strip in the older imagery. The mapped footprint also includes a small structure.",
+          "result": "site",
+          "support": "https://www.alpecimbra.it/it/homepage/alpe-cimbra-un-carosello-d-entusiasmo/143-11741.html"
+        },
+        "parkingPoint": "area",
+        "sector": "Fiorentini"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1253185.919,5764113.974,1253545.158,5764473.212&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "3a6d73e8354fc1361fd87f7783a4595b4007d135fe456b50442e05023298793a"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.alpecimbra.it/it/homepage/alpe-cimbra-un-carosello-d-entusiasmo/143-11741.html",
+          "sha256": "ceeffd63730f8b30605ff06c8ae90277ceba2de1454a661fcd28a5f46ef14bc2"
+        },
+        {
+          "url": "https://www.alpecimbra.it/files/content/99577_12053_2_0/tpi-folgarialavarone092026-web-midq.pdf",
+          "sha256": "c8072504bf3804f140ada9bc041787ceeebd244b6a4d9b19a4aa6e727e6ff2e5"
+        }
+      ],
+      "view": {
+        "url": "https://idt2-geoserver.regione.veneto.it/geoserver/ows?FORMAT=image/jpeg&VERSION=1.3.0&SERVICE=WMS&REQUEST=GetMap&LAYERS=rv:ortofoto_agea_2024&STYLES=&CRS=EPSG:3857&WIDTH=512&HEIGHT=512&BBOX=1253207.474,5764135.528,1253523.604,5764451.658",
+        "sha256": "abb41ec822aed3e5c8b9c83101fbfa9bb37506517bc1bfb98468b7b1e7e3db12",
+        "provider": "Veneto AGEA 2024"
+      },
+      "otherViews": [
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/11.2560117,45.8975177,11.2623367,45.9019195/512x512.jpg?collection=sentinel-2-l2a&item=S2C_MSIL2A_20260226T101031_R022_T32TPR_20260226T154713&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "1c67f0157be9b9e3198194727cd119f2de00805f0a2003fdf9000f7d77080f4c",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-02-26"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/11.2560117,45.8975177,11.2623367,45.9019195/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260316T101649_R065_T32TPR_20260316T155405&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "f54b22b022461e174cf43d72430bf825a21e988c9379668ce56644c76e519f25",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-03-16"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/11.2568765,45.8981196,11.2614719,45.9013176/512x512.jpg?collection=sentinel-2-l2a&item=S2A_MSIL2A_20260320T101051_R022_T32TPR_20260320T171910&assets=B04&assets=B03&assets=B02&rescale=0,15300",
+          "sha256": "9b3eeb461268b5662f6a6710bd7545f0715116c87658a77ba8e67a3d103fbef1",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-03-20"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1253236.213,5764164.267,1253494.865,5764422.919&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "817839793da6565f43254b1f4948546542a28324dc884863c881d7037191edfc"
+        },
+        {
+          "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10/16/23341/34817",
+          "sha256": "0b8a96db029fe3f64c65b38d924a164049b7672dae5969c3dd0550cb7f95df6f",
+          "provider": "Esri Wayback",
+          "release": "2014-02-20"
+        }
+      ],
+      "observation": "The section is inside the wide gravel bend west of the small structure and above the grass divider. It excludes the lower access road and the turn at the entrance.",
+      "winterEvidence": "The 2024 Veneto aerial shows the widened gravel bank and its divider. An earlier view has a narrower clearing. February and March scenes show a dark strip through the snow at the same bend.",
+      "boundary": [
+        [
+          164,
+          206
+        ],
+        [
+          198,
+          204
+        ],
+        [
+          270,
+          236
+        ],
+        [
+          269,
+          270
+        ],
+        [
+          233,
+          259
+        ],
+        [
+          163,
+          237
+        ],
+        [
+          164,
+          206
+        ]
+      ]
+    },
+    {
+      "area": "brides-les-bains",
+      "source": "https://www.brides-les-bains.com/ete/wp-content/uploads/sites/2/2023/07/Conditions-de-circulation.pdf#page=3",
+      "before": {
+        "name": "Parking de l’Olympe",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          6.566039,
+          45.450752
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "IGN France",
+          "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=18&TILEROW=93833&TILECOL=135853&FORMAT=image/jpeg",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "The winter shuttle stops at Gare de l’Olympe. The town plan and IGN image show a shared terminal apron with a long vehicle beside the turning area. Follow posted restrictions.",
+          "result": "site",
+          "support": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/70/200/43829318/Horaire+EN+-+1912+au+2603.pdf"
+        },
+        "sector": "Olympe gondola"
+      },
+      "original": {
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=18&TILEROW=93833&TILECOL=135853&FORMAT=image/jpeg",
+        "sha256": "7636c2e08c8a28d050603d3b01dbe62deb2c35ede6e4ccc2e6a56d9b95cc38c7",
+        "code": "FR",
+        "zoom": 18
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/70/200/43829318/Horaire+EN+-+1912+au+2603.pdf",
+          "sha256": "5c9daedf53ccff1912916d9181fcd42d8335c63c2ad766673dca91b927a3ba8d"
+        },
+        {
+          "url": "https://www.brides-les-bains.com/wp-content/uploads/2017/12/plan-de-ville-Brides-les-Bains.pdf",
+          "sha256": "f2fe60bec48ff2bcedd71dffd6fa4148ea189093872bd90599d6b67382a60e68"
+        },
+        {
+          "url": "https://www.brides-les-bains.com/ete/wp-content/uploads/sites/2/2023/07/Conditions-de-circulation.pdf#page=3",
+          "sha256": "cd7d8d628f7724ec3ce397d01ddd78f76c26e91dba11783b27a59902ae09eaee"
+        }
+      ],
+      "view": {
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=19&TILEROW=187667&TILECOL=271706&FORMAT=image/jpeg",
+        "sha256": "1ffc22ee7c4d74013c6dd33edf5d94028917e5e97d6b8ff9592c887f2059dbfa",
+        "code": "FR",
+        "zoom": 19
+      },
+      "otherViews": [
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/6.563542,45.4490003,6.568536,45.4525037/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260227T103019_R108_T31TGL_20260227T145327&assets=B04&assets=B03&assets=B02&rescale=1050,2700",
+          "sha256": "657904ec596e2f1c3af0ccc95a43c02dd9f5f8d0f218f5bd59d98ef9a9540b31",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-02-27"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/6.563542,45.4490003,6.568536,45.4525037/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260319T103019_R108_T32TLR_20260319T151320&assets=B04&assets=B03&assets=B02&rescale=1050,2700",
+          "sha256": "c909b1b31dc82470e09923e19373b1f0a032b95dde35ee8fd7a51362306e6be8",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-03-19"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/6.5637597,45.449153,6.5683183,45.452351/512x512.jpg?collection=sentinel-2-l2a&item=S2C_MSIL2A_20260222T103041_R108_T32TLR_20260222T161213&assets=B04&assets=B03&assets=B02&rescale=940,3450",
+          "sha256": "68ae86bcdfef4c2b6eb1a506c16f89674a36c8696b1fef46991ab6789257c663",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-02-22"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=730835.462,5692671.851,731020.774,5692857.162&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "799ffdbf1fc046793e04890dbd5b175336217a009e138df90ce08a1933b395b7"
+        },
+        {
+          "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/16453/18/93833/135853",
+          "sha256": "24849baf0263e7d7fa4d0e6a15c61ae41e3f1b4e97f3131f0d13a39bf7ce373b",
+          "provider": "Esri Wayback",
+          "release": "2024-12-12"
+        },
+        {
+          "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/4756/18/93833/135853",
+          "sha256": "e233a85813c95462717709e227af45cad9a1b5fb011c3b1858aac8f5ef1fa3de",
+          "provider": "Esri Wayback",
+          "release": "2019-12-12"
+        }
+      ],
+      "observation": "The marker moves toward a car parked on the tree side of the terminal apron, clear of the long vehicle. The shuttle stops here. Check the signs before parking.",
+      "winterEvidence": "The town map marks parking above the bridge. IGN and the wider aerial show cars along the trees. February and March scenes are too shaded to distinguish public bays from shuttle space.",
+      "nextCheck": "Check dated signs or an operator plan for public bays and the winter turnaround on the terminal apron.",
+      "pixel": [
+        133,
+        86
+      ]
+    },
+    {
+      "area": "murray-ridge-ski-area",
+      "source": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/all-seasons-resorts/murray_ridge_master_plan_final.pdf",
+      "before": {
+        "name": "Murray Ridge lodge parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -124.209388,
+          54.516838
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-124.209388,54.516838&level=18",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "The provincial plan locates parking south and east of the lodge. Older provincial imagery and the wider view confirm the same clearing. The bus lane has no clear divider.",
+          "result": "site"
+        },
+        "sector": "Day lodge"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13827141.169,7268437.947,-13826710.479,7268868.637&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "fea46583e3ca621ca751c820d8ac4e7a15c19810feaf50d0849248307de0a1b5"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://images.squarespace-cdn.com/content/v1/585331e89f7456e64f22ade9/1677279149821-TWUEW84SFLMLUXHOGQX6/For+canva+add.jpg",
+          "sha256": "ec11792075926af225e3e688196333ea995290f8c3840455cb71931955f71012"
+        },
+        {
+          "url": "https://www.murrayridge.com/",
+          "sha256": "ead24b7a4bf31fd9073dd8ff85879eb4f87e84dd9e91e718f0037f818c80042f"
+        },
+        {
+          "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/all-seasons-resorts/murray_ridge_master_plan_final.pdf",
+          "sha256": "980c08d76e58d80e4f823a64bfd15cd57ff049d984c3200717e9a6b13495653b"
+        }
+      ],
+      "view": {
+        "url": "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-124.2107499,54.5160475,-124.2080261,54.5176285",
+        "sha256": "8b4030e351403128f4864ce6e128bcfa323c93b133944871274d4358674e7a83",
+        "provider": "Province of British Columbia"
+      },
+      "otherViews": [
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-124.2131796,54.5146371,-124.2055964,54.5190389/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260120T193629_R142_T10UDF_20260120T195917&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "b00d368444f0377466eb58e1e9af81b72128aa60f3760d1a209623fd84015179",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-01-20"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-124.2121427,54.515239,-124.2066333,54.518437/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260110T193659_R142_T10UDF_20260110T214024&assets=B04&assets=B03&assets=B02&rescale=0,15300",
+          "sha256": "94583781a8b955b687704269834dd6926fb04bc4a6f6e6856d02268b4080105a",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-01-10"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-124.2121427,54.515239,-124.2066333,54.518437/512x512.jpg?collection=sentinel-2-l2a&item=S2C_MSIL2A_20260313T192201_R099_T10UDF_20260313T225215&assets=B04&assets=B03&assets=B02&rescale=0,15300",
+          "sha256": "f7995505c1e0ff703dcd6096913eb6f52e2d55b67a7c1b0a562e5b620a657e7d",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-03-13"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13827080.872,7268498.243,-13826770.775,7268808.34&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "4f7a8f01e5ebf14feb97ff716e3cd45a2f9d1b131759945625fcde18a09701b0"
+        },
+        {
+          "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12718/17/41762/20312",
+          "sha256": "89ed3a0c7bc6ea3db1bff68f4920671119ba357f46d6f384bb02b4fbecf1f275",
+          "provider": "Esri Wayback",
+          "release": "2026-12-17"
+        }
+      ],
+      "observation": "The marker moves from the open corner south of the lodge to a vehicle row on the east side. This section stops short of the outer snowbank and leaves the lodge approach clear.",
+      "winterEvidence": "The operator’s winter photograph shows a row of cars between the end of the lodge and the plowed edge. January and March scenes show the east side open. The provincial plan assigns parking on the east and south sides.",
+      "pixel": [
+        286,
+        154
+      ],
+      "boundary": [
+        [
+          287,
+          125
+        ],
+        [
+          305,
+          131
+        ],
+        [
+          287,
+          188
+        ],
+        [
+          269,
+          182
+        ],
+        [
+          287,
+          125
+        ]
+      ]
+    }
+  ]
+}

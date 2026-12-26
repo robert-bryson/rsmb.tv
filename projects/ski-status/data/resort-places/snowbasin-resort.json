@@ -5,10 +5,14 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "snowbasin-resort-0-p1": "https://www.snowbasin.com/getmedia/969afd05-b39b-4ecd-b123-6c0669d41d77/Winter-Trail-Map-2025-26-(22-5in-x-12in)-for-Ikon-reduced.pdf"
+    "snowbasin-resort-0-p1": "https://www.snowbasin.com/getmedia/969afd05-b39b-4ecd-b123-6c0669d41d77/Winter-Trail-Map-2025-26-(22-5in-x-12in)-for-Ikon-reduced.pdf",
+    "large-area-parking-1": "https://www.snowbasin.com/about/getting-here/",
+    "large-area-parking-2": "https://www.snowbasin.com/about/getting-here/"
   },
   "sourceLabels": {
-    "snowbasin-resort-0-p1": "2025/26 map · p. 1"
+    "snowbasin-resort-0-p1": "2025/26 map · p. 1",
+    "large-area-parking-1": "Winter parking guide",
+    "large-area-parking-2": "Winter parking guide"
   },
   "places": [
     {
@@ -78,6 +82,214 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.8600018,41.213962,-111.8546278,41.2180045/900x900.jpg?collection=naip&item=ut_m_4111150_nw_12_060_20240624&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-06-24"
       }
+    },
+    {
+      "name": "Earl’s A",
+      "kind": "Parking",
+      "osm": "way/136016444",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -111.8572775,
+        41.216786
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-111.8572775,41.216786&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The lower curved row matches the named parking section between the two approach lanes."
+      },
+      "outline": [
+        [
+          -111.8581179,
+          41.2168828
+        ],
+        [
+          -111.8579033,
+          41.2169333
+        ],
+        [
+          -111.8576539,
+          41.2169696
+        ],
+        [
+          -111.8573883,
+          41.2169817
+        ],
+        [
+          -111.8571577,
+          41.2169817
+        ],
+        [
+          -111.856868,
+          41.2169595
+        ],
+        [
+          -111.8565676,
+          41.2169071
+        ],
+        [
+          -111.8564147,
+          41.2168687
+        ],
+        [
+          -111.8564779,
+          41.2167106
+        ],
+        [
+          -111.8565273,
+          41.2167113
+        ],
+        [
+          -111.8566454,
+          41.2166105
+        ],
+        [
+          -111.856699,
+          41.2166044
+        ],
+        [
+          -111.8569297,
+          41.2166347
+        ],
+        [
+          -111.8571818,
+          41.2166528
+        ],
+        [
+          -111.8573335,
+          41.2166541
+        ],
+        [
+          -111.8575573,
+          41.2166448
+        ],
+        [
+          -111.8577692,
+          41.2166205
+        ],
+        [
+          -111.8579677,
+          41.2165903
+        ],
+        [
+          -111.8581018,
+          41.2167356
+        ],
+        [
+          -111.8581179,
+          41.2168828
+        ]
+      ],
+      "sector": "Earl’s"
+    },
+    {
+      "name": "Earl’s B",
+      "kind": "Parking",
+      "osm": "way/136016333",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -111.8570875,
+        41.2171529
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-111.8570875,41.2171529&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The next curved row has its own aisle and is separated from Earl’s A by a planted strip."
+      },
+      "outline": [
+        [
+          -111.8576512,
+          41.2173489
+        ],
+        [
+          -111.8573857,
+          41.2173711
+        ],
+        [
+          -111.8570906,
+          41.2173671
+        ],
+        [
+          -111.8567848,
+          41.2173408
+        ],
+        [
+          -111.8564844,
+          41.2172864
+        ],
+        [
+          -111.8562752,
+          41.2172299
+        ],
+        [
+          -111.856353,
+          41.2170321
+        ],
+        [
+          -111.8563813,
+          41.2170153
+        ],
+        [
+          -111.8564376,
+          41.2169346
+        ],
+        [
+          -111.8566615,
+          41.2169857
+        ],
+        [
+          -111.8568787,
+          41.217018
+        ],
+        [
+          -111.857127,
+          41.2170375
+        ],
+        [
+          -111.8574166,
+          41.2170435
+        ],
+        [
+          -111.8576592,
+          41.2170241
+        ],
+        [
+          -111.8578604,
+          41.2169978
+        ],
+        [
+          -111.8578792,
+          41.2170523
+        ],
+        [
+          -111.857878,
+          41.2171444
+        ],
+        [
+          -111.8577102,
+          41.2173106
+        ],
+        [
+          -111.8576727,
+          41.2173065
+        ],
+        [
+          -111.8576512,
+          41.2173207
+        ],
+        [
+          -111.8576512,
+          41.2173489
+        ]
+      ],
+      "sector": "Earl’s"
     }
   ]
 }

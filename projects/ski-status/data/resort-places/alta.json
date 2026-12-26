@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "alta-0-p1": "https://res.cloudinary.com/altaskiarea/image/upload/v1793054038/resources/Maps/26_27_Alta_Trailmap_WEB.pdf"
+    "alta-0-p1": "https://res.cloudinary.com/altaskiarea/image/upload/v1793054038/resources/Maps/26_27_Alta_Trailmap_WEB.pdf",
+    "large-area-parking-1": "https://www.alta.com/getting-here/parking-info"
   },
   "sourceLabels": {
-    "alta-0-p1": "2026/27 map · p. 1"
+    "alta-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -124,6 +126,76 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.635509,40.5889257,-111.6301857,40.5929682/900x900.jpg?collection=naip&item=ut_m_4011127_ne_12_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-08-16"
       }
+    },
+    {
+      "name": "Wildcat Lot",
+      "kind": "Parking",
+      "osm": "way/296112257",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -111.6401156,
+        40.5886761
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-111.6401156,40.5886761&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Rows of marked bays line the paved section parallel to the canyon road. Check reservations."
+      },
+      "outline": [
+        [
+          -111.6388255,
+          40.5891562
+        ],
+        [
+          -111.6392173,
+          40.589185
+        ],
+        [
+          -111.6415945,
+          40.5887176
+        ],
+        [
+          -111.6413535,
+          40.5881672
+        ],
+        [
+          -111.6410268,
+          40.5881769
+        ],
+        [
+          -111.640979,
+          40.5882179
+        ],
+        [
+          -111.6392669,
+          40.5882663
+        ],
+        [
+          -111.6387606,
+          40.5883232
+        ],
+        [
+          -111.6386849,
+          40.5883367
+        ],
+        [
+          -111.6386505,
+          40.5886204
+        ],
+        [
+          -111.6386688,
+          40.5888541
+        ],
+        [
+          -111.6388255,
+          40.5891562
+        ]
+      ],
+      "sector": "Wildcat"
     }
   ]
 }

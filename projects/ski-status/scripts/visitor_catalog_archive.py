@@ -1,4 +1,4 @@
-"""Offline audit. Requires NumPy for lidar, plus Pillow and pyproj for the entrance review."""
+"""Offline audit. Requires NumPy for lidar, Pillow for GPS photos and pyproj for the entrance review."""
 import argparse
 import csv
 import hashlib
@@ -14,7 +14,8 @@ from urllib.parse import parse_qs, urlsplit
 import numpy as np
 
 from visitor_catalog_review import CatalogReview, FOLDER, signed_margin
-from visitor_facilities import ASSETS, DATA, evidence_path, read, require
+from visitor_facilities import ASSETS, DATA, evidence_index, evidence_path, read, require
+from visitor_parking_precision import checked
 import visitor_arrival_review as arrival_review
 import visitor_entrance_review as entrance_review
 import visitor_winter_review as winter_review
@@ -157,6 +158,32 @@ def check_anchor(anchor, url, path):
     require([round(v, 7) for v in coords] == anchor['point'], f'Changed coordinates for {anchor["label"]}')
 
 
+def check_parking_photos(assets):
+    """Re-read the original EXIF tags without adding Pillow to the map data generator."""
+    import visitor_winter_parking as parking
+
+    verified = set()
+    for group in parking.batches(parking.GROUND):
+        files = evidence_index(assets, group['manifest'])
+        for case in group['reviews']:
+            for control in case['controls']:
+                if control.get('metadata') == 'EXIF GPS':
+                    photo = checked(control['image'], case['area'], files, assets)
+                    check_anchor(control | dict(label=case['area']), control['source'], photo)
+                    verified.add(control['image']['sha256'])
+    for group in parking.batches(parking.ONSITE):
+        files = evidence_index(assets, group['manifest'])
+        for case in group['reviews']:
+            for photo in case['photos']:
+                if 'point' in photo:
+                    path = checked(photo['image'], case['area'], files, assets)
+                    check_anchor(dict(kind='camera', captured=photo['captured'], point=photo['point'], label=case['area']),
+                                 photo['image']['url'], path)
+                    verified.add(photo['image']['sha256'])
+    require(verified, 'Missing parking photos with GPS metadata')
+    print(len(verified), 'distinct parking photo coordinates and capture dates verified from EXIF')
+
+
 def check_followup(manifest, sources, verified, stage):
     records = {(r['areaId'], r['source']): r for r in read(manifest)['files']}
     catalog = CatalogReview(read(DATA / 'resort-lodges.json')['lodges'])
@@ -296,7 +323,10 @@ if __name__ == '__main__':
     parser.add_argument('--entrance-manifest', type=Path, default=entrance_review.MANIFEST)
     parser.add_argument('--arrivals', action='store_true', help='Include winter arrival comparisons and GPS checks')
     parser.add_argument('--arrival-manifest', type=Path, default=arrival_review.MANIFEST)
+    parser.add_argument('--ground', action='store_true', help='Also check GPS tags on parking photos')
     args = parser.parse_args()
     audit(args.manifest, args.winter_manifest if args.winter or args.entrances or args.arrivals else None,
           args.entrance_manifest if args.entrances or args.arrivals else None,
           args.arrival_manifest if args.arrivals else None)
+    if args.ground:
+        check_parking_photos(args.manifest.parent.parent)

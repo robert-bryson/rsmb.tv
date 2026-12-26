@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "red-river-ski-summer-area-0s4-p1": "https://www.redriverskiarea.com/upload/photos/page_70_rr_base_area_winter_2025_outl_flt.pdf"
+    "red-river-ski-summer-area-0s4-p1": "https://www.redriverskiarea.com/upload/photos/page_70_rr_base_area_winter_2025_outl_flt.pdf",
+    "large-area-parking-1": "https://www.redriverskiarea.com/explore/plan-your-escape/faqs/"
   },
   "sourceLabels": {
-    "red-river-ski-summer-area-0s4-p1": "Undated map · p. 1"
+    "red-river-ski-summer-area-0s4-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking reference"
   },
   "places": [
     {
@@ -32,6 +34,48 @@
         "outcome": "confirmed",
         "note": "The youth building is visible as a separate roof beside the larger lodge."
       }
+    },
+    {
+      "name": "Red River base parking",
+      "kind": "Parking",
+      "osm": "way/846884940",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -105.4122547,
+        36.7069786
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-105.4122547,36.7069786&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The rectangular lot of vehicles is across from the Youth Center on the main base diagram. The resort FAQ confirms day parking."
+      },
+      "outline": [
+        [
+          -105.4123687,
+          36.7064788
+        ],
+        [
+          -105.4127984,
+          36.7065949
+        ],
+        [
+          -105.4123127,
+          36.7074784
+        ],
+        [
+          -105.4117196,
+          36.7072051
+        ],
+        [
+          -105.4123687,
+          36.7064788
+        ]
+      ],
+      "sector": "Main base"
     }
   ]
 }

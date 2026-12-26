@@ -360,11 +360,34 @@ describe('upstream limits and validation', () => {
 });
 
 describe('independent sources', () => {
+    const station = (stationTriplet: string, value: number) => ({ stationTriplet, data: [{
+        stationElement: { elementCode: 'SNWD', durationName: 'HOURLY', ordinal: 1, storedUnitCode: 'in', derivedData: false },
+        values: [{ date: '2024-02-10 11:00', value }],
+    }] });
+
+    it('shares a hosted station request and isolates a missing supplemental reading until the next tick', async () => {
+        vi.useFakeTimers({ toFake: ['Date'], now });
+        const fetch = vi.fn().mockResolvedValueOnce(Response.json([station('518:CA:SNTL', 2)]))
+            .mockResolvedValueOnce(Response.json([station('590:MT:SNTL', 3)]));
+        vi.stubGlobal('fetch', fetch);
+        const { areas, stationReports } = conditionsReportSources('hosted', undefined, {});
+        const standalone = areas.find(area => area.areaId === 'heavenly')!;
+        expect(standalone.provider.kind).toBe('station');
+        expect(() => stationReports!.fetch('heavenly')).toThrow('Missing SNOTEL station');
+        expect(fetch).not.toHaveBeenCalled();
+        const results = await Promise.allSettled([standalone.fetch(undefined, vi.fn()), stationReports!.fetch('big-sky-resort')]);
+        expect(results).toMatchObject([
+            { status: 'fulfilled', value: { areaId: 'heavenly', status: 'unknown', snowByLocation: [{ baseCm: 5.08 }] } },
+            { status: 'rejected', reason: expect.objectContaining({ message: expect.stringContaining('big-sky-resort') }) },
+        ]);
+        expect(fetch).toHaveBeenCalledOnce();
+        const next = conditionsReportSources('hosted', undefined, {});
+        await expect(next.stationReports!.fetch('big-sky-resort')).resolves.toMatchObject({ snowByLocation: [{ baseCm: 7.62 }] });
+        expect(fetch).toHaveBeenCalledTimes(2);
+    });
+
     it('matches station triplets, rejects duplicates and omissions, and accepts other rows', async () => {
-        const sample = (index: number) => ({ stationTriplet: snotelAreas[index].station, data: [{
-            stationElement: { elementCode: 'SNWD', durationName: 'HOURLY', ordinal: 1, storedUnitCode: 'in', derivedData: false },
-            values: [{ date: '2024-02-10 11:00', value: index }],
-        }] });
+        const sample = (index: number) => station(snotelAreas[index].station, index);
         const fetch = vi.fn(async () => Response.json([sample(3), sample(1), sample(0), sample(1)]));
         vi.stubGlobal('fetch', fetch);
         const rows = await fetchStationBatch(snotelAreas);

@@ -31,6 +31,23 @@ const stevens = skiAreas.find(area => area.id === 'stevens-pass')!;
 const zao = skiAreas.find(area => area.id === 'zao-onsen-ski-resort')!;
 
 describe('driving access details', () => {
+    it('keeps directions and official parking links usable if the optional visitor directory fails', async () => {
+        const offline = vi.fn(() => { throw new Error('Offline'); });
+        vi.doMock('../features/ski-status/resortAccessData', offline);
+        try {
+            const arrival = catalog.arrivals['summit-east'];
+            const feature = { id: 'summit-east', kind: 'parking' as const, label: arrival.name, point: arrival.point, arrival };
+            render(<SkiDrivingMapCard feature={feature} features={[feature]} now={now} onSelect={vi.fn()} onClose={vi.fn()} />);
+            await vi.dynamicImportSettled();
+            expect(offline).toHaveBeenCalledOnce();
+            expect(screen.getByRole('link', { name: 'Get directions' })).toHaveAttribute('href', expect.stringContaining('destination='));
+            expect(screen.getByRole('link', { name: 'Official parking information' })).toHaveAttribute('href', arrival.source);
+            expect(screen.queryByRole('link', { name: 'Parking terms' })).toBeNull();
+        } finally {
+            vi.doUnmock('../features/ski-status/resortAccessData');
+        }
+    });
+
     it('retries an empty snow gate snapshot once and cancels a pending retry when the image changes', () => {
         vi.useFakeTimers();
         try {

@@ -1,0 +1,842 @@
+{
+  "manifest": "manifests/20261224T084238Z.json",
+  "areas": [
+    {
+      "area": "bretton-woods",
+      "checkedOn": "2026-12-24",
+      "review": "Two rows of parked cars occupy the crosswise bay above the base buildings.",
+      "sources": {
+        "=": {
+          "url": "https://www.brettonwoods.com/content/uploads/2026/11/BW_AlpineTrailMap_2026-27-JustMap.pdf",
+          "accessName": "Alpine base visitor lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "67684f765f9d4619ad1fe8c57c6a636e9082cc17cbee7372b632e940c1c2ce75"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Alpine base parking",
+          "sector": "Base lodge",
+          "source": "=",
+          "observation": "Two rows of parked cars occupy the crosswise bay above the base buildings.",
+          "view": "7d914c9dca2c4bf4ba4e7c51f60d5bf2a22d95a6d38a258d72344bad3150bc92",
+          "osm": "way/255554536",
+          "point": [
+            -71.4594327,
+            44.2601765
+          ],
+          "group": "na21",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -71.4596338,
+              44.2604637
+            ],
+            [
+              -71.4598283,
+              44.2605279
+            ],
+            [
+              -71.4598679,
+              44.260541
+            ],
+            [
+              -71.4601341,
+              44.2601999
+            ],
+            [
+              -71.4589993,
+              44.2598119
+            ],
+            [
+              -71.4588639,
+              44.2600259
+            ],
+            [
+              -71.4586957,
+              44.2600159
+            ],
+            [
+              -71.4585933,
+              44.2601413
+            ],
+            [
+              -71.4587155,
+              44.2601559
+            ],
+            [
+              -71.4588334,
+              44.2601847
+            ],
+            [
+              -71.4596338,
+              44.2604637
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "gore-mountain",
+      "checkedOn": "2026-12-24",
+      "review": "The broad paved area divides around two long islands at the base entrance.",
+      "sources": {
+        "=0": {
+          "url": "https://goremountain.com/directions/",
+          "accessName": "Main base lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main base parking",
+          "sector": "Main base",
+          "source": "=0",
+          "observation": "The broad paved area divides around two long islands at the base entrance.",
+          "view": "be203acc04e5a523525997f09f37c1d78874aef6d535ba0b2d22a321a56146bc",
+          "osm": "way/183766713",
+          "point": [
+            -74.0071149,
+            43.6713676
+          ],
+          "group": "na21",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -74.0086267,
+              43.6719193
+            ],
+            [
+              -74.0083289,
+              43.6722559
+            ],
+            [
+              -74.0080966,
+              43.6723539
+            ],
+            [
+              -74.0072697,
+              43.6724254
+            ],
+            [
+              -74.0072135,
+              43.6725677
+            ],
+            [
+              -74.0067639,
+              43.6726286
+            ],
+            [
+              -74.0065399,
+              43.6726883
+            ],
+            [
+              -74.0063218,
+              43.6726496
+            ],
+            [
+              -74.0060751,
+              43.6726059
+            ],
+            [
+              -74.0055441,
+              43.6702918
+            ],
+            [
+              -74.0057944,
+              43.6701844
+            ],
+            [
+              -74.0062919,
+              43.6703108
+            ],
+            [
+              -74.0064925,
+              43.6710531
+            ],
+            [
+              -74.0069358,
+              43.6711274
+            ],
+            [
+              -74.0067644,
+              43.6704393
+            ],
+            [
+              -74.0066597,
+              43.6701134
+            ],
+            [
+              -74.0068271,
+              43.6700469
+            ],
+            [
+              -74.0069442,
+              43.670551
+            ],
+            [
+              -74.0072331,
+              43.6712786
+            ],
+            [
+              -74.0076425,
+              43.6713086
+            ],
+            [
+              -74.0083909,
+              43.671227
+            ],
+            [
+              -74.0086267,
+              43.6719193
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "bluewood",
+      "checkedOn": "2026-12-24",
+      "review": "The gravel parking bank widens along the road through the trees to the base building.",
+      "sources": {
+        "=": {
+          "url": "https://bluewood.com/parking-guide",
+          "accessName": "Base parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "25bf7168e47b5120e08bcfc86149f99ea8a257c0cf4c904b61731e40a11e79a1"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Bluewood base parking",
+          "sector": "Main lodge",
+          "source": "=",
+          "observation": "The gravel parking bank widens along the road through the trees to the base building.",
+          "view": "1075887d0517e1b9ae7f715ebdf00c03b1639527f489009e0eb95ddd18b87f09",
+          "osm": "way/338032554",
+          "point": [
+            -117.851233,
+            46.0839028
+          ],
+          "group": "na22",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -117.8521361,
+              46.0849222
+            ],
+            [
+              -117.8516928,
+              46.0851525
+            ],
+            [
+              -117.8512345,
+              46.0847428
+            ],
+            [
+              -117.8508259,
+              46.0837011
+            ],
+            [
+              -117.8505608,
+              46.0829619
+            ],
+            [
+              -117.850886,
+              46.082653
+            ],
+            [
+              -117.8510879,
+              46.0827132
+            ],
+            [
+              -117.8518584,
+              46.0846506
+            ],
+            [
+              -117.8521361,
+              46.0849222
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "mont-edouard",
+      "checkedOn": "2026-12-24",
+      "review": "The two open terraces wrap around an angled strip of trees on the main approach.",
+      "sources": {
+        "=0": {
+          "url": "https://www.montedouard.com/fr/ski-de-fond",
+          "accessName": "Main lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "0d4578649786062e69a9a24f73f64cfb74e9cda0c57fda6d408b5d097c26d691"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main lot",
+          "sector": "Main lodge",
+          "source": "=0",
+          "observation": "The two open terraces wrap around an angled strip of trees on the main approach.",
+          "view": "516009c32f27af2dad485c30a95e8836cfb57a99a4b321006b548cc5579505bf",
+          "osm": "way/495285461",
+          "point": [
+            -70.28967,
+            48.1688506
+          ],
+          "group": "na22",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -70.2896966,
+              48.1690002
+            ],
+            [
+              -70.2905174,
+              48.1686461
+            ],
+            [
+              -70.2908699,
+              48.1687748
+            ],
+            [
+              -70.2907302,
+              48.1690364
+            ],
+            [
+              -70.2897792,
+              48.1693203
+            ],
+            [
+              -70.2883318,
+              48.1688474
+            ],
+            [
+              -70.2878489,
+              48.1686896
+            ],
+            [
+              -70.2876285,
+              48.1688915
+            ],
+            [
+              -70.2896528,
+              48.169582
+            ],
+            [
+              -70.2904326,
+              48.1696805
+            ],
+            [
+              -70.2913956,
+              48.1696135
+            ],
+            [
+              -70.2914883,
+              48.1692094
+            ],
+            [
+              -70.2914817,
+              48.1690719
+            ],
+            [
+              -70.2913753,
+              48.1688635
+            ],
+            [
+              -70.2911159,
+              48.168726
+            ],
+            [
+              -70.2894199,
+              48.1681793
+            ],
+            [
+              -70.288928,
+              48.1680207
+            ],
+            [
+              -70.2885755,
+              48.1682603
+            ],
+            [
+              -70.2881971,
+              48.1684392
+            ],
+            [
+              -70.2886466,
+              48.1686074
+            ],
+            [
+              -70.2896966,
+              48.1690002
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "mt-abram",
+      "checkedOn": "2026-12-24",
+      "review": "The main open apron is immediately north of the lodge between the trees and the solar panels.",
+      "sources": {
+        "=0": {
+          "url": "https://www.mtabram.com/about/directions/",
+          "accessName": "Mainside lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "45636627473591b17dc603077fcbbb7466dd512d3d704dc94fe53da15de52717"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Mainside lot",
+          "sector": "Mainside Lodge",
+          "source": "=0",
+          "observation": "The main open apron is immediately north of the lodge between the trees and the solar panels.",
+          "view": "12e164ca25921472e88ebfcba65d88ba7652cd47ed4c9e44c19fc76a5b643965",
+          "point": [
+            -70.707018,
+            44.380406
+          ],
+          "pixel": [
+            227,
+            143
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "the-highlands-at-harbor-springs",
+      "checkedOn": "2026-12-24",
+      "review": "The approach leads to a broad apron just east of the day lodge. The smaller hotel parking area farther north is excluded.",
+      "sources": {
+        "=": {
+          "url": "https://www.highlandsharborsprings.com/getting-here",
+          "accessName": "Day Lodge visitor lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "c23d4acdbc132e3fcd552f69ee0a9a71c9d513bc0e5f19976aa264b03eb8be5a"
+        },
+        "#2": {
+          "url": "https://cdn.sanity.io/files/ud45da4u/the-highlands/c93cf71aa8b4f9e05144bc1f985b11a220d375e7.pdf",
+          "label": "Resort map",
+          "sha256": "a9a3c2a119d4dcc07930d71ce3a22d45ffc4744c3a5dc2feb56fd46b033e05a9"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Day Lodge visitor parking",
+          "sector": "Day Lodge",
+          "source": "=",
+          "observation": "The approach leads to a broad apron just east of the day lodge. The smaller hotel parking area farther north is excluded.",
+          "view": "cb71a66f02a5d70fdc742d6bd38fd29cceeffc604154ac178940238959915718",
+          "point": [
+            -84.933504,
+            45.469112
+          ],
+          "pixel": [
+            348,
+            263
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "massif-du-sud",
+      "checkedOn": "2026-12-24",
+      "review": "The long parking rectangle follows the approach road through a break in the trees.",
+      "sources": {
+        "=0": {
+          "url": "https://massifdusud.net/fr/frequently-asked-questions",
+          "accessName": "Main station lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "c36400a20ab3638f54050d52e38e271cd6c8de4f2d452b9e54fc5e23edf3587a"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main station parking",
+          "sector": "Main station",
+          "source": "=0",
+          "observation": "The long parking rectangle follows the approach road through a break in the trees.",
+          "view": "71512461567c659ca785770a9ff74e9e5a5afa86e1f0c30c23955f172c448ebc",
+          "osm": "way/772232754",
+          "point": [
+            -70.4873651,
+            46.6214569
+          ],
+          "group": "na22",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -70.4890302,
+              46.621331
+            ],
+            [
+              -70.48885,
+              46.6209185
+            ],
+            [
+              -70.4857647,
+              46.6215636
+            ],
+            [
+              -70.4859966,
+              46.6219953
+            ],
+            [
+              -70.4890302,
+              46.621331
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "le-massif",
+      "checkedOn": "2026-12-24",
+      "review": "Long divided parking rows lie at the summit road end below the chalet. Snow outlines the outer banks.",
+      "sources": {
+        "=0": {
+          "url": "https://www.lemassif.com/en/the-mountain/winter/getting-here",
+          "accessName": "Summit parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "558eedcf063eb7fbb1bd24c6695aeccf960888cc08ced2b32c7034312b2bd900"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Summit parking",
+          "sector": "Chalet du Sommet",
+          "source": "=0",
+          "observation": "Long divided parking rows lie at the summit road end below the chalet. Snow outlines the outer banks.",
+          "view": "3c38c74f4472dac322c51b4529f6c1b7e06dbe5044878750240c412a64525b5c",
+          "osm": "way/302833489",
+          "point": [
+            -70.6097695,
+            47.2768849
+          ],
+          "group": "na23",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -70.611181,
+              47.2773363
+            ],
+            [
+              -70.6110033,
+              47.277578
+            ],
+            [
+              -70.6112183,
+              47.2776764
+            ],
+            [
+              -70.6106784,
+              47.2781648
+            ],
+            [
+              -70.6104434,
+              47.2780766
+            ],
+            [
+              -70.6098585,
+              47.2787244
+            ],
+            [
+              -70.6100534,
+              47.2788092
+            ],
+            [
+              -70.6099335,
+              47.2789856
+            ],
+            [
+              -70.6094185,
+              47.2788669
+            ],
+            [
+              -70.6095042,
+              47.2784307
+            ],
+            [
+              -70.6093305,
+              47.2777292
+            ],
+            [
+              -70.6082509,
+              47.2766952
+            ],
+            [
+              -70.6083818,
+              47.2752534
+            ],
+            [
+              -70.6084235,
+              47.2750273
+            ],
+            [
+              -70.6085693,
+              47.2748945
+            ],
+            [
+              -70.6087484,
+              47.2748041
+            ],
+            [
+              -70.6089025,
+              47.2747843
+            ],
+            [
+              -70.6092066,
+              47.2748436
+            ],
+            [
+              -70.6098356,
+              47.2750697
+            ],
+            [
+              -70.6104187,
+              47.2752167
+            ],
+            [
+              -70.6105146,
+              47.2753241
+            ],
+            [
+              -70.6104812,
+              47.2756406
+            ],
+            [
+              -70.6105645,
+              47.2758696
+            ],
+            [
+              -70.610827,
+              47.2761804
+            ],
+            [
+              -70.611066,
+              47.2767011
+            ],
+            [
+              -70.6111144,
+              47.2770707
+            ],
+            [
+              -70.611181,
+              47.2773363
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "granby-ranch",
+      "checkedOn": "2026-12-24",
+      "review": "The broad gravel day lot is separated from the smaller poolside accommodation parking by the access road.",
+      "sources": {
+        "=": {
+          "url": "https://granbyranch.com/know-before-you-go/",
+          "accessName": "Main day lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "9cf25912c1dc22808bb241489d96a536b99283bffd128461abd995ab68d11326"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main day lot",
+          "sector": "Main base",
+          "source": "=",
+          "observation": "The broad gravel day lot is separated from the smaller poolside accommodation parking by the access road.",
+          "view": "3f4b25882003ac08056e9e0ad60de00284554bf9259f0cd88916ddf3b135232d",
+          "osm": "way/1131209193",
+          "point": [
+            -105.9075199,
+            40.0470422
+          ],
+          "group": "na23",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -105.9080718,
+              40.047693
+            ],
+            [
+              -105.907825,
+              40.0468348
+            ],
+            [
+              -105.9079645,
+              40.0463256
+            ],
+            [
+              -105.9077928,
+              40.0463707
+            ],
+            [
+              -105.9075621,
+              40.0464734
+            ],
+            [
+              -105.9072349,
+              40.0467609
+            ],
+            [
+              -105.9071545,
+              40.0470442
+            ],
+            [
+              -105.90731,
+              40.0472331
+            ],
+            [
+              -105.9075461,
+              40.0474426
+            ],
+            [
+              -105.9076694,
+              40.0477588
+            ],
+            [
+              -105.9080718,
+              40.047693
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "loon-mountain-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The parking apron has parallel gravel rows beside the Pemigewasset base, separate from the river road lots.",
+      "sources": {
+        "=1": {
+          "url": "https://www.loonmtn.com/visitors-guide/getting-here",
+          "accessName": "South Peak and Escape Route lots",
+          "accessIndex": 1,
+          "label": "Winter parking guide",
+          "sha256": "251721c1cdc5428dc8f2d5048fc3c59d297138bfa1f918a363708ae16e95c787"
+        },
+        "#1": {
+          "url": "https://cdn.sanity.io/files/k8yfdmw9/loon/1f353276821e184be7550152608c8e662625cd32.pdf",
+          "label": "Resort map",
+          "sha256": "c09e9188eef5250be30e86662e46c9b781c56ccdfa9339bbb2c37aa751d65d47"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "South Peak parking",
+          "sector": "South Peak",
+          "source": "=1",
+          "observation": "The parking apron has parallel gravel rows beside the Pemigewasset base, separate from the river road lots.",
+          "view": "232cd1b3a1717b1af16a969fb818ebff850b32b694eef5150a20ee7d18af0a0c",
+          "osm": "way/1569590726",
+          "point": [
+            -71.6529777,
+            44.0472097
+          ],
+          "group": "na23",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -71.6523409,
+              44.047666
+            ],
+            [
+              -71.6525982,
+              44.0476511
+            ],
+            [
+              -71.652935,
+              44.0476103
+            ],
+            [
+              -71.6535292,
+              44.0473573
+            ],
+            [
+              -71.6538149,
+              44.047073
+            ],
+            [
+              -71.6536484,
+              44.0468595
+            ],
+            [
+              -71.6534535,
+              44.0467656
+            ],
+            [
+              -71.6533002,
+              44.0467534
+            ],
+            [
+              -71.6531451,
+              44.0467643
+            ],
+            [
+              -71.6523598,
+              44.0470608
+            ],
+            [
+              -71.6522728,
+              44.0471301
+            ],
+            [
+              -71.6522803,
+              44.0472485
+            ],
+            [
+              -71.6523409,
+              44.047666
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    }
+  ]
+}

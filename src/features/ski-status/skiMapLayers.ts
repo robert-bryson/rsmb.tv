@@ -1,12 +1,12 @@
 import type { FeatureCollection, Point } from 'geojson';
 import type { ExpressionSpecification, Map as MapLibreMap } from '../../maps/maplibre';
-import { passFamilySchema, skiAreaMapPoint, skiAreas, type SkiArea } from './catalog';
+import { passFamilySchema, skiAreaMapPoint, type SkiArea } from './catalog';
 import { skiDayForecast, type Conditions, type ResortStatus } from './conditions';
 import { markerAppearance, metricMarker, multiplePassColor, passBadgeId, passBadgeSize, passBadgeTextColor, resortMarkerColor, statusMarkers, type MarkerMode } from './mapAppearance';
 import { formatSnowDepth, type SkiPassSelection, type SkiUnits } from './browse';
 import { passIconUrls } from './passIcons';
 import { skiResortIconCandidates } from './resortDetailsData';
-import { skiMapMaxZoom, skiMapMinZoom } from './skiMapArea';
+import { skiMapAreaContains, skiMapMaxZoom, skiMapMinZoom, type SkiMapArea } from './skiMapArea';
 import { regionZoom, splitInterval } from './skiGroupLayout';
 import type { AccessStatus } from './regionComparison';
 import type { SkiArchive } from './useSkiArchive';
@@ -132,8 +132,21 @@ function loadResortImage(url: string) {
     });
 }
 
-export async function loadResortImages(archive?: SkiArchive) {
-    const images = await Promise.all(skiAreas.flatMap(({ id }) => {
+export function visibleResortIcons(areas: Iterable<SkiArea>, view: SkiMapArea, appear?: ReadonlyMap<string, number>) {
+    const contains = skiMapAreaContains(view);
+    const ids: string[] = [];
+    for (const area of areas) {
+        // Match markerOpacity. Group members stay in the source for hit testing
+        // even while the group count completely covers their icons.
+        const level = appear?.get(area.id);
+        if (level !== undefined && view.zoom < level - splitInterval) continue;
+        if (contains(skiAreaMapPoint(area))) ids.push(area.id);
+    }
+    return ids;
+}
+
+export async function loadResortImages(ids: readonly string[], archive?: SkiArchive) {
+    const images = await Promise.all(ids.flatMap(id => {
         const { urls, runtime } = skiResortIconCandidates(id, archive?.get(id));
         if (!urls.length) return [];
         return [(async () => {
@@ -202,14 +215,15 @@ function drawResortIcon(context: CanvasRenderingContext2D, image: HTMLImageEleme
 }
 
 export function addResortImages(map: MapLibreMap, images: Awaited<ReturnType<typeof loadResortImages>>) {
-    if (!map.hasImage(mountainImage)) return;
+    if (!images.length || !map.hasImage(mountainImage)) return;
     for (const { id, image, archived } of images) {
         const name = resortImagePrefix + id;
         const update = map.hasImage(name);
         if (update && !archived) continue;
         drawImage(map, name, resortImageSize, context => drawResortIcon(context, image), update);
     }
-    const available = images.filter(({ id }) => map.hasImage(resortImagePrefix + id)).map(({ id }) => id);
+    // Panning can finish another batch first. Keep every icon installed in this style.
+    const available = map.listImages().filter(id => id.startsWith(resortImagePrefix)).map(id => id.slice(resortImagePrefix.length));
     const icon: string | ExpressionSpecification = available.length > 0
         ? ['image', ['match', ['get', 'areaId'], available, ['concat', resortImagePrefix, ['get', 'areaId']], mountainImage]]
         : mountainImage;

@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "ruka-ski-resort-1-p1": "https://6778374.fs1.hubspotusercontent-eu1.net/hubfs/6778374/Ruka_rinnekarttataulu_24_25_1590x1390mm_paino.pdf"
+    "ruka-ski-resort-1-p1": "https://6778374.fs1.hubspotusercontent-eu1.net/hubfs/6778374/Ruka_rinnekarttataulu_24_25_1590x1390mm_paino.pdf",
+    "large-area-parking-1": "https://www.ruka.fi/en/travelling-to-kuusamo/getting-around/ruka-parking-hall"
   },
   "sourceLabels": {
-    "ruka-ski-resort-1-p1": "2024/25 map · p. 1"
+    "ruka-ski-resort-1-p1": "2024/25 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -349,6 +351,27 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=29.139587,66.1670949&level=17"
       }
+    },
+    {
+      "name": "Ruka Village heated parking hall",
+      "kind": "Parking",
+      "osm": "way/177207805",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        29.1389767,
+        66.1665656
+      ],
+      "precision": "point",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=29.1389767,66.1665656&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The named underground garage record locates the village plaza. The visible buildings identify the site without resolving either ramp."
+      },
+      "parkingPoint": "garage",
+      "sector": "Ruka Village"
     }
   ]
 }

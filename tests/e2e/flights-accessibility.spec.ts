@@ -3,23 +3,24 @@ import { expect, test } from '@playwright/test';
 test('flight statistics have a main landmark, ordered headings, and a working keyboard skip link', async ({ page, browserName }) => {
     await page.goto('/projects/flights/map');
     await expect(page.getByRole('heading', { name: 'Flight Statistics' })).toBeVisible();
-    await expect(page.getByRole('main')).toHaveCount(1);
-    await expect(page.getByRole('heading', { name: 'Flight History', level: 1 })).toHaveCount(1);
-    await expect(page.getByRole('heading', { name: 'Flight Statistics', level: 2 })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Flight Types', level: 3 })).toBeVisible();
-    await expect(page.getByRole('button', { name: /Show domestic flights/ })).toHaveAccessibleName(/^Domestic \d+ Show domestic flights$/);
-    await expect(page.getByRole('button', { name: /Toggle layer options/ })).toHaveAccessibleName(/^Layers 1 Toggle layer options$/);
-    await expect(page.getByRole('button', { name: /Switch to imperial units/ })).toHaveAccessibleName(/^[\d,]+ km\. Switch to imperial units$/);
+    // These checks share the same panel state. Avoid a separate wait for each while the globe renders.
+    await Promise.all([
+        expect(page.getByRole('main')).toHaveCount(1),
+        expect(page.getByRole('heading', { name: 'Flight History', level: 1 })).toHaveCount(1),
+        expect(page.getByRole('heading', { name: 'Flight Statistics', level: 2 })).toBeVisible(),
+        expect(page.getByRole('heading', { name: 'Flight Types', level: 3 })).toBeVisible(),
+        expect(page.getByRole('button', { name: /Show domestic flights/ })).toHaveAccessibleName(/^Domestic \d+ Show domestic flights$/),
+        expect(page.getByRole('button', { name: /Toggle layer options/ })).toHaveAccessibleName(/^Layers 1 Toggle layer options$/),
+        expect(page.getByRole('button', { name: /Switch to imperial units/ })).toHaveAccessibleName(/^[\d,]+ km\. Switch to imperial units$/),
+    ]);
 
     // macOS WebKit uses Option+Tab to include links in keyboard navigation.
     const tab = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
     await page.keyboard.press(tab);
-    const skip = page.getByRole('link', { name: 'Skip to controls' });
-    await expect(skip).toBeFocused();
-    await skip.press('Enter');
-    const toggle = page.getByRole('button', { name: 'Hide stats panel' });
-    await expect(toggle).toBeFocused();
-    await toggle.press('Enter');
+    await expect(page.getByRole('link', { name: 'Skip to controls' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('button', { name: 'Hide stats panel' })).toBeFocused();
+    await page.keyboard.press('Enter');
     await expect(page.getByRole('button', { name: 'Show stats panel' })).toBeFocused();
 
     await page.setViewportSize({ width: 390, height: 844 });

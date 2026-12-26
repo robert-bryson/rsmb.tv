@@ -1,0 +1,1288 @@
+{
+  "manifest": "manifests/20261224T085233Z.json",
+  "areas": [
+    {
+      "area": "stoten-i-salen",
+      "checkedOn": "2026-12-24",
+      "review": "The open bank between two access aisles is beside the central entrance, separate from the lodging courtyards.",
+      "sources": {
+        "=0": {
+          "url": "https://www.stoten.se/pistkarta/",
+          "accessName": "Stötentorget guest parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "d5c5c2cd60f74e94ed09ae706d2827b0c2f00574764d1e1a23f12f631b026ab1"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Stötentorget guest parking",
+          "sector": "Stötentorget",
+          "source": "=0",
+          "observation": "The open bank between two access aisles is beside the central entrance, separate from the lodging courtyards.",
+          "view": "ab23b8be31c22fdedfc36df56a2a40585d70a81e791b9e70f2355c144b373b17",
+          "osm": "way/22896833",
+          "point": [
+            12.8877351,
+            61.2670392
+          ],
+          "group": "eu13",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              12.8862911,
+              61.2673305
+            ],
+            [
+              12.8862758,
+              61.2672581
+            ],
+            [
+              12.8864221,
+              61.2671857
+            ],
+            [
+              12.8868587,
+              61.2670608
+            ],
+            [
+              12.8874722,
+              61.2668802
+            ],
+            [
+              12.8877761,
+              61.2668152
+            ],
+            [
+              12.8879547,
+              61.2667742
+            ],
+            [
+              12.8882036,
+              61.2667196
+            ],
+            [
+              12.8887931,
+              61.2665906
+            ],
+            [
+              12.8888903,
+              61.266611
+            ],
+            [
+              12.8890748,
+              61.2666955
+            ],
+            [
+              12.8891272,
+              61.2667847
+            ],
+            [
+              12.8888084,
+              61.2668949
+            ],
+            [
+              12.8888739,
+              61.2669212
+            ],
+            [
+              12.8886075,
+              61.267024
+            ],
+            [
+              12.8881949,
+              61.2671143
+            ],
+            [
+              12.8877299,
+              61.2672192
+            ],
+            [
+              12.8873391,
+              61.2673158
+            ],
+            [
+              12.8870072,
+              61.2673924
+            ],
+            [
+              12.8866753,
+              61.2674596
+            ],
+            [
+              12.886505,
+              61.2674879
+            ],
+            [
+              12.8863544,
+              61.2674732
+            ],
+            [
+              12.8862605,
+              61.2674596
+            ],
+            [
+              12.8862365,
+              61.2673956
+            ],
+            [
+              12.8862911,
+              61.2673305
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "alpe-lusia-san-pellegrino",
+      "checkedOn": "2026-12-24",
+      "review": "Cars line the paved bank around the valley station at the road bend.",
+      "sources": {
+        "=0": {
+          "url": "https://www.skiareasanpellegrino.it/wp-content/uploads/2026/10/SKI-MAP-2027__-1.pdf",
+          "accessName": "Ronchi gondola parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "501f1361f142ee06d96412c58e58c47edb6adcd9cbef2d5922fe0404089c926e"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Ronchi gondola parking",
+          "sector": "Ronchi",
+          "source": "=0",
+          "observation": "Cars line the paved bank around the valley station at the road bend.",
+          "view": "c80b77ad1d0499a88d6018497a385cbb652020a95ad61f4458e76fd0e122fe93",
+          "osm": "way/679239000",
+          "point": [
+            11.6881563,
+            46.3680198
+          ],
+          "group": "eu4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              11.6880517,
+              46.3683465
+            ],
+            [
+              11.6878666,
+              46.3677265
+            ],
+            [
+              11.6880785,
+              46.3676932
+            ],
+            [
+              11.6887089,
+              46.3677154
+            ],
+            [
+              11.6887276,
+              46.367808
+            ],
+            [
+              11.688497,
+              46.3679079
+            ],
+            [
+              11.6883575,
+              46.3680078
+            ],
+            [
+              11.6883682,
+              46.3681522
+            ],
+            [
+              11.6882797,
+              46.3682595
+            ],
+            [
+              11.6881751,
+              46.368341
+            ],
+            [
+              11.6880517,
+              46.3683465
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "cervino-ski-paradise",
+      "checkedOn": "2026-12-24",
+      "review": "The vehicle rows occupy a tapered parking bay inside the Plan Maison base approach.",
+      "sources": {
+        "=0": {
+          "url": "https://www.cervinia.it/en/parcheggio-cervino-ski-paradise",
+          "accessName": "Cervino Ski Paradise car park",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "7b23380053cd7bf60e98f7159b2b3aad5832bfa91bdc5889ef9a11e11f25c3cc"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Cervino Ski Paradise car park",
+          "sector": "Breuil-Cervinia",
+          "source": "=0",
+          "observation": "The vehicle rows occupy a tapered parking bay inside the Plan Maison base approach.",
+          "view": "9e62ee89087b93a2f9624c759cb0e21c44ed485e0eb9459712fa9c9c4e8fe91f",
+          "osm": "way/1037107459",
+          "point": [
+            7.6345054,
+            45.9349785
+          ],
+          "group": "eu6",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              7.6344959,
+              45.9351237
+            ],
+            [
+              7.6346464,
+              45.935158
+            ],
+            [
+              7.6346786,
+              45.9351711
+            ],
+            [
+              7.6347443,
+              45.9352364
+            ],
+            [
+              7.6347899,
+              45.935255
+            ],
+            [
+              7.6348503,
+              45.9352625
+            ],
+            [
+              7.634916,
+              45.9352597
+            ],
+            [
+              7.6350743,
+              45.9352299
+            ],
+            [
+              7.6351547,
+              45.9351991
+            ],
+            [
+              7.6352097,
+              45.9351599
+            ],
+            [
+              7.6352164,
+              45.9351086
+            ],
+            [
+              7.6351883,
+              45.9350638
+            ],
+            [
+              7.6351579,
+              45.935039
+            ],
+            [
+              7.6348702,
+              45.93498
+            ],
+            [
+              7.6344254,
+              45.9348341
+            ],
+            [
+              7.6341307,
+              45.9347416
+            ],
+            [
+              7.6339424,
+              45.9346945
+            ],
+            [
+              7.6337912,
+              45.9346946
+            ],
+            [
+              7.6335226,
+              45.934729
+            ],
+            [
+              7.6335134,
+              45.9347539
+            ],
+            [
+              7.6336606,
+              45.93481
+            ],
+            [
+              7.634144,
+              45.9349781
+            ],
+            [
+              7.6343724,
+              45.9350631
+            ],
+            [
+              7.6344959,
+              45.9351237
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "les-menuires",
+      "checkedOn": "2026-12-24",
+      "review": "Cars line the curved outdoor parking strip north of the main buildings, separate from the covered structure.",
+      "sources": {
+        "=0": {
+          "url": "https://lesmenuires.com/fr/acces-transports",
+          "accessName": "La Croisette outdoor parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "cb82be01786a35c94120f6e6c456af87496dae65d18186ea703fc788034a5e9b"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "La Croisette outdoor parking",
+          "sector": "La Croisette",
+          "source": "=0",
+          "observation": "Cars line the curved outdoor parking strip north of the main buildings, separate from the covered structure.",
+          "view": "48c27bd2cb889d73dd8b4d45e9967ae7cbb379a1e75a0c9740d827bbfc98646d",
+          "osm": "way/230026924",
+          "point": [
+            6.5386901,
+            45.3256669
+          ],
+          "group": "eu8",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              6.5379987,
+              45.3262199
+            ],
+            [
+              6.5380922,
+              45.3262916
+            ],
+            [
+              6.538434,
+              45.3260513
+            ],
+            [
+              6.538688,
+              45.3258263
+            ],
+            [
+              6.5388476,
+              45.3256377
+            ],
+            [
+              6.5389297,
+              45.3254552
+            ],
+            [
+              6.5390204,
+              45.3250582
+            ],
+            [
+              6.5387881,
+              45.3250423
+            ],
+            [
+              6.5387673,
+              45.3252421
+            ],
+            [
+              6.5387333,
+              45.3253589
+            ],
+            [
+              6.5386974,
+              45.3254474
+            ],
+            [
+              6.5386264,
+              45.3255041
+            ],
+            [
+              6.5386469,
+              45.325516
+            ],
+            [
+              6.5386439,
+              45.325537
+            ],
+            [
+              6.5385945,
+              45.3256231
+            ],
+            [
+              6.5384605,
+              45.3257805
+            ],
+            [
+              6.5382726,
+              45.3259604
+            ],
+            [
+              6.5379987,
+              45.3262199
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "madonna-di-campiglio",
+      "checkedOn": "2026-12-24",
+      "review": "Several banks of vehicles fill the apron beside the gondola approach.",
+      "sources": {
+        "=0": {
+          "url": "https://www.campigliodolomiti.it/en/status/infrastrutture/parking-areas-in-madonna-di-campiglio",
+          "accessName": "Grostè car park",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "9a09a5edd4a229100ea5bf49c5e8fffa0afd8913d627f51874e04000764ce072"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Grostè car park",
+          "sector": "Grostè",
+          "source": "=0",
+          "observation": "Several banks of vehicles fill the apron beside the gondola approach.",
+          "view": "b5968851238c39f5f9691e10beb0875019065c9c14fa64d85b1ff6b8e92b37da",
+          "osm": "way/88059930",
+          "point": [
+            10.8364403,
+            46.2375083
+          ],
+          "group": "eu8",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              10.8361983,
+              46.2373497
+            ],
+            [
+              10.8360904,
+              46.2371494
+            ],
+            [
+              10.8359728,
+              46.2371774
+            ],
+            [
+              10.8358931,
+              46.2370169
+            ],
+            [
+              10.8357386,
+              46.2370554
+            ],
+            [
+              10.8356794,
+              46.2370702
+            ],
+            [
+              10.8357056,
+              46.2371701
+            ],
+            [
+              10.8360567,
+              46.2377647
+            ],
+            [
+              10.8362827,
+              46.2380037
+            ],
+            [
+              10.8363926,
+              46.2380464
+            ],
+            [
+              10.8365455,
+              46.2380974
+            ],
+            [
+              10.8366863,
+              46.2381308
+            ],
+            [
+              10.8368701,
+              46.2381512
+            ],
+            [
+              10.8371304,
+              46.2381658
+            ],
+            [
+              10.8371549,
+              46.2381688
+            ],
+            [
+              10.8371484,
+              46.2377972
+            ],
+            [
+              10.8367979,
+              46.2372124
+            ],
+            [
+              10.8366389,
+              46.2370486
+            ],
+            [
+              10.8364262,
+              46.2368479
+            ],
+            [
+              10.8361173,
+              46.2369254
+            ],
+            [
+              10.836288,
+              46.2372691
+            ],
+            [
+              10.8363118,
+              46.2373172
+            ],
+            [
+              10.8361983,
+              46.2373497
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "steinplatte",
+      "checkedOn": "2026-12-24",
+      "review": "The linked parking bays run along the gondola station on the north side of the village. The named gravel bay lies beside the German valley station. Winter use is subject to lift customer rules.",
+      "sources": {
+        "=0": {
+          "url": "https://www.steinplatte.tirol/de/preise-winter.html",
+          "accessName": "Waidring gondola car park",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "10aecfe6d56befb5a29eb9cab0e7a36615907682089daec3a5c3e1071cadace7"
+        },
+        "=1": {
+          "url": "https://www.steinplatte.tirol/de/anreise-steinplatte-triassic-park.html",
+          "accessName": "Seegatterl car park",
+          "accessIndex": 1,
+          "label": "Winter parking guide",
+          "sha256": "e7b9f005e450313c04b4b25f7199393d69e02fc7e6bd148a665550f41c2d817a"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Waidring gondola car park",
+          "sector": "Waidring",
+          "source": "=0",
+          "observation": "The linked parking bays run along the gondola station on the north side of the village.",
+          "view": "dc3243315832f7c465129566f5354a40cf4a5fcc90615c5444b706ef742cddd8",
+          "osm": "way/22888022",
+          "point": [
+            12.5653246,
+            47.5877472
+          ],
+          "group": "eu13",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              12.562647,
+              47.5878867
+            ],
+            [
+              12.5627562,
+              47.5876628
+            ],
+            [
+              12.5627142,
+              47.5876562
+            ],
+            [
+              12.5627207,
+              47.5876389
+            ],
+            [
+              12.5627755,
+              47.5876338
+            ],
+            [
+              12.5628401,
+              47.5875508
+            ],
+            [
+              12.5628831,
+              47.5875169
+            ],
+            [
+              12.5629556,
+              47.5874664
+            ],
+            [
+              12.563027,
+              47.5874375
+            ],
+            [
+              12.5631011,
+              47.5874272
+            ],
+            [
+              12.5638002,
+              47.5873421
+            ],
+            [
+              12.5641102,
+              47.5873297
+            ],
+            [
+              12.5642168,
+              47.5874353
+            ],
+            [
+              12.5644675,
+              47.5874911
+            ],
+            [
+              12.5648913,
+              47.5874508
+            ],
+            [
+              12.564957,
+              47.5876027
+            ],
+            [
+              12.5663639,
+              47.5872698
+            ],
+            [
+              12.566392,
+              47.5872627
+            ],
+            [
+              12.5667452,
+              47.5872381
+            ],
+            [
+              12.5669648,
+              47.5872341
+            ],
+            [
+              12.5672142,
+              47.5872535
+            ],
+            [
+              12.5674713,
+              47.5872539
+            ],
+            [
+              12.5677274,
+              47.5872617
+            ],
+            [
+              12.5679502,
+              47.5877383
+            ],
+            [
+              12.5676191,
+              47.5879221
+            ],
+            [
+              12.5670299,
+              47.5880073
+            ],
+            [
+              12.5666338,
+              47.5880053
+            ],
+            [
+              12.5664166,
+              47.5879832
+            ],
+            [
+              12.5659521,
+              47.5877663
+            ],
+            [
+              12.5651005,
+              47.5878908
+            ],
+            [
+              12.5639273,
+              47.5879551
+            ],
+            [
+              12.5635164,
+              47.5882603
+            ],
+            [
+              12.5628838,
+              47.5881943
+            ],
+            [
+              12.5629473,
+              47.5879301
+            ],
+            [
+              12.562647,
+              47.5878867
+            ]
+          ],
+          "precision": "lot"
+        },
+        {
+          "kind": "Parking",
+          "name": "Seegatterl P1 parking",
+          "sector": "Seegatterl",
+          "source": "=1",
+          "observation": "The named gravel bay lies beside the German valley station. Winter use is subject to lift customer rules.",
+          "view": "02f21a250c26651764673f8beff3f0ebf8a1b8814757b76eb06fbf9f5a18ace1",
+          "osm": "way/591382742",
+          "point": [
+            12.5413503,
+            47.6570318
+          ],
+          "group": "eu13",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              12.5394795,
+              47.6576436
+            ],
+            [
+              12.5394466,
+              47.6577924
+            ],
+            [
+              12.5399658,
+              47.6579763
+            ],
+            [
+              12.5401427,
+              47.6577354
+            ],
+            [
+              12.5409427,
+              47.6574012
+            ],
+            [
+              12.5414043,
+              47.6573183
+            ],
+            [
+              12.5419658,
+              47.6573105
+            ],
+            [
+              12.5422158,
+              47.6571784
+            ],
+            [
+              12.5420697,
+              47.6571137
+            ],
+            [
+              12.5424081,
+              47.656808
+            ],
+            [
+              12.5428152,
+              47.6562752
+            ],
+            [
+              12.5427712,
+              47.6560873
+            ],
+            [
+              12.5426343,
+              47.6560946
+            ],
+            [
+              12.5424707,
+              47.6561353
+            ],
+            [
+              12.5421354,
+              47.656353
+            ],
+            [
+              12.541776,
+              47.6565409
+            ],
+            [
+              12.541308,
+              47.6566899
+            ],
+            [
+              12.5409164,
+              47.6568354
+            ],
+            [
+              12.5405596,
+              47.6570196
+            ],
+            [
+              12.5402043,
+              47.6572432
+            ],
+            [
+              12.5398649,
+              47.6573331
+            ],
+            [
+              12.5396772,
+              47.6574126
+            ],
+            [
+              12.5394795,
+              47.6576436
+            ]
+          ],
+          "mappedName": "Parkplatz Talstation Seegatterl",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "norefjell-ski-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The parking rectangle and vehicles lie immediately above the long base building. Individual P numbers are not resolved.",
+      "sources": {
+        "=0": {
+          "url": "https://onepark.no/en/parking/buskerud/norefjell-ski-resort/",
+          "accessName": "Skistua P1–P3 parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Skistua parking",
+          "sector": "Skistua",
+          "source": "=0",
+          "observation": "The parking rectangle and vehicles lie immediately above the long base building. Individual P numbers are not resolved.",
+          "view": "5e3072ec0a22d65872a088c9b13a99cb48d2421819d228d66188f3bfb0877c2a",
+          "osm": "way/256678326",
+          "point": [
+            9.566441,
+            60.2179707
+          ],
+          "group": "eu9",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              9.5659321,
+              60.2179268
+            ],
+            [
+              9.5659,
+              60.2178948
+            ],
+            [
+              9.5659161,
+              60.2178229
+            ],
+            [
+              9.5669943,
+              60.2178682
+            ],
+            [
+              9.5669246,
+              60.2180067
+            ],
+            [
+              9.5668548,
+              60.2181186
+            ],
+            [
+              9.5662165,
+              60.218036
+            ],
+            [
+              9.5659912,
+              60.2179987
+            ],
+            [
+              9.5659321,
+              60.2179668
+            ],
+            [
+              9.5659321,
+              60.2179268
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "paganella-ski",
+      "checkedOn": "2026-12-24",
+      "review": "Marked aisles fill the paved bank alongside the terminal in the village.",
+      "sources": {
+        "=": {
+          "url": "https://www.paganella.net/en/parking-andalo-doss-pela-gondola",
+          "accessName": "Andalo–Doss Pelà gondola parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "a6890d452e8514700156f32e987f9242236c3795b968b078b35096139d470e1a"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Andalo–Doss Pelà gondola parking",
+          "sector": "Andalo",
+          "source": "=",
+          "observation": "Marked aisles fill the paved bank alongside the terminal in the village.",
+          "view": "f3a2c690f96f2d7451bf10181ca27cd8efe1b931c2c2cfa5a45ca1b72e7db12f",
+          "osm": "way/90830992",
+          "point": [
+            11.0062123,
+            46.1634823
+          ],
+          "group": "eu10",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              11.0059858,
+              46.163855
+            ],
+            [
+              11.0061127,
+              46.1636792
+            ],
+            [
+              11.006509,
+              46.1637092
+            ],
+            [
+              11.006639,
+              46.1631572
+            ],
+            [
+              11.0066173,
+              46.1631537
+            ],
+            [
+              11.0063402,
+              46.1631095
+            ],
+            [
+              11.0060757,
+              46.163322
+            ],
+            [
+              11.0060069,
+              46.1633202
+            ],
+            [
+              11.0056679,
+              46.1636998
+            ],
+            [
+              11.0057121,
+              46.1637817
+            ],
+            [
+              11.005753,
+              46.163844
+            ],
+            [
+              11.0059858,
+              46.163855
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "corvatsch",
+      "checkedOn": "2026-12-24",
+      "review": "Parked cars line the open apron at the roundabout north of the station. The underground garage is separate.",
+      "sources": {
+        "=0": {
+          "url": "https://www.corvatsch-diavolezza.ch/en/tickets-and-fares/parking",
+          "accessName": "Corvatsch Surlej outdoor car park",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "ca5f67a28eeb05a51f53399aafb2b40c279ef8c60682885375ad1849a0b1f8c4"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Corvatsch Surlej outdoor parking",
+          "sector": "Surlej",
+          "source": "=0",
+          "observation": "Parked cars line the open apron at the roundabout north of the station. The underground garage is separate.",
+          "view": "a6002ff4bf8ea6c130ab00e50d88ee89e6d1c0b568d587dcbeabda618e9d806a",
+          "osm": "way/235361070",
+          "point": [
+            9.8136932,
+            46.4562487
+          ],
+          "group": "eu6",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              9.8132908,
+              46.4562987
+            ],
+            [
+              9.8134495,
+              46.4564479
+            ],
+            [
+              9.8134947,
+              46.4564403
+            ],
+            [
+              9.8138595,
+              46.4564732
+            ],
+            [
+              9.8139634,
+              46.456364
+            ],
+            [
+              9.8141434,
+              46.4560733
+            ],
+            [
+              9.8141336,
+              46.4560619
+            ],
+            [
+              9.8139069,
+              46.4560439
+            ],
+            [
+              9.8132862,
+              46.4560242
+            ],
+            [
+              9.8132458,
+              46.4560251
+            ],
+            [
+              9.8132142,
+              46.456032
+            ],
+            [
+              9.8131958,
+              46.4560412
+            ],
+            [
+              9.8131824,
+              46.4560628
+            ],
+            [
+              9.8131739,
+              46.456095
+            ],
+            [
+              9.8131791,
+              46.4561128
+            ],
+            [
+              9.8131929,
+              46.4561304
+            ],
+            [
+              9.8132237,
+              46.4561489
+            ],
+            [
+              9.8132578,
+              46.4561625
+            ],
+            [
+              9.8132947,
+              46.4561699
+            ],
+            [
+              9.8133563,
+              46.4561735
+            ],
+            [
+              9.8133621,
+              46.4562321
+            ],
+            [
+              9.8133327,
+              46.4562782
+            ],
+            [
+              9.8132908,
+              46.4562987
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "les-houches",
+      "checkedOn": "2026-12-24",
+      "review": "The main parking terrace runs alongside the lake on the gondola approach.",
+      "sources": {
+        "=0": {
+          "url": "https://leshouches.montblancnaturalresort.com/fr/access-and-maps",
+          "accessName": "Prarion parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "438a926902416298060f5b09933df342ca765c1b60e9079316ac505a48b8f261"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Prarion parking",
+          "sector": "Les Chavants",
+          "source": "=0",
+          "observation": "The main parking terrace runs alongside the lake on the gondola approach.",
+          "view": "40e2dc9972cb665ae21c6ea7f4d8c3461bb036d48372ec77b0968278f05f7ffe",
+          "osm": "way/247227583",
+          "point": [
+            6.7814003,
+            45.895841
+          ],
+          "group": "eu8",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              6.7809434,
+              45.8960341
+            ],
+            [
+              6.7808254,
+              45.8962061
+            ],
+            [
+              6.7806953,
+              45.8963905
+            ],
+            [
+              6.7808564,
+              45.8964417
+            ],
+            [
+              6.7809543,
+              45.8964767
+            ],
+            [
+              6.7810143,
+              45.8964956
+            ],
+            [
+              6.7811454,
+              45.8963287
+            ],
+            [
+              6.7812353,
+              45.8962038
+            ],
+            [
+              6.7816802,
+              45.8958644
+            ],
+            [
+              6.7820307,
+              45.8956195
+            ],
+            [
+              6.7820695,
+              45.8955868
+            ],
+            [
+              6.7820932,
+              45.8955526
+            ],
+            [
+              6.7821177,
+              45.8955133
+            ],
+            [
+              6.782116,
+              45.8954806
+            ],
+            [
+              6.7821013,
+              45.8954433
+            ],
+            [
+              6.7820746,
+              45.8954077
+            ],
+            [
+              6.7820107,
+              45.8953708
+            ],
+            [
+              6.781573,
+              45.8951863
+            ],
+            [
+              6.7814256,
+              45.8953848
+            ],
+            [
+              6.7814552,
+              45.8953974
+            ],
+            [
+              6.7813931,
+              45.895483
+            ],
+            [
+              6.7813605,
+              45.8954725
+            ],
+            [
+              6.7809434,
+              45.8960341
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    }
+  ]
+}

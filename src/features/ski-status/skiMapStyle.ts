@@ -1,6 +1,12 @@
 import type {
-    ExpressionSpecification, LineLayerSpecification, Map as MapLibreMap, SymbolLayerSpecification, TransformStyleFunction,
+    ExpressionSpecification, LineLayerSpecification, Map as MapLibreMap, StyleSpecification, SymbolLayerSpecification, TransformStyleFunction,
 } from '../../maps/maplibre';
+
+// Keep the globe through the last regional groups. Finish the transition before
+// resort links open at zoom 9 so their first frame needs no globe depth pass.
+export const skiBrowseProjection = {
+    type: ['interpolate', ['linear'], ['zoom'], 7.5, 'vertical-perspective', 8.5, 'mercator'],
+} satisfies StyleSpecification['projection'];
 
 const detailStartZoom = 3;
 const detailLayers = new Set(['park_nature_reserve', 'landuse', 'waterway', 'water_shadow', 'waterway_label', 'watername_ocean', 'watername_lake_line']);
@@ -137,7 +143,7 @@ export const skiGlobeStyle: TransformStyleFunction = (_, style) => {
     }
     return {
         ...style, layers,
-        projection: { type: 'globe' },
+        projection: skiBrowseProjection,
         sky: { 'sky-color': '#080e16', 'fog-ground-blend': 0, 'atmosphere-blend': 0 },
     };
 };

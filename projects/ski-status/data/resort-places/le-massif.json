@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "le-massif-0-p1": "https://www.lemassif.com/sites/default/files/2024-11/P-7856-LeMassif-Carte%20des%20pistes%202024-WEB.pdf"
+    "le-massif-0-p1": "https://www.lemassif.com/sites/default/files/2024-11/P-7856-LeMassif-Carte%20des%20pistes%202024-WEB.pdf",
+    "large-area-parking-1": "https://www.lemassif.com/en/the-mountain/winter/getting-here"
   },
   "sourceLabels": {
-    "le-massif-0-p1": "2024/25 map · p. 1"
+    "le-massif-0-p1": "2024/25 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,136 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-70.608958,47.279241&level=17"
       }
+    },
+    {
+      "name": "Summit parking",
+      "kind": "Parking",
+      "osm": "way/302833489",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -70.6097695,
+        47.2768849
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-70.6097695,47.2768849&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Long divided parking rows lie at the summit road end below the chalet. Snow outlines the outer banks."
+      },
+      "outline": [
+        [
+          -70.611181,
+          47.2773363
+        ],
+        [
+          -70.6110033,
+          47.277578
+        ],
+        [
+          -70.6112183,
+          47.2776764
+        ],
+        [
+          -70.6106784,
+          47.2781648
+        ],
+        [
+          -70.6104434,
+          47.2780766
+        ],
+        [
+          -70.6098585,
+          47.2787244
+        ],
+        [
+          -70.6100534,
+          47.2788092
+        ],
+        [
+          -70.6099335,
+          47.2789856
+        ],
+        [
+          -70.6094185,
+          47.2788669
+        ],
+        [
+          -70.6095042,
+          47.2784307
+        ],
+        [
+          -70.6093305,
+          47.2777292
+        ],
+        [
+          -70.6082509,
+          47.2766952
+        ],
+        [
+          -70.6083818,
+          47.2752534
+        ],
+        [
+          -70.6084235,
+          47.2750273
+        ],
+        [
+          -70.6085693,
+          47.2748945
+        ],
+        [
+          -70.6087484,
+          47.2748041
+        ],
+        [
+          -70.6089025,
+          47.2747843
+        ],
+        [
+          -70.6092066,
+          47.2748436
+        ],
+        [
+          -70.6098356,
+          47.2750697
+        ],
+        [
+          -70.6104187,
+          47.2752167
+        ],
+        [
+          -70.6105146,
+          47.2753241
+        ],
+        [
+          -70.6104812,
+          47.2756406
+        ],
+        [
+          -70.6105645,
+          47.2758696
+        ],
+        [
+          -70.610827,
+          47.2761804
+        ],
+        [
+          -70.611066,
+          47.2767011
+        ],
+        [
+          -70.6111144,
+          47.2770707
+        ],
+        [
+          -70.611181,
+          47.2773363
+        ]
+      ],
+      "sector": "Chalet du Sommet"
     }
   ]
 }

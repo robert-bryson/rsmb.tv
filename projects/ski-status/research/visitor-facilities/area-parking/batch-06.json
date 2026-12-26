@@ -1,0 +1,979 @@
+{
+  "manifest": "manifests/20261224T083440Z.json",
+  "areas": [
+    {
+      "area": "alyeska-resort",
+      "checkedOn": "2026-12-24",
+      "review": "Rows of cars lie inside the Arlberg Avenue loop on the north side of the hotel, matching the property plan. The trees between parking bays and the diagonal road separate this bank from the hotel loop and Nordic spa.",
+      "sources": {
+        "#1": {
+          "url": "https://www.alyeskaresort.com/wp-content/uploads/2026/10/Alyeska-Resort-Property-Map-8.5x11.pdf",
+          "label": "2026 map",
+          "sha256": "500a536262f60f5ee5ad9bf39ebe9e5cc937a90563118bcf652114707c1093e7"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Alyeska Resort parking – tram side",
+          "sector": "Aerial Tram",
+          "source": "#1",
+          "observation": "Rows of cars lie inside the Arlberg Avenue loop on the north side of the hotel, matching the property plan.",
+          "view": "e3acf2fb22dd1d2d9eee7b832b605042d013d8b4f87c48db1d70c5065702cc4b",
+          "osm": "way/153320089",
+          "point": [
+            -149.0991219,
+            60.9712829
+          ],
+          "group": "na9",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -149.0991563,
+              60.9719064
+            ],
+            [
+              -149.0997952,
+              60.9713806
+            ],
+            [
+              -149.099543,
+              60.97125
+            ],
+            [
+              -149.1001855,
+              60.9709081
+            ],
+            [
+              -149.0997316,
+              60.9706593
+            ],
+            [
+              -149.0989408,
+              60.9710573
+            ],
+            [
+              -149.0981818,
+              60.9716213
+            ],
+            [
+              -149.0991563,
+              60.9719064
+            ]
+          ],
+          "precision": "lot"
+        },
+        {
+          "kind": "Parking",
+          "name": "Alyeska Resort parking – west",
+          "sector": "Aerial Tram",
+          "source": "#1",
+          "observation": "The trees between parking bays and the diagonal road separate this bank from the hotel loop and Nordic spa.",
+          "view": "0c77cdae6632786ee55b7a89e349c647429877da7ebed8ad3228ceee36ba4a8e",
+          "osm": "way/153320091",
+          "point": [
+            -149.1039918,
+            60.9712883
+          ],
+          "group": "na9",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -149.1064534,
+              60.9710928
+            ],
+            [
+              -149.1061388,
+              60.9711689
+            ],
+            [
+              -149.1020161,
+              60.9721659
+            ],
+            [
+              -149.1015328,
+              60.9718248
+            ],
+            [
+              -149.1022358,
+              60.9713344
+            ],
+            [
+              -149.1028216,
+              60.9710715
+            ],
+            [
+              -149.1034952,
+              60.9708441
+            ],
+            [
+              -149.1046814,
+              60.9705314
+            ],
+            [
+              -149.1057212,
+              60.9704106
+            ],
+            [
+              -149.1061736,
+              60.9708321
+            ],
+            [
+              -149.1064534,
+              60.9710928
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "powderhorn-mountain-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The upper terrace follows the tree divider above the parallel lodge parking lot.",
+      "sources": {
+        "=": {
+          "url": "https://www.powderhorn.com/first-time-visitors/",
+          "accessName": "Base Lodge lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "924f58f4b98d60f6aadf2001364b9b3b62f3f76f1a83f1577a29f7c1e1933f5c"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Base Lodge parking",
+          "sector": "Base Lodge",
+          "source": "=",
+          "observation": "The upper terrace follows the tree divider above the parallel lodge parking lot.",
+          "view": "9bf24b87b2ca150c53615ded592cb57dd4566db0e953623048aeb49ffe54d7f7",
+          "osm": "way/357526823",
+          "point": [
+            -108.1508753,
+            39.0702914
+          ],
+          "group": "na9",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -108.1515229,
+              39.0702746
+            ],
+            [
+              -108.1515221,
+              39.0705345
+            ],
+            [
+              -108.1514982,
+              39.0705687
+            ],
+            [
+              -108.1512718,
+              39.0706496
+            ],
+            [
+              -108.1507837,
+              39.070633
+            ],
+            [
+              -108.150435,
+              39.0704289
+            ],
+            [
+              -108.1501775,
+              39.0702581
+            ],
+            [
+              -108.1501292,
+              39.0702415
+            ],
+            [
+              -108.1501131,
+              39.0701957
+            ],
+            [
+              -108.1502741,
+              39.0699999
+            ],
+            [
+              -108.1504082,
+              39.0699333
+            ],
+            [
+              -108.1504779,
+              39.0699624
+            ],
+            [
+              -108.150832,
+              39.0701582
+            ],
+            [
+              -108.1511806,
+              39.0702373
+            ],
+            [
+              -108.1513665,
+              39.0702622
+            ],
+            [
+              -108.1515229,
+              39.0702746
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "silver-mountain-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The long paved parking strip narrows along the tree edge near the gondola.",
+      "sources": {
+        "=": {
+          "url": "https://silvermt.com/getting-here/",
+          "accessName": "Gondola Village parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "a301c8b15d32fd9e553d85329c86367fa0218200ab4d98946fa2c75c31084754"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Gondola Village parking",
+          "sector": "Gondola Village",
+          "source": "=",
+          "observation": "The long paved parking strip narrows along the tree edge near the gondola.",
+          "view": "8662e7d2bd719d36ba4d88ea9fd2d436577c01b6721e6a56fa115bb09f6bed6b",
+          "osm": "way/1177573512",
+          "point": [
+            -116.1175608,
+            47.4994971
+          ],
+          "group": "na10",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -116.1159541,
+              47.4996551
+            ],
+            [
+              -116.1162047,
+              47.499744
+            ],
+            [
+              -116.1169946,
+              47.499702
+            ],
+            [
+              -116.1181672,
+              47.499575
+            ],
+            [
+              -116.1185827,
+              47.4994343
+            ],
+            [
+              -116.1186382,
+              47.4992502
+            ],
+            [
+              -116.1174385,
+              47.4994044
+            ],
+            [
+              -116.1160358,
+              47.4995865
+            ],
+            [
+              -116.1159541,
+              47.4996551
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "crested-butte-mountain-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The named lot at the bend in Emmons Road has open ground and a building along its edge. Use the site only because the mapped boundary overlaps the building.",
+      "sources": {
+        "ap54_1": {
+          "url": "https://www.skicb.com/explore-the-resort/about-the-resort/getting-here.aspx",
+          "label": "Winter parking reference",
+          "sha256": "19d0caa2dff4dd81ca843df79d7b209692fca10925f013002e17e1a5f3bb4d17"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main Lot",
+          "sector": "Mount Crested Butte",
+          "source": "ap54_1",
+          "observation": "The named lot at the bend in Emmons Road has open ground and a building along its edge. Use the site only because the mapped boundary overlaps the building.",
+          "view": "4fa57a107f52cef86d0b2d846c7410acbba2a1134dd4260986c5129e4dc7a309",
+          "osm": "way/283849721",
+          "point": [
+            -106.9683524,
+            38.9022185
+          ],
+          "group": "na10",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -106.9692546,
+              38.9023021
+            ],
+            [
+              -106.9693205,
+              38.9024661
+            ],
+            [
+              -106.9692949,
+              38.9027285
+            ],
+            [
+              -106.9692497,
+              38.9028682
+            ],
+            [
+              -106.9692032,
+              38.9029712
+            ],
+            [
+              -106.9691436,
+              38.9030324
+            ],
+            [
+              -106.969021,
+              38.9030192
+            ],
+            [
+              -106.9688086,
+              38.9029577
+            ],
+            [
+              -106.9685648,
+              38.9029505
+            ],
+            [
+              -106.9683589,
+              38.9029619
+            ],
+            [
+              -106.968183,
+              38.9028862
+            ],
+            [
+              -106.9680691,
+              38.9028156
+            ],
+            [
+              -106.9672751,
+              38.9019765
+            ],
+            [
+              -106.9686753,
+              38.9014046
+            ],
+            [
+              -106.9692546,
+              38.9023021
+            ]
+          ],
+          "mappedName": "Main Lot",
+          "parkingPoint": "area",
+          "precision": "site"
+        }
+      ]
+    },
+    {
+      "area": "killington",
+      "checkedOn": "2026-12-24",
+      "review": "A plowed bay and parked cars sit at the access bend by the pond. The elongated plowed parking apron follows the road along the forest edge.",
+      "sources": {
+        "=0": {
+          "url": "https://killington.com/transportation-parking-and-shuttles",
+          "accessName": "Killington free base lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "6e23ad86debcf07d20699cdcd99e0f537e8466e2a9523198e5b56ce2cd9a117c"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Snowshed parking",
+          "sector": "Snowshed",
+          "source": "=0",
+          "observation": "A plowed bay and parked cars sit at the access bend by the pond.",
+          "view": "c062861b7a7e38ac3766bb99e3fd7799ab6d7817f4651483cb9a2b17d765246f",
+          "osm": "way/255677026",
+          "point": [
+            -72.7969569,
+            43.6267694
+          ],
+          "group": "na10",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -72.7974167,
+              43.6272424
+            ],
+            [
+              -72.7974269,
+              43.6271264
+            ],
+            [
+              -72.7974448,
+              43.6266402
+            ],
+            [
+              -72.7974679,
+              43.6264116
+            ],
+            [
+              -72.7974474,
+              43.6263536
+            ],
+            [
+              -72.7973885,
+              43.6263152
+            ],
+            [
+              -72.7973229,
+              43.6263007
+            ],
+            [
+              -72.7971949,
+              43.6262964
+            ],
+            [
+              -72.7970695,
+              43.6263135
+            ],
+            [
+              -72.7969493,
+              43.626351
+            ],
+            [
+              -72.7967795,
+              43.6264278
+            ],
+            [
+              -72.7966721,
+              43.6264909
+            ],
+            [
+              -72.7965723,
+              43.6265634
+            ],
+            [
+              -72.7965279,
+              43.6266061
+            ],
+            [
+              -72.7964656,
+              43.6267093
+            ],
+            [
+              -72.7964744,
+              43.6267737
+            ],
+            [
+              -72.7964818,
+              43.6268287
+            ],
+            [
+              -72.7965603,
+              43.6269302
+            ],
+            [
+              -72.796736,
+              43.6271093
+            ],
+            [
+              -72.7968512,
+              43.6271682
+            ],
+            [
+              -72.7969757,
+              43.6271954
+            ],
+            [
+              -72.7972205,
+              43.6272279
+            ],
+            [
+              -72.7974167,
+              43.6272424
+            ]
+          ],
+          "mappedName": "Snowshed Parking",
+          "precision": "lot"
+        },
+        {
+          "kind": "Parking",
+          "name": "Ramshead parking",
+          "sector": "Ramshead",
+          "source": "=0",
+          "observation": "The elongated plowed parking apron follows the road along the forest edge.",
+          "view": "e7df3237f608135c68b57dd58a49dba6e7fa4567a09626c89483380379618ebe",
+          "osm": "way/255677029",
+          "point": [
+            -72.7985997,
+            43.6273682
+          ],
+          "group": "na10",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -72.7983635,
+              43.6284395
+            ],
+            [
+              -72.7985483,
+              43.62845
+            ],
+            [
+              -72.7988943,
+              43.6284549
+            ],
+            [
+              -72.7990501,
+              43.6280655
+            ],
+            [
+              -72.7991067,
+              43.6274353
+            ],
+            [
+              -72.7991704,
+              43.6271893
+            ],
+            [
+              -72.7992355,
+              43.6270158
+            ],
+            [
+              -72.7992939,
+              43.62686
+            ],
+            [
+              -72.7992695,
+              43.6267077
+            ],
+            [
+              -72.7991813,
+              43.6264484
+            ],
+            [
+              -72.7991411,
+              43.6262815
+            ],
+            [
+              -72.7988448,
+              43.6263593
+            ],
+            [
+              -72.798682,
+              43.6263952
+            ],
+            [
+              -72.7980874,
+              43.6268819
+            ],
+            [
+              -72.798052,
+              43.6283011
+            ],
+            [
+              -72.7981936,
+              43.6283934
+            ],
+            [
+              -72.7983635,
+              43.6284395
+            ]
+          ],
+          "mappedName": "Ramshead Parking",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "great-divide-ski-area",
+      "checkedOn": "2026-12-24",
+      "review": "Multiple short parking terraces are visible beside the lodge at the road end. One pin represents the tiers.",
+      "sources": {
+        "=0": {
+          "url": "https://www.skigd.com/directions-parking",
+          "accessName": "Base Lodge day lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "e54fdedb1a21eae4b5d2852f7fefb26502719c9da24806c5fa1ad5c0e5a8e4e1"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Base Lodge day lots",
+          "sector": "Base Lodge",
+          "source": "=0",
+          "observation": "Multiple short parking terraces are visible beside the lodge at the road end. One pin represents the tiers.",
+          "view": "c3ac29631f76bf575fac9d0d4e65779904ba30fc3a85e2d5c87290cdc9061081",
+          "point": [
+            -112.312128,
+            46.752592
+          ],
+          "pixel": [
+            382,
+            315
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "june-mountain",
+      "checkedOn": "2026-12-24",
+      "review": "The gravel parking area wraps around a tree island above the lower terminal.",
+      "sources": {
+        "=": {
+          "url": "https://www.junemountain.com/plan-your-trip/getting-here",
+          "accessName": "Lower J1 lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "28a7c69a9954decd5960c9a3c2483bceda9aac3c6b1011f4bfed5c945268990d"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Lower J1 lot",
+          "sector": "J1 lower terminal",
+          "source": "=",
+          "observation": "The gravel parking area wraps around a tree island above the lower terminal.",
+          "view": "4e7b09dcb3cb98ae2b4152993926ceb82fb597885a64dd094fe54ed343afd135",
+          "point": [
+            -119.091012,
+            37.769562
+          ],
+          "pixel": [
+            255,
+            260
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "kitzbuehel",
+      "checkedOn": "2026-12-24",
+      "review": "Marked parking rows and scattered cars flank a central aisle by the valley station. The Hahnenkamm view shows construction so it is excluded.",
+      "sources": {
+        "=0": {
+          "url": "https://www.kitzski.at/de/service-info/anreiseinformationen.html",
+          "accessName": "Hahnenkammbahn and Hornbahn",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "087fe1b3f9291f27f6c89309fd04762872e9942de057f3cc10d85675ef706bf4"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "P5 Hornbahn parking",
+          "sector": "Kitzbühel – Hornbahn",
+          "source": "=0",
+          "observation": "Marked parking rows and scattered cars flank a central aisle by the valley station. The Hahnenkamm view shows construction so it is excluded.",
+          "view": "af95b22fe52f3d71b80c68c583b22b7abc91af2b9b7831b07d84a676b2a2a567",
+          "osm": "way/142759511",
+          "point": [
+            12.3949894,
+            47.4507416
+          ],
+          "group": "eu0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              12.3943619,
+              47.4509276
+            ],
+            [
+              12.3952095,
+              47.4512414
+            ],
+            [
+              12.3954884,
+              47.4508986
+            ],
+            [
+              12.3954802,
+              47.45087
+            ],
+            [
+              12.3957407,
+              47.4505557
+            ],
+            [
+              12.3952846,
+              47.450369
+            ],
+            [
+              12.3952202,
+              47.450427
+            ],
+            [
+              12.3951773,
+              47.4504705
+            ],
+            [
+              12.3950799,
+              47.4505074
+            ],
+            [
+              12.3950561,
+              47.4505068
+            ],
+            [
+              12.3943915,
+              47.4502417
+            ],
+            [
+              12.3943325,
+              47.4504141
+            ],
+            [
+              12.3944075,
+              47.4505957
+            ],
+            [
+              12.3944155,
+              47.4506664
+            ],
+            [
+              12.3943404,
+              47.4509077
+            ],
+            [
+              12.3943619,
+              47.4509276
+            ]
+          ],
+          "mappedName": "P5 Parkplatz Hornbahn",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "white-pass-ski-area",
+      "checkedOn": "2026-12-24",
+      "review": "A rectangular parking terrace lies directly along US 12 at the day lodge approach.",
+      "sources": {
+        "=": {
+          "url": "https://skiwhitepass.com/the-mountain/winter-operations-plan",
+          "accessName": "White Pass day lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "bac7bba5b1a5b55f8e62208c66193699d53b715758664e88b01d4f62280ecae1"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "White Pass day parking",
+          "sector": "Day Lodge",
+          "source": "=",
+          "observation": "A rectangular parking terrace lies directly along US 12 at the day lodge approach.",
+          "view": "bd7f57ae62433c9c9a78a6c1a88a5d2d9c2afc046d899e24cfaa1ad291d58069",
+          "osm": "way/1236145149",
+          "point": [
+            -121.3930582,
+            46.6377618
+          ],
+          "group": "na11",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -121.3921111,
+              46.6378985
+            ],
+            [
+              -121.3924233,
+              46.6382576
+            ],
+            [
+              -121.394032,
+              46.637623
+            ],
+            [
+              -121.3936153,
+              46.637266
+            ],
+            [
+              -121.3921111,
+              46.6378985
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "sugarloaf",
+      "checkedOn": "2026-12-24",
+      "review": "The named middle parking terrace lies between parallel wooded dividers.",
+      "sources": {
+        "=0": {
+          "url": "https://www.sugarloaf.com/parking-and-shuttles",
+          "accessName": "Sugarloaf public day lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "3fbeb3e4ee601827148a3735c77c40367bc5854c0ca79f9ab93d08249b807f11"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Parking Lot C",
+          "sector": "Sugarloaf Access Road",
+          "source": "=0",
+          "observation": "The named middle parking terrace lies between parallel wooded dividers.",
+          "view": "ce70662fe396bd58e574ba6928b3201f6b82484d2313f026d14714ce71fc7783",
+          "osm": "way/255104115",
+          "point": [
+            -70.3096425,
+            45.0552576
+          ],
+          "group": "na11",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -70.3111054,
+              45.0556551
+            ],
+            [
+              -70.3098171,
+              45.0555201
+            ],
+            [
+              -70.3094349,
+              45.0555051
+            ],
+            [
+              -70.3092685,
+              45.0554926
+            ],
+            [
+              -70.3090845,
+              45.0554201
+            ],
+            [
+              -70.3088828,
+              45.0553401
+            ],
+            [
+              -70.3086244,
+              45.0552726
+            ],
+            [
+              -70.3083165,
+              45.0552126
+            ],
+            [
+              -70.3082563,
+              45.0551801
+            ],
+            [
+              -70.3081926,
+              45.0550701
+            ],
+            [
+              -70.3081926,
+              45.0549651
+            ],
+            [
+              -70.3082068,
+              45.0548925
+            ],
+            [
+              -70.3082315,
+              45.0548625
+            ],
+            [
+              -70.3083023,
+              45.05486
+            ],
+            [
+              -70.3089925,
+              45.05493
+            ],
+            [
+              -70.3094455,
+              45.0550026
+            ],
+            [
+              -70.3099941,
+              45.0550776
+            ],
+            [
+              -70.310263,
+              45.0551126
+            ],
+            [
+              -70.3103869,
+              45.0551426
+            ],
+            [
+              -70.3104895,
+              45.0551876
+            ],
+            [
+              -70.3105816,
+              45.0552126
+            ],
+            [
+              -70.3106807,
+              45.0552351
+            ],
+            [
+              -70.3107691,
+              45.0552701
+            ],
+            [
+              -70.3108328,
+              45.0552951
+            ],
+            [
+              -70.3110838,
+              45.0556266
+            ],
+            [
+              -70.3111054,
+              45.0556551
+            ]
+          ],
+          "mappedName": "Parking Lot C",
+          "precision": "lot"
+        }
+      ]
+    }
+  ]
+}

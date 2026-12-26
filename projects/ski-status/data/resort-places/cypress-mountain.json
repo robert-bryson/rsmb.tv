@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "cypress-mountain-1-p1": "https://cdn.sanity.io/files/8ts88bij/cypress/1d5e43bfc90bd175f188b51a0fe791d14ccbec39.pdf",
-    "cypress-mountain-0-p1": "https://cdn.sanity.io/files/8ts88bij/cypress/79c98ccb8423c167b7013904475f978061f2bfad.jpg"
+    "cypress-mountain-0-p1": "https://cdn.sanity.io/files/8ts88bij/cypress/79c98ccb8423c167b7013904475f978061f2bfad.jpg",
+    "large-area-parking-1": "https://bcparks.ca/cypress-park/"
   },
   "sourceLabels": {
     "cypress-mountain-1-p1": "Undated map · p. 1",
-    "cypress-mountain-0-p1": "Undated map · p. 1"
+    "cypress-mountain-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -109,6 +111,108 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-123.1927627,49.378585&level=17"
       }
+    },
+    {
+      "name": "Lot 1A",
+      "kind": "Parking",
+      "osm": "way/85235272",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -123.203851,
+        49.3953486
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-123.203851,49.3953486&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Parked vehicles line the paved bank immediately below the approach bend."
+      },
+      "outline": [
+        [
+          -123.2049702,
+          49.3958826
+        ],
+        [
+          -123.2041532,
+          49.3952836
+        ],
+        [
+          -123.2035267,
+          49.3948649
+        ],
+        [
+          -123.2033148,
+          49.3948537
+        ],
+        [
+          -123.2030709,
+          49.3947928
+        ],
+        [
+          -123.2028196,
+          49.3948152
+        ],
+        [
+          -123.2027753,
+          49.3950333
+        ],
+        [
+          -123.2029379,
+          49.3950381
+        ],
+        [
+          -123.2030906,
+          49.395099
+        ],
+        [
+          -123.2034839,
+          49.3953646
+        ],
+        [
+          -123.2035144,
+          49.3954422
+        ],
+        [
+          -123.2035711,
+          49.3955945
+        ],
+        [
+          -123.2037657,
+          49.3958351
+        ],
+        [
+          -123.2038249,
+          49.39588
+        ],
+        [
+          -123.2039479,
+          49.3958817
+        ],
+        [
+          -123.2043765,
+          49.3956445
+        ],
+        [
+          -123.2046848,
+          49.395876
+        ],
+        [
+          -123.2048089,
+          49.3958092
+        ],
+        [
+          -123.2049376,
+          49.3959044
+        ],
+        [
+          -123.2049702,
+          49.3958826
+        ]
+      ],
+      "sector": "Cypress Bowl"
     }
   ]
 }

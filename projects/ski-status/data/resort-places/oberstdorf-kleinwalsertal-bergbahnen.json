@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "oberstdorf-kleinwalsertal-bergbahnen-0-p1": "https://storage.tramino.net/ok-bergbahnen/1804728/pano-f-internetportale-logosiegelkreise-131026-rgb-150dpi.jpg"
+    "oberstdorf-kleinwalsertal-bergbahnen-0-p1": "https://storage.tramino.net/ok-bergbahnen/1804728/pano-f-internetportale-logosiegelkreise-131026-rgb-150dpi.jpg",
+    "large-area-parking-1": "https://www.ok-bergbahnen.com/en/info-service/anreise-parken/"
   },
   "sourceLabels": {
-    "oberstdorf-kleinwalsertal-bergbahnen-0-p1": "2026/27 map · p. 1"
+    "oberstdorf-kleinwalsertal-bergbahnen-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -95,6 +97,89 @@
         "outcome": "confirmed",
         "note": "The outlined Nordic building follows the curved roof near the approach."
       }
+    },
+    {
+      "name": "Nebelhornbahn parking A",
+      "kind": "Parking",
+      "osm": "way/294684626",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.2857907,
+        47.4054209
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.2857907,47.4054209&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The parking service marks the west arm beside the access aisle. The pin stays on the broader river-side bank of the same L-shaped lot.",
+        "result": "aligned",
+        "support": "https://www.parken-ok.com/"
+      },
+      "outline": [
+        [
+          10.2850995,
+          47.4050944
+        ],
+        [
+          10.2851339,
+          47.404998
+        ],
+        [
+          10.2855867,
+          47.4050658
+        ],
+        [
+          10.285652,
+          47.4048734
+        ],
+        [
+          10.2861819,
+          47.4049528
+        ],
+        [
+          10.2861095,
+          47.4051937
+        ],
+        [
+          10.2860593,
+          47.4053336
+        ],
+        [
+          10.2860996,
+          47.4053396
+        ],
+        [
+          10.285774,
+          47.4059685
+        ],
+        [
+          10.2855205,
+          47.4059327
+        ],
+        [
+          10.2855303,
+          47.4058008
+        ],
+        [
+          10.2855072,
+          47.4058011
+        ],
+        [
+          10.2855244,
+          47.4054074
+        ],
+        [
+          10.2855274,
+          47.4051671
+        ],
+        [
+          10.2850995,
+          47.4050944
+        ]
+      ],
+      "sector": "Nebelhornbahn"
     }
   ]
 }

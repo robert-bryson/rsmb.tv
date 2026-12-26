@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.willamettepass.ski/about-the-mountain/"
+    "lodges0": "https://www.willamettepass.ski/about-the-mountain/",
+    "large-area-parking-1": "https://www.willamettepass.ski/getting-here-parking/"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -33,6 +35,72 @@
         "outcome": "confirmed",
         "note": "Both geometry sources agree well inside the isolated base lodge."
       }
+    },
+    {
+      "name": "Main ski lot",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        -122.037376,
+        43.602281
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-122.0401672,43.6002598,-122.0345848,43.6043022/900x900.jpg?collection=naip&item=or_m_4312232_ne_10_060_20240930&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-30",
+        "checkedOn": "2026-12-24",
+        "observation": "The ski-side parking bank runs north from the lodge. The highway, trees, and lower turning area are outside the outline.",
+        "result": "aligned"
+      },
+      "sector": "Willamette Pass Lodge",
+      "outline": [
+        [
+          -122.0379218,
+          43.6029188
+        ],
+        [
+          -122.0376117,
+          43.6031434
+        ],
+        [
+          -122.037376,
+          43.6030446
+        ],
+        [
+          -122.0372147,
+          43.6025954
+        ],
+        [
+          -122.0370907,
+          43.6018947
+        ],
+        [
+          -122.0370783,
+          43.6015264
+        ],
+        [
+          -122.0372023,
+          43.601212
+        ],
+        [
+          -122.0374876,
+          43.6011491
+        ],
+        [
+          -122.0376241,
+          43.6018408
+        ],
+        [
+          -122.037773,
+          43.6026763
+        ],
+        [
+          -122.0379218,
+          43.6029188
+        ]
+      ]
     }
   ]
 }

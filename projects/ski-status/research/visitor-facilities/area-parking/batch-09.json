@@ -1,0 +1,1252 @@
+{
+  "manifest": "manifests/20261224T083820Z.json",
+  "areas": [
+    {
+      "area": "megeve",
+      "checkedOn": "2026-12-24",
+      "review": "The town’s surface parking coordinates fall on the small paved lot north of the cable car. The separately listed underground garage is farther south.",
+      "sources": {
+        "ro81_1": {
+          "url": "https://www.megeve-tourisme.fr/commerce-service/parking-aerien-de-rochebrune/",
+          "label": "Winter parking reference",
+          "sha256": "01725ac9700a6df47fbbc418a75663a8ae9f8c660b675faa39378b7ba74053d3"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Rochebrune surface parking",
+          "sector": "Rochebrune",
+          "source": "ro81_1",
+          "observation": "The town’s surface parking coordinates fall on the small paved lot north of the cable car. The separately listed underground garage is farther south.",
+          "view": "53e1ade7905745d7b489079fa7c3f2bc3b5a862bc55a5d0d899dc19fdd2c5478",
+          "osm": "node/3382647020",
+          "point": [
+            6.6144036,
+            45.8512192
+          ],
+          "group": "eu1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "mappedName": "Rochebrune",
+          "parkingPoint": "area",
+          "precision": "site",
+          "comparison": [
+            6.614499,
+            45.851193
+          ],
+          "referenceSource": "https://www.megeve-tourisme.fr/commerce-service/parking-aerien-de-rochebrune/"
+        }
+      ]
+    },
+    {
+      "area": "china-peak",
+      "checkedOn": "2026-12-24",
+      "review": "The customer lot forms a broad rectangle between two tree strips on the base approach.",
+      "sources": {
+        "=": {
+          "url": "https://www.skichinapeak.com/preferred-parking",
+          "accessName": "Lower two lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "China Peak lower parking",
+          "sector": "Main base",
+          "source": "=",
+          "observation": "The customer lot forms a broad rectangle between two tree strips on the base approach.",
+          "view": "911bf0f715f7337e61337582d41c9de1d2a058569e6d46b1d43e544f2e7c5780",
+          "osm": "way/1162255272",
+          "point": [
+            -119.1524805,
+            37.2358586
+          ],
+          "group": "na15",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -119.1533844,
+              37.235887
+            ],
+            [
+              -119.1518282,
+              37.2363575
+            ],
+            [
+              -119.1515743,
+              37.2358252
+            ],
+            [
+              -119.1531135,
+              37.2353596
+            ],
+            [
+              -119.1531296,
+              37.2353622
+            ],
+            [
+              -119.1531409,
+              37.2353767
+            ],
+            [
+              -119.1532062,
+              37.2355136
+            ],
+            [
+              -119.1532719,
+              37.2356513
+            ],
+            [
+              -119.1533844,
+              37.235887
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "hoodoo-ski-area",
+      "checkedOn": "2026-12-24",
+      "review": "A curved parking apron follows the access drive beside the tree line.",
+      "sources": {
+        "=": {
+          "url": "https://hoodoo.com/wp-content/uploads/2025/02/Hoodoo-map-Web-digital.jpg",
+          "accessName": "Main day lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "a54f1de9c0cfd9c3bc7b61df49cc8e294d68cadba8e9fd6e6481ba14b48298c8"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Hoodoo day parking",
+          "sector": "Main base",
+          "source": "=",
+          "observation": "A curved parking apron follows the access drive beside the tree line.",
+          "view": "24742366f5e3bedc212e6918511326924259439bf324b6558ae31d3f9df8e081",
+          "osm": "way/159251386",
+          "point": [
+            -121.8714496,
+            44.4076888
+          ],
+          "group": "na15",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -121.8714249,
+              44.4091339
+            ],
+            [
+              -121.8708951,
+              44.40937
+            ],
+            [
+              -121.8705098,
+              44.40893
+            ],
+            [
+              -121.8704869,
+              44.4085263
+            ],
+            [
+              -121.8709904,
+              44.4078022
+            ],
+            [
+              -121.8710379,
+              44.4076719
+            ],
+            [
+              -121.8710494,
+              44.4075038
+            ],
+            [
+              -121.8710289,
+              44.4074359
+            ],
+            [
+              -121.8709398,
+              44.4074142
+            ],
+            [
+              -121.8713913,
+              44.4071223
+            ],
+            [
+              -121.8714983,
+              44.4070066
+            ],
+            [
+              -121.8715275,
+              44.4068605
+            ],
+            [
+              -121.8715064,
+              44.4066043
+            ],
+            [
+              -121.8714691,
+              44.4064619
+            ],
+            [
+              -121.8712099,
+              44.4063454
+            ],
+            [
+              -121.8710447,
+              44.4064493
+            ],
+            [
+              -121.8707064,
+              44.4062401
+            ],
+            [
+              -121.870769,
+              44.4061649
+            ],
+            [
+              -121.8707745,
+              44.4060685
+            ],
+            [
+              -121.8708401,
+              44.4060076
+            ],
+            [
+              -121.8713043,
+              44.4062436
+            ],
+            [
+              -121.8715514,
+              44.4063368
+            ],
+            [
+              -121.8716097,
+              44.4063785
+            ],
+            [
+              -121.871668,
+              44.4064373
+            ],
+            [
+              -121.8717129,
+              44.4066673
+            ],
+            [
+              -121.8717223,
+              44.4070636
+            ],
+            [
+              -121.8716553,
+              44.407079
+            ],
+            [
+              -121.8716867,
+              44.4073588
+            ],
+            [
+              -121.8720578,
+              44.4080361
+            ],
+            [
+              -121.8719531,
+              44.408093
+            ],
+            [
+              -121.8719346,
+              44.4080762
+            ],
+            [
+              -121.8716853,
+              44.408211
+            ],
+            [
+              -121.8713881,
+              44.4082697
+            ],
+            [
+              -121.8711538,
+              44.4085779
+            ],
+            [
+              -121.8711636,
+              44.408825
+            ],
+            [
+              -121.8714249,
+              44.4091339
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "hotham",
+      "checkedOn": "2026-12-24",
+      "review": "The two-level parking record is at the bend by the reservoir. The operator confirms the former Loch site. The image locates the site but does not show the new levels.",
+      "sources": {
+        "=": {
+          "url": "https://www.mthotham.com.au/Portals/0/Documents-2025/Maps/Driving%20to%20Hotham.pdf?ver=2WOxG98dwqPG-IG3YB-C9g%3D%3D",
+          "accessName": "Alpine Gateway multilevel car park",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "9731aa8b979c96a1a0e7774b2bf7523cea27c48d81466c784f17904904d1151b"
+        },
+        "mm84_0": {
+          "url": "https://www.mthotham.com.au/resort/things-to-do/amenities/alpine-gateway",
+          "label": "Winter parking reference",
+          "sha256": "9e6d953b20bbe8c290a8ee7a8d9cd385e847e910d7fbd59165be8e17b0c86d94"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Alpine Gateway multilevel car park",
+          "sector": "Alpine Gateway",
+          "source": "=",
+          "observation": "The two-level parking record is at the bend by the reservoir. The operator confirms the former Loch site. The image locates the site but does not show the new levels.",
+          "view": "dd5b8ae07541fe174ea2d713cca5d55a214b4384601ac7c60032bc18c9861ea3",
+          "osm": "node/12787277230",
+          "point": [
+            147.1375679,
+            -36.9745552
+          ],
+          "group": "oc0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "parkingPoint": "garage",
+          "precision": "point"
+        }
+      ]
+    },
+    {
+      "area": "kelly-canyon",
+      "checkedOn": "2026-12-24",
+      "review": "The gravel rectangle adjoins the building and winds around the wooded approach.",
+      "sources": {
+        "=": {
+          "url": "https://www.kellycanyonresort.com/wp-content/uploads/2022/11/KELLYCANYON-TrailMap_2026.pdf",
+          "accessName": "Kelly Canyon guest parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "39e2196d26ad15b7232c2e242bffd593b5c83ee44232fabf97d37e07dd9717c3"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Kelly Canyon guest parking",
+          "sector": "Base lodge",
+          "source": "=",
+          "observation": "The gravel rectangle adjoins the building and winds around the wooded approach.",
+          "view": "a0d49790b3a03a9d774800b2ec7fbfba9c5a9cb2e84979eca09387122e38f005",
+          "osm": "way/203012599",
+          "point": [
+            -111.6319275,
+            43.6454659
+          ],
+          "group": "na15",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -111.6319995,
+              43.6457921
+            ],
+            [
+              -111.6319541,
+              43.6457977
+            ],
+            [
+              -111.6311805,
+              43.6458949
+            ],
+            [
+              -111.6310614,
+              43.6453116
+            ],
+            [
+              -111.6328824,
+              43.6450368
+            ],
+            [
+              -111.632718,
+              43.6456228
+            ],
+            [
+              -111.6320638,
+              43.6457688
+            ],
+            [
+              -111.6319995,
+              43.6457921
+            ]
+          ],
+          "mappedName": "Kelly Canyon Ski car parking",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "arizona-snowbowl",
+      "checkedOn": "2026-12-24",
+      "review": "Two vehicle rows occupy the narrow lodge-side parking strip despite deep shadow.",
+      "sources": {
+        "=": {
+          "url": "https://www.snowbowl.ski/the-mountain/how-to-get-to-snowbowl/",
+          "accessName": "Ski-area parking and shuttle lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "610133fe968dcd55a0671e8e1fbe42d405f294452da805d9cc614ce07d9f2da1"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Snowbowl day parking",
+          "sector": "Base area",
+          "source": "=",
+          "observation": "Two vehicle rows occupy the narrow lodge-side parking strip despite deep shadow.",
+          "view": "76661703cc7988fada3c97c17ce9a5a0f4c5065c1de768683036233dfda1f684",
+          "osm": "way/657700200",
+          "point": [
+            -111.7110006,
+            35.3305978
+          ],
+          "group": "na15",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -111.7109096,
+              35.3299536
+            ],
+            [
+              -111.7107161,
+              35.3300584
+            ],
+            [
+              -111.7108616,
+              35.3303224
+            ],
+            [
+              -111.7108957,
+              35.3308845
+            ],
+            [
+              -111.7109127,
+              35.3311245
+            ],
+            [
+              -111.711083,
+              35.3312419
+            ],
+            [
+              -111.7111434,
+              35.3309729
+            ],
+            [
+              -111.7111279,
+              35.3307367
+            ],
+            [
+              -111.7111124,
+              35.3303148
+            ],
+            [
+              -111.7109096,
+              35.3299536
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "kvitfjell",
+      "checkedOn": "2026-12-24",
+      "review": "The gravel apron lies east of Skitorget at the end of the side road. The mapped ski parking node identifies the site.",
+      "sources": {
+        "=0": {
+          "url": "https://www.alpinco.com/no/kvitfjell/parkering",
+          "accessName": "Vestsiden Skitorget",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "6319375be4f1bd916a61908c276ca52b786917d0caafe00f21ff041906ff28ab"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Vestsiden Skitorget parking",
+          "sector": "Vestsiden",
+          "source": "=0",
+          "observation": "The gravel apron lies east of Skitorget at the end of the side road. The mapped ski parking node identifies the site.",
+          "view": "1a36da9c6e753152f8776aa4e370d2b149ec028c922a4c270cc4b744e39bcf7d",
+          "osm": "node/9801917303",
+          "point": [
+            10.1106581,
+            61.4499487
+          ],
+          "group": "eu1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "parkingPoint": "area",
+          "precision": "site"
+        }
+      ]
+    },
+    {
+      "area": "tremblant",
+      "checkedOn": "2026-12-24",
+      "review": "Rows of cars fill the trapezoidal bay at the village approach shown on the road map. The separate parking apron branches into two arms at the wooded junction shown on the road map.",
+      "sources": {
+        "=0": {
+          "url": "https://medias.tremblant.ca/pdf/cartes/carte-acces-routier-tremblant.pdf",
+          "accessName": "South Side village lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "4493fd6a7fb65b1c903957fbf22847b46ae41e06c23ac7f7a54d2c425741b663"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "P1 parking",
+          "sector": "South Side",
+          "source": "=0",
+          "observation": "Rows of cars fill the trapezoidal bay at the village approach shown on the road map.",
+          "view": "710cec1bd55d226f366653a5976c95d0b29e4065f5de00206b9993f17e562ac6",
+          "osm": "way/256925851",
+          "point": [
+            -74.5869366,
+            46.2084971
+          ],
+          "group": "na15",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -74.5859946,
+              46.2085555
+            ],
+            [
+              -74.5863858,
+              46.2086316
+            ],
+            [
+              -74.5866253,
+              46.2086525
+            ],
+            [
+              -74.5867855,
+              46.2086711
+            ],
+            [
+              -74.5869425,
+              46.2086991
+            ],
+            [
+              -74.587194,
+              46.2087575
+            ],
+            [
+              -74.5873617,
+              46.2087964
+            ],
+            [
+              -74.5877198,
+              46.2088811
+            ],
+            [
+              -74.5877478,
+              46.2088298
+            ],
+            [
+              -74.5878248,
+              46.2088557
+            ],
+            [
+              -74.5880848,
+              46.2089493
+            ],
+            [
+              -74.5882146,
+              46.2087427
+            ],
+            [
+              -74.5881336,
+              46.2087067
+            ],
+            [
+              -74.5881239,
+              46.2086338
+            ],
+            [
+              -74.5881348,
+              46.2084655
+            ],
+            [
+              -74.5881314,
+              46.2084465
+            ],
+            [
+              -74.5881218,
+              46.2084291
+            ],
+            [
+              -74.5881067,
+              46.2084157
+            ],
+            [
+              -74.5880843,
+              46.2084025
+            ],
+            [
+              -74.5877293,
+              46.2083164
+            ],
+            [
+              -74.5875209,
+              46.208267
+            ],
+            [
+              -74.5874077,
+              46.2082375
+            ],
+            [
+              -74.5871498,
+              46.2081695
+            ],
+            [
+              -74.5868613,
+              46.2080997
+            ],
+            [
+              -74.5867411,
+              46.2080743
+            ],
+            [
+              -74.5866657,
+              46.2080593
+            ],
+            [
+              -74.5865958,
+              46.2080482
+            ],
+            [
+              -74.5865425,
+              46.208045
+            ],
+            [
+              -74.5864823,
+              46.2080538
+            ],
+            [
+              -74.5864203,
+              46.2080676
+            ],
+            [
+              -74.5863698,
+              46.2080838
+            ],
+            [
+              -74.5862737,
+              46.2081205
+            ],
+            [
+              -74.5859525,
+              46.2083109
+            ],
+            [
+              -74.5856692,
+              46.2084807
+            ],
+            [
+              -74.5859946,
+              46.2085555
+            ]
+          ],
+          "mappedName": "P1",
+          "precision": "lot"
+        },
+        {
+          "kind": "Parking",
+          "name": "P2 parking",
+          "sector": "South Side",
+          "source": "=0",
+          "observation": "The separate parking apron branches into two arms at the wooded junction shown on the road map.",
+          "view": "165e117ae1005fbbd38a4ab8cf1c52c610ad3919b471fd178508b4b12be11c90",
+          "osm": "way/256925742",
+          "point": [
+            -74.5842786,
+            46.2060869
+          ],
+          "group": "na15",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -74.5837035,
+              46.2074208
+            ],
+            [
+              -74.5836391,
+              46.2074017
+            ],
+            [
+              -74.5836198,
+              46.2072267
+            ],
+            [
+              -74.5836152,
+              46.2069376
+            ],
+            [
+              -74.583629,
+              46.2068919
+            ],
+            [
+              -74.5836674,
+              46.206846
+            ],
+            [
+              -74.5837853,
+              46.2067553
+            ],
+            [
+              -74.583811,
+              46.2067384
+            ],
+            [
+              -74.5839566,
+              46.2065328
+            ],
+            [
+              -74.5839794,
+              46.2064094
+            ],
+            [
+              -74.5840145,
+              46.2063399
+            ],
+            [
+              -74.5840312,
+              46.2063435
+            ],
+            [
+              -74.5840477,
+              46.2063365
+            ],
+            [
+              -74.5840583,
+              46.2063179
+            ],
+            [
+              -74.5840661,
+              46.20629
+            ],
+            [
+              -74.5840645,
+              46.2062532
+            ],
+            [
+              -74.5840604,
+              46.2062137
+            ],
+            [
+              -74.5840503,
+              46.2061655
+            ],
+            [
+              -74.5840397,
+              46.2061495
+            ],
+            [
+              -74.5840203,
+              46.2061321
+            ],
+            [
+              -74.5839899,
+              46.2061262
+            ],
+            [
+              -74.5838682,
+              46.2061284
+            ],
+            [
+              -74.5838155,
+              46.2061516
+            ],
+            [
+              -74.583739,
+              46.2060573
+            ],
+            [
+              -74.5837159,
+              46.205985
+            ],
+            [
+              -74.5837056,
+              46.2059087
+            ],
+            [
+              -74.5836575,
+              46.2058511
+            ],
+            [
+              -74.583545,
+              46.2057461
+            ],
+            [
+              -74.5835103,
+              46.2057283
+            ],
+            [
+              -74.5834488,
+              46.2057065
+            ],
+            [
+              -74.5833689,
+              46.2056745
+            ],
+            [
+              -74.5833132,
+              46.2056455
+            ],
+            [
+              -74.5832558,
+              46.2056154
+            ],
+            [
+              -74.5831887,
+              46.205586
+            ],
+            [
+              -74.5831285,
+              46.2055681
+            ],
+            [
+              -74.5830827,
+              46.2055422
+            ],
+            [
+              -74.5830372,
+              46.2055115
+            ],
+            [
+              -74.5829878,
+              46.2054645
+            ],
+            [
+              -74.5829484,
+              46.2054137
+            ],
+            [
+              -74.5829119,
+              46.2053533
+            ],
+            [
+              -74.5828802,
+              46.2052982
+            ],
+            [
+              -74.5828642,
+              46.2052362
+            ],
+            [
+              -74.5828451,
+              46.2051384
+            ],
+            [
+              -74.582827,
+              46.2050712
+            ],
+            [
+              -74.5827958,
+              46.2049513
+            ],
+            [
+              -74.5827676,
+              46.2047668
+            ],
+            [
+              -74.5827843,
+              46.2047531
+            ],
+            [
+              -74.5830571,
+              46.2048197
+            ],
+            [
+              -74.5833213,
+              46.204898
+            ],
+            [
+              -74.5835547,
+              46.2049833
+            ],
+            [
+              -74.5836022,
+              46.2050109
+            ],
+            [
+              -74.583631,
+              46.2050471
+            ],
+            [
+              -74.5836706,
+              46.2051225
+            ],
+            [
+              -74.5837033,
+              46.2051999
+            ],
+            [
+              -74.5837744,
+              46.2053828
+            ],
+            [
+              -74.5838376,
+              46.2054848
+            ],
+            [
+              -74.5839078,
+              46.2055673
+            ],
+            [
+              -74.5839788,
+              46.2056457
+            ],
+            [
+              -74.5840246,
+              46.205705
+            ],
+            [
+              -74.5840868,
+              46.205755
+            ],
+            [
+              -74.5841421,
+              46.2057894
+            ],
+            [
+              -74.5842112,
+              46.2058303
+            ],
+            [
+              -74.5842752,
+              46.2058629
+            ],
+            [
+              -74.5843347,
+              46.2058819
+            ],
+            [
+              -74.5843969,
+              46.2058865
+            ],
+            [
+              -74.5844373,
+              46.2058916
+            ],
+            [
+              -74.584486,
+              46.2059118
+            ],
+            [
+              -74.5845321,
+              46.2059332
+            ],
+            [
+              -74.5845997,
+              46.2059588
+            ],
+            [
+              -74.5846702,
+              46.2060014
+            ],
+            [
+              -74.5847729,
+              46.2060694
+            ],
+            [
+              -74.5848627,
+              46.2061433
+            ],
+            [
+              -74.5847215,
+              46.2062399
+            ],
+            [
+              -74.5845331,
+              46.2063537
+            ],
+            [
+              -74.5844054,
+              46.2064468
+            ],
+            [
+              -74.5842513,
+              46.206568
+            ],
+            [
+              -74.5841913,
+              46.2066351
+            ],
+            [
+              -74.5840588,
+              46.2067613
+            ],
+            [
+              -74.5839955,
+              46.2068434
+            ],
+            [
+              -74.5839655,
+              46.206912
+            ],
+            [
+              -74.583936,
+              46.2069632
+            ],
+            [
+              -74.5839006,
+              46.206996
+            ],
+            [
+              -74.5838372,
+              46.2071341
+            ],
+            [
+              -74.5838123,
+              46.2072045
+            ],
+            [
+              -74.5837732,
+              46.2073452
+            ],
+            [
+              -74.5837573,
+              46.2073935
+            ],
+            [
+              -74.5837459,
+              46.207407
+            ],
+            [
+              -74.5837035,
+              46.2074208
+            ]
+          ],
+          "mappedName": "P2",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "cortina-d-ampezzo",
+      "checkedOn": "2026-12-24",
+      "review": "Parked cars line the gravel bend beside the lift base on the Falzarego approach identified by the operator.",
+      "sources": {
+        "sk89_2": {
+          "url": "https://www.impianticortina.it/en/how-to-get-there/",
+          "label": "Winter parking reference",
+          "sha256": "40d642434b2c776cb64a62889c5e637ba8d5ea8d201d6806d53dc066c298de23"
+        }
+      },
+      "extracts": {
+        "g_89": {
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=12.1148829,46.5310112,12.1270411,46.5393748",
+          "sha256": "b5de545b8dc50ab4abbcbe318bcd0b042292a6c5654d15692d7493d8ff481ed1"
+        }
+      },
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Socrepes parking",
+          "sector": "Socrepes – Lacedel",
+          "source": "sk89_2",
+          "observation": "Parked cars line the gravel bend beside the lift base on the Falzarego approach identified by the operator.",
+          "view": "20f0f271599e864461b83cc1739555fd61017d27e9bf76c4cecef99cb703c1bb",
+          "osm": "way/424118824",
+          "point": [
+            12.1222123,
+            46.535488
+          ],
+          "group": "g_89",
+          "osmTimestamp": "2025-10-21T11:37:00Z",
+          "outline": [
+            [
+              12.1232194,
+              46.5360545
+            ],
+            [
+              12.123253,
+              46.5358794
+            ],
+            [
+              12.1229073,
+              46.535853
+            ],
+            [
+              12.1228161,
+              46.5356317
+            ],
+            [
+              12.1225904,
+              46.5354369
+            ],
+            [
+              12.1222399,
+              46.5353312
+            ],
+            [
+              12.1221727,
+              46.5351165
+            ],
+            [
+              12.1223072,
+              46.5349084
+            ],
+            [
+              12.1218606,
+              46.5347829
+            ],
+            [
+              12.1217981,
+              46.5349801
+            ],
+            [
+              12.1218003,
+              46.5350188
+            ],
+            [
+              12.1217886,
+              46.5351066
+            ],
+            [
+              12.1217262,
+              46.5354138
+            ],
+            [
+              12.1219086,
+              46.5356912
+            ],
+            [
+              12.1219182,
+              46.5359521
+            ],
+            [
+              12.121827,
+              46.5360875
+            ],
+            [
+              12.1220767,
+              46.5361701
+            ],
+            [
+              12.1221823,
+              46.5361437
+            ],
+            [
+              12.1225184,
+              46.5361932
+            ],
+            [
+              12.1228161,
+              46.5361569
+            ],
+            [
+              12.1232194,
+              46.5360545
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "moose-mountain-ski-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The long narrow cleared parking strip follows the lodge approach through the trees.",
+      "sources": {
+        "=": {
+          "url": "https://shredthemoose.com/wp-content/uploads/2017/09/Moose-Mtn-Trail-Map-Color.pdf",
+          "accessName": "Base Lodge lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "e686d4962d77a7719a1af810be552617ed9828c8587042108502da890fd5e09c"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Base Lodge lot",
+          "sector": "Base Lodge",
+          "source": "=",
+          "observation": "The long narrow cleared parking strip follows the lodge approach through the trees.",
+          "view": "228a689e5da5c28263b10309cf2fe71cfc4b2a8583308bde498e3a022a8f3ab9",
+          "osm": "way/907155052",
+          "point": [
+            -147.9911885,
+            64.9396044
+          ],
+          "group": "na16",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -147.9917193,
+              64.9401202
+            ],
+            [
+              -147.9912257,
+              64.9401611
+            ],
+            [
+              -147.9909682,
+              64.9397702
+            ],
+            [
+              -147.9908824,
+              64.9392772
+            ],
+            [
+              -147.9909253,
+              64.9391181
+            ],
+            [
+              -147.9910111,
+              64.9390681
+            ],
+            [
+              -147.9911453,
+              64.9390477
+            ],
+            [
+              -147.9912525,
+              64.9392999
+            ],
+            [
+              -147.991671,
+              64.9399884
+            ],
+            [
+              -147.9917193,
+              64.9401202
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    }
+  ]
+}

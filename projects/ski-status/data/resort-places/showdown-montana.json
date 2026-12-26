@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.showdownmontana.com/lodge-mountain-info"
+    "lodges0": "https://www.showdownmontana.com/lodge-mountain-info",
+    "large-area-parking-1": "https://static1.squarespace.com/static/65c91ce8199ea70aa65bcf25/t/66734eddeb982a3e2f0b0b33/1718832862564/sdmt-trailmap.pdf"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -36,6 +38,144 @@
           46.838118
         ]
       }
+    },
+    {
+      "name": "Main parking",
+      "kind": "Parking",
+      "osm": "way/352840766",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -110.6994689,
+        46.838307
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-110.6994689,46.838307&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The main gravel parking area splits around the service buildings into two long arms."
+      },
+      "outline": [
+        [
+          -110.6998366,
+          46.8385774
+        ],
+        [
+          -110.6987841,
+          46.8389162
+        ],
+        [
+          -110.6985437,
+          46.8392326
+        ],
+        [
+          -110.698347,
+          46.8393298
+        ],
+        [
+          -110.6981249,
+          46.8393397
+        ],
+        [
+          -110.6976223,
+          46.8392077
+        ],
+        [
+          -110.6973637,
+          46.8390682
+        ],
+        [
+          -110.6973236,
+          46.8388639
+        ],
+        [
+          -110.6974713,
+          46.8388442
+        ],
+        [
+          -110.6978553,
+          46.838829
+        ],
+        [
+          -110.6985655,
+          46.8386073
+        ],
+        [
+          -110.6992248,
+          46.838393
+        ],
+        [
+          -110.6992867,
+          46.8382834
+        ],
+        [
+          -110.6992211,
+          46.8382186
+        ],
+        [
+          -110.6986748,
+          46.8382585
+        ],
+        [
+          -110.6978408,
+          46.8383457
+        ],
+        [
+          -110.6977934,
+          46.8381464
+        ],
+        [
+          -110.6977825,
+          46.8378673
+        ],
+        [
+          -110.6976769,
+          46.8376381
+        ],
+        [
+          -110.6975083,
+          46.8373436
+        ],
+        [
+          -110.6976477,
+          46.8372794
+        ],
+        [
+          -110.6979318,
+          46.8372744
+        ],
+        [
+          -110.6980994,
+          46.8373915
+        ],
+        [
+          -110.6981321,
+          46.8377752
+        ],
+        [
+          -110.6988751,
+          46.8379421
+        ],
+        [
+          -110.6991701,
+          46.837967
+        ],
+        [
+          -110.6994578,
+          46.8380891
+        ],
+        [
+          -110.6997601,
+          46.838408
+        ],
+        [
+          -110.6998366,
+          46.8385774
+        ]
+      ],
+      "sector": "Main lodge"
     }
   ]
 }

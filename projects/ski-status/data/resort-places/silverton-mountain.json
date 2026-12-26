@@ -24,6 +24,16 @@
         "outcome": "deferred",
         "note": "The resort’s directions lead to Highway 110 by the base. Follow the parking attendant to a skier space and leave the bus turnaround clear.",
         "source": "https://silvertonmountain.com/town/directions/"
+      },
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.668059,37.8828608,-107.6629372,37.8869032/900x900.jpg?collection=naip&item=co_m_3710703_se_13_030_20230908_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-08",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "Follow the parking attendant at the Highway 110 turnout. Park only where directed and keep the bus turnaround and helicopter operations clear.",
+        "result": "site",
+        "support": "https://silvertonmountain.com/a-standard-guided-day-at-silverton-mountain/"
       }
     }
   ],

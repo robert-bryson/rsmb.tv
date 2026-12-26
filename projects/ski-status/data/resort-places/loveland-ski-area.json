@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://skiloveland.com/the-mountain/hours-of-operation/"
+    "lodges0": "https://skiloveland.com/the-mountain/hours-of-operation/",
+    "large-area-parking-1": "https://skiloveland.com/the-mountain/hours-of-operation/"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,120 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.9000433,39.6790468,-105.8947907,39.6830892/900x900.jpg?collection=naip&item=co_m_3910517_se_13_030_20230830_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2023-08-30"
       }
+    },
+    {
+      "name": "Loveland Basin parking",
+      "kind": "Parking",
+      "osm": "way/184326670",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -105.8960186,
+        39.6803774
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-105.8960186,39.6803774&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The broad gravel parking fan lies between the interstate and the base buildings."
+      },
+      "outline": [
+        [
+          -105.8948354,
+          39.6797452
+        ],
+        [
+          -105.8947922,
+          39.6798775
+        ],
+        [
+          -105.8948298,
+          39.6800386
+        ],
+        [
+          -105.8948888,
+          39.6802656
+        ],
+        [
+          -105.894921,
+          39.6803977
+        ],
+        [
+          -105.8949102,
+          39.6805959
+        ],
+        [
+          -105.894664,
+          39.6809375
+        ],
+        [
+          -105.8947925,
+          39.6812282
+        ],
+        [
+          -105.8954735,
+          39.6810748
+        ],
+        [
+          -105.8961923,
+          39.6808188
+        ],
+        [
+          -105.8966271,
+          39.6806296
+        ],
+        [
+          -105.8970259,
+          39.6804343
+        ],
+        [
+          -105.8972172,
+          39.6803199
+        ],
+        [
+          -105.8972223,
+          39.680245
+        ],
+        [
+          -105.8971528,
+          39.6800639
+        ],
+        [
+          -105.896925,
+          39.679723
+        ],
+        [
+          -105.896715,
+          39.67973
+        ],
+        [
+          -105.8965145,
+          39.6797378
+        ],
+        [
+          -105.8963747,
+          39.6795266
+        ],
+        [
+          -105.8958493,
+          39.6795582
+        ],
+        [
+          -105.89557,
+          39.6796051
+        ],
+        [
+          -105.895216,
+          39.6796505
+        ],
+        [
+          -105.8948354,
+          39.6797452
+        ]
+      ],
+      "sector": "Loveland Basin"
     }
   ]
 }

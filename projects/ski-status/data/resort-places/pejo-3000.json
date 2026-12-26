@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.skipejo.it/wp-content/uploads/2018/11/PF-plastigrafia-impianti-2018.pdf"
+    "lodges0": "https://www.skipejo.it/wp-content/uploads/2018/11/PF-plastigrafia-impianti-2018.pdf",
+    "large-area-parking-1": "https://www.visitvaldisole.it/it/activity/peiopaese_areafaunistica-27933"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,27 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.6624695,46.3560387&level=17"
       }
+    },
+    {
+      "name": "Peio Fonti gondola car park",
+      "kind": "Parking",
+      "osm": "way/236310811",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.6622654,
+        46.3555901
+      ],
+      "precision": "point",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.6622654,46.3555901&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The small paved lot inside the loop shows vehicle rows near the gondola."
+      },
+      "parkingPoint": "garage",
+      "sector": "Peio Fonti"
     }
   ]
 }

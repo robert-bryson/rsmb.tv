@@ -35,6 +35,7 @@
         "scripts/**/*.ts",
         "scripts/**/*.tsx",
         "projects/ski-status/scripts/*.ts",
+        "projects/ski-status/vitest.collectors.config.ts",
         "shared/**/*.ts",
         "tests/**/*.ts"
     ],

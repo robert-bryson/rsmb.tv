@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "snowmass-0-p1": "https://www.aspensnowmass.com/-/media/aspen-snowmass/documents/pdfs/2026-2027/2627-trail-maps/2627snowmass-map-layeredfinalweb.pdf"
+    "snowmass-0-p1": "https://www.aspensnowmass.com/-/media/aspen-snowmass/documents/pdfs/2026-2027/2627-trail-maps/2627snowmass-map-layeredfinalweb.pdf",
+    "large-area-parking-1": "https://www.aspensnowmass.com/visit/parking-and-getting-around"
   },
   "sourceLabels": {
-    "snowmass-0-p1": "2026/27 map · p. 1"
+    "snowmass-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -100,6 +102,64 @@
         "outcome": "confirmed",
         "note": "The restaurant roof extends to this side of the terrace."
       }
+    },
+    {
+      "name": "Two Creeks parking",
+      "kind": "Parking",
+      "osm": "way/232152249",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -106.9200644,
+        39.212553
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-106.9200644,39.212553&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Striped rows sit immediately below Two Creeks Café on the loop. Check morning permit rules."
+      },
+      "outline": [
+        [
+          -106.9202311,
+          39.2130042
+        ],
+        [
+          -106.9195939,
+          39.212781
+        ],
+        [
+          -106.9197112,
+          39.2125799
+        ],
+        [
+          -106.9194236,
+          39.2124792
+        ],
+        [
+          -106.91963,
+          39.2121254
+        ],
+        [
+          -106.9196973,
+          39.212149
+        ],
+        [
+          -106.9197247,
+          39.2121019
+        ],
+        [
+          -106.9205823,
+          39.2124023
+        ],
+        [
+          -106.9202311,
+          39.2130042
+        ]
+      ],
+      "sector": "Two Creeks"
     }
   ]
 }

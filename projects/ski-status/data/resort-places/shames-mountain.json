@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://mymountaincoop.ca/shames-mountain/getting-here/overnight-parking-policy/"
+    "lodges0": "https://mymountaincoop.ca/shames-mountain/getting-here/overnight-parking-policy/",
+    "large-area-parking-1": "https://mymountaincoop.ca/shames-mountain/getting-here/overnight-parking-policy/"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,49 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-128.953775,54.484703&level=17"
       }
+    },
+    {
+      "name": "Lower parking lot",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        -128.9529902,
+        54.4837105
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "Province of British Columbia",
+        "url": "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-128.9549283,54.4826169,-128.9513717,54.4846831",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The lower lot is inside the lower switchback below the day lodge. The operator directs overnight guests here. Check the posted rules for overnight spaces and plowing.",
+        "result": "aligned",
+        "support": "https://mymountaincoop.ca/wp-content/uploads/2023/07/MMC-24x24-Backcountry-Access-MAP-2023.jpg"
+      },
+      "sector": "Main lodge",
+      "outline": [
+        [
+          -128.9530389,
+          54.4838558
+        ],
+        [
+          -128.9528096,
+          54.4838437
+        ],
+        [
+          -128.9529138,
+          54.4835975
+        ],
+        [
+          -128.9531361,
+          54.4836258
+        ],
+        [
+          -128.9530389,
+          54.4838558
+        ]
+      ]
     }
   ]
 }

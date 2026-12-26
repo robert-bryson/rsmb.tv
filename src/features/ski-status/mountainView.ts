@@ -1,10 +1,11 @@
 import type { MapCamera } from '../../maps/mapCamera';
 import type { Map as MapLibreMap } from '../../maps/maplibre';
-import { formatElevation, type SkiUnits } from './browse';
+import { formatElevation, normalizeSkiSearch, type SkiUnits } from './browse';
 import { skiAreaMapPoint, type SkiArea } from './catalog';
 import type { MountainLift, MountainNetwork, MountainRun } from './mountainNetwork';
 import { resortPeaks } from './resortPeaks';
 import { mountainZoomTransition, resortDetailMinZoom } from './resortTerrainData';
+import { skiMapMaxZoom } from './skiMapArea';
 
 type Point = [number, number];
 export type MountainMode = '2d' | '3d';
@@ -69,7 +70,7 @@ const featureNames = new Intl.Collator('en', { numeric: true });
 function namedTargets(type: MountainLine['type'], lines: { name: string; path: Point[] }[]) {
     const byName = new Map<string, MountainLine>();
     for (const { name, path } of lines) {
-        if (!name.trim()) continue;
+        if (!normalizeSkiSearch(name)) continue;
         const existing = byName.get(name);
         if (existing) existing.paths.push(path);
         else byName.set(name, { type, name, paths: [path] });
@@ -191,10 +192,16 @@ export function compactMountain(width: number, height: number) {
     return width < 600 || height < 480;
 }
 
-// Fit the rotated hull in Mercator world coordinates at z0.
 export function mountainCamera(view: MountainView, width: number, height: number, mode: MountainMode, bearing = view.bearing): MapCamera {
+    const fit = fitMountainOutline(view.outline, width, height, bearing, view.mapped ? skiMapMaxZoom : 13);
+    return { ...fit, bearing, pitch: mode === '3d' ? mountainPitch : 0 };
+}
+
+// Fit the rotated hull at z0. A known lot can use full detail even when the resort has no trail network.
+export function fitMountainOutline(outline: Point[], width: number, height: number, bearing: number,
+    maxZoom = skiMapMaxZoom): Pick<MapCamera, 'center' | 'zoom'> {
     const cos = Math.cos(bearing * radians), sin = Math.sin(bearing * radians);
-    const projected = view.outline.map(([lon, lat]) => {
+    const projected = outline.map(([lon, lat]) => {
         const x = lon / 360, y = -Math.asinh(Math.tan(lat * radians)) / (2 * Math.PI);
         return [x * cos + y * sin, y * cos - x * sin];
     });
@@ -204,8 +211,7 @@ export function mountainCamera(view: MountainView, width: number, height: number
     const padX = Math.min(width / 4, compact ? 35 : 80);
     const padTop = Math.min(height / 3, compact ? 86 : 126);
     const padBottom = Math.min(height / 4, compact ? 36 : 82);
-    const pitch = mode === '3d' ? mountainPitch : 0;
-    const fitted = Math.min(view.mapped ? 16 : 13, Math.log2(Math.min(
+    const fitted = Math.min(maxZoom, Math.log2(Math.min(
         (width - 2 * padX) / ((right - left) * 512),
         (height - padTop - padBottom) / ((bottom - top) * 512),
     )));
@@ -215,6 +221,6 @@ export function mountainCamera(view: MountainView, width: number, height: number
     const y = (top + bottom) / 2 - (padTop - padBottom) / (1024 * 2 ** zoom);
     return {
         center: [(x * cos - y * sin) * 360, Math.atan(Math.sinh(-2 * Math.PI * (x * sin + y * cos))) / radians],
-        zoom, bearing, pitch,
+        zoom,
     };
 }

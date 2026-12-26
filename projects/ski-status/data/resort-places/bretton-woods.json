@@ -7,12 +7,14 @@
   "sources": {
     "bretton-woods-1-p1": "https://www.brettonwoods.com/content/uploads/2026/01/BW_NordicTrailMap_2526.pdf",
     "lodges0": "https://www.brettonwoods.com/content/uploads/2026/11/BW_AlpineTrailMap_2026-27-JustMap.pdf",
-    "bretton-woods-0-p1": "https://www.brettonwoods.com/content/uploads/2026/11/BW_AlpineTrailMap_2026-27-JustMap.pdf"
+    "bretton-woods-0-p1": "https://www.brettonwoods.com/content/uploads/2026/11/BW_AlpineTrailMap_2026-27-JustMap.pdf",
+    "large-area-parking-1": "https://www.brettonwoods.com/content/uploads/2026/11/BW_AlpineTrailMap_2026-27-JustMap.pdf"
   },
   "sourceLabels": {
     "bretton-woods-1-p1": "2025/26 map · p. 1",
     "lodges0": "2026/27 directory",
-    "bretton-woods-0-p1": "2026/27 map · p. 1"
+    "bretton-woods-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -65,6 +67,72 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.4720675,44.2439884,-71.4664244,44.2480308/900x900.jpg?collection=naip&item=nh_m_4407153_nw_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2025-09-20"
       }
+    },
+    {
+      "name": "Alpine base parking",
+      "kind": "Parking",
+      "osm": "way/255554536",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -71.4594327,
+        44.2601765
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-71.4594327,44.2601765&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Two rows of parked cars occupy the crosswise bay above the base buildings."
+      },
+      "outline": [
+        [
+          -71.4596338,
+          44.2604637
+        ],
+        [
+          -71.4598283,
+          44.2605279
+        ],
+        [
+          -71.4598679,
+          44.260541
+        ],
+        [
+          -71.4601341,
+          44.2601999
+        ],
+        [
+          -71.4589993,
+          44.2598119
+        ],
+        [
+          -71.4588639,
+          44.2600259
+        ],
+        [
+          -71.4586957,
+          44.2600159
+        ],
+        [
+          -71.4585933,
+          44.2601413
+        ],
+        [
+          -71.4587155,
+          44.2601559
+        ],
+        [
+          -71.4588334,
+          44.2601847
+        ],
+        [
+          -71.4596338,
+          44.2604637
+        ]
+      ],
+      "sector": "Base lodge"
     }
   ]
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import source from 'virtual:ski-feature-directory';
 import { skiAreas } from '../features/ski-status/catalog';
-import { filterSkiAreas } from '../features/ski-status/browse';
+import { filterSkiAreas, normalizeSkiSearch } from '../features/ski-status/browse';
 import { buildSkiIndex, readFeatureDirectory, searchSkiIndex } from '../features/ski-status/featureSearch';
 import { mountainTargets } from '../features/ski-status/mountainView';
 import { skiResortAccess } from '../features/ski-status/resortAccessData';
@@ -46,13 +46,16 @@ describe('ski feature search', () => {
             for (const kind of ['Lift', 'Run']) {
                 const type = kind === 'Lift' ? 'lift' : 'trail';
                 const mapped = targets.filter(item => 'paths' in item && item.type === type).map(item => item.name);
-                const all = new Set([...mapped, ...(type === 'lift' ? network.liftNames : network.trailNames) ?? []]);
+                const labels = (type === 'lift' ? network.liftNames : network.trailNames) ?? [];
+                const all = new Set([...mapped, ...labels.filter(normalizeSkiSearch)]);
                 const features = directory[area.id].filter(row => row[0] === kind);
                 const rows = features.filter(row => row[2]?.segment === undefined);
                 const lines = kind === 'Lift' ? network.lifts ?? [] : [...network.runs ?? [], ...network.trails ?? []];
-                expect(features.flatMap(row => row[2]?.segment ?? [])).toEqual(lines.flatMap((l, i) => l.name.trim() ? [] : [i]));
+                expect(features.flatMap(row => row[2]?.segment ?? [])).toEqual(lines.flatMap((l, i) => normalizeSkiSearch(l.name) ? [] : [i]));
                 expect(rows.filter(row => !row[2]?.listed).map(row => row[1]).sort()).toEqual(mapped.sort());
-                expect(rows.map(row => row[1]).sort()).toEqual([...all].sort());
+                const unnamed = new Set(labels.filter(label => !normalizeSkiSearch(label) && !lines.some(l => l.name === label)));
+                expect(rows).toHaveLength(all.size + unnamed.size);
+                expect(rows.filter(row => all.has(row[1])).map(row => row[1]).sort()).toEqual([...all].sort());
             }
         }
     });

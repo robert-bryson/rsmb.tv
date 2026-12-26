@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "mont-sainte-anne-1-p1": "https://mont-sainte-anne.com/wp-content/uploads/2024/01/Nord.pdf",
-    "mont-sainte-anne-0-p1": "https://mont-sainte-anne.com/wp-content/uploads/2020/11/sud-2.pdf"
+    "mont-sainte-anne-0-p1": "https://mont-sainte-anne.com/wp-content/uploads/2020/11/sud-2.pdf",
+    "large-area-parking-1": "https://mont-sainte-anne.com/mise-a-jour-travaux-a-la-montagne/"
   },
   "sourceLabels": {
     "mont-sainte-anne-1-p1": "Undated map · p. 1",
-    "mont-sainte-anne-0-p1": "Undated map · p. 1"
+    "mont-sainte-anne-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -60,6 +62,60 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-70.9304684,47.0869534&level=17"
       }
+    },
+    {
+      "name": "South P1 parking",
+      "kind": "Parking",
+      "osm": "way/616024302",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -70.9059403,
+        47.0748112
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-70.9059403,47.0748112&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The triangular surface bay lies between the main entrance buildings and the larger bank of parked cars."
+      },
+      "outline": [
+        [
+          -70.9064812,
+          47.0747099
+        ],
+        [
+          -70.9055772,
+          47.0745255
+        ],
+        [
+          -70.905539,
+          47.0746216
+        ],
+        [
+          -70.9052339,
+          47.0745645
+        ],
+        [
+          -70.90515,
+          47.0746398
+        ],
+        [
+          -70.9059815,
+          47.075097
+        ],
+        [
+          -70.9064125,
+          47.0748216
+        ],
+        [
+          -70.9064812,
+          47.0747099
+        ]
+      ],
+      "sector": "South base"
     }
   ]
 }

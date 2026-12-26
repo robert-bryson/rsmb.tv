@@ -7,12 +7,14 @@
   "sources": {
     "lodges1": "https://www.redresort.com/hours/",
     "red-mountain-resort-0-p1": "https://rr-assets.b-cdn.net/wp-content/uploads/2020/09/RED-Trail-Map-25-26-Web.pdf",
-    "red-mountain-resort-new4-p1": "https://www.redresort.com/wp-content/uploads/2024/10/redresort-base-area-facilities-map-2425-web-jpg.avif"
+    "red-mountain-resort-new4-p1": "https://www.redresort.com/wp-content/uploads/2024/10/redresort-base-area-facilities-map-2425-web-jpg.avif",
+    "large-area-parking-1": "https://www.redresort.com/season-passholder-update/"
   },
   "sourceLabels": {
     "lodges1": "2026/27 directory",
     "red-mountain-resort-0-p1": "2025/26 map · p. 1",
-    "red-mountain-resort-new4-p1": "2024/25 map · p. 1"
+    "red-mountain-resort-new4-p1": "2024/25 map · p. 1",
+    "large-area-parking-1": "Winter parking reference"
   },
   "places": [
     {
@@ -94,6 +96,52 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.8192031,49.1035718&level=17"
       }
+    },
+    {
+      "name": "Topping Creek parking",
+      "kind": "Parking",
+      "osm": "way/1550911166",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -117.8277992,
+        49.1150031
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.8277992,49.1150031&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The detached apron is north of Granite Mountain Road. The winter plan designated it for season pass holders. Check current eligibility before using this access."
+      },
+      "outline": [
+        [
+          -117.828113,
+          49.115811
+        ],
+        [
+          -117.8266227,
+          49.1144983
+        ],
+        [
+          -117.8272717,
+          49.1141952
+        ],
+        [
+          -117.8278304,
+          49.1144989
+        ],
+        [
+          -117.8288904,
+          49.1154329
+        ],
+        [
+          -117.828113,
+          49.115811
+        ]
+      ],
+      "sector": "Topping Creek"
     }
   ]
 }

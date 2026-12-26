@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "blue-knob-all-season-resort-0-p1": "https://www.indyskipass.com/sites/default/files/2023-11/11-15-18%20VERSION%20BK-trailmap-2018%20-%20Donna%20Himes.jpg"
+    "blue-knob-all-season-resort-0-p1": "https://www.indyskipass.com/sites/default/files/2023-11/11-15-18%20VERSION%20BK-trailmap-2018%20-%20Donna%20Himes.jpg",
+    "large-area-parking-1": "https://www.indyskipass.com/sites/default/files/2023-11/11-15-18%20VERSION%20BK-trailmap-2018%20-%20Donna%20Himes.jpg"
   },
   "sourceLabels": {
-    "blue-knob-all-season-resort-0-p1": "2018 map · p. 1"
+    "blue-knob-all-season-resort-0-p1": "2018 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -50,6 +52,57 @@
         "outcome": "confirmed",
         "note": "Both outlines and aerials agree on the long summit building."
       }
+    },
+    {
+      "name": "Summit ski-area lot",
+      "kind": "Parking",
+      "point": [
+        -78.5623736,
+        40.2880325
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-78.5650233,40.2860113,-78.5597239,40.2900537/900x900.jpg?collection=naip&item=pa_m_4007844_sw_17_060_20220630&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2022-06-30",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The summit map marks parking beside the lodge. The paved pocket directly below it persists in both flights. The larger mapped area extends across Overland Pass and grass.",
+        "result": "aligned"
+      },
+      "sector": "Summit Lodge",
+      "outline": [
+        [
+          -78.5627151,
+          40.2880594
+        ],
+        [
+          -78.5623147,
+          40.2881672
+        ],
+        [
+          -78.5621734,
+          40.2881403
+        ],
+        [
+          -78.5621734,
+          40.2880325
+        ],
+        [
+          -78.5623618,
+          40.2879696
+        ],
+        [
+          -78.5626798,
+          40.2879966
+        ],
+        [
+          -78.5627151,
+          40.2880594
+        ]
+      ],
+      "aerialPoint": true
     }
   ]
 }

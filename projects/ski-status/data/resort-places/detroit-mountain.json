@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://detroitmountain.com/pricing-hours/"
+    "lodges0": "https://detroitmountain.com/pricing-hours/",
+    "large-area-parking-1": "https://detroitmountain.com/trail-maps/"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,60 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-95.7862193,46.8110698,-95.7803127,46.8151122/900x900.jpg?collection=naip&item=mn_m_4609510_ne_15_060_20250926&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2025-09-26"
       }
+    },
+    {
+      "name": "Main base parking",
+      "kind": "Parking",
+      "osm": "way/681729983",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -95.7834607,
+        46.8126534
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-95.7834607,46.8126534&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Several marked parking aisles and vehicle rows lie inside the loop beside the lodge."
+      },
+      "outline": [
+        [
+          -95.7829402,
+          46.8125305
+        ],
+        [
+          -95.783752,
+          46.8124121
+        ],
+        [
+          -95.7838352,
+          46.8126534
+        ],
+        [
+          -95.7840015,
+          46.8126238
+        ],
+        [
+          -95.7840215,
+          46.8127536
+        ],
+        [
+          -95.7830101,
+          46.8128948
+        ],
+        [
+          -95.7829103,
+          46.8126785
+        ],
+        [
+          -95.7829402,
+          46.8125305
+        ]
+      ],
+      "sector": "Main Lodge"
     }
   ]
 }

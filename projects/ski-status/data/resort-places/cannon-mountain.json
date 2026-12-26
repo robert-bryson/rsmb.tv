@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "cannon-mountain-0-p1": "https://admin.cannonmt.com/publicFiles/documents/2526_Cannon_TrailMap_Digital.jpg"
+    "cannon-mountain-0-p1": "https://admin.cannonmt.com/publicFiles/documents/2526_Cannon_TrailMap_Digital.jpg",
+    "large-area-parking-1": "https://www.cannonmt.com/directions"
   },
   "sourceLabels": {
-    "cannon-mountain-0-p1": "2025/26 map · p. 1"
+    "cannon-mountain-0-p1": "2025/26 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -112,6 +114,100 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.6920956,44.1685524,-71.6864598,44.1725948/900x900.jpg?collection=naip&item=nh_m_4407151_sw_19_060_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2025-09-20"
       }
+    },
+    {
+      "name": "Lot 2",
+      "kind": "Parking",
+      "osm": "way/255562687",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -71.7011605,
+        44.1779949
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri Clarity",
+        "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/47570/39430",
+        "checkedOn": "2026-12-24",
+        "observation": "The alternate clear aerial shows cars in the lodge-side lot directly above the roof, obscured in the first image."
+      },
+      "outline": [
+        [
+          -71.7017226,
+          44.1784851
+        ],
+        [
+          -71.7015527,
+          44.1784724
+        ],
+        [
+          -71.7007147,
+          44.1780835
+        ],
+        [
+          -71.7006912,
+          44.1780216
+        ],
+        [
+          -71.700727,
+          44.1777653
+        ],
+        [
+          -71.7013186,
+          44.177677
+        ],
+        [
+          -71.7015219,
+          44.1777344
+        ],
+        [
+          -71.7016821,
+          44.1777344
+        ],
+        [
+          -71.7016328,
+          44.1775753
+        ],
+        [
+          -71.7020457,
+          44.1775046
+        ],
+        [
+          -71.7021073,
+          44.1777079
+        ],
+        [
+          -71.7020334,
+          44.1778714
+        ],
+        [
+          -71.7018608,
+          44.1778316
+        ],
+        [
+          -71.7017376,
+          44.1778449
+        ],
+        [
+          -71.7016328,
+          44.1779244
+        ],
+        [
+          -71.7016205,
+          44.1780526
+        ],
+        [
+          -71.7016637,
+          44.1783089
+        ],
+        [
+          -71.7017226,
+          44.1784851
+        ]
+      ],
+      "sector": "Notchview Lodge"
     }
   ]
 }

@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "alpe-lusia-san-pellegrino-0-p1": "https://www.skiareasanpellegrino.it/wp-content/uploads/2026/10/SKI-MAP-2027__-1.pdf"
+    "alpe-lusia-san-pellegrino-0-p1": "https://www.skiareasanpellegrino.it/wp-content/uploads/2026/10/SKI-MAP-2027__-1.pdf",
+    "large-area-parking-1": "https://www.skiareasanpellegrino.it/wp-content/uploads/2026/10/SKI-MAP-2027__-1.pdf"
   },
   "sourceLabels": {
-    "alpe-lusia-san-pellegrino-0-p1": "2026/27 map · p. 1"
+    "alpe-lusia-san-pellegrino-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,72 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.6929756,46.3463276&level=17"
       }
+    },
+    {
+      "name": "Ronchi gondola parking",
+      "kind": "Parking",
+      "osm": "way/679239000",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.6881563,
+        46.3680198
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.6881563,46.3680198&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Cars line the paved bank around the valley station at the road bend."
+      },
+      "outline": [
+        [
+          11.6880517,
+          46.3683465
+        ],
+        [
+          11.6878666,
+          46.3677265
+        ],
+        [
+          11.6880785,
+          46.3676932
+        ],
+        [
+          11.6887089,
+          46.3677154
+        ],
+        [
+          11.6887276,
+          46.367808
+        ],
+        [
+          11.688497,
+          46.3679079
+        ],
+        [
+          11.6883575,
+          46.3680078
+        ],
+        [
+          11.6883682,
+          46.3681522
+        ],
+        [
+          11.6882797,
+          46.3682595
+        ],
+        [
+          11.6881751,
+          46.368341
+        ],
+        [
+          11.6880517,
+          46.3683465
+        ]
+      ],
+      "sector": "Ronchi"
     }
   ]
 }

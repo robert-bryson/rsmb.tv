@@ -127,10 +127,20 @@ describe('production bundle', () => {
         expect(staticModules(chunks, 'SkiStatus')).not.toContainEqual(expect.stringContaining('virtual:ski-feature-directory'));
     });
 
-    it('loads the catalog with ski-status and defers snow history until it is needed', () => {
-        const catalog = expect.stringMatching(/\/ski-status\/data\/areas\.json$/);
+    it('links to the original resort place files as separate hashed downloads', () => {
+        const asset = bundle.output.find(item => /^assets\/sun-peaks-resort-[\w-]+\.json$/.test(item.fileName));
+        if (!asset || asset.type !== 'asset') throw new Error('Missing Sun Peaks places download');
+        const original = fs.readFileSync('projects/ski-status/data/resort-places/sun-peaks-resort.json', 'utf8');
+        expect(Buffer.from(asset.source).toString('utf8')).toBe(original);
+        expect(chunks.some(chunk => chunk.code.includes(asset.fileName))).toBe(true);
+    });
+
+    it('loads the compiled catalog with ski-status and defers snow history until it is needed', () => {
+        const catalog = expect.stringMatching(/\/ski-status\/catalogData\.ts$/);
+        const rawAreas = expect.stringMatching(/\/ski-status\/data\/areas\.json$/);
         const history = expect.stringMatching(/\/ski-status\/data\/snow-history\.json$/);
         expect(staticModules(chunks, 'index')).not.toContainEqual(catalog);
+        expect(chunks.flatMap(chunk => chunk.moduleIds)).not.toContainEqual(rawAreas);
         const ski = staticModules(chunks, 'SkiStatus');
         expect(ski).toContainEqual(catalog);
         expect(ski).not.toContainEqual(history);

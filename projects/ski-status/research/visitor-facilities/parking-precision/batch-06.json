@@ -1,0 +1,365 @@
+{
+  "manifest": "manifests/20261224T175327Z.json",
+  "reviews": [
+    {
+      "area": "mt-t",
+      "name": "Base Plaza indoor parking",
+      "checkedOn": "2026-12-24",
+      "method": "garage",
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15469060.443,4416206.462,15469447.775,4416593.795&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "8892689d20302de6b021932b7c30515044a1447d3bb7e885a0e2997742b4d526"
+      },
+      "observation": "The red-arrow approach leads to covered parking on levels 1–5 of the six-storey Base Plaza. The pin marks the building. Follow the height signs for indoor access.",
+      "extract": {
+        "sha256": "e155b961d49ee6cfd91e6634c6a8e1de63817a33d11515851c8b44ab8f2fa585",
+        "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=138.9585772,36.8336432,138.9667708,36.8402008"
+      },
+      "garageBuilding": "way/1196213702",
+      "levels": "6",
+      "floorSign": "立体駐車場：1～5階",
+      "plan": {
+        "sha256": "d6c258725af5f948a391004629adb4bea73f93af303c1df20d64f16802fb2896",
+        "url": "https://tanigawadake-joch.com/cms/wp-content/uploads/2026/04/5f9a01bb0e311a30db5265eae7a03d51.png"
+      },
+      "additionalViews": [
+        {
+          "provider": "GSI Japan",
+          "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/16/58065/25545.jpg",
+          "sha256": "6965dc1d43dff92d9c6c546ca5c37fd52752a6ed1f5f0c2233f558359c6a66c5",
+          "code": "JP",
+          "zoom": 16
+        }
+      ],
+      "guide": {
+        "sha256": "badd94ab1caede2d68848cd28ea7042f53d5a0401f8c9c5b4af7e44472552369",
+        "url": "https://tanigawadake-joch.com/access/"
+      }
+    },
+    {
+      "area": "st-christoph-am-arlberg",
+      "name": "St. Christoph parking",
+      "checkedOn": "2026-12-24",
+      "method": "mapped",
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1136959.036,5962206.879,1137414.646,5962662.489&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "d3a91b5222b297b7732bc1f1e33c33a1599fe68942fc2a481a41a9f8493cc08b"
+      },
+      "observation": "The surveyed strip follows the row of cars on the Galerie above the Findelkind tunnel. The adjacent building and through route are excluded.",
+      "extract": {
+        "sha256": "8e1c1b9281cf9a42df2e22a4c96a25696ea8e4711afab1264ec1a52661c52456",
+        "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=10.2107043,47.1213148,10.2203421,47.1278724"
+      },
+      "feature": "way/1182572644",
+      "additionalViews": [
+        {
+          "provider": "basemap.at",
+          "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46034/69255.jpeg",
+          "sha256": "d3443d06c8f1e5e1f6245d44e71c2521857435ed2d1ada2c2562c3cb1a233a4c",
+          "code": "AT",
+          "zoom": 17
+        }
+      ],
+      "guide": {
+        "sha256": "b8ab35893c2f0136539aa1b4ddb829927d744314a0086211638d01e91636effe",
+        "url": "https://www.arlbergerbergbahnen.com/de/winter/service/anfahrt/"
+      }
+    },
+    {
+      "area": "big-moose",
+      "name": "Base Lodge public lot",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-69.703818,45.5049598,-69.69805,45.5090022/900x900.jpg?collection=naip&item=me_m_4506927_sw_19_060_20211006&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "0c179d0669fb6bb6cd44257ab2f8a967daf5e09719f69ee1db6d08c7474278d4",
+        "captured": "2021-10-06"
+      },
+      "observation": "The same gravel bank is visible on two dated flights inside the road loop. Only the widened strip toward the lodge is included, clear of the field and the lift.",
+      "additionalViews": [
+        {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-69.703818,45.5049598,-69.69805,45.5090022/900x900.jpg?collection=naip&item=me_m_4506927_sw_19_060_20180711_20190305&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "sha256": "4ae6811e1e141bb3af42fd878ef9f3f4c070dd022290e59db4ad962aaa629d7f",
+          "captured": "2018-07-11"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-7759333.603,5701430.413,-7758811.359,5701952.656&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "aba92f56b45840af5e43234a499b37ef1f1b9f4d585b2d0e58959cb90fef1627"
+        }
+      ],
+      "pixel": [
+        402,
+        472
+      ],
+      "boundary": [
+        [
+          360,
+          450
+        ],
+        [
+          396,
+          460
+        ],
+        [
+          448,
+          470
+        ],
+        [
+          442,
+          486
+        ],
+        [
+          394,
+          484
+        ],
+        [
+          358,
+          470
+        ],
+        [
+          360,
+          450
+        ]
+      ]
+    },
+    {
+      "area": "brides-les-bains",
+      "name": "Parking de l’Olympe",
+      "checkedOn": "2026-12-24",
+      "method": "site",
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=730707.17,5692543.559,731149.066,5692985.455&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "f428babc7a7011acc0c7e988a96ef105b4b981faad11d1b677a2ad5d5791f6c7"
+      },
+      "observation": "The town plan and IGN image place the small parking bank at the terminal end of the drive. Check the posted winter allocation.",
+      "nextCheck": "Confirm the winter public bays and turnaround on a signed Olympe arrival plan.",
+      "additionalViews": [
+        {
+          "provider": "IGN France",
+          "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46916&TILECOL=67926&FORMAT=image/jpeg",
+          "sha256": "57aa541099fe2c7cd3dcf095942ed19b79837711db38449b091b4fc395324dfa",
+          "code": "FR",
+          "zoom": 17
+        }
+      ]
+    },
+    {
+      "area": "murray-ridge-ski-area",
+      "name": "Murray Ridge lodge parking",
+      "checkedOn": "2026-12-24",
+      "method": "site",
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13827192.852,7268386.264,-13826658.796,7268920.32&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "1ebb4e56fd524d80e36dc3257c497fd78f4a49c35280ef4cad5a6790ad5b13a0"
+      },
+      "observation": "The unmarked gravel area wraps around the south and east of the lodge on both views. The pin stays southeast of the roof.",
+      "nextCheck": "Identify the winter plow limits and bus lane on a current arrival plan.",
+      "additionalViews": [
+        {
+          "provider": "Esri Clarity",
+          "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/41762/20312",
+          "sha256": "2ba35ff75e1f58988d9b1f8b91d875cb77520241b322ed0dfd2cd347e3b66ff7",
+          "code": "CL",
+          "zoom": 17
+        }
+      ]
+    },
+    {
+      "area": "carters-xc-ski-center",
+      "name": "Willowbrook Lodge lot",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-70.7879431,44.4637858,-70.7822789,44.4678282/900x900.jpg?collection=naip&item=me_m_4407034_ne_19_030_20230927_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "06d0425edf99d391ebcd60a5e32634235477ba25be47d201ded16fec8d068d19",
+        "captured": "2023-09-27"
+      },
+      "observation": "The trail plan marks parking by Willowbrook Lodge. Cars are visible southwest of the roof on the gravel bank inside the drive. The field entrance is excluded.",
+      "additionalViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-7879888.621,5537686.038,-7879636.403,5537938.256&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "434f7e028f4edc2e4f4f872cafb24bef77290f88c1c8075e9da9800f8127346f"
+        },
+        {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-70.7879431,44.4637858,-70.7822789,44.4678282/900x900.jpg?collection=naip&item=me_m_4407034_ne_19_060_20211007&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "sha256": "4a69edd1a3d6474e8dda4a21378f958dbd4c2f5830ac7f170b4ed84b8455da60",
+          "captured": "2021-10-07"
+        }
+      ],
+      "guide": {
+        "sha256": "7c23eb22387700ef1967533773d3ff787e6379be3f42149d34a3d6d53f39f687",
+        "url": "https://www.cartersxcski.com/location"
+      },
+      "pixel": [
+        384,
+        456
+      ],
+      "boundary": [
+        [
+          378,
+          440
+        ],
+        [
+          414,
+          460
+        ],
+        [
+          408,
+          474
+        ],
+        [
+          368,
+          460
+        ],
+        [
+          378,
+          440
+        ]
+      ]
+    },
+    {
+      "area": "enchanted-forest-xc",
+      "name": "Day Lodge parking",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.3500559,36.6981357,-105.3450141,36.7021781/900x900.jpg?collection=naip&item=nm_m_3610522_nw_13_030_20240704&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "d6e9d41aacec1eaf7b9becd4dfc861245196c8891bc66c9cf274be86f40f3e63",
+        "captured": "2024-07-04"
+      },
+      "observation": "Two flights show the gravel apron east of the Day Lodge where the ski map marks parking. The address is on the lodge. Follow signs for the winter limits.",
+      "additionalViews": [
+        {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.3500559,36.6981357,-105.3450141,36.7021781/900x900.jpg?collection=naip&item=nm_m_3610522_nw_13_060_20220613&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "sha256": "09fb06cd5f049f7d287af6cbe75a268c970c751281ae524ed1fbae73bc1e6c78",
+          "captured": "2022-06-13"
+        }
+      ],
+      "boundary": [
+        [
+          416,
+          444
+        ],
+        [
+          454,
+          442
+        ],
+        [
+          464,
+          454
+        ],
+        [
+          446,
+          460
+        ],
+        [
+          414,
+          460
+        ],
+        [
+          416,
+          444
+        ]
+      ]
+    },
+    {
+      "area": "high-point-xc-ski-center",
+      "name": "Ski center lodge parking",
+      "checkedOn": "2026-12-24",
+      "method": "mapped",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.6706072,41.3178738,-74.6652248,41.3219162/900x900.jpg?collection=naip&item=nj_m_4107443_ne_18_060_20250809&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "ab8eacdbd8698d063b708da69a40de3610d1f34a6c215c3c2a7a248fb6543fcc",
+        "captured": "2025-08-09"
+      },
+      "observation": "The upper public lot west of Park Road connects to the lodge by the driveway. The operator reserves the spaces directly at the lodge for accessible parking. Overflow is farther south.",
+      "extract": {
+        "sha256": "eb392dc11d9ac6ccc4f584a10fd4e47b6a964d62a22d3ca09a469a2d37fa3b76",
+        "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-74.6722818,41.3166162,-74.6635502,41.3231738"
+      },
+      "feature": "way/1479945784",
+      "guide": {
+        "sha256": "f22dcf07012465fb8388b5aeb6a855cb68bc7b7b7c3cb9d1c266cdd12962529a",
+        "url": "https://www.xcskihighpoint.com/trail-report"
+      },
+      "pixel": [
+        308,
+        812
+      ]
+    },
+    {
+      "area": "island-lake-cat-skiing",
+      "name": "Island Lake winter snowcat pickup lot",
+      "checkedOn": "2026-12-24",
+      "method": "site",
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-12814615.575,6358528.586,-12814138.324,6359005.837&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "528bdbae880de143939e49711582d3b83b2f212daafa234da1414a5bf1b54d7b"
+      },
+      "observation": "The small mapped patch overlaps trees beside the Rail Trail. The marker now sits on the adjoining gravel by the gate. Confirm your pickup point with the lodge.",
+      "nextCheck": "Get the winter pickup sign or a geotagged gate photo to distinguish the two connected clearings.",
+      "extract": {
+        "sha256": "1d7dd3a86447450115486c813d6d6ef18bb658baf29e13b367cdd0fce5ffb644",
+        "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-115.1185545,49.4887656,-115.1084589,49.4953232"
+      },
+      "outsideFeature": true,
+      "additionalViews": [
+        {
+          "provider": "Esri Clarity",
+          "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/16/22369/11812",
+          "sha256": "c2a20ca1063ab9ab6f975b493296d02a84b5d41832b76d1364d285fb9d233d39",
+          "code": "CL",
+          "zoom": 16
+        }
+      ],
+      "pixel": [
+        216,
+        247
+      ]
+    },
+    {
+      "area": "kenora-nordic-biathlon-club",
+      "name": "Mount Evergreen Chalet parking",
+      "checkedOn": "2026-12-24",
+      "method": "site",
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-10510390.57,6410324.212,-10509910.357,6410804.426&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "8c253df4c1c48c260207dd5ae58d5903ffc8d0dec5a61e7620ef62c872980b6c"
+      },
+      "observation": "The chalet and parking symbol matches the wide gravel apron between the water and the chalet. Both views place the revised pin clear of the narrow northern approach.",
+      "nextCheck": "Check a winter plan for the boundary between the parked rows, trail access and turn lane.",
+      "additionalViews": [
+        {
+          "provider": "Ontario Imagery",
+          "url": "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_Imagery/Ontario_Imagery_Web_Map_Service/MapServer/export?bbox=-10510375.08,6410339.703,-10509925.848,6410788.935&bboxSR=3857&imageSR=3857&size=580,580&format=jpg&f=image",
+          "sha256": "7d0a93c2b6f2d179afa153eab0b8ee3a570f24ebd6a4384810a4092d7b61a8e2",
+          "code": "ON",
+          "zoom": 16
+        }
+      ],
+      "guide": {
+        "sha256": "f0f739f46147b451ae36b4aec9589f1b6c39e21326cefed10fb36f97f0f363b0",
+        "url": "https://www.skikenora.ca/wp-content/uploads/2023/12/KNBC-trail-map-2023.pdf"
+      },
+      "pixel": [
+        274,
+        295
+      ]
+    }
+  ]
+}

@@ -43,7 +43,7 @@
       "name": "Black River Chalet day parking",
       "kind": "Parking",
       "aerialPoint": true,
-      "precision": "site",
+      "precision": "lot",
       "point": [
         -89.9971615,
         46.5047743
@@ -54,6 +54,38 @@
         "outcome": "confirmed",
         "note": "The ski map places parking between the river crossing and Black River Chalet beside the shuttle stop. The pin sits in the gravel lot east of the chalet.",
         "source": "https://www.snowriver.com/mountain-info/trail-map-mountain-stats"
+      },
+      "outline": [
+        [
+          -89.9975008,
+          46.5050348
+        ],
+        [
+          -89.9967569,
+          46.5050707
+        ],
+        [
+          -89.9966003,
+          46.5046306
+        ],
+        [
+          -89.9974747,
+          46.5045767
+        ],
+        [
+          -89.9975008,
+          46.5050348
+        ]
+      ],
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.000098,46.5027531,-89.994225,46.5067955/900x900.jpg?collection=naip&item=mi_m_4608925_sw_16_060_20240904&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-04",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The resort map and two flights place day parking east of Black River Chalet. This gravel section stops before the bridge approach and the lane around the chalet.",
+        "result": "aligned",
+        "support": "https://www.snowriver.com/sites/default/files/2025-11/SNOWRIVER-01.5%2009292025forWEB.pdf"
       }
     }
   ],

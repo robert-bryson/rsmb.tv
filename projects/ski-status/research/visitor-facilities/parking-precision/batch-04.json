@@ -1,0 +1,308 @@
+{
+  "manifest": "manifests/20261224T174103Z.json",
+  "reviews": [
+    {
+      "area": "hafjell",
+      "name": "Skitorget parking",
+      "checkedOn": "2026-12-24",
+      "method": "mapped",
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1162655.12,8679381.246,1163299.294,8680025.42&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "60eb186720b63df400d07ed263adb16536204fbd582d06c75fa61de5d1969717"
+      },
+      "observation": "The mapped lot south of the gondola matches the parked rows. Its two planted islands and the forecourt beside the buildings are excluded.",
+      "extract": {
+        "sha256": "4648b34a0c093afbc82eca832925264c6a560174576b9f36bc79964146040dc1",
+        "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=10.4403886,61.2305102,10.4540154,61.2370678"
+      },
+      "feature": "relation/13334173",
+      "additionalViews": [
+        {
+          "provider": "Esri Clarity",
+          "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/16/18573/34669",
+          "sha256": "758cbd6260c306a723bcd6ba683d94a41c1812d11abf92e54496d6c861d7319f",
+          "code": "CL",
+          "zoom": 16
+        }
+      ],
+      "guide": {
+        "sha256": "0e80a8a6891211be3375d866e51083605f9d1734e3b596ba21117d05b103aa22",
+        "url": "https://www.alpinco.com/no/hafjell/parkering"
+      }
+    },
+    {
+      "area": "mount-cain",
+      "name": "Main Parking Lot",
+      "checkedOn": "2026-12-24",
+      "method": "site",
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-14065796.756,6484006.396,-14065312.273,6484490.879&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "14cdd7d3052d0bbe1fce0950c87ac2decc3beefc9bba38b8dbf800eea442253a"
+      },
+      "observation": "The winter diagram separates public parking from the staff area beside Cain Lodge. The pin is on the downhill bank west of the lodge junction.",
+      "nextCheck": "Confirm the plowed edges of the downhill strip and the long-vehicle zone.",
+      "guide": {
+        "sha256": "380115f971ae2b68d9dda5e5c3866d2b19c7b8176e471c653f3486df582c0670",
+        "url": "https://www.mountcain.com/wp-content/uploads/2026/11/parking-lot-map-980x385-1.jpg"
+      },
+      "pixel": [
+        132,
+        248
+      ]
+    },
+    {
+      "area": "asessippi-ski-area-resort",
+      "name": "Day Lodge parking",
+      "checkedOn": "2026-12-24",
+      "method": "site",
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-11281443.837,6612617.791,-11280951.748,6613109.88&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "e2d6f1189a6d88a5861e14720322e7c99a3af71c2e0c0d681830edc54be07d20"
+      },
+      "observation": "Vehicle rows occupy the open area northwest of the lodge. The pin is clear of the road crossing the apron.",
+      "nextCheck": "Obtain a winter layout separating visitor spaces from drop-off and equipment parking.",
+      "additionalViews": [
+        {
+          "provider": "Esri Clarity",
+          "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/16/21953/14319",
+          "sha256": "2d12c5362a297cfb2a46dec4a9d7b141a6788ff77305bd4880ee338836dc796d",
+          "code": "CL",
+          "zoom": 16
+        }
+      ],
+      "pixel": [
+        321,
+        305
+      ]
+    },
+    {
+      "area": "bousquet-mountain-0",
+      "name": "Main parking lot",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.2789589,42.4170601,-73.2734831,42.4211025/900x900.jpg?collection=naip&item=me_m_4207338_se_18_060_20250803&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "1ee318b4c79958b2e35578bdf70fd8ca9f2089472eaab5a8f4e0b6d8995936d3",
+        "captured": "2025-08-03"
+      },
+      "observation": "This section follows the outer curve of the paved lot. The lodge and the strip along its frontage are excluded.",
+      "boundary": [
+        [
+          396,
+          370
+        ],
+        [
+          426,
+          362
+        ],
+        [
+          512,
+          404
+        ],
+        [
+          532,
+          452
+        ],
+        [
+          508,
+          516
+        ],
+        [
+          476,
+          536
+        ],
+        [
+          418,
+          538
+        ],
+        [
+          396,
+          370
+        ]
+      ]
+    },
+    {
+      "area": "mont-rigaud",
+      "name": "Mont Rigaud visitor parking",
+      "checkedOn": "2026-12-24",
+      "method": "mapped",
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8275734.228,5695398.965,-8275292.191,5695841.002&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "870689763f59b5d5ece86222c517d4034652fef6e349573700fb24c378895f91"
+      },
+      "observation": "The western part of the customer lot has visible vehicle rows. Only this part of the two-part outline is shown. The separate private parking is excluded.",
+      "extract": {
+        "sha256": "e915c7d4dd5859d61e4b357546c12f981e0010212f16508cc0e2aaa904f38d2a",
+        "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-74.3449907,45.4638738,-74.3330649,45.4722374"
+      },
+      "feature": "relation/13759761",
+      "additionalViews": [
+        {
+          "provider": "Esri Clarity",
+          "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/16/23453/19234",
+          "sha256": "358edd98506ad89145868ce67ba24f0d2b57ff8af1ebb964cbeed7aa8cf17b15",
+          "code": "CL",
+          "zoom": 16
+        }
+      ],
+      "guide": {
+        "sha256": "fe70f2403f94ae135011aeb3238ca93b98029a47aede7f8d4ae69a474825afac",
+        "url": "https://montrigaud.com/faq/"
+      }
+    },
+    {
+      "area": "whitepia-takasu",
+      "name": "Main resort parking",
+      "checkedOn": "2026-12-24",
+      "method": "site",
+      "view": {
+        "provider": "GSI Japan",
+        "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/16/57696/25744.jpg",
+        "sha256": "48df2de42345da70d8bf78b0d8fc363b703db2cae231466c3ac9bd18fcb3648f",
+        "code": "JP",
+        "zoom": 16
+      },
+      "observation": "The operator photos show marked bays on successive levels. The aerial confirms the large paved section northwest of the center.",
+      "nextCheck": "Check which parking levels are plowed and how the snowbanks divide them.",
+      "additionalViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15243244.912,4294606.354,15243627.887,4294989.329&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "41c7897548633618be30421ee55bc3865fd88a14cdf92e3a70f489e2ae932982"
+        }
+      ],
+      "guide": {
+        "sha256": "bc8a2036ec25702bf752a9fedd7eedb07ede959419ab414c9a873a12074ec768",
+        "url": "https://whitepia.jp/wp-content/themes/whitepia%20wp/img/access-parking.png?1698107586"
+      }
+    },
+    {
+      "area": "hakuba-sanosaka",
+      "name": "Lots 1 and 2",
+      "checkedOn": "2026-12-24",
+      "method": "site",
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15344411.856,4387406.183,15344798.144,4387792.471&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "a5a133906d972fe0cd85c4cca9805fb34b9e97a8e25bd3e130e0e7bc14a027f7"
+      },
+      "observation": "The pin is centered on the western of the two lots by Castor Plaza, clear of the divider between them.",
+      "nextCheck": "Verify the boundary and individual lot numbers at the winter entrances.",
+      "additionalViews": [
+        {
+          "provider": "GSI Japan",
+          "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/16/57861/25592.jpg",
+          "sha256": "78b52fdd070089a11258d644a9466bccf0c68118ef973efe5870eb31580cb818",
+          "code": "JP",
+          "zoom": 16
+        }
+      ],
+      "pixel": [
+        224,
+        259
+      ]
+    },
+    {
+      "area": "cupid-valley",
+      "name": "Center House parking",
+      "checkedOn": "2026-12-24",
+      "method": "site",
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15415673.956,4446487.898,15416062.395,4446876.338&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "f10209f1f8015e6963596aa9abfa7857bbb68dc50c2ed3dd91cae935e286a7c8"
+      },
+      "observation": "The earlier point fell on the strip beside the channel. The pin is now in the parking bank on the Center House side of the bridge.",
+      "nextCheck": "Check the P numbers and winter use of the rows beside the footbridge.",
+      "additionalViews": [
+        {
+          "provider": "GSI Japan",
+          "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/16/57978/25496.jpg",
+          "sha256": "3680f77b28b1512b7a4979497f71d507dbe084a339293a4760c2fa5a82a6cc9f",
+          "code": "JP",
+          "zoom": 16
+        }
+      ],
+      "pixel": [
+        332,
+        241
+      ]
+    },
+    {
+      "area": "frost-fire-park",
+      "name": "Main parking",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-98.0715783,48.9104839,-98.0654275,48.9145263/900x900.jpg?collection=naip&item=nd_m_4809808_sw_14_060_20230917_20231116&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "b85f88e318758a774fc4cd1574d927e6119232eb0212e50ce13ffebc93f6db62",
+        "captured": "2023-09-17"
+      },
+      "observation": "The 2023 aerial shows two short rows of vehicles beside the upper lodge. The outline is limited to the occupied clearing west of the drive.",
+      "additionalViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-10917156.435,6259807.73,-10916715.176,6260248.988&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "4832e0b4b8d5011273ccf3e2a175a6348950df0cf038d5e367daf97876b29579"
+        }
+      ],
+      "boundary": [
+        [
+          394,
+          438
+        ],
+        [
+          472,
+          432
+        ],
+        [
+          476,
+          476
+        ],
+        [
+          448,
+          486
+        ],
+        [
+          404,
+          468
+        ],
+        [
+          394,
+          438
+        ]
+      ]
+    },
+    {
+      "area": "cuchara",
+      "name": "Cuchara Mountain Park visitor lot",
+      "checkedOn": "2026-12-24",
+      "method": "site",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.1258006,37.3485188,-105.1207154,37.3525612/900x900.jpg?collection=naip&item=co_m_3710548_nw_13_030_20230909_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "e7f39963235273f3f160772d1ab567d52170f4f0f5b18cf407a4dc8f42c86b0f",
+        "captured": "2023-09-09"
+      },
+      "observation": "The western gravel section lies inside the bend in Panadero Avenue. The position stays clear of the through lane and the building.",
+      "nextCheck": "Check the signed winter limits at the bend and the separate eastern apron.",
+      "additionalViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-11702449.955,4487898.424,-11702085.147,4488263.232&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "3ea2dea3e973a87c4f6441021f6b5c30cdfbe703f4e1366e59f980f1a29ba0f2"
+        }
+      ],
+      "pixel": [
+        426,
+        456
+      ]
+    }
+  ]
+}

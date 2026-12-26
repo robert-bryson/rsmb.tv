@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.skisantafe.com/posts/2627-opening-day-announced"
+    "lodges0": "https://www.skisantafe.com/posts/2627-opening-day-announced",
+    "large-area-parking-1": "https://www.skisantafe.com/getting-here/parking"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,148 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.8037909,35.7943438,-105.7988071,35.7983862/900x900.jpg?collection=naip&item=nm_m_3510510_se_13_030_20240707&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-07-07"
       }
+    },
+    {
+      "name": "Lower Parking Lot",
+      "kind": "Parking",
+      "osm": "way/104595682",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -105.8034582,
+        35.7958434
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-105.8034582,35.7958434&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The named curved parking bay lies between switchbacks at the NM 475 road end."
+      },
+      "outline": [
+        [
+          -105.8021117,
+          35.7955312
+        ],
+        [
+          -105.8022072,
+          35.7954728
+        ],
+        [
+          -105.8023624,
+          35.7955439
+        ],
+        [
+          -105.8025914,
+          35.7956396
+        ],
+        [
+          -105.8028342,
+          35.7956734
+        ],
+        [
+          -105.8031534,
+          35.7956987
+        ],
+        [
+          -105.8034101,
+          35.7957128
+        ],
+        [
+          -105.8036876,
+          35.7957465
+        ],
+        [
+          -105.8040102,
+          35.7957831
+        ],
+        [
+          -105.8044127,
+          35.7957972
+        ],
+        [
+          -105.8045688,
+          35.7957634
+        ],
+        [
+          -105.804561,
+          35.795832
+        ],
+        [
+          -105.8042969,
+          35.7959887
+        ],
+        [
+          -105.8040083,
+          35.7961175
+        ],
+        [
+          -105.8038902,
+          35.7961537
+        ],
+        [
+          -105.8037429,
+          35.796185
+        ],
+        [
+          -105.8036198,
+          35.7961966
+        ],
+        [
+          -105.803487,
+          35.7962097
+        ],
+        [
+          -105.8033489,
+          35.796214
+        ],
+        [
+          -105.8032131,
+          35.7962133
+        ],
+        [
+          -105.8031075,
+          35.7962031
+        ],
+        [
+          -105.8030098,
+          35.7961863
+        ],
+        [
+          -105.802905,
+          35.7961629
+        ],
+        [
+          -105.8028172,
+          35.7961294
+        ],
+        [
+          -105.8027196,
+          35.7960791
+        ],
+        [
+          -105.8025501,
+          35.7959763
+        ],
+        [
+          -105.80249,
+          35.7959313
+        ],
+        [
+          -105.8023534,
+          35.7958272
+        ],
+        [
+          -105.8021851,
+          35.7956798
+        ],
+        [
+          -105.8021117,
+          35.7955312
+        ]
+      ],
+      "sector": "Base lodge"
     }
   ]
 }

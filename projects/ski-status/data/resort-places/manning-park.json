@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "manning-park-1-p2": "https://manningpark.com/wp-content/uploads/2026/04/Nordic-Trail-Map-2020-21.pdf#page=2",
-    "lodges1": "https://manningpark.com/winter-activities/"
+    "lodges1": "https://manningpark.com/winter-activities/",
+    "large-area-parking-1": "https://manningpark.com/winter-activities/"
   },
   "sourceLabels": {
     "manning-park-1-p2": "2020/21 map · p. 2",
-    "lodges1": "2026/27 directory"
+    "lodges1": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -44,6 +46,80 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.9169775,49.0683734&level=17"
       }
+    },
+    {
+      "name": "Alpine ski parking",
+      "kind": "Parking",
+      "osm": "way/332370286",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -120.9174148,
+        49.0678626
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.9174148,49.0678626&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The named Main Lot follows the building frontage above the lower parallel parking bay."
+      },
+      "outline": [
+        [
+          -120.9164064,
+          49.0683403
+        ],
+        [
+          -120.9165821,
+          49.0683465
+        ],
+        [
+          -120.9167264,
+          49.0684298
+        ],
+        [
+          -120.917007,
+          49.0682142
+        ],
+        [
+          -120.917187,
+          49.068076
+        ],
+        [
+          -120.9184194,
+          49.0676276
+        ],
+        [
+          -120.9185386,
+          49.0673765
+        ],
+        [
+          -120.918491,
+          49.0672954
+        ],
+        [
+          -120.9182623,
+          49.067323
+        ],
+        [
+          -120.9181491,
+          49.0673646
+        ],
+        [
+          -120.9181049,
+          49.0673808
+        ],
+        [
+          -120.9170861,
+          49.0678406
+        ],
+        [
+          -120.9164064,
+          49.0683403
+        ]
+      ],
+      "sector": "Alpine base"
     }
   ]
 }

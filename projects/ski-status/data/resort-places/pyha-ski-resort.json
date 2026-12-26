@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "pyha-ski-resort-1-p2": "https://www.pyha.fi/sites/pyha/files/inline-files/PLM_talven_tasku_2027_FI_v11_NETTI_hires.pdf#page=2",
-    "pyha-ski-resort-1-p1": "https://www.pyha.fi/sites/pyha/files/inline-files/PLM_talven_tasku_2027_FI_v11_NETTI_hires.pdf#page=1"
+    "pyha-ski-resort-1-p1": "https://www.pyha.fi/sites/pyha/files/inline-files/PLM_talven_tasku_2027_FI_v11_NETTI_hires.pdf#page=1",
+    "large-area-parking-1": "https://www.pyha.fi/en/pyha-by-car"
   },
   "sourceLabels": {
     "pyha-ski-resort-1-p2": "2026/27 map · p. 2",
-    "pyha-ski-resort-1-p1": "2026/27 map · p. 1"
+    "pyha-ski-resort-1-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -202,6 +204,64 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=27.2540872,67.0187251&level=16"
       }
+    },
+    {
+      "name": "Naava visitor center parking",
+      "kind": "Parking",
+      "osm": "way/274225559",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        27.2531971,
+        67.0201823
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=27.2531971,67.0201823&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Multiple parking aisles back onto the road above the visitor center. The smaller building-front strip is excluded."
+      },
+      "outline": [
+        [
+          27.2527827,
+          67.0204962
+        ],
+        [
+          27.2540946,
+          67.0202499
+        ],
+        [
+          27.253648,
+          67.0198997
+        ],
+        [
+          27.2519341,
+          67.0198685
+        ],
+        [
+          27.2519279,
+          67.0199587
+        ],
+        [
+          27.2522947,
+          67.0199651
+        ],
+        [
+          27.2523481,
+          67.0200077
+        ],
+        [
+          27.2522039,
+          67.0200384
+        ],
+        [
+          27.2527827,
+          67.0204962
+        ]
+      ],
+      "sector": "Front Slopes"
     }
   ]
 }

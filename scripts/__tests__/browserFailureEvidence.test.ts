@@ -6,6 +6,9 @@ import { parse } from 'yaml';
 import smokeConfig from '../../playwright.config';
 import tripConfig from '../../playwright.trip.config';
 
+const workflow = parse(fs.readFileSync(new URL('../../.github/workflows/ci.yml', import.meta.url), 'utf8'));
+const steps = workflow.jobs.ci.steps;
+
 it.each([
     ['smoke', smokeConfig], ['trip', tripConfig],
 ])('retains traces and screenshots for an initial %s failure', (_suite, config) => {
@@ -14,8 +17,6 @@ it.each([
 });
 
 it('uploads both browser output directories after failure without granting write permissions', () => {
-    const workflow = parse(fs.readFileSync(new URL('../../.github/workflows/ci.yml', import.meta.url), 'utf8'));
-    const steps = workflow.jobs.ci.steps;
     const upload = steps.find((step: { uses?: string }) => step.uses?.startsWith('actions/upload-artifact@'));
     expect(upload).toBeDefined();
     expect(upload.if).toBe('${{ failure() }}');
@@ -31,9 +32,14 @@ it('uploads both browser output directories after failure without granting write
     expect(workflow.jobs.ci.permissions ?? workflow.permissions).toEqual({ contents: 'read' });
 });
 
+it('runs both Chromium smoke projects on one worker in CI', () => {
+    const smoke = steps.find((step: { env?: Record<string, string> }) =>
+        step.env?.PLAYWRIGHT_SPLIT_TERRAIN === '1');
+    expect(smoke?.run).toContain('npm run test:e2e -- --workers=1');
+});
+
 it('runs trip heading, gallery, and permalink regressions in CI WebKit', () => {
-    const workflow = parse(fs.readFileSync(new URL('../../.github/workflows/ci.yml', import.meta.url), 'utf8'));
-    const commands = workflow.jobs.ci.steps.map((step: { run?: string }) => step.run ?? '');
+    const commands = steps.map((step: { run?: string }) => step.run ?? '');
     const webkit = commands.find((command: string) => command.includes('test:e2e') && command.includes('--project=webkit'));
     expect(webkit).toContain('PLAYWRIGHT_WEBKIT=1');
     for (const spec of ['trip-headings', 'trip-galleries', 'post-rendering']) {

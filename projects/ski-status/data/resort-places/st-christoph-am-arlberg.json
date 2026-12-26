@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "st-christoph-am-arlberg-0-p2": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132#page=2"
+    "st-christoph-am-arlberg-0-p2": "https://www.skiarlberg.at/api/backend/download/en/asset?id=2132#page=2",
+    "large-area-parking-1": "https://www.skiarlberg.at/en/st-anton/getting-here-parking"
   },
   "sourceLabels": {
-    "st-christoph-am-arlberg-0-p2": "2026/27 map · p. 2"
+    "st-christoph-am-arlberg-0-p2": "2026/27 map · p. 2",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -42,6 +44,53 @@
         "provider": "basemap.at",
         "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46033/69255.jpeg"
       }
+    },
+    {
+      "name": "St. Christoph parking",
+      "kind": "Parking",
+      "osm": "way/1182572644",
+      "osmTimestamp": "2025-04-20T14:44:02Z",
+      "point": [
+        10.2155232,
+        47.1245936
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.2155232,47.1245936&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The surveyed strip follows the row of cars on the Galerie above the Findelkind tunnel. The adjacent building and through route are excluded.",
+        "result": "aligned",
+        "support": "https://www.arlbergerbergbahnen.com/de/winter/service/anfahrt/"
+      },
+      "sector": "St. Christoph",
+      "outline": [
+        [
+          10.2150495,
+          47.1249861
+        ],
+        [
+          10.2151466,
+          47.1249995
+        ],
+        [
+          10.2155296,
+          47.1246684
+        ],
+        [
+          10.2159559,
+          47.12424
+        ],
+        [
+          10.2158488,
+          47.1241877
+        ],
+        [
+          10.2150495,
+          47.1249861
+        ]
+      ]
     }
   ]
 }
