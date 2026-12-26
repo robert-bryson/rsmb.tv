@@ -326,6 +326,23 @@ describe('Nordic evidence', () => {
         expect(configured('release')).toBe(false);
     });
 
+    it('accepts a Great Glen month and day only when they match the local ski day', () => {
+        const page = glen(0, 0, 0).replace('December 16, 2026', '<strong>December 26</strong>')
+            .replace('Total Open ', 'Total Open: ').replace('(24 hrs) Yes', '(24 hrs) No');
+        const beforeMidnight = '2026-12-27T04:59:59Z';
+        const row = operator(greatGlen, page, beforeMidnight);
+        expect(row).toMatchObject({ status: 'unknown', reportedOn: '2026-12-26', validThrough: '2026-12-27T04:59:59.999Z',
+            nordic: { openPercent: 0, trackedKm: 0, skateKm: 0, groomedLast24h: false } });
+        expect(row.reportedAt).toBeUndefined();
+        expect(() => operator(greatGlen, page, '2026-12-27T05:00:00Z')).toThrow();
+        expect(() => operator(greatGlen, page.replace('26', '27'), beforeMidnight)).toThrow();
+        expect(() => operator(greatGlen, page.replace('26', '26th, 26'), beforeMidnight)).toThrow();
+        expect(() => operator(greatGlen, page.replace('</p>', '</p><p>December 26, 2026</p>'), beforeMidnight)).toThrow();
+        const newYear = page.replace('December 26', 'December 31st');
+        expect(operator(greatGlen, newYear, '2027-01-01T03:00:00Z').reportedOn).toBe('2026-12-31');
+        expect(() => operator(greatGlen, newYear, '2027-01-01T06:00:00Z')).toThrow();
+    });
+
     it('accepts a Great Glen report with a valid local clock and keeps the daily deadline', () => {
         const page = (time: string) => glen().replace('2026</p>', '2026 (' + time + ')</p>');
         for (const [time, expected] of [['9 am', '14:00'], ['9:30 AM', '14:30']]) {

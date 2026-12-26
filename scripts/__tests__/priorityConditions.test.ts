@@ -127,6 +127,19 @@ describe('priority resort reports', () => {
         expect(() => parse(bulletin('8'))).toThrow();
     });
 
+    it('withdraws 49° North service when a power outage replaces the operating list despite positive trail counts', () => {
+        const open = parse(bulletin('Sunrise Quad'));
+        const closed = bulletin('Closed today POWER OUTAGE ', 'POWER OUTAGE PLEASE STAND BY')
+            .replace('>55<', '>68<').replace('7:33am', '8:06am');
+        const row = parse(closed);
+        expect(row).toMatchObject({ status: 'unknown', lifts: { open: 0 }, trails: { open: 68 }, snowfallCm: 5.08 });
+        expect(mergeResortReports(open, row, Date.parse(now))).toBe(row);
+        expect(skiDayStatus(row, Date.parse(now))).toBe('unknown');
+        for (const partial of ['Closed today for night skiing', 'Closed today if winds persist', 'Sunrise Quad, Closed today']) {
+            expect(() => parse(bulletin(partial))).toThrow();
+        }
+    });
+
     it('withdraws stale 49° North service when the operator puts the listed chair on hold', () => {
         const open = parse(bulletin('Sunrise Quad'));
         const held = parse(bulletin('Sunrise Quad', 'Sunrise Quad on wind hold.').replace('7:33am', '8:33am'));

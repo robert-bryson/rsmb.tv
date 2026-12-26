@@ -1139,6 +1139,8 @@ Automatic transitions count as scheduled. If one feed fails, the other keeps its
 [49° North](https://www.ski49n.com/mountain-info/expanded-conditions) publishes a dated report with separate snow and weather rows.
 The operating lift field can contain a count or a list of names. Count each listed lift once, including the conveyor.
 Reject duplicate names, unknown names and counts above seven.
+If “Closed today” replaces the operating list, record zero operating lifts. The field can include “POWER OUTAGE”.
+Keep the status unknown if the report still lists open trails.
 Check the operator's notes for a hold, closure or scheduled opening.
 Apply a general hold to all lifts. If a notice lists several lifts, apply the hold to each lift in that list.
 Read separate operating statements in the same sentence independently.
@@ -1335,6 +1337,7 @@ Compare seven complete days before drawing conclusions about a new provider.
   Require an explicitly open chair or T-bar and a downhill run. Hours alone indicate a schedule. Closed lifts do not prove a full-day closure.
 - For [Great Glen](https://greatglentrails.com/snow-report/) and Garnet Hill, require a dated open trail measure and positive classic or skate distance.
   Great Glen can label a morning or afternoon update and use an ordinal date. Keep the date on the bulletin.
+  If the bulletin omits the year, accept it only when the month and day match the current local ski day.
   Use a local update time only if the operator gives a clock time. A new download cannot renew yesterday's report.
   Compare source times before accepting a delayed bulletin or its distances.
   On the same day, an afternoon update takes precedence over a delayed morning update.
@@ -1390,8 +1393,11 @@ The [Mountain West readers](scripts/mountain-associations.ts) cover another 29 a
 - [Colorado Ski Country](https://www.coloradoski.com/snow-report/) supplies 18 mapped areas in [one feed](https://snow.coloradoski.com/view/publicreport-feed).
   Match the member ID, name, open group and `resort.is_open`. The site uses these fields even when the legacy `resort_status` string says closed.
   Require a timestamp with an offset and positive lift and downhill trail counts. Omit a total if a trail category is incomplete.
+  If a category has no capacity value, accept only a blank open count for that category. Use the other verified categories.
 - [Ski Utah](https://www.skiutah.com/snowreport/) supplies 11 mapped areas. Check the dated resort card against the [print table](https://www.skiutah.com/snowreport/print).
   Match the service ID, name, base and 24-hour snowfall. Check the timestamp and snow values for closures and countdowns too.
+  A card with an opening date of TBA can omit the base depth if it shows only zero snowfall and all six print values are zero.
+  Keep the status unknown in this case.
   Require an open bulletin and positive lift and run counts to confirm skiing.
   Neither the print time nor the snow report time dates individual lifts. Keep Park City's separate Vail inventory.
 
