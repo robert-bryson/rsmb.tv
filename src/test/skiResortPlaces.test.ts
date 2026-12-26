@@ -97,7 +97,7 @@ describe('reviewed resort places', () => {
 
     it('keeps points local and menu destinations distinct', () => {
         for (const [id, data] of Object.entries(resorts)) {
-            expect(placeFile(id)).toBeTruthy();
+            expect(placeFile(id)).toBe(`/projects/ski-status/data/resort-places/${id}.json`);
             const options = placeGroups(data.places).flatMap(g => g.items.map(t => [t.name, t.place.name].join('|')));
             expect(new Set(options).size, id).toBe(options.length);
             const area = skiAreas.find(item => item.id === id)!;

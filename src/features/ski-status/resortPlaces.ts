@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import placeFiles from 'virtual:ski-place-files';
 import { z } from 'zod';
 import { fetchValidatedJson } from '../../data/validatedJson';
 import { overlaps, type TooltipRect } from '../../maps/screenGeometry';
@@ -233,12 +234,9 @@ export interface PlaceOverlay {
     onChoose: (target: PlaceTarget, opener: HTMLButtonElement) => void;
 }
 
-// Only URLs enter the main bundle. The map and the local ODbL download use the same checked file.
-const files = import.meta.glob('../../../projects/ski-status/data/resort-places/*.json',
-    { eager: true, query: '?url&no-inline', import: 'default' }) as Record<string, string>;
-
+// The map and the local ODbL download use the same checked file.
 export function placeFile(id: string) {
-    return files['../../../projects/ski-status/data/resort-places/' + id + '.json'];
+    return placeFiles['/projects/ski-status/data/resort-places/' + id + '.json'];
 }
 
 export function useResortPlaces(id?: string) {

@@ -322,6 +322,32 @@ test('reports partial conditions and retains the last verified snapshot through 
     await expect(reportCount).toHaveText('1');
 });
 
+test('defers hidden results and place files on a phone and preserves the expanded list', { tag: '@ski-webkit' }, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await prepare(page);
+    let placeRequests = 0;
+    page.on('request', request => {
+        if (new URL(request.url()).pathname.includes('/resort-places/')) placeRequests++;
+    });
+    await page.goto(`${path}?view=map&status=all`);
+    await expect(page.getByTestId('ski-status-map')).toBeAttached();
+    expect(placeRequests).toBe(0);
+    const rows = page.locator('#ski-results-pane .ski-result');
+    await expect(rows).toHaveCount(0);
+
+    await selectView(page, 'Results');
+    await expect(results(page)).toBeVisible();
+    const initial = await rows.count();
+    await results(page).getByRole('button', { name: /Show \d+ more/ }).click();
+    await expect(rows.nth(initial)).toBeVisible();
+    const count = await rows.count();
+    await selectView(page, 'Map');
+    await expect(results(page)).toBeHidden();
+    await selectView(page, 'Results');
+    await expect(results(page)).toBeVisible();
+    await expect(rows).toHaveCount(count);
+});
+
 test('opens the filtered results from the map on a phone', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await prepare(page);
@@ -6006,13 +6032,19 @@ test('retains a reviewed route link without a live provider when the driving mod
 test('selects a directional parking approach and opens a driving marker with the keyboard on mobile', { tag: '@ski-webkit' }, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await prepare(page);
+    // Driving controls must work while the basemap is still loading.
+    let releaseStyle!: () => void;
+    const pendingStyle = new Promise<void>(resolve => { releaseStyle = resolve; });
+    await page.route(styleUrl, async route => {
+        await pendingStyle;
+        await route.fallback();
+    }, { times: 1 });
     const requests: string[] = [];
     await page.route('**/ski-status/driving/manifest.json', route => {
         requests.push(route.request().url());
         return route.fulfill({ status: 503, headers: { 'access-control-allow-origin': '*' } });
     });
     await page.goto(`${path}?status=all&view=map&area=the-summit-at-snoqualmie`);
-    await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
     const details = resort(page, 'The Summit at Snoqualmie');
     const disclosure = details.getByText('Driving access', { exact: true });
     const gettingThere = details.getByRole('button', { name: 'Getting there', exact: true });
@@ -6028,11 +6060,15 @@ test('selects a directional parking approach and opens a driving marker with the
     await expect(reports.getByText(/No matching reports/)).toHaveCount(0);
     const directions = details.getByRole('link', { name: 'Get directions', exact: true });
     await expect(directions).toHaveAttribute('href', /destination=47\.390996%2C-121\.396572/);
+    const map = page.getByTestId('ski-status-map');
+    await expect(map).toHaveAttribute('data-map-state', 'loading');
     await details.getByRole('button', { name: 'Show approach on map', exact: true }).click();
+    releaseStyle();
+    await expect(map).toHaveAttribute('data-map-state', 'ready');
     await expect.poll(() => mapCamera(page)?.zoom ?? 0).toBeGreaterThan(11);
     expect(new URL(page.url()).searchParams.get('approach')).toBe('summit-east-westbound');
     expect(new URL(page.url()).searchParams.get('driving')).toBe('1');
-    await expect(page.getByTestId('ski-status-map').locator('canvas')).toBeFocused();
+    await expect(map.locator('canvas')).toBeFocused();
     await page.getByRole('button', { name: 'Layers', exact: true }).click();
     const layers = page.getByRole('dialog', { name: 'Map layers', exact: true });
     await layers.getByText('Driving features in view', { exact: true }).click();

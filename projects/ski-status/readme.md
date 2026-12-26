@@ -766,6 +766,9 @@ npx vitest run scripts/__tests__/productionBuild.test.ts
 The test checks each JavaScript file against the 1,400 kB limit after minification.
 The ski page loads the catalog on entry. Resort details and the data panel load snow history on demand.
 Keep snow history out of modules that the map or results list imports at startup.
+The phone map mounts the results list when the user first opens it. It keeps the expanded list across view changes.
+Vite lists the available place files without requesting each URL from the development server.
+The production build keeps each place file as a separate JSON download with a hashed name.
 
 Check the report sources, operator snow reports and source inventory after a collector change.
 
@@ -810,6 +813,8 @@ They delay a snow tile and the detailed report. They also check recovery after n
 A test ridge hides an upper lift station in 3D. The station must appear again in 2D.
 They compare every marker with the catalog and repeat a search around the June Mountain entrance after a reload.
 At phone width, they check that the snow chart scrolls behind the resort heading.
+The mobile driving test delays the basemap while the user selects a parking approach.
+It checks the route, map focus and keyboard controls when the map becomes ready.
 
 ```bash
 npm run test:e2e -- tests/e2e/ski-status.spec.ts --project=chromium
