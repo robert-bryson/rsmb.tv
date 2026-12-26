@@ -305,6 +305,44 @@ test('reports partial conditions and retains the last verified snapshot through 
     await expect(reportCount).toHaveText('1');
 });
 
+const skiMapModule = /\/SkiStatusMap(?:\.tsx|-[\w-]+\.js)(?:\?|$)/;
+
+test('starts the mobile renderer while the ski page is still downloading', { tag: '@ski-webkit' }, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await prepare(page);
+    let releasePage!: () => void;
+    const pending = new Promise<void>(resolve => { releasePage = resolve; });
+    let pageRequested = false;
+    let mapRequested = false;
+    await page.route(/\/SkiStatus(?:\.tsx|-[\w-]+\.js)(?:\?|$)/, async route => {
+        pageRequested = true;
+        await pending;
+        await route.continue();
+    });
+    page.on('request', request => {
+        if (skiMapModule.test(request.url())) mapRequested = true;
+    });
+    try {
+        await page.goto(`${path}?status=all&view=map`, { waitUntil: 'commit' });
+        await expect.poll(() => ({ pageRequested, mapRequested })).toEqual({ pageRequested: true, mapRequested: true });
+        await expect(page.locator('[data-route-path]')).toHaveCount(0);
+    } finally {
+        releasePage();
+    }
+    await expect(page.locator('[data-route-path]')).toHaveAttribute('data-route-path', path);
+    await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
+});
+
+test('keeps mobile results usable if the parallel map import fails', { tag: '@ski-webkit' }, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await prepare(page);
+    await page.route(skiMapModule, route => route.abort());
+    await page.goto(`${path}?status=all&q=whaleback`);
+    await expect(page.getByRole('button', { name: 'Reload map' })).toBeVisible();
+    await selectView(page, 'Results');
+    await expect(result(page, 'Whaleback Mountain')).toBeVisible();
+});
+
 test('defers hidden results, place files and visitor data on a phone and preserves the expanded list', { tag: '@ski-webkit' }, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await prepare(page);

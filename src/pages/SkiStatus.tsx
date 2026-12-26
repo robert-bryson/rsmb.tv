@@ -1,4 +1,4 @@
-import { lazy, Suspense, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useLayoutEffect, useMemo, useRef, useState, type ComponentProps } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
 import { drivingAreaProviders, type DrivingApproach } from '../../shared/skiDrivingCatalog';
 import { approachLine, drivingCameraProviders, selectedApproach } from '../features/ski-status/drivingView';
@@ -42,15 +42,15 @@ import { useSkiConditions } from '../features/ski-status/useSkiConditions';
 import { useSkiDriving } from '../features/ski-status/useSkiDriving';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { usePageMetadata } from '../hooks/usePageMetadata';
+import { usePageModule } from '../hooks/usePageModule';
 import { usePersistedState } from '../hooks/usePersistedState';
 import { useSearchQuery } from '../hooks/useSearchQuery';
-import { moduleLoader } from '../navigation/moduleLoader';
+import { loadSkiStatusMap } from '../navigation/pageLoaders';
 import { staticPageMetadata } from '../utils/pageMetadata';
 import { SITE_URL } from '../utils/siteMetadata';
 import '../features/ski-status/skiStatus.css';
 import '../features/ski-status/skiFilters.css';
 
-const SkiStatusMap = lazy(moduleLoader(() => import('../features/ski-status/SkiStatusMap')));
 const SkiDrivingDetails = lazy(() => import('../features/ski-status/SkiDrivingDetails'));
 const SkiShortlist = lazy(() => import('../features/ski-status/SkiShortlist'));
 const SkiRegionComparison = lazy(() => import('../features/ski-status/SkiRegionComparison'));
@@ -80,6 +80,13 @@ function MapMessage({ failed = false }: { failed?: boolean }) {
             <button type="button" onClick={() => window.location.reload()} className="ski-control mt-2">Reload map</button>
         </div> : 'Loading map…'}
     </div>;
+}
+
+type MapModule = typeof import('../features/ski-status/SkiStatusMap');
+
+function SkiStatusMap(props: ComponentProps<MapModule['default']>) {
+    const Map = usePageModule(loadSkiStatusMap)?.default;
+    return Map ? <Map {...props} /> : <MapMessage />;
 }
 
 function matchesStatus(filter: SkiStatusFilter, status: ResortStatus) {

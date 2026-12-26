@@ -14,6 +14,7 @@ import { skiDrivingDevPlugin } from './scripts/ski-conditions-dev-plugin.ts'
 import { skiDrivingDataPlugin } from './scripts/ski-driving-data-plugin.ts'
 import { skiAssetsRoot } from './scripts/ski-asset-files.ts'
 import { skiAssetsPlugin } from './scripts/ski-assets-plugin.ts'
+import { skiCatalogPlugin } from './scripts/ski-catalog-plugin.ts'
 import { skiMountainDataPlugin } from './scripts/ski-mountain-data-plugin.ts'
 import { skiVisitorDataPlugin } from './scripts/ski-visitor-data-plugin.ts'
 import { cameraPolicyPlugin } from './scripts/camera-policy.ts'
@@ -61,6 +62,7 @@ export default defineConfig(({ mode, command }) => {
       releaseUrl: process.env.SKI_ASSETS_BASE_URL ?? localEnv.SKI_ASSETS_BASE_URL,
       includeInBuild: command === 'build' && mode !== 'trip-test' && mode !== 'test',
     }),
+    skiCatalogPlugin(),
     skiMountainDataPlugin(),
     skiVisitorDataPlugin(),
     skiDrivingDataPlugin(),

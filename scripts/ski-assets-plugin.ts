@@ -117,7 +117,7 @@ async function serveFile(request: IncomingMessage, response: ServerResponse, pat
     }
 }
 
-function serveSkiAssets(root: string): Connect.NextHandleFunction {
+export function serveSkiAssets(root: string): Connect.NextHandleFunction {
     let archiveRequest: ReturnType<typeof readSkiArchiveIndex> | undefined;
     let archiveFiles = new Map<string, SkiArchiveAsset>();
     const checks: AssetChecks = new WeakMap();

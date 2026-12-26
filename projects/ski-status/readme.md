@@ -936,6 +936,58 @@ The main improvement was the first interaction. Median time from navigation unti
 In a separate single-page check, WebKit recorded 639 resources before the change and 43 after it.
 Decoded resource size fell from 10.22 MB to 6.09 MB, measured 2.3 s after map readiness.
 
+#### Bundled mobile globe
+
+The logo requests ran after the map was ready. Removing most of them helped the first interaction.
+The browser still waited for the ski page and its catalog before it requested MapLibre.
+Map navigation now starts both downloads together. React could also keep a loading screen
+visible after a download finished. The ski page and renderer now display as soon as each is ready.
+The page must mount before navigation can move keyboard focus. Link prefetch and direct visits
+to Compare still skip the renderer.
+The build validates and joins the static catalog once. The app still validates live reports.
+The catalog chunk grew from 1.24 MB to 1.28 MB before compression. With gzip at level 6,
+it decreased from 276 kB to 272 kB.
+
+Run this check by itself. It builds the app in test mode and serves it on a temporary local port.
+Each repetition opens two cold pages of the same build per browser. The test enables touch,
+sets the device pixel ratio to 2, and checks that **Layers** opens. Only Chromium uses a 4× CPU slowdown.
+Set `SKI_ASSETS_ROOT` to use local icons. The test uses fixture icons if the files are missing.
+
+```bash
+npm run test:ski-map-performance -- --repeat-each=4
+```
+
+On December 26, 2026, a separate comparison used Chromium 161 and WebKit 27.2 on an Apple M4 Pro.
+Each of eight pairs opened one page of commit `2c3d2b6a` and one updated page at the same time.
+The launch order alternated. The table shows median times from navigation with local assets.
+
+| Milestone | Chromium before | Chromium after | WebKit before | WebKit after |
+| --- | ---: | ---: | ---: | ---: |
+| MapLibre request | 471 ms | 103 ms | 191 ms | 51 ms |
+| Canvas attached | 856 ms | 536 ms | 371 ms | 225 ms |
+| Map ready | 2,574 ms | 1,486 ms | 553 ms | 374 ms |
+| First queryable resort marker (six separate pairs) | 1,765 ms | 899 ms | 537 ms | 388 ms |
+
+The updated map was ready first in all eight pairs in each browser.
+All pages met the five-second budget. The marker check queried the rendered layer after each
+frame for a point visible at the current zoom. It does not measure pixels on a phone screen.
+
+Ten simultaneous WebKit pages can still exceed the budget. Six groups opened five pages of
+each build together to share the same host load. The updated median was lower in all six groups.
+Across those groups, the median fell from 2.56 s to 1.78 s. Five of 30 pages per build exceeded
+five seconds, all in the busiest group.
+
+A separate check alternated three groups of ten pages per build. Host load varied sharply.
+Group medians for the updated build ranged from 2.33 s to 14.65 s. The overall median fell from
+15.18 s to 12.75 s. Both builds exceeded five seconds on 20 of 30 pages. These stress tests
+measure competition for one computer's resources. Use the paired runs for a direct comparison.
+
+The optional ten-page WebKit test on the Vite development server also missed its budget under
+load. All 30 updated pages took more than five seconds (median 15.08 s). A separate check ran
+five pages of each revision together for three rounds. The median fell from 16.11 s to 12.91 s.
+Each revision missed the budget on all 15 pages. The two-page bundled command above passed
+four repetitions per browser. The slowest of its 16 pages took 3.37 s.
+
 ### Lighthouse
 
 The November 20, 2026 checks used Lighthouse 13.6.0. The previews used `vite build --mode test` and the live CARTO basemap. The checks used the default mobile settings and the desktop preset.
