@@ -7,12 +7,14 @@
   "sources": {
     "silverstar-mountain-resort-1-p1": "https://cms.skisilverstar.com/sites/default/files/2025-10/2025-26-Village-Map-11x17%20optimised.pdf",
     "silverstar-mountain-resort-0-p1": "https://cms.skisilverstar.com/sites/default/files/2025-10/25-26%20Web%20Map%20V2.pdf",
-    "silverstar-mountain-resort-2-p1": "https://cms.skisilverstar.com/sites/default/files/2026-02/2025-26SilverStar-XCNordicMap%20V3.pdf"
+    "silverstar-mountain-resort-2-p1": "https://cms.skisilverstar.com/sites/default/files/2026-02/2025-26SilverStar-XCNordicMap%20V3.pdf",
+    "large-area-parking-1": "https://cms.skisilverstar.com/sites/default/files/2025-10/2025-26-Village-Map-11x17%20optimised.pdf"
   },
   "sourceLabels": {
     "silverstar-mountain-resort-1-p1": "2025/26 map · p. 1",
     "silverstar-mountain-resort-0-p1": "2025/26 map · p. 1",
-    "silverstar-mountain-resort-2-p1": "2025/26 map · p. 1"
+    "silverstar-mountain-resort-2-p1": "2025/26 map · p. 1",
+    "large-area-parking-1": "2025/26 map"
   },
   "places": [
     {
@@ -201,6 +203,128 @@
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.0491745,50.3449967&level=19",
         "observation": "The higher-detail view separates the small cabin roof from trees at the edge of the trail."
       }
+    },
+    {
+      "name": "Village day parking",
+      "kind": "Parking",
+      "osm": "way/101146028",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -119.0570957,
+        50.3580255
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.0570957,50.3580255&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The broad curved lot follows the approach below the village. Check signs for designated day rows."
+      },
+      "outline": [
+        [
+          -119.0588582,
+          50.3583112
+        ],
+        [
+          -119.0594499,
+          50.3579784
+        ],
+        [
+          -119.0600649,
+          50.3574023
+        ],
+        [
+          -119.0598002,
+          50.3572284
+        ],
+        [
+          -119.0588582,
+          50.3579287
+        ],
+        [
+          -119.0585779,
+          50.3581224
+        ],
+        [
+          -119.0584032,
+          50.3582229
+        ],
+        [
+          -119.0583048,
+          50.3582299
+        ],
+        [
+          -119.0578773,
+          50.3581373
+        ],
+        [
+          -119.0574569,
+          50.3578691
+        ],
+        [
+          -119.0570303,
+          50.3574494
+        ],
+        [
+          -119.0567251,
+          50.3567566
+        ],
+        [
+          -119.0565071,
+          50.3567019
+        ],
+        [
+          -119.0561412,
+          50.3570248
+        ],
+        [
+          -119.0562269,
+          50.3576605
+        ],
+        [
+          -119.0568341,
+          50.3585049
+        ],
+        [
+          -119.056912,
+          50.3588376
+        ],
+        [
+          -119.0572779,
+          50.3591505
+        ],
+        [
+          -119.0579551,
+          50.3593492
+        ],
+        [
+          -119.0580486,
+          50.3592648
+        ],
+        [
+          -119.0576671,
+          50.3589072
+        ],
+        [
+          -119.0576671,
+          50.3586439
+        ],
+        [
+          -119.0578228,
+          50.3585396
+        ],
+        [
+          -119.0582432,
+          50.3584949
+        ],
+        [
+          -119.0588582,
+          50.3583112
+        ]
+      ],
+      "sector": "Silver Star Road"
     }
   ]
 }

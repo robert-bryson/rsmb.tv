@@ -2,10 +2,12 @@
   "season": "2026/27",
   "checkedOn": "2026-12-18",
   "sources": {
-    "dryden-ski-club-nordic-0-p1": "https://www.skidryden.com/_files/ugd/b89dfb_f74e9101e228424f80fbd46f585b8c5f.pdf#page=1"
+    "dryden-ski-club-nordic-0-p1": "https://www.skidryden.com/_files/ugd/b89dfb_f74e9101e228424f80fbd46f585b8c5f.pdf#page=1",
+    "large-area-parking-1": "https://www.skidryden.com/_files/ugd/b89dfb_f74e9101e228424f80fbd46f585b8c5f.pdf"
   },
   "sourceLabels": {
-    "dryden-ski-club-nordic-0-p1": "Undated map · p. 1"
+    "dryden-ski-club-nordic-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -19,6 +21,76 @@
       ],
       "osm": "way/307452471",
       "sheet": "dryden-ski-club-nordic-0-p1"
+    },
+    {
+      "name": "Chalet lot",
+      "kind": "Parking",
+      "osm": "way/851662578",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -92.7859159,
+        49.9018074
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-92.7859159,49.9018074&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The visible portion of the gravel parking bank follows the wooded edge on the chalet approach."
+      },
+      "outline": [
+        [
+          -92.786502,
+          49.902201
+        ],
+        [
+          -92.786296,
+          49.9022668
+        ],
+        [
+          -92.7859887,
+          49.9019917
+        ],
+        [
+          -92.7857576,
+          49.9018877
+        ],
+        [
+          -92.7855644,
+          49.9018008
+        ],
+        [
+          -92.7855504,
+          49.9017633
+        ],
+        [
+          -92.7855613,
+          49.901723
+        ],
+        [
+          -92.7860384,
+          49.9013481
+        ],
+        [
+          -92.7861585,
+          49.9014638
+        ],
+        [
+          -92.7861792,
+          49.9016833
+        ],
+        [
+          -92.7863654,
+          49.9019975
+        ],
+        [
+          -92.786502,
+          49.902201
+        ]
+      ],
+      "sector": "Chalet"
     }
   ],
   "imagery": {

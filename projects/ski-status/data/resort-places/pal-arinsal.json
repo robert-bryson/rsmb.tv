@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "pal-arinsal-0-p1": "https://www.palarinsal.com/sites/default/files/document/2025-11/PA_HI%2025-26_MAPA_PLANIGRAFIA_AMB%20LLEGENDA_0.pdf"
+    "pal-arinsal-0-p1": "https://www.palarinsal.com/sites/default/files/document/2025-11/PA_HI%2025-26_MAPA_PLANIGRAFIA_AMB%20LLEGENDA_0.pdf",
+    "large-area-parking-1": "https://www.palarinsal.com/es/estacion/parking"
   },
   "sourceLabels": {
-    "pal-arinsal-0-p1": "2025/26 map · p. 1"
+    "pal-arinsal-0-p1": "2025/26 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -47,6 +49,144 @@
         "outcome": "confirmed",
         "note": "The base building footprint follows the roof beside the forecourt."
       }
+    },
+    {
+      "name": "La Caubella parking",
+      "kind": "Parking",
+      "osm": "way/225312745",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        1.4921564,
+        42.5386795
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.4921564,42.5386795&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The narrow parking terrace follows the wooded slope above the main buildings."
+      },
+      "outline": [
+        [
+          1.4933298,
+          42.5397834
+        ],
+        [
+          1.4935334,
+          42.5397503
+        ],
+        [
+          1.4935238,
+          42.5399074
+        ],
+        [
+          1.4933715,
+          42.5399334
+        ],
+        [
+          1.4930925,
+          42.5398531
+        ],
+        [
+          1.4929146,
+          42.5397987
+        ],
+        [
+          1.4927687,
+          42.5396995
+        ],
+        [
+          1.492493,
+          42.5395034
+        ],
+        [
+          1.4924352,
+          42.5394385
+        ],
+        [
+          1.4923358,
+          42.539214
+        ],
+        [
+          1.49223,
+          42.538992
+        ],
+        [
+          1.4921162,
+          42.5388006
+        ],
+        [
+          1.4919383,
+          42.5385655
+        ],
+        [
+          1.4916545,
+          42.5382821
+        ],
+        [
+          1.4914397,
+          42.5380116
+        ],
+        [
+          1.4913579,
+          42.5378374
+        ],
+        [
+          1.4913243,
+          42.5377659
+        ],
+        [
+          1.4912137,
+          42.5375379
+        ],
+        [
+          1.4913082,
+          42.5374257
+        ],
+        [
+          1.4915647,
+          42.5375284
+        ],
+        [
+          1.4916703,
+          42.5377509
+        ],
+        [
+          1.4918857,
+          42.5381952
+        ],
+        [
+          1.4920603,
+          42.5384258
+        ],
+        [
+          1.4922054,
+          42.538556
+        ],
+        [
+          1.4924253,
+          42.5388835
+        ],
+        [
+          1.49255,
+          42.5391257
+        ],
+        [
+          1.4926611,
+          42.5394097
+        ],
+        [
+          1.4928969,
+          42.5396452
+        ],
+        [
+          1.4933298,
+          42.5397834
+        ]
+      ],
+      "sector": "Pal – La Caubella"
     }
   ]
 }

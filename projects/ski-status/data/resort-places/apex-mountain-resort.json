@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "apex-mountain-resort-0-p1": "https://apexresort.com/wp-content/uploads/2023/12/Apex-Mountain-Winter-Trail-Map-2023-PDF.pdf"
+    "apex-mountain-resort-0-p1": "https://apexresort.com/wp-content/uploads/2023/12/Apex-Mountain-Winter-Trail-Map-2023-PDF.pdf",
+    "large-area-parking-1": "https://apexresort.com/getting-here/"
   },
   "sourceLabels": {
-    "apex-mountain-resort-0-p1": "2023 map · p. 1"
+    "apex-mountain-resort-0-p1": "2023 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -42,6 +44,92 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.903843,49.390635&level=17"
       }
+    },
+    {
+      "name": "Apex Main Parking Lot",
+      "kind": "Parking",
+      "osm": "way/171556772",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -119.9039905,
+        49.3913621
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.9039905,49.3913621&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The broad gravel lot lies between the two branches of the approach at the village edge."
+      },
+      "outline": [
+        [
+          -119.9033755,
+          49.3921692
+        ],
+        [
+          -119.9035922,
+          49.3922531
+        ],
+        [
+          -119.9040174,
+          49.3920549
+        ],
+        [
+          -119.9046072,
+          49.3915389
+        ],
+        [
+          -119.9044481,
+          49.3914585
+        ],
+        [
+          -119.9045249,
+          49.3913353
+        ],
+        [
+          -119.9050434,
+          49.3909014
+        ],
+        [
+          -119.9050571,
+          49.3908139
+        ],
+        [
+          -119.9049913,
+          49.3907407
+        ],
+        [
+          -119.9044207,
+          49.3904711
+        ],
+        [
+          -119.9042698,
+          49.3905733
+        ],
+        [
+          -119.903977,
+          49.3909198
+        ],
+        [
+          -119.9034735,
+          49.3913021
+        ],
+        [
+          -119.903466,
+          49.3920103
+        ],
+        [
+          -119.9034468,
+          49.3920889
+        ],
+        [
+          -119.9033755,
+          49.3921692
+        ]
+      ],
+      "sector": "Main base"
     }
   ]
 }

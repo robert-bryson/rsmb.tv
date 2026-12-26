@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "lodges1": "https://spiritmt.com/hours/",
-    "spirit-mountain-0-p1": "https://spiritmt.com/wp-content/uploads/2025/12/Map_for_2025-11.png"
+    "spirit-mountain-0-p1": "https://spiritmt.com/wp-content/uploads/2025/12/Map_for_2025-11.png",
+    "large-area-parking-1": "https://spiritmt.com/winter/snow-report/"
   },
   "sourceLabels": {
     "lodges1": "2026/27 directory",
-    "spirit-mountain-0-p1": "2025/26 map · p. 1"
+    "spirit-mountain-0-p1": "2025/26 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -51,6 +53,52 @@
         "outcome": "confirmed",
         "note": "The address and both shapes support the connector. Lidar shows mostly ground at the alternate roof estimate."
       }
+    },
+    {
+      "name": "Grand Avenue Chalet lot",
+      "kind": "Parking",
+      "osm": "way/621838329",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -92.2048239,
+        46.7155714
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-92.2048239,46.7155714&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The diagonal parking apron beside the lower chalet is also visible with vehicle rows in the chalet’s archived USDA aerial."
+      },
+      "outline": [
+        [
+          -92.2040731,
+          46.7158932
+        ],
+        [
+          -92.204631,
+          46.7161506
+        ],
+        [
+          -92.2049953,
+          46.7158143
+        ],
+        [
+          -92.2055383,
+          46.7152741
+        ],
+        [
+          -92.2050119,
+          46.7149921
+        ],
+        [
+          -92.2040731,
+          46.7158932
+        ]
+      ],
+      "sector": "Grand Avenue Chalet"
     }
   ]
 }

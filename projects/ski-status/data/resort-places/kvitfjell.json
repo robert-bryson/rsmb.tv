@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "kvitfjell-0-p1": "https://fnugg.no/content/uploads/sites/13/2026/11/Kvitfjell_skimap_symbol_logo_5.0_web2000px.jpg"
+    "kvitfjell-0-p1": "https://fnugg.no/content/uploads/sites/13/2026/11/Kvitfjell_skimap_symbol_logo_5.0_web2000px.jpg",
+    "large-area-parking-1": "https://www.alpinco.com/no/kvitfjell/parkering"
   },
   "sourceLabels": {
-    "kvitfjell-0-p1": "2026/27 map · p. 1"
+    "kvitfjell-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -72,6 +74,53 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.091845,61.434765&level=17"
       }
+    },
+    {
+      "name": "Vestsiden Skitorget parking",
+      "kind": "Parking",
+      "point": [
+        10.1106581,
+        61.4499487
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "Kartverket",
+        "url": "https://wms.geonorge.no/skwms1/wms.topo?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/png&LAYERS=topo&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=10.1095679,61.4494277,10.1117483,61.4504697",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The cleared interior of the east parking bank lies between the upper divider and Svinslåvegen. The section excludes the approach loop, building frontage and west parking bank.",
+        "result": "aligned",
+        "photo": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.1106581,61.4499487&level=18"
+        },
+        "support": "https://www.alpinco.com/no/kvitfjell/dette-ma-du-vite-om-vare-fjellsider"
+      },
+      "sector": "Vestsiden",
+      "outline": [
+        [
+          10.1102621,
+          61.4500016
+        ],
+        [
+          10.1108966,
+          61.4500016
+        ],
+        [
+          10.1109647,
+          61.4498592
+        ],
+        [
+          10.1104792,
+          61.4498449
+        ],
+        [
+          10.1102621,
+          61.4500016
+        ]
+      ],
+      "aerialPoint": true
     }
   ]
 }

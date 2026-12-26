@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "hochzeiger-bergbahnen-pitztal-ag-0-p1": "https://www.hochzeiger.com/media/hzbb-pano-pisten-winter-2026-27-de-info-screen.pdf"
+    "hochzeiger-bergbahnen-pitztal-ag-0-p1": "https://www.hochzeiger.com/media/hzbb-pano-pisten-winter-2026-27-de-info-screen.pdf",
+    "large-area-parking-1": "https://www.hochzeiger.com/media/hzbb-pano-pisten-winter-2026-27-de-info-screen.pdf"
   },
   "sourceLabels": {
-    "hochzeiger-bergbahnen-pitztal-ag-0-p1": "2026/27 map · p. 1"
+    "hochzeiger-bergbahnen-pitztal-ag-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "2026/27 map"
   },
   "places": [
     {
@@ -42,6 +44,72 @@
         "provider": "basemap.at",
         "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46020/69453.jpeg"
       }
+    },
+    {
+      "name": "P1 Hochzeigerbahn parking",
+      "kind": "Parking",
+      "osm": "way/133167890",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.756663,
+        47.1531643
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.756663,47.1531643&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The marked P1 bay fills the bend below the station buildings. The operator describes the valley station lots separately from the event shuttle overflow."
+      },
+      "outline": [
+        [
+          10.7563239,
+          47.1537284
+        ],
+        [
+          10.7560738,
+          47.1536387
+        ],
+        [
+          10.7562062,
+          47.1533292
+        ],
+        [
+          10.7565737,
+          47.1530437
+        ],
+        [
+          10.7568672,
+          47.1527842
+        ],
+        [
+          10.7570393,
+          47.1526691
+        ],
+        [
+          10.7572831,
+          47.1526001
+        ],
+        [
+          10.7573642,
+          47.1526908
+        ],
+        [
+          10.7573991,
+          47.1527953
+        ],
+        [
+          10.7565513,
+          47.1534318
+        ],
+        [
+          10.7563239,
+          47.1537284
+        ]
+      ],
+      "sector": "Liß valley station"
     }
   ]
 }

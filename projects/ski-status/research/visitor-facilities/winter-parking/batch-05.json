@@ -1,0 +1,562 @@
+{
+  "manifest": "manifests/20261224T190202Z.json",
+  "reviews": [
+    {
+      "area": "snowriver-mountain-resort-black-river-basin",
+      "source": "https://www.snowriver.com/mountain-info/first-timers-guide",
+      "before": {
+        "name": "Black River Chalet day parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "precision": "site",
+        "point": [
+          -89.9971615,
+          46.5047743
+        ],
+        "sheet": "parking0",
+        "positionCheck": {
+          "checkedOn": "2026-12-20",
+          "outcome": "confirmed",
+          "note": "The ski map places parking between the river crossing and Black River Chalet beside the shuttle stop. The pin sits in the gravel lot east of the chalet.",
+          "source": "https://www.snowriver.com/mountain-info/trail-map-mountain-stats"
+        }
+      },
+      "original": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.0008941,46.5026004,-89.9950211,46.5066428/900x900.jpg?collection=naip&item=mi_m_4608925_sw_16_060_20240904&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "c4881a7b3925f1a9ba56f1eaf379fec04fcdd2bac39d13e132fb91f5440bdf17",
+        "captured": "2024-09-04"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.snowriver.com/sites/default/files/2025-11/SNOWRIVER-01.5%2009292025forWEB.pdf",
+          "sha256": "4ba3fad2eb03623f41bee1cac9d84fba273478ed91438e5485c93a4ed2a3427c"
+        },
+        {
+          "url": "https://www.snowriver.com/mountain-info/first-timers-guide",
+          "sha256": "610015b439832abcb0b65fbf00befbacf643878727a19b262db3f6082c666988"
+        }
+      ],
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.000098,46.5027531,-89.994225,46.5067955/900x900.jpg?collection=naip&item=mi_m_4608925_sw_16_060_20240904&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "996eda96c657c933f73aaee868682efe734cfe76a9d4621c0f9c0190d24e7430",
+        "captured": "2024-09-04"
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-10018619.799,5861430.347,-10018256.583,5861793.564&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "999ba871023189c7c239dd9248b7d8d59cbc1ff7df25a90f3774b550687f9a43"
+        },
+        {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.000098,46.5027531,-89.994225,46.5067955/900x900.jpg?collection=naip&item=mi_m_4608925_sw_16_060_20220905&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "sha256": "6847ac9e27c28c1b20abb3666fe87a91155c595a54a737fb9a39956fcc0f2a96",
+          "captured": "2022-09-05"
+        }
+      ],
+      "observation": "The resort map and two flights place day parking east of Black River Chalet. This gravel section stops before the bridge approach and the lane around the chalet.",
+      "boundary": [
+        [
+          398,
+          392
+        ],
+        [
+          512,
+          384
+        ],
+        [
+          536,
+          482
+        ],
+        [
+          402,
+          494
+        ],
+        [
+          398,
+          392
+        ]
+      ]
+    },
+    {
+      "area": "brides-les-bains",
+      "source": "https://www.brides-les-bains.com/ete/wp-content/uploads/sites/2/2023/07/Conditions-de-circulation.pdf#page=3",
+      "before": {
+        "name": "Parking de l’Olympe",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          6.566039,
+          45.450752
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.566039,45.450752&level=18",
+          "checkedOn": "2026-12-24",
+          "observation": "The town plan and IGN image place the small parking bank at the terminal end of the drive. Check the posted winter allocation.",
+          "result": "site"
+        },
+        "sector": "Olympe gondola"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=730707.17,5692543.559,731149.066,5692985.455&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "f428babc7a7011acc0c7e988a96ef105b4b981faad11d1b677a2ad5d5791f6c7"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/70/200/43829318/Horaire+EN+-+1912+au+2603.pdf",
+          "sha256": "5c9daedf53ccff1912916d9181fcd42d8335c63c2ad766673dca91b927a3ba8d"
+        },
+        {
+          "url": "https://www.brides-les-bains.com/wp-content/uploads/2017/12/plan-de-ville-Brides-les-Bains.pdf",
+          "sha256": "f2fe60bec48ff2bcedd71dffd6fa4148ea189093872bd90599d6b67382a60e68"
+        },
+        {
+          "url": "https://www.brides-les-bains.com/ete/wp-content/uploads/sites/2/2023/07/Conditions-de-circulation.pdf#page=3",
+          "sha256": "cd7d8d628f7724ec3ce397d01ddd78f76c26e91dba11783b27a59902ae09eaee"
+        }
+      ],
+      "view": {
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=18&TILEROW=93833&TILECOL=135853&FORMAT=image/jpeg",
+        "sha256": "7636c2e08c8a28d050603d3b01dbe62deb2c35ede6e4ccc2e6a56d9b95cc38c7",
+        "code": "FR",
+        "zoom": 18
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=730749.934,5692586.323,731106.302,5692942.691&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "e1ca1447c01fdaeebf9da503b506bdda18163fb4a6b2870d769cc668896dd620"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=730500.476,5692336.865,731355.76,5693192.148&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "35a8a50766e776564bcc432148b3d7aac2ff5c747f9fbd1762bdd8aaa15afc4f"
+        }
+      ],
+      "observation": "The winter shuttle stops at Gare de l’Olympe. The town plan and IGN image show a shared terminal apron with a long vehicle beside the turning area. Follow posted restrictions.",
+      "nextCheck": "Verify signed winter public bays outside the shuttle turnaround and the loading zone."
+    },
+    {
+      "area": "murray-ridge-ski-area",
+      "source": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/all-seasons-resorts/murray_ridge_master_plan_final.pdf",
+      "before": {
+        "name": "Murray Ridge lodge parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -124.209388,
+          54.516838
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-124.209388,54.516838&level=18",
+          "checkedOn": "2026-12-24",
+          "observation": "The unmarked gravel area wraps around the south and east of the lodge on both views. The pin stays southeast of the roof.",
+          "result": "site"
+        },
+        "sector": "Day lodge"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13827192.852,7268386.264,-13826658.796,7268920.32&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "1ebb4e56fd524d80e36dc3257c497fd78f4a49c35280ef4cad5a6790ad5b13a0"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/all-seasons-resorts/murray_ridge_master_plan_final.pdf",
+          "sha256": "980c08d76e58d80e4f823a64bfd15cd57ff049d984c3200717e9a6b13495653b"
+        }
+      ],
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13827141.169,7268437.947,-13826710.479,7268868.637&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "fea46583e3ca621ca751c820d8ac4e7a15c19810feaf50d0849248307de0a1b5"
+      },
+      "otherViews": [
+        {
+          "provider": "Province of British Columbia",
+          "url": "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-124.211632,54.5155354,-124.207144,54.5181406",
+          "sha256": "546ddb0a3ae00fe13f072597adde767446bc53a1eb9515635c6ae1534102b913"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13827442.652,7268136.463,-13826408.996,7269170.12&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "e53df25a59484b29a80e880ee38407f1ce306f521e8160c318e63fedbd2af2bd"
+        }
+      ],
+      "observation": "The provincial plan locates parking south and east of the lodge. Older provincial imagery and the wider view confirm the same clearing. The bus lane has no clear divider.",
+      "nextCheck": "Obtain a plowed view with parked vehicles to separate public spaces from bus circulation."
+    },
+    {
+      "area": "island-lake-cat-skiing",
+      "source": "https://www.islandlakelodge.com/directions",
+      "before": {
+        "name": "Island Lake winter snowcat pickup lot",
+        "kind": "Parking",
+        "point": [
+          -115.113842,
+          49.492093
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.113842,49.492093&level=18",
+          "checkedOn": "2026-12-24",
+          "observation": "The small mapped patch overlaps trees beside the Rail Trail. The marker now sits on the adjoining gravel by the gate. Confirm your pickup point with the lodge.",
+          "result": "site"
+        },
+        "sector": "Island Lake lower gate",
+        "aerialPoint": true
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-12814615.575,6358528.586,-12814138.324,6359005.837&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "528bdbae880de143939e49711582d3b83b2f212daafa234da1414a5bf1b54d7b"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://cdn.islandlakelodge.com/catskiing/faq",
+          "sha256": "83b2c08aa93063393ae1024e6f12c88a73fa3c78e7ead2b2a21306ac269e79f4"
+        },
+        {
+          "url": "https://ferniervresort.com/wp-content/uploads/pdfs/trails/fernie-winter-trails.pdf",
+          "sha256": "429b36310ddd110d432bf2ca784b0c661f6fb6f5c8f44ea0b2d58f00becc0a2a"
+        },
+        {
+          "url": "https://www.islandlakelodge.com/directions",
+          "sha256": "9e24f20e16406564ff9d7dc06ed55ed226f868804c48d75fd01f94c799ba79d5"
+        }
+      ],
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-12814606.715,6358583.101,-12814221.835,6358967.981&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "088da9e12f804511b87fab854118224d755cb12a998dce9f872de5bdb80660d9"
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-12814876.131,6358313.685,-12813952.419,6359237.397&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "d8f1a5ae8cf5a9b67735bfd253f28ec5d2b42b47977803fa68f4b5044960a697"
+        },
+        {
+          "provider": "Province of British Columbia",
+          "url": "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-115.1158473,49.4907904,-115.1118367,49.4933956",
+          "sha256": "5ede90fd996cf76de613290109c10bb864cba717f450c515b3545f4e7f6dbd0c"
+        }
+      ],
+      "observation": "The winter directions specify a sign at the lower lot. Both views show two clearings joined by a narrow track. Confirm pickup with the lodge before leaving the access road.",
+      "nextCheck": "Match a winter photo of the pickup sign to the fork between the two gravel clearings."
+    },
+    {
+      "area": "kenora-nordic-biathlon-club",
+      "source": "https://www.skikenora.ca/cross-country/",
+      "before": {
+        "name": "Mount Evergreen Chalet parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -94.414136,
+          49.793138
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-94.414136,49.793138&level=18",
+          "checkedOn": "2026-12-24",
+          "observation": "The chalet and parking symbol matches the wide gravel apron between the water and the chalet. Both views place the revised pin clear of the narrow northern approach.",
+          "result": "site",
+          "support": "https://www.skikenora.ca/wp-content/uploads/2023/12/KNBC-trail-map-2023.pdf"
+        },
+        "sector": "Mount Evergreen Chalet"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-10510390.57,6410324.212,-10509910.357,6410804.426&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "8c253df4c1c48c260207dd5ae58d5903ffc8d0dec5a61e7620ef62c872980b6c"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.skikenora.ca/wp-content/uploads/2023/12/KNBC-trail-map-2023.pdf",
+          "sha256": "f0f739f46147b451ae36b4aec9589f1b6c39e21326cefed10fb36f97f0f363b0"
+        },
+        {
+          "url": "https://www.skikenora.ca/cross-country/",
+          "sha256": "683d2eab5470369cc565690c69daeaeba2048cd2e3d0335f2b66b8150ff4e21c"
+        }
+      ],
+      "view": {
+        "provider": "Ontario Imagery",
+        "url": "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_Imagery/Ontario_Imagery_Web_Map_Service/MapServer/export?bbox=-10510339.569,6410321.735,-10509927.517,6410733.787&bboxSR=3857&imageSR=3857&size=580,580&format=jpg&f=image",
+        "sha256": "15f91272cc733bf64492301d57ac6beadfaf62bf82ae21cd635be0b384478eeb"
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-10510327.177,6410334.128,-10509939.91,6410721.395&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "a1901b5a3b995341ca4ccd57a27845d72e544f573615f2631d85621b931f61b3"
+        }
+      ],
+      "observation": "The club map places parking beside Mount Evergreen Chalet. The provincial image shows a gravel apron between the shoreline and chalet. This section stays south of the trail fork.",
+      "boundary": [
+        [
+          273,
+          277
+        ],
+        [
+          320,
+          287
+        ],
+        [
+          295,
+          326
+        ],
+        [
+          255,
+          317
+        ],
+        [
+          273,
+          277
+        ]
+      ]
+    },
+    {
+      "area": "plain-valley-ski-trails",
+      "source": "https://www.skiplain.com/clinics-lessons",
+      "before": {
+        "name": "Meadow Loop Trailhead parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -120.6568561,
+          47.7589321
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6598226,47.7569828,-120.6538094,47.7610252/900x900.jpg?collection=naip&item=wa_m_4712011_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "captured": "2023-08-02",
+          "checkedOn": "2026-12-24",
+          "observation": "The trailhead plan and two flights place the gravel apron on the trail side of Beaver Valley Road, south of the roof. Plain Hardware across the street has been used during mud closures.",
+          "result": "site",
+          "support": "https://www.skiplain.com/post/grooming-report-monday-2-26-24"
+        },
+        "sector": "Meadow Loop"
+      },
+      "original": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6598226,47.7569828,-120.6538094,47.7610252/900x900.jpg?collection=naip&item=wa_m_4712011_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "eb8b8e46d4893a12acdd50f0ab1a672384d1cedf13136e8ea37e239561b2beae",
+        "captured": "2023-08-02"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.skiplain.com/_files/ugd/8c1def_65c3d41731b04b5b8b9c73e792be35b9.pdf",
+          "sha256": "01b2b2b7b7e0e2a20472b2a3c7c06cb411f512d455e9575947bd40c1f36181e8"
+        },
+        {
+          "url": "https://www.skiplain.com/post/groomer-s-report-friday-2-23-24",
+          "sha256": "c31f281600747f4aaaaa37a57e6438d3437cb87ef9c4059720c99cefe52a7b74"
+        },
+        {
+          "url": "https://www.skiplain.com/clinics-lessons",
+          "sha256": "c1a660e7942d69872436199dde7980f854c13b6dfe779ebf7e543d7a13ff964c"
+        }
+      ],
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6598627,47.7569109,-120.6538495,47.7609533/900x900.jpg?collection=naip&item=wa_m_4712011_se_10_060_20230802_20240209&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "e8af258e36968c1540518f73468dcd0448a27942ba04636553dd9b2bf4afe4b4",
+        "captured": "2023-08-02"
+      },
+      "otherViews": [
+        {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.6598627,47.7569109,-120.6538495,47.7609533/900x900.jpg?collection=naip&item=wa_m_4712011_se_10_060_20210709&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "sha256": "56a4680c5f8bbc2a27cdf431d21eb3cd06e2e96ba1e6ac393fc065f6427758ca",
+          "captured": "2021-07-09"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13431645.724,6066657.077,-13431273.839,6067028.962&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "e3c0a80a7278cb25d3ce98dd046462ba4ddd3f5739296bbd7ce52a1fd50df05c"
+        }
+      ],
+      "observation": "Both flights place the small gravel apron immediately south of the roof. The track east to storage is shared. The operator has also directed visitors to Plain Hardware in muddy conditions.",
+      "nextCheck": "Check a winter arrival photo for the public stalls and the through drive to storage."
+    },
+    {
+      "area": "scotts-cobble-nordic-center",
+      "source": "https://empoclub.org/venues25/",
+      "before": {
+        "name": "Main lodge parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "precision": "site",
+        "point": [
+          -73.945984,
+          44.2499495
+        ],
+        "sheet": "operator-3c8f8a66a02e",
+        "positionCheck": {
+          "checkedOn": "2026-12-20",
+          "outcome": "confirmed",
+          "note": "The Nordic trail map labels parking northwest of the lodge between the sled hill and the clubhouse. The pin sits within the marked area on the aerial.",
+          "source": "https://www.scottscobblenordic.com/trail-map-conditions"
+        }
+      },
+      "original": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.9484357,44.2476813,-73.9427923,44.2517237/900x900.jpg?collection=naip&item=ny_m_4407349_nw_18_060_20240728&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "49d104bc54967653687dd6e93e94725cd2f09720e27bad922206c36eca92f0db",
+        "captured": "2024-07-28"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://drive.google.com/uc?export=download&id=1T9AlfH4sIsDHtgucQf2Tr7jVjqfmIUvS",
+          "sha256": "1e7e98bf4625a1744b5cd8643d7c6fd8b07aa0b17edb592ff29a1dd5fd29a65b"
+        },
+        {
+          "url": "https://empoclub.org/venues25/",
+          "sha256": "347a6a6464add70e1b048acae102c06d7123e481153f7e7d6f40764a044506cd"
+        }
+      ],
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.9488057,44.2479283,-73.9431623,44.2519707/900x900.jpg?collection=naip&item=ny_m_4407341_sw_18_060_20240728&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "99abf545f049d22d60128a57fdd33787240d415ea077bf6531c03c056b33ce02",
+        "captured": "2024-07-28"
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8231803.792,5504029.765,-8231454.778,5504378.78&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "fc4b5be45b8d9e9b281d48908a1fcc2cf038bdb365afb0ffac9d0b39131eef38"
+        },
+        {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-73.9488057,44.2479283,-73.9431623,44.2519707/900x900.jpg?collection=naip&item=ny_m_4407349_nw_18_060_20221021&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "sha256": "55d6c59d69747e6f2e22b06c50f969e63e174767a1be3dcb011ed321f773f76b",
+          "captured": "2022-10-21"
+        }
+      ],
+      "observation": "The trail plan and striped bays identify the main lot northwest of the clubhouse. The marker shifts into the occupied middle row clear of the driveway and sled hill.",
+      "pixel": [
+        462,
+        438
+      ],
+      "boundary": [
+        [
+          418,
+          430
+        ],
+        [
+          500,
+          412
+        ],
+        [
+          508,
+          438
+        ],
+        [
+          426,
+          456
+        ],
+        [
+          418,
+          430
+        ]
+      ]
+    },
+    {
+      "area": "williams-lake-cross-country-ski-club",
+      "source": "https://wlnordic.ca/trails",
+      "before": {
+        "name": "Lodge lot",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -122.132095,
+          52.2415
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-122.132095,52.2415&level=18",
+          "checkedOn": "2026-12-24",
+          "observation": "The eastern parking apron is beside the lodge trail. The marker moves east of the through lane, away from the separate western lot. The older trail plan predates the new lodge.",
+          "result": "site",
+          "support": "https://wlnordic.ca/about"
+        },
+        "sector": "Bull Mountain Day Lodge"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13595966.367,6843654.057,-13595460.108,6844160.316&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "e86d3b36e3d923b82044761c3cdd6c045568542bf9e73dbfb2faf87eff3a53bc"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://wlnordic.ca/s/WLCCSC-Trails-Map-No-Ortho-2021.pdf",
+          "sha256": "fb67dc2b7c544067d6962045f32cd2130ce3cb23272f6ecb7d4f2331e7a4aa88"
+        },
+        {
+          "url": "https://wlnordic.ca/s/WLCCSC-Trails-Map-Ortho-2018.pdf",
+          "sha256": "fc1e29321662a90bb3111ace03c3588cf75996c8bda413950875304d2e5fb492"
+        },
+        {
+          "url": "https://wlnordic.ca/trails",
+          "sha256": "83fdd6a70c0a3737aee360268848dd8335615b8b4e93bd3301aed0399292002d"
+        }
+      ],
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13595886.762,6843705.958,-13595478.488,6844114.232&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "6ca62673da62ae057ba68d11fd9de0fbd4affb864eb3be786b7f6af97e897139"
+      },
+      "otherViews": [
+        {
+          "provider": "Province of British Columbia",
+          "url": "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-122.1342222,52.2401974,-122.1299678,52.2428026",
+          "sha256": "cbd5a305f5693ba4f2b011baab65ca67014db76ffe0552b4b84531565a1d22a5"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13596172.553,6843420.167,-13595192.697,6844400.023&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "9aed1d9494ebbbdfae728c0d2cce4907cd9971b5abe8dca3c50b9bf862d877eb"
+        }
+      ],
+      "observation": "The club trail plans and older provincial image agree on the eastern apron. The separate western lot and the trail crossing remain visible. The plans predate the new lodge.",
+      "nextCheck": "Obtain a post-2023 winter layout showing the public row and trail crossing by the new lodge."
+    }
+  ]
+}

@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://skisaintbruno.ca/conditions-de-glisse/"
+    "lodges0": "https://skisaintbruno.ca/conditions-de-glisse/",
+    "large-area-parking-1": "https://skisaintbruno.ca/foire-aux-questions/"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking reference"
   },
   "places": [
     {
@@ -27,6 +29,64 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-73.3346823,45.5586366&level=17"
       }
+    },
+    {
+      "name": "Stationnement du chalet principal",
+      "kind": "Parking",
+      "osm": "way/482758320",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -73.3365453,
+        45.5604767
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-73.3365453,45.5604767&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The terraced parking rows run northwest from the main lodge between the pond and quarry road. The operator describes winter parking access."
+      },
+      "outline": [
+        [
+          -73.338861,
+          45.5615766
+        ],
+        [
+          -73.337093,
+          45.5602902
+        ],
+        [
+          -73.3375786,
+          45.5599033
+        ],
+        [
+          -73.337197,
+          45.5595833
+        ],
+        [
+          -73.3366034,
+          45.5599625
+        ],
+        [
+          -73.3349741,
+          45.5587793
+        ],
+        [
+          -73.3342288,
+          45.5593194
+        ],
+        [
+          -73.3379597,
+          45.5621742
+        ],
+        [
+          -73.338861,
+          45.5615766
+        ]
+      ],
+      "sector": "Chalet principal"
     }
   ]
 }

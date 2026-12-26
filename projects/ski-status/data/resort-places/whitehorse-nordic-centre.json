@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "whitehorse-nordic-centre-0s2-p17": "https://www.whitehorsenordiccentre.ca/_files/ugd/4ddcbf_0b3f6bc91bbd47468a9b4994fead6f12.pdf#page=17",
-    "lodges0": "https://www.whitehorsenordiccentre.ca/contact-us"
+    "lodges0": "https://www.whitehorsenordiccentre.ca/contact-us",
+    "large-area-parking-1": "https://www.whitehorsenordiccentre.ca/"
   },
   "sourceLabels": {
     "whitehorse-nordic-centre-0s2-p17": "Undated map · p. 17",
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -44,6 +46,104 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-135.101177,60.730489&level=17"
       }
+    },
+    {
+      "name": "Mount McIntyre Recreation Centre parking",
+      "kind": "Parking",
+      "osm": "way/368108835",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -135.101206,
+        60.7312313
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-135.101206,60.7312313&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Rows of cars fill the large rectangular bank between the tennis courts and recreation center."
+      },
+      "outline": [
+        [
+          -135.1013865,
+          60.7319047
+        ],
+        [
+          -135.1005434,
+          60.7318101
+        ],
+        [
+          -135.1009565,
+          60.7308093
+        ],
+        [
+          -135.1010158,
+          60.7308182
+        ],
+        [
+          -135.101085,
+          60.7307079
+        ],
+        [
+          -135.1012133,
+          60.7307272
+        ],
+        [
+          -135.1012817,
+          60.7306181
+        ],
+        [
+          -135.1012481,
+          60.730613
+        ],
+        [
+          -135.101272,
+          60.7305748
+        ],
+        [
+          -135.1013197,
+          60.730582
+        ],
+        [
+          -135.1013349,
+          60.7305579
+        ],
+        [
+          -135.1014941,
+          60.7305817
+        ],
+        [
+          -135.1015053,
+          60.7305639
+        ],
+        [
+          -135.1016008,
+          60.7305782
+        ],
+        [
+          -135.1014974,
+          60.7307336
+        ],
+        [
+          -135.1018645,
+          60.7307857
+        ],
+        [
+          -135.1015194,
+          60.7314407
+        ],
+        [
+          -135.1015985,
+          60.7314506
+        ],
+        [
+          -135.1013865,
+          60.7319047
+        ]
+      ],
+      "sector": "Nordic Chalet"
     }
   ]
 }

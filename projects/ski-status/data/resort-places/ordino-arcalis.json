@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "ordino-arcalis-0-p1": "https://www.ordinoarcalis.com/sites/default/files/document/2025-10/OA_HI-25-26_PLANIGRAFIA_CAT-CAST_PDF_AMB%20LLEGENDA_compressed_0.pdf"
+    "ordino-arcalis-0-p1": "https://www.ordinoarcalis.com/sites/default/files/document/2025-10/OA_HI-25-26_PLANIGRAFIA_CAT-CAST_PDF_AMB%20LLEGENDA_compressed_0.pdf",
+    "large-area-parking-1": "https://www.ordinoarcalis.com/en/resort/how-to-arrive-park"
   },
   "sourceLabels": {
-    "ordino-arcalis-0-p1": "2025/26 map · p. 1"
+    "ordino-arcalis-0-p1": "2025/26 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -47,6 +49,120 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.5006776,42.6315219&level=17"
       }
+    },
+    {
+      "name": "L’Hortell parking",
+      "kind": "Parking",
+      "osm": "way/371470843",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        1.5022028,
+        42.6315196
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=1.5022028,42.6315196&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The broad wedge of parking rows lies east of the lift terminal across the bend from the smaller forecourt."
+      },
+      "outline": [
+        [
+          1.5014266,
+          42.6318248
+        ],
+        [
+          1.5021518,
+          42.6318477
+        ],
+        [
+          1.5022475,
+          42.6318215
+        ],
+        [
+          1.5024166,
+          42.6318428
+        ],
+        [
+          1.5036301,
+          42.6317392
+        ],
+        [
+          1.5038159,
+          42.6317233
+        ],
+        [
+          1.5038426,
+          42.6316906
+        ],
+        [
+          1.5025923,
+          42.6312765
+        ],
+        [
+          1.501658,
+          42.63108
+        ],
+        [
+          1.5014355,
+          42.6310457
+        ],
+        [
+          1.5012931,
+          42.6311111
+        ],
+        [
+          1.5012064,
+          42.6311766
+        ],
+        [
+          1.5011752,
+          42.6312814
+        ],
+        [
+          1.5011307,
+          42.6314352
+        ],
+        [
+          1.501064,
+          42.6315449
+        ],
+        [
+          1.5009505,
+          42.631648
+        ],
+        [
+          1.5008259,
+          42.6316955
+        ],
+        [
+          1.5008037,
+          42.6319934
+        ],
+        [
+          1.5010528,
+          42.6319197
+        ],
+        [
+          1.5012086,
+          42.6318641
+        ],
+        [
+          1.5013042,
+          42.6317969
+        ],
+        [
+          1.5013267,
+          42.631802
+        ],
+        [
+          1.5014266,
+          42.6318248
+        ]
+      ],
+      "sector": "L’Hortell"
     }
   ]
 }

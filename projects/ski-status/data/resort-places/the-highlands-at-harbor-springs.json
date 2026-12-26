@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "the-highlands-at-harbor-springs-0-p1": "https://cdn.sanity.io/files/ud45da4u/the-highlands/2b808578555a4836d020ceb9c975fea82cfbef39.pdf",
-    "the-highlands-at-harbor-springs-2-p2": "https://cdn.sanity.io/files/ud45da4u/the-highlands/c93cf71aa8b4f9e05144bc1f985b11a220d375e7.pdf#page=2"
+    "the-highlands-at-harbor-springs-2-p2": "https://cdn.sanity.io/files/ud45da4u/the-highlands/c93cf71aa8b4f9e05144bc1f985b11a220d375e7.pdf#page=2",
+    "large-area-parking-1": "https://www.highlandsharborsprings.com/getting-here"
   },
   "sourceLabels": {
     "the-highlands-at-harbor-springs-0-p1": "Undated map · p. 1",
-    "the-highlands-at-harbor-springs-2-p2": "Undated map · p. 2"
+    "the-highlands-at-harbor-springs-2-p2": "Undated map · p. 2",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -68,6 +70,56 @@
         "outcome": "confirmed",
         "note": "Both outlines and the inn listing place the pin on the long wing."
       }
+    },
+    {
+      "name": "Day Lodge visitor parking",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        -84.933504,
+        45.469112
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9363861,45.4670908,-84.9306219,45.4711332/900x900.jpg?collection=naip&item=mi_m_4508433_ne_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-09-17",
+        "checkedOn": "2026-12-24",
+        "observation": "The day lodge lot is east of the lawn and south of the hotel loop. The outline stops short of the separate southern apron.",
+        "result": "aligned"
+      },
+      "sector": "Day Lodge",
+      "outline": [
+        [
+          -84.9344647,
+          45.469624
+        ],
+        [
+          -84.933773,
+          45.469624
+        ],
+        [
+          -84.9330429,
+          45.4695162
+        ],
+        [
+          -84.9323127,
+          45.4695522
+        ],
+        [
+          -84.9322999,
+          45.4688695
+        ],
+        [
+          -84.9344007,
+          45.4689054
+        ],
+        [
+          -84.9344647,
+          45.469624
+        ]
+      ]
     }
   ]
 }

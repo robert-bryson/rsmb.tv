@@ -5,10 +5,14 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.kitzsteinhorn.at/en/service/information/directions-parking"
+    "lodges0": "https://www.kitzsteinhorn.at/en/service/information/directions-parking",
+    "large-area-parking-1": "https://www.kitzsteinhorn.at/en/service/information/directions-parking",
+    "large-area-parking-2": "https://www.kitzsteinhorn.at/en/service/information/directions-parking"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide",
+    "large-area-parking-2": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +30,178 @@
         "provider": "basemap.at",
         "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45954/70180.jpeg"
       }
+    },
+    {
+      "name": "Kitzsteinhorn P1 parking",
+      "kind": "Parking",
+      "osm": "way/269142981",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        12.7278175,
+        47.2292037
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.7278175,47.2292037&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The forest-side P1 bay follows the curved edge of the valley station parking complex."
+      },
+      "outline": [
+        [
+          12.7275056,
+          47.2293153
+        ],
+        [
+          12.7276678,
+          47.2294938
+        ],
+        [
+          12.7280983,
+          47.2297688
+        ],
+        [
+          12.7283424,
+          47.2298262
+        ],
+        [
+          12.7286656,
+          47.2298116
+        ],
+        [
+          12.7288709,
+          47.2297998
+        ],
+        [
+          12.7288359,
+          47.2296413
+        ],
+        [
+          12.7286696,
+          47.2295257
+        ],
+        [
+          12.7285228,
+          47.2294214
+        ],
+        [
+          12.7278972,
+          47.228982
+        ],
+        [
+          12.7275163,
+          47.2285813
+        ],
+        [
+          12.7274881,
+          47.228737
+        ],
+        [
+          12.7270884,
+          47.2286488
+        ],
+        [
+          12.7270362,
+          47.2287197
+        ],
+        [
+          12.727071,
+          47.2287798
+        ],
+        [
+          12.7273272,
+          47.2290767
+        ],
+        [
+          12.7275056,
+          47.2293153
+        ]
+      ],
+      "sector": "Gletscherjet 1"
+    },
+    {
+      "name": "Maiskogel valley station parking",
+      "kind": "Parking",
+      "osm": "way/113280752",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        12.7579437,
+        47.2746581
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.7579437,47.2746581&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The bank of parked cars lies between the river and the Kaprun Center buildings."
+      },
+      "outline": [
+        [
+          12.7574156,
+          47.2751915
+        ],
+        [
+          12.7576348,
+          47.274474
+        ],
+        [
+          12.7576683,
+          47.2743634
+        ],
+        [
+          12.7578797,
+          47.2742953
+        ],
+        [
+          12.7578533,
+          47.2742523
+        ],
+        [
+          12.7577264,
+          47.274177
+        ],
+        [
+          12.757737,
+          47.2740479
+        ],
+        [
+          12.757925,
+          47.2740784
+        ],
+        [
+          12.7579801,
+          47.2740873
+        ],
+        [
+          12.7582549,
+          47.2741985
+        ],
+        [
+          12.7583447,
+          47.2743168
+        ],
+        [
+          12.7583077,
+          47.2746682
+        ],
+        [
+          12.7578902,
+          47.2751988
+        ],
+        [
+          12.7578483,
+          47.2752683
+        ],
+        [
+          12.7574156,
+          47.2751915
+        ]
+      ],
+      "sector": "Kaprun Center"
     }
   ]
 }

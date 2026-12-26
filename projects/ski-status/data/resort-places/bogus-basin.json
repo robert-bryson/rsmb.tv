@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "bogus-basin-new17-p1": "https://media.bogusbasin.org/uploads/2022/04/20165511/parking-map1-600x600.jpg",
-    "bogus-basin-new14-p1": "https://media.bogusbasin.org/uploads/2026/11/24154826/WEB_TopTerminalAlpineMap_.pdf"
+    "bogus-basin-new14-p1": "https://media.bogusbasin.org/uploads/2026/11/24154826/WEB_TopTerminalAlpineMap_.pdf",
+    "large-area-parking-1": "https://bogusbasin.org/your-mountain/getting-here/"
   },
   "sourceLabels": {
     "bogus-basin-new17-p1": "Undated map · p. 1",
-    "bogus-basin-new14-p1": "Undated map · p. 1"
+    "bogus-basin-new14-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -46,6 +48,65 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.1047579,43.7693129,-116.0991599,43.7733553/900x900.jpg?collection=naip&item=id_m_4311616_sw_11_030_20250618&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2025-06-18"
       }
+    },
+    {
+      "name": "Bogus Creek Lodge parking",
+      "kind": "Parking",
+      "point": [
+        -116.1088237,
+        43.7649418
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.111834,43.7641243,-116.1062364,43.7681667/900x900.jpg?collection=naip&item=id_m_4311616_sw_11_030_20250618&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-06-18",
+        "checkedOn": "2026-12-24",
+        "observation": "The outline follows the lower bend of the parking rows for Bogus Creek Lodge. The narrow wooded connector to the north is excluded.",
+        "result": "aligned",
+        "support": "https://media.bogusbasin.org/uploads/2025/11/24193534/RGB_ParkingLotMap_2025.pdf"
+      },
+      "sector": "Lower base",
+      "aerialPoint": true,
+      "outline": [
+        [
+          -116.1090228,
+          43.7656784
+        ],
+        [
+          -116.1087491,
+          43.7656784
+        ],
+        [
+          -116.108774,
+          43.7651124
+        ],
+        [
+          -116.1086247,
+          43.7649148
+        ],
+        [
+          -116.1082515,
+          43.7647352
+        ],
+        [
+          -116.108264,
+          43.7646184
+        ],
+        [
+          -116.1089606,
+          43.7646094
+        ],
+        [
+          -116.1090476,
+          43.7647531
+        ],
+        [
+          -116.1090228,
+          43.7656784
+        ]
+      ]
     }
   ]
 }

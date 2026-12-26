@@ -8,13 +8,17 @@
     "jay-peak-resort-2-p2": "https://jaypeakresort.com/sites/default/files/2025-04/Base%2BHotel-Map_Website_0.pdf#page=2",
     "jay-peak-resort-2-p1": "https://jaypeakresort.com/sites/default/files/2025-04/Base%2BHotel-Map_Website_0.pdf#page=1",
     "jay-peak-resort-1-p1": "https://jaypeakresort.com/sites/default/files/inline-files/JPR_Nordic_Map_Letter.pdf",
-    "jay-peak-resort-0-p1": "https://jaypeakresort.com/sites/default/files/2026-02/JPR_TrailMap_Winter_2025%2B2026_ToPRINT.pdf"
+    "jay-peak-resort-0-p1": "https://jaypeakresort.com/sites/default/files/2026-02/JPR_TrailMap_Winter_2025%2B2026_ToPRINT.pdf",
+    "large-area-parking-1": "https://jaypeakresort.com/first-timers-guide",
+    "large-area-parking-2": "https://jaypeakresort.com/first-timers-guide"
   },
   "sourceLabels": {
     "jay-peak-resort-2-p2": "Undated map · p. 2",
     "jay-peak-resort-2-p1": "Undated map · p. 1",
     "jay-peak-resort-1-p1": "Undated map · p. 1",
-    "jay-peak-resort-0-p1": "2025/26 map · p. 1"
+    "jay-peak-resort-0-p1": "2025/26 map · p. 1",
+    "large-area-parking-1": "Winter parking guide",
+    "large-area-parking-2": "Winter parking guide"
   },
   "places": [
     {
@@ -158,6 +162,194 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.5070683,44.9279332,-72.5013584,44.9319757/900x900.jpg?collection=naip&item=vt_m_4407204_se_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2025-08-11"
       }
+    },
+    {
+      "name": "Main Stateside lot",
+      "kind": "Parking",
+      "osm": "way/255673977",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -72.502776,
+        44.930202
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-72.502776,44.930202&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Long vehicle rows beside the base buildings occupy the west edge of the broad gravel lot."
+      },
+      "outline": [
+        [
+          -72.5038031,
+          44.9296395
+        ],
+        [
+          -72.5036817,
+          44.9295711
+        ],
+        [
+          -72.5033847,
+          44.9295977
+        ],
+        [
+          -72.503095,
+          44.9295113
+        ],
+        [
+          -72.5027637,
+          44.9294581
+        ],
+        [
+          -72.5025545,
+          44.9294391
+        ],
+        [
+          -72.5024284,
+          44.9294676
+        ],
+        [
+          -72.5023279,
+          44.9295616
+        ],
+        [
+          -72.5021415,
+          44.9297767
+        ],
+        [
+          -72.5020671,
+          44.9299197
+        ],
+        [
+          -72.5020544,
+          44.9301064
+        ],
+        [
+          -72.5021054,
+          44.9302749
+        ],
+        [
+          -72.5021508,
+          44.9304218
+        ],
+        [
+          -72.5020529,
+          44.9306041
+        ],
+        [
+          -72.5020382,
+          44.9306734
+        ],
+        [
+          -72.5021213,
+          44.9307247
+        ],
+        [
+          -72.5023976,
+          44.9307788
+        ],
+        [
+          -72.5025264,
+          44.9308379
+        ],
+        [
+          -72.5026833,
+          44.9309649
+        ],
+        [
+          -72.5028187,
+          44.9309193
+        ],
+        [
+          -72.5030601,
+          44.9307437
+        ],
+        [
+          -72.5031956,
+          44.9305348
+        ],
+        [
+          -72.5034249,
+          44.9302614
+        ],
+        [
+          -72.503559,
+          44.9300791
+        ],
+        [
+          -72.5038326,
+          44.9298835
+        ],
+        [
+          -72.5039855,
+          44.9297686
+        ],
+        [
+          -72.5039627,
+          44.929723
+        ],
+        [
+          -72.5038031,
+          44.9296395
+        ]
+      ],
+      "sector": "Stateside"
+    },
+    {
+      "name": "Main Hotel Jay lot",
+      "kind": "Parking",
+      "point": [
+        -72.5045016,
+        44.9387172
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-2",
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.5070523,44.9364714,-72.5013417,44.9405138/900x900.jpg?collection=naip&item=vt_m_4407204_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2025-08-11",
+        "checkedOn": "2026-12-24",
+        "observation": "The hotel’s outdoor rows lie between the covered area and the frontage road. Only the surface section with visible cars is outlined.",
+        "result": "aligned"
+      },
+      "sector": "Tramside",
+      "aerialPoint": true,
+      "outline": [
+        [
+          -72.5050853,
+          44.9387711
+        ],
+        [
+          -72.5047934,
+          44.9389777
+        ],
+        [
+          -72.504362,
+          44.9387801
+        ],
+        [
+          -72.5035625,
+          44.9384207
+        ],
+        [
+          -72.5038671,
+          44.9384387
+        ],
+        [
+          -72.5045777,
+          44.9385106
+        ],
+        [
+          -72.5047934,
+          44.9385824
+        ],
+        [
+          -72.5050853,
+          44.9387711
+        ]
+      ]
     }
   ]
 }

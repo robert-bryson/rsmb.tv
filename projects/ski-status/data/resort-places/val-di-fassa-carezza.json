@@ -29,7 +29,15 @@
     "large-pair-16-1": "https://www.fassa.com/en/accommodation/park-hotel-fedora",
     "large-pair-16-2": "https://www.fedorahp.com/servizi-2",
     "large-pair-16-3": "https://www.fassa.com/it/eventi-e-notizie/la-cabinovia-3s-di-campitello-rivoluziona-la-mobilita-in-val-di-fassa",
-    "large-pair-16-4": "https://www.fassa.com/it/servizi/ufficio-skipass-campitello-di-fassa"
+    "large-pair-16-4": "https://www.fassa.com/it/servizi/ufficio-skipass-campitello-di-fassa",
+    "large-parking-30-1": "https://eggental.com/de/infos/parkplatz-kabinenbahn-welschnofen_48316",
+    "large-parking-30-2": "https://carezza.it/de/info_service/FAQ/anreise_parken",
+    "large-parking-30-3": "https://carezza.it/Carezza/Winter/2026%202027/PDF/Carezza%20Parcheggio%20-%20Parplatz%20-Parking%2026-27.pdf",
+    "large-parking-30-4": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1284945.487,5849559.792,1285620.171,5850234.476&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image",
+    "large-parking-31-1": "https://www.sasspordoi.it/info-orari-e-prezzi/",
+    "large-parking-31-2": "https://www.camperonline.it/sosta-camper/aree-di-sosta/italia/trentino-alto-adige/parcheggio-passo-pordoi/12832",
+    "large-parking-31-3": "https://www.fassa.com/it/scopri-la-val-di-fassa/passi-dolomitici/passo-pordoi",
+    "large-parking-31-4": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1314207.453,5858476.825,1315289.52,5859558.892&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
   },
   "sourceLabels": {
     "val-di-fassa-carezza-0-p1": "2026/27 map · p. 1",
@@ -56,7 +64,15 @@
     "large-pair-16-1": "Visitor guide",
     "large-pair-16-2": "Visitor guide",
     "large-pair-16-3": "Visitor guide",
-    "large-pair-16-4": "Visitor guide"
+    "large-pair-16-4": "Visitor guide",
+    "large-parking-30-1": "Visitor guide",
+    "large-parking-30-2": "Visitor guide",
+    "large-parking-30-3": "Visitor plan",
+    "large-parking-30-4": "Visitor guide",
+    "large-parking-31-1": "Visitor guide",
+    "large-parking-31-2": "Visitor guide",
+    "large-parking-31-3": "Visitor guide",
+    "large-parking-31-4": "Visitor guide"
   },
   "places": [
     {
@@ -1044,6 +1060,197 @@
       "services": [
         "Fedora indoor pool",
         "Fedora sauna"
+      ]
+    },
+    {
+      "name": "Plangenbrugg gondola parking",
+      "kind": "Parking",
+      "point": [
+        11.5449438,
+        46.4318192
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-30-1",
+      "aerial": {
+        "provider": "South Tyrol 2023",
+        "url": "https://geoservices.buergernetz.bz.it/mapproxy/p_bz-Orthoimagery/wms?FORMAT=image/jpeg&VERSION=1.3.0&SERVICE=WMS&REQUEST=GetMap&LAYERS=Aerial-2023-RGB&STYLES=&CRS=EPSG:3857&WIDTH=512&HEIGHT=512&BBOX=1284934.833,5849574.11,1285355.599,5849994.875",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "South Tyrol’s 2023 aerial shows opposing rows. The marker moves from the aisle to the outside bays near the tourism pin. The wooded slope at the south end is excluded.",
+        "result": "aligned",
+        "support": "https://carezza.it/de/info_service/FAQ/anreise_parken"
+      },
+      "sector": "Nova Levante",
+      "outline": [
+        [
+          11.5447593,
+          46.4316106
+        ],
+        [
+          11.5446559,
+          46.4316513
+        ],
+        [
+          11.5448331,
+          46.4318395
+        ],
+        [
+          11.5451505,
+          46.4320227
+        ],
+        [
+          11.5452465,
+          46.4319616
+        ],
+        [
+          11.5449512,
+          46.4317937
+        ],
+        [
+          11.5447593,
+          46.4316106
+        ]
+      ],
+      "aerialPoint": true
+    },
+    {
+      "name": "Sass Pordoi cable car parking",
+      "kind": "Parking",
+      "osm": "way/167968216",
+      "osmTimestamp": "2023-07-16T16:22:49Z",
+      "point": [
+        11.8109039,
+        46.4877728
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-31-1",
+      "aerial": {
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8109039,46.4877728&level=18",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The provincial flight shows vehicles filling the paid lot across from the cable car. The outline follows the road and excludes the separate western bank. Follow winter signs for the open rows.",
+        "result": "aligned",
+        "support": "https://www.valdifassalift.it/it/inverno/gli-impianti-sciistici-di-risalita"
+      },
+      "sector": "Passo Pordoi",
+      "outline": [
+        [
+          11.8098386,
+          46.4884562
+        ],
+        [
+          11.8099084,
+          46.4884803
+        ],
+        [
+          11.8099892,
+          46.4884706
+        ],
+        [
+          11.8106331,
+          46.4882315
+        ],
+        [
+          11.8110918,
+          46.488085
+        ],
+        [
+          11.8112904,
+          46.4880085
+        ],
+        [
+          11.8112632,
+          46.4879296
+        ],
+        [
+          11.8112333,
+          46.4876305
+        ],
+        [
+          11.8113731,
+          46.4873726
+        ],
+        [
+          11.8116894,
+          46.4872937
+        ],
+        [
+          11.8117515,
+          46.487418
+        ],
+        [
+          11.8119766,
+          46.4876225
+        ],
+        [
+          11.8121843,
+          46.4875049
+        ],
+        [
+          11.812095,
+          46.4873859
+        ],
+        [
+          11.8122968,
+          46.4873459
+        ],
+        [
+          11.8122405,
+          46.4870653
+        ],
+        [
+          11.8117593,
+          46.4871347
+        ],
+        [
+          11.8109514,
+          46.4873433
+        ],
+        [
+          11.8106039,
+          46.4873388
+        ],
+        [
+          11.81044,
+          46.4875021
+        ],
+        [
+          11.8106025,
+          46.487868
+        ],
+        [
+          11.8105632,
+          46.4879642
+        ],
+        [
+          11.8105134,
+          46.4880201
+        ],
+        [
+          11.8102652,
+          46.4881021
+        ],
+        [
+          11.8101912,
+          46.4881309
+        ],
+        [
+          11.8100521,
+          46.4881932
+        ],
+        [
+          11.8099227,
+          46.4882726
+        ],
+        [
+          11.8098244,
+          46.4884095
+        ],
+        [
+          11.8098386,
+          46.4884562
+        ]
       ]
     }
   ]

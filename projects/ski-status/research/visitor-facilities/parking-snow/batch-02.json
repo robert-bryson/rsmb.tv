@@ -1,0 +1,361 @@
+{
+  "manifest": "manifests/20261224T193555Z.json",
+  "reviews": [
+    {
+      "area": "whitecap-mountains-resort",
+      "source": "https://whitecapresort.com/images//WhitecapMountains-Big.pdf",
+      "before": {
+        "name": "Whitecap base parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -90.3945132,
+          46.4079981
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.3974445,46.4059769,-90.3915819,46.4100193/900x900.jpg?collection=naip&item=wi_m_4609037_se_15_060_20240909&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "captured": "2024-09-09",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "The trail map shows parking beside the rental area and farther west by Whitecap Lodge. The marker stays on the gravel by the curved building. The eastern grass strips change between flights.",
+          "result": "site"
+        },
+        "sector": "Base area"
+      },
+      "original": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.3974445,46.4059769,-90.3915819,46.4100193/900x900.jpg?collection=naip&item=wi_m_4609037_se_15_060_20240909&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "b9968b879ae4bee6edb3b0fe7a6e0fe496435b3417bc087094abc9602b806458",
+        "captured": "2024-09-09"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.whitecapresort.com/winter/ski-snowboard-rentals",
+          "sha256": "cd9a20bf512cbfd86a3c4b63e6ca45c4441151f209a187dbb8096b6ece32d99b"
+        },
+        {
+          "url": "https://whitecapresort.com/images//WhitecapMountains-Big.pdf",
+          "sha256": "58df198f15712b6920afc4e25b976f28c0529114eab9493e5670be578c9e32ae"
+        }
+      ],
+      "view": {
+        "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-10062852.466,5845792.726,-10062489.894,5846155.298&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "b62b9b21b51bc37c8d4c2ce13b745d53591bcc0c434cb7d0abde55e79c5c80a2",
+        "provider": "USGS"
+      },
+      "otherViews": [
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.3977051,46.4057972,-90.3913213,46.410199/512x512.jpg?collection=sentinel-2-l2a&item=S2C_MSIL2A_20260216T165401_R026_T15TXM_20260216T201212&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "050c50273b6f8652fb5e39f692022ad30549594f5c24a607aa1b1d4625b5ae7b",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-02-16"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.3977051,46.4057972,-90.3913213,46.410199/512x512.jpg?collection=sentinel-2-l2a&item=S2C_MSIL2A_20260301T170231_R069_T15TXM_20260301T222512&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "a3825072e55eb21cdad2fc1d9f5963ce3c76d36239f76a3ba2815a17dc6c2b68",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-03-01"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.3967019,46.4064889,-90.3923245,46.4095073/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260125T170509_R069_T15TYM_20260125T222851&assets=B04&assets=B03&assets=B02&rescale=0,14700",
+          "sha256": "1047fa6dab168dd1ee983aa1618c184e0fc596dd42785e463d6089509e2ca247",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-01-25"
+        },
+        {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.3974445,46.4059769,-90.3915819,46.4100193/900x900.jpg?collection=naip&item=wi_m_4609037_se_15_060_20200801&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "sha256": "81cb41c6780284d83213c0a18cba49124b2de4ecc34a95e3359c6b5abdf34fbc",
+          "captured": "2020-08-01"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-10062801.706,5845843.486,-10062540.654,5846104.538&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "d85c9af48a3aa024f2c8bd9e7131922668cf8c490d8619621771240543192036"
+        }
+      ],
+      "observation": "The marker is on the apron at the curved rental building. The winter map includes parking toward County E. Driveways and grass strips change across the apron.",
+      "winterEvidence": "February and March scenes show dark approaches beside a snow-covered field. Neither scene resolves the parking rows where the drives meet. The 2020 flight shows the same gravel apron.",
+      "nextCheck": "Check a signed winter traffic plan for the rental building, the through route and the grass rows along County E."
+    },
+    {
+      "area": "shames-mountain",
+      "source": "https://mymountaincoop.ca/shames-mountain/getting-here/overnight-parking-policy/",
+      "before": {
+        "name": "Lower parking lot",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -128.952461,
+          54.485449
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-128.952461,54.485449&level=18",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "The plan identifies upper and lower lots. The aerials show the lower lot beside the switchback. The marker stays east of the median. Follow the operator’s overnight policy.",
+          "result": "site",
+          "support": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/all-seasons-resorts/my_recreational_mountain_ski_cooperative-_shames_master_plan_2018_draft.pdf"
+        },
+        "sector": "Main lodge"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-14355137.475,7262420.74,-14354707.115,7262851.1&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "16bcf8305c2e401217f524dc0124c4193431bf3652c27a030200c815331b0bc5"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/all-seasons-resorts/my_recreational_mountain_ski_cooperative-_shames_master_plan_2018_draft.pdf",
+          "sha256": "c9325e3e752261fbcee2dd6e14c63586d7a71e32419405a56f0f8e30e0b42ab7"
+        },
+        {
+          "url": "https://mymountaincoop.ca/shames-mountain/getting-here/overnight-parking-policy/",
+          "sha256": "5adfc75995cd8a6437bf755905c82428c7067261d23c9797547f61b1f8c387ef"
+        }
+      ],
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-14355077.224,7262480.991,-14354767.366,7262790.849&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "9196b73f8e77d166c8bcf2bada2b49121dd15a3a9d46f98535b4cd414a2166a6"
+      },
+      "otherViews": [
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-128.9562496,54.4832481,-128.9486724,54.4876499/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260116T195649_R085_T09UVA_20260116T220007&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "24fa3055342579bb47376c31ff136a0dbdc29b14533f1fc3368a89f5096ec055",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-01-16"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-128.9562496,54.4832481,-128.9486724,54.4876499/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260123T194619_R042_T09UVA_20260123T214239&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "a45b1246539406d00d00bbc830fed7bbb70894be8ea6a382474a2dee50786633",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-01-23"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-128.9550589,54.4839398,-128.9498631,54.4869582/512x512.jpg?collection=sentinel-2-l2a&item=S2C_MSIL2A_20260121T195731_R085_T09UVA_20260121T211210&assets=B04&assets=B03&assets=B02&rescale=0,14700",
+          "sha256": "f0683e269a47c96572e78b153a5a204f31428f01f5a7c511ec735d013fd5980d",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-01-21"
+        },
+        {
+          "url": "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-128.9540847,54.4845058,-128.9508373,54.4863922",
+          "sha256": "bae3f4c28135e07798a88c89af8d9cdf19796ea0f44ad943003e3276fb264049",
+          "provider": "Province of British Columbia"
+        },
+        {
+          "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10/16/20891/9292",
+          "sha256": "80ff7e6b5cb6b84a809c64c5638be4845fefce7aa7a4c5e2b8ab0b950c24a984",
+          "provider": "Esri Wayback",
+          "release": "2014-02-20"
+        }
+      ],
+      "observation": "The marker is east of the divider in the lower lot. The operator directs overnight guests to this lot and warns of early plowing. Check signs for the allocated spaces.",
+      "winterEvidence": "January imagery shows the clearing between the road and trees. Reflected snow obscures the divider. The provincial image predates the current layout and the historical view only shows patchy snow.",
+      "nextCheck": "Find a plowing plan or winter photograph that separates the overnight row, the divider and the drive aisle."
+    },
+    {
+      "area": "mount-cain",
+      "source": "https://www.mountcain.com/getting-to-cain/",
+      "before": {
+        "name": "Main Parking Lot",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -126.35408,
+          50.218809
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-126.35408,50.218809&level=18",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "The operator diagram puts public parking along the downhill edge west of the lodge junction. The December plowing notice confirms that only part of the lot may be cleared.",
+          "result": "site",
+          "support": "https://www.mountcain.com/wp-content/uploads/2026/11/parking-lot-map-980x385-1.jpg"
+        },
+        "sector": "L1 base"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-14065867.201,6484060.936,-14065476.489,6484451.648&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "a539a0c6f7e37ba5d5add17baee6305af461713e3dbdb894ed77aaf7b5af494f"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.mountcain.com/wp-content/uploads/2026/11/parking-lot-map-980x385-1.jpg",
+          "sha256": "380115f971ae2b68d9dda5e5c3866d2b19c7b8176e471c653f3486df582c0670"
+        },
+        {
+          "url": "https://www.mountcain.com/opening-update-closed-dec-19-20-friday-decision-for-dec-21-23-parking-hill-access/",
+          "sha256": "a1d6a7a782de191a86d2dd167548e3712e89c2f55242a47ff3121b1b01d9cf90"
+        },
+        {
+          "url": "https://www.mountcain.com/getting-to-cain/",
+          "sha256": "827dbe1e0fb155b86c9f51143ec8b84aa0411bc5161cf931a676b15282210e41"
+        }
+      ],
+      "view": {
+        "url": "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-126.3555541,50.2178658,-126.3526059,50.2197522",
+        "sha256": "a8fc80d5bd76295661a614f6f2ce5e6c7441f669d3bebd0f9bbec7f1d9aa156f",
+        "provider": "Province of British Columbia"
+      },
+      "otherViews": [
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-126.3575196,50.2166081,-126.3506404,50.2210099/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260117T192639_R099_T09UXR_20260117T224817&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "409cca5f5c35ef9430ac2f31e68293c35ab53a50fe4442da82205f04be94ca0c",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-01-17"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-126.3575196,50.2166081,-126.3506404,50.2210099/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260301T193229_R142_T09UXR_20260301T231106&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "27079fe8875066b43b4ac0a41671b85a36c251a1d2f24a8e0e0085563c90170a",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-03-01"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-126.3564386,50.2172998,-126.3517214,50.2203182/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260219T193339_R142_T09UXR_20260219T213422&assets=B04&assets=B03&assets=B02&rescale=0,14700",
+          "sha256": "e10cb12f4a4a5e74389b45da323778e37e332b1c1b3c8960dbd83dbbcfa26005",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-02-19"
+        },
+        {
+          "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10/17/44328/19531",
+          "sha256": "2d3a9487932ed753a1e52ec289d1e82e243684091502e6e74bff1ec44cb04164",
+          "provider": "Esri Wayback",
+          "release": "2014-02-20"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-14065835.944,6484092.193,-14065507.746,6484420.391&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "e724292cd2530937aa29ef43b17e90f9ac3521ee5bd193746f1adbe4d1d4d135"
+        }
+      ],
+      "observation": "This section is on the downhill side of Main Parking between the long-vehicle area and staff parking near Cain Lodge. Check the plowing notice and follow signs on arrival.",
+      "winterEvidence": "The operator marks a public strip on each side of the road. The historical snow image and January scene show a dark open corridor. March snow extends across it. The section covers only the middle of the marked downhill strip.",
+      "boundary": [
+        [
+          188,
+          230
+        ],
+        [
+          270,
+          253
+        ],
+        [
+          270,
+          264
+        ],
+        [
+          188,
+          241
+        ],
+        [
+          188,
+          230
+        ]
+      ]
+    },
+    {
+      "area": "asessippi-ski-area-resort",
+      "source": "https://asessippi.com/wp-content/uploads/2025/11/Asessippi-Trail-Map-Informational-2025-26-Compressed.pdf",
+      "before": {
+        "name": "Day Lodge parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          -101.340163,
+          50.952052
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-101.340163,50.952052&level=18",
+          "method": "winter",
+          "checkedOn": "2026-12-24",
+          "observation": "Vehicle rows northwest of the day lodge line up with the main apron in the wider view. The route west and the lodge approach both cross the open surface.",
+          "result": "site"
+        },
+        "sector": "Day Lodge"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-11281333.764,6612618.233,-11280936.92,6613015.077&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "8a36c705c34931bb63896ae8622dc3843a25628aa403ac2e7734a702959c43db"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://asessippi.com/wp-content/uploads/2025/11/Asessippi-Trail-Map-Informational-2025-26-Compressed.pdf",
+          "sha256": "463e5e64e5b451fa7434dff8b4b5496da6b0129a64392b6548e92662b5893c58"
+        }
+      ],
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-11281313.128,6612638.869,-11280957.556,6612994.441&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "fa06160b53a31c183478d0c771dc3a99bb8dd090f88a44151a478247201cc404"
+      },
+      "otherViews": [
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-101.3436566,50.9498511,-101.3366694,50.9542529/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260216T174309_R098_T14ULB_20260216T212808&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "18d389b3a08c325c64d0cbff5c1af2eaa0301cc6f935dd09529bab9a844fd57e",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-02-16"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-101.3436566,50.9498511,-101.3366694,50.9542529/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260110T175619_R141_T13UGS_20260110T212422&assets=B04&assets=B03&assets=B02&rescale=800,9900",
+          "sha256": "42dcda4fd1e2661e8e8a5b0453bb2e5a6236900b5e21b2b1cc7448dd74633cce",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-01-10"
+        },
+        {
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-101.3425586,50.9505428,-101.3377674,50.9535612/512x512.jpg?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260226T174159_R098_T13UGS_20260226T213021&assets=B04&assets=B03&assets=B02&rescale=0,14700",
+          "sha256": "b8fe819274066dc14aa585be07e111f3a2b0aa1b8fe680776c6fb6edcc545677",
+          "provider": "Copernicus Sentinel-2",
+          "captured": "2026-02-26"
+        },
+        {
+          "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/26120/17/43907/28639",
+          "sha256": "a7d7cb8ce7b772b6e7182666e81207ca20501602e235fa55b43a07dc978821d3",
+          "provider": "Esri Wayback",
+          "release": "2021-12-21"
+        },
+        {
+          "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/4756/17/43907/28639",
+          "sha256": "4f1e8e3e5470613434e976efcc6699a5cf5c2a8eb023defccd74b5ad11634277",
+          "provider": "Esri Wayback",
+          "release": "2019-12-12"
+        },
+        {
+          "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12718/17/43907/28639",
+          "sha256": "fa66b3071c348cacff15d4687db4155353d3e9e9fcc9465992d773dbb5ff47f6",
+          "provider": "Esri Wayback",
+          "release": "2026-12-17"
+        }
+      ],
+      "observation": "The marker moves south toward the short vehicle row northwest of the day lodge. Buses also use the apron. Check signs for the parking and unloading lanes.",
+      "winterEvidence": "Two historical views show a short row of cars just north of the lodge approach. Buses appear farther north. January and February scenes show the connected arms of the lot but cannot separate traffic lanes.",
+      "nextCheck": "Check a signed school bus and visitor traffic plan against the plowed edge of the east parking row.",
+      "pixel": [
+        286,
+        316
+      ]
+    }
+  ]
+}

@@ -5,10 +5,14 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "snow-summit-0-p1": "https://www.bigbearmountainresort.com/-/media/big-bear-mountain-resort-media/brand-assets/maps/winter-trail-maps/2026-snow-summit-winter-trail-map-2400x1790.jpg?rev=6c35a361dbc949f9815dd40f534de181"
+    "snow-summit-0-p1": "https://www.bigbearmountainresort.com/-/media/big-bear-mountain-resort-media/brand-assets/maps/winter-trail-maps/2026-snow-summit-winter-trail-map-2400x1790.jpg?rev=6c35a361dbc949f9815dd40f534de181",
+    "large-area-parking-1": "https://www.bigbearmountainresort.com/transportation/parking/day",
+    "large-area-parking-2": "https://www.bigbearmountainresort.com/transportation/parking"
   },
   "sourceLabels": {
-    "snow-summit-0-p1": "2026/27 map · p. 1"
+    "snow-summit-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide",
+    "large-area-parking-2": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +31,194 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.8910365,34.2342736,-116.8861468,34.2383161/900x900.jpg?collection=naip&item=ca_m_3411649_ne_11_060_20240816&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-08-16"
       }
+    },
+    {
+      "name": "Snow Summit Upper Lot",
+      "kind": "Parking",
+      "osm": "way/251838494",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -116.8904393,
+        34.2367838
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-116.8904393,34.2367838&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Multiple vehicle rows extend along the base buildings at the Summit Boulevard approach."
+      },
+      "outline": [
+        [
+          -116.888572,
+          34.2363939
+        ],
+        [
+          -116.8885854,
+          34.2371783
+        ],
+        [
+          -116.8903126,
+          34.2371727
+        ],
+        [
+          -116.8923,
+          34.237195
+        ],
+        [
+          -116.8923,
+          34.2367611
+        ],
+        [
+          -116.892437,
+          34.2366054
+        ],
+        [
+          -116.8920492,
+          34.2366032
+        ],
+        [
+          -116.8920635,
+          34.2363971
+        ],
+        [
+          -116.8917872,
+          34.2363874
+        ],
+        [
+          -116.8917917,
+          34.2366018
+        ],
+        [
+          -116.8904701,
+          34.2365944
+        ],
+        [
+          -116.8904407,
+          34.2363776
+        ],
+        [
+          -116.8901367,
+          34.2363726
+        ],
+        [
+          -116.8901018,
+          34.2365923
+        ],
+        [
+          -116.8896038,
+          34.2365942
+        ],
+        [
+          -116.8891799,
+          34.236392
+        ],
+        [
+          -116.888572,
+          34.2363939
+        ]
+      ],
+      "sector": "Snow Summit"
+    },
+    {
+      "name": "Brownie Lane Lot",
+      "kind": "Parking",
+      "osm": "way/568605408",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -116.8839483,
+        34.2435424
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-116.8839483,34.2435424&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The named satellite parking strip follows Brownie Lane. Check shuttle and opening status before use."
+      },
+      "outline": [
+        [
+          -116.8856629,
+          34.2426149
+        ],
+        [
+          -116.8857055,
+          34.2427178
+        ],
+        [
+          -116.8858059,
+          34.2429604
+        ],
+        [
+          -116.8854979,
+          34.243065
+        ],
+        [
+          -116.8849258,
+          34.2432742
+        ],
+        [
+          -116.8843593,
+          34.2435697
+        ],
+        [
+          -116.8836388,
+          34.2439789
+        ],
+        [
+          -116.8830502,
+          34.24447
+        ],
+        [
+          -116.8828085,
+          34.2444063
+        ],
+        [
+          -116.8825515,
+          34.2443342
+        ],
+        [
+          -116.8825205,
+          34.2442631
+        ],
+        [
+          -116.8826656,
+          34.2440802
+        ],
+        [
+          -116.8829607,
+          34.2438467
+        ],
+        [
+          -116.8834343,
+          34.2435704
+        ],
+        [
+          -116.8842012,
+          34.2431473
+        ],
+        [
+          -116.88485,
+          34.2428686
+        ],
+        [
+          -116.8853606,
+          34.2426903
+        ],
+        [
+          -116.8854607,
+          34.2426582
+        ],
+        [
+          -116.8856629,
+          34.2426149
+        ]
+      ],
+      "sector": "Shuttle parking"
     }
   ]
 }

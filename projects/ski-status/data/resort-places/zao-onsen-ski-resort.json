@@ -33,7 +33,27 @@
     "large-pair-24-3": "https://www.murasaki.co.jp/news/2038/",
     "large-pair-24-4": "https://feel-the-zao.jp/stay/stay-675/",
     "large-pair-24-5": "https://zaochuoropeway.co.jp/jp/summer/access.php",
-    "large-pair-24-6": "https://zaomountainresort.com/parking/"
+    "large-pair-24-6": "https://zaomountainresort.com/parking/",
+    "large-parking-21-1": "https://zaomountainresort.com/parking/",
+    "large-parking-21-2": "https://netcamcam.net/zao-parking/public/",
+    "large-parking-21-3": "https://note.com/kta_climbandski/n/n903448f71ee2",
+    "large-parking-21-4": "https://zaomountainresort.com/post-7632/",
+    "large-parking-21-5": "https://zaomountainresort.com/wp-content/uploads/2026/12/ffe237ac4e32be954515f38b1ea36ab7.jpeg",
+    "large-parking-22-1": "https://zao-takayudo.jp/column/1213",
+    "large-parking-22-2": "https://www.visityamagata.jp/topics-zaohigaerionsen-kyodoyokujo/",
+    "large-parking-22-3": "https://haveagood.holiday/spots/3295684/map",
+    "large-parking-22-4": "https://zaomountainresort.com/parking/",
+    "large-parking-23-1": "https://zaomountainresort.com/parking/",
+    "large-parking-23-2": "https://www.zaochuoropeway.co.jp/jp/winter/access.php",
+    "large-parking-23-3": "https://zaochuoropeway.co.jp/jp/winter/nakamori.php",
+    "large-parking-23-4": "https://note.com/kta_climbandski/n/n903448f71ee2",
+    "large-parking-23-5": "https://netcamcam.net/zao-parking/public/",
+    "large-parking-24-1": "https://zaomountainresort.com/post-7544/",
+    "large-parking-24-2": "https://zaomountainresort.com/wp-content/uploads/2026/11/bd1dec708c6df0d24c39c33a563c5576.jpg",
+    "large-parking-24-3": "https://zaomountainresort.com/parking/",
+    "large-parking-24-4": "https://netcamcam.net/zao-parking/public/",
+    "large-parking-24-5": "https://www.jupeer-zao.com/uwanodai/",
+    "large-parking-24-6": "https://note.com/kta_climbandski/n/n903448f71ee2"
   },
   "sourceLabels": {
     "zao-onsen-ski-resort-base5-p1": "2026/27 map · p. 1",
@@ -64,7 +84,27 @@
     "large-pair-24-3": "Visitor guide",
     "large-pair-24-4": "Visitor guide",
     "large-pair-24-5": "Visitor guide",
-    "large-pair-24-6": "Visitor guide"
+    "large-pair-24-6": "Visitor guide",
+    "large-parking-21-1": "Visitor guide",
+    "large-parking-21-2": "Visitor guide",
+    "large-parking-21-3": "Visitor guide",
+    "large-parking-21-4": "Visitor guide",
+    "large-parking-21-5": "Visitor guide",
+    "large-parking-22-1": "Visitor guide",
+    "large-parking-22-2": "Visitor guide",
+    "large-parking-22-3": "Visitor guide",
+    "large-parking-22-4": "Visitor guide",
+    "large-parking-23-1": "Visitor guide",
+    "large-parking-23-2": "Visitor guide",
+    "large-parking-23-3": "Visitor guide",
+    "large-parking-23-4": "Visitor guide",
+    "large-parking-23-5": "Visitor guide",
+    "large-parking-24-1": "Visitor guide",
+    "large-parking-24-2": "Visitor guide",
+    "large-parking-24-3": "Visitor guide",
+    "large-parking-24-4": "Visitor guide",
+    "large-parking-24-5": "Visitor guide",
+    "large-parking-24-6": "Visitor guide"
   },
   "places": [
     {
@@ -650,6 +690,277 @@
       },
       "food": [
         "Zao Center Plaza restaurant"
+      ]
+    },
+    {
+      "name": "P5 Yokokura ropeway parking",
+      "kind": "Parking",
+      "point": [
+        140.3948414,
+        38.1619255
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-21-1",
+      "aerial": {
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/38.1619255/140.3948414/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The marked bays form a short row beside Sanroku Station. The operator map links to the station side. Follow the separate gate signs for Yokokura No. 3.",
+        "result": "aligned",
+        "support": "https://zaomountainresort.com/post-7632/"
+      },
+      "sector": "Yokokura",
+      "outline": [
+        [
+          140.3947002,
+          38.1618893
+        ],
+        [
+          140.394904,
+          38.1620496
+        ],
+        [
+          140.3950059,
+          38.1619863
+        ],
+        [
+          140.394786,
+          38.1618134
+        ],
+        [
+          140.3947002,
+          38.1618893
+        ]
+      ],
+      "aerialPoint": true
+    },
+    {
+      "name": "Reisen Plaza visitor parking",
+      "kind": "Parking",
+      "osm": "way/854848650",
+      "osmTimestamp": "2020-10-04T08:42:48Z",
+      "point": [
+        140.3969819,
+        38.1681159
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-22-1",
+      "aerial": {
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=140.3969819,38.1681159&level=18",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "This narrow visitor court is opposite Yoshidaya on Takayu Street. The local guide describes six or seven spaces. Skiers should use the designated ski lots.",
+        "result": "aligned"
+      },
+      "sector": "Zao Onsen",
+      "outline": [
+        [
+          140.3968886,
+          38.168262
+        ],
+        [
+          140.3970215,
+          38.1683478
+        ],
+        [
+          140.3970662,
+          38.167916
+        ],
+        [
+          140.3969653,
+          38.167884
+        ],
+        [
+          140.3968886,
+          38.168262
+        ]
+      ]
+    },
+    {
+      "name": "P4 Nakamori Chuo Ropeway parking",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        140.39551,
+        38.165158
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-23-1",
+      "aerial": {
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#18/38.165158/140.39551/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The northern parking apron lies inside the bend above Onsen Station. Its station map link lands farther south. This section excludes the western permit lot and the station frontage.",
+        "result": "aligned",
+        "support": "https://netcamcam.net/zao-parking/public/"
+      },
+      "sector": "Nakamori",
+      "outline": [
+        [
+          140.3954297,
+          38.1652719
+        ],
+        [
+          140.3956282,
+          38.1652719
+        ],
+        [
+          140.3956282,
+          38.1651328
+        ],
+        [
+          140.3954297,
+          38.1651328
+        ],
+        [
+          140.3954297,
+          38.1652719
+        ]
+      ]
+    },
+    {
+      "name": "P2 Uwanodai No. 1 parking",
+      "kind": "Parking",
+      "osm": "way/855381947",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        140.395774,
+        38.1697932
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-24-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/38.1697932/140.395774/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-23",
+        "observation": "The lot is alongside the red-roofed gymnasium. The winter entrance sign reads P2. Check advance reservation requirements."
+      },
+      "outline": [
+        [
+          140.3956519,
+          38.1693371
+        ],
+        [
+          140.3955026,
+          38.1700765
+        ],
+        [
+          140.3958093,
+          38.1702493
+        ],
+        [
+          140.3958591,
+          38.1701889
+        ],
+        [
+          140.3959711,
+          38.1700529
+        ],
+        [
+          140.395893,
+          38.1700159
+        ],
+        [
+          140.3959153,
+          38.1699673
+        ],
+        [
+          140.3959573,
+          38.1699001
+        ],
+        [
+          140.3960506,
+          38.1699361
+        ],
+        [
+          140.3961162,
+          38.1698373
+        ],
+        [
+          140.3959862,
+          38.1698017
+        ],
+        [
+          140.3960409,
+          38.1695677
+        ],
+        [
+          140.3959949,
+          38.1695593
+        ],
+        [
+          140.3960123,
+          38.1695007
+        ],
+        [
+          140.3960583,
+          38.1695091
+        ],
+        [
+          140.3960896,
+          38.1694532
+        ],
+        [
+          140.3959735,
+          38.1694235
+        ],
+        [
+          140.3959131,
+          38.1694073
+        ],
+        [
+          140.3956519,
+          38.1693371
+        ]
+      ],
+      "sector": "Uwanodai"
+    },
+    {
+      "name": "P1 Ryuzan parking",
+      "kind": "Parking",
+      "osm": "way/855893217",
+      "osmTimestamp": "2020-10-06T12:03:40Z",
+      "point": [
+        140.3968873,
+        38.1734489
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-24-3",
+      "aerial": {
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=140.3968873,38.1734489&level=18",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The resort map points into this central Ryuzan bench. Only the mapped middle terrace is shown. Follow signs for the other levels of P1.",
+        "result": "aligned",
+        "support": "https://netcamcam.net/zao-parking/public/"
+      },
+      "sector": "Uwanodai",
+      "outline": [
+        [
+          140.3963462,
+          38.1733948
+        ],
+        [
+          140.3971611,
+          38.1736995
+        ],
+        [
+          140.3973176,
+          38.1734627
+        ],
+        [
+          140.3966685,
+          38.1731984
+        ],
+        [
+          140.3963462,
+          38.1733948
+        ]
       ]
     }
   ]

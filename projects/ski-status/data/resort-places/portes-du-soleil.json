@@ -43,7 +43,13 @@
     "large-pair-4-1": "https://www.regiondentsdumidi.ch/fr/7486902-parking-p6-morgins-75444/",
     "large-pair-4-2": "https://www.regiondentsdumidi.ch/en/7486284-parking-p5-morgins-75438/",
     "large-pair-4-3": "https://www.regiondentsdumidi.ch/fr/4749509-office-du-tourisme-rddm-a-morgins-12885/",
-    "large-pair-4-4": "https://www.regiondentsdumidi.ch/fr/7486278-parking-p3-morgins-75431/"
+    "large-pair-4-4": "https://www.regiondentsdumidi.ch/fr/7486278-parking-p3-morgins-75431/",
+    "large-parking-25-1": "https://cartes.hautchablais.fr/fr/commerces-et-services/parking-palais-des-sports",
+    "large-parking-25-2": "https://www.morzine-avoriaz.com/sejourner/pratique/venir-a-morzine/en-voiture/",
+    "large-parking-25-3": "https://hautesavoiemontblanc-tourisme.com/offres/parking-palais-des-sports-morzine-fr-6060518/",
+    "large-parking-25-4": "https://morzine360.com/sejour/ou-se-garer-a-morzine/",
+    "large-parking-25-5": "https://www.morzine-avoriaz.com/equipement/telecabine-de-super-morzine/",
+    "large-parking-25-6": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=745951.933,5809531.732,746506.565,5810086.365&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
   },
   "sourceLabels": {
     "lodges0": "2026/27 directory",
@@ -84,7 +90,13 @@
     "large-pair-4-1": "Visitor guide",
     "large-pair-4-2": "Visitor guide",
     "large-pair-4-3": "Visitor guide",
-    "large-pair-4-4": "Visitor guide"
+    "large-pair-4-4": "Visitor guide",
+    "large-parking-25-1": "Visitor guide",
+    "large-parking-25-2": "Visitor guide",
+    "large-parking-25-3": "Visitor guide",
+    "large-parking-25-4": "Visitor guide",
+    "large-parking-25-5": "Visitor guide",
+    "large-parking-25-6": "Visitor guide"
   },
   "places": [
     {
@@ -1340,6 +1352,136 @@
         "observation": "The tourism office is on the north side of the lift approach beside the square."
       },
       "sector": "Morgins"
+    },
+    {
+      "name": "Palais des Sports parking",
+      "kind": "Parking",
+      "osm": "way/53165453",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        6.7049462,
+        46.1836693
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-25-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.7049462,46.1836693&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The public rows run along the sports hall below the village. Allow for the uphill connection to Super Morzine and check seasonal fees."
+      },
+      "outline": [
+        [
+          6.7041912,
+          46.1840656
+        ],
+        [
+          6.7043856,
+          46.183891
+        ],
+        [
+          6.7045152,
+          46.1837852
+        ],
+        [
+          6.7045737,
+          46.1837512
+        ],
+        [
+          6.7046032,
+          46.1837479
+        ],
+        [
+          6.7046837,
+          46.1836857
+        ],
+        [
+          6.7047333,
+          46.1836536
+        ],
+        [
+          6.7047916,
+          46.1836235
+        ],
+        [
+          6.7048606,
+          46.1835998
+        ],
+        [
+          6.7049318,
+          46.1835613
+        ],
+        [
+          6.7050076,
+          46.1835293
+        ],
+        [
+          6.7052583,
+          46.1834304
+        ],
+        [
+          6.7055599,
+          46.1831809
+        ],
+        [
+          6.7056023,
+          46.1831778
+        ],
+        [
+          6.7056204,
+          46.1833083
+        ],
+        [
+          6.7055654,
+          46.1833575
+        ],
+        [
+          6.7054273,
+          46.1834745
+        ],
+        [
+          6.7053211,
+          46.1835592
+        ],
+        [
+          6.7052294,
+          46.1836325
+        ],
+        [
+          6.7050069,
+          46.18381
+        ],
+        [
+          6.7049813,
+          46.1838304
+        ],
+        [
+          6.7046542,
+          46.1840915
+        ],
+        [
+          6.7046141,
+          46.1840688
+        ],
+        [
+          6.704506,
+          46.1841607
+        ],
+        [
+          6.704337,
+          46.1840752
+        ],
+        [
+          6.70425,
+          46.1840949
+        ],
+        [
+          6.7041912,
+          46.1840656
+        ]
+      ],
+      "sector": "Morzine · Super Morzine"
     }
   ]
 }

@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "kicking-horse-new7-p1": "https://kickinghorseresort.com/wp-content/uploads/2026/12/KHmap26-FOLDED-MAPv2-1.pdf",
-    "lodges0": "https://kickinghorseresort.com/wp-content/uploads/2025/12/KHMR_base_map-2025.pdf"
+    "lodges0": "https://kickinghorseresort.com/wp-content/uploads/2025/12/KHMR_base_map-2025.pdf",
+    "large-area-parking-1": "https://kickinghorseresort.com/wp-content/uploads/2025/12/KHMR_base_map-2025.pdf"
   },
   "sourceLabels": {
     "kicking-horse-new7-p1": "Undated map · p. 1",
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -171,6 +173,116 @@
           "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.0512717,51.3008428&level=17"
         }
       }
+    },
+    {
+      "name": "Day Lodge parking",
+      "kind": "Parking",
+      "osm": "way/172464391",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -117.049192,
+        51.2992876
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-117.049192,51.2992876&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The cleared triangular lot is beside the lodge access road. Check the resort for construction restrictions."
+      },
+      "outline": [
+        [
+          -117.0498322,
+          51.298887
+        ],
+        [
+          -117.0495349,
+          51.2988165
+        ],
+        [
+          -117.049216,
+          51.2987126
+        ],
+        [
+          -117.0490198,
+          51.2986482
+        ],
+        [
+          -117.0487891,
+          51.2987284
+        ],
+        [
+          -117.0484584,
+          51.2987219
+        ],
+        [
+          -117.0482765,
+          51.2987428
+        ],
+        [
+          -117.0482047,
+          51.2988261
+        ],
+        [
+          -117.048197,
+          51.2989175
+        ],
+        [
+          -117.0482739,
+          51.2990088
+        ],
+        [
+          -117.0484892,
+          51.2990905
+        ],
+        [
+          -117.0488147,
+          51.2994319
+        ],
+        [
+          -117.049153,
+          51.299605
+        ],
+        [
+          -117.0493811,
+          51.2997796
+        ],
+        [
+          -117.0494811,
+          51.2999223
+        ],
+        [
+          -117.0496298,
+          51.2999271
+        ],
+        [
+          -117.0497349,
+          51.2998886
+        ],
+        [
+          -117.0496503,
+          51.2994383
+        ],
+        [
+          -117.0497554,
+          51.2994046
+        ],
+        [
+          -117.0496272,
+          51.2990953
+        ],
+        [
+          -117.0497579,
+          51.298996
+        ],
+        [
+          -117.0498322,
+          51.298887
+        ]
+      ],
+      "sector": "Day Lodge"
     }
   ]
 }

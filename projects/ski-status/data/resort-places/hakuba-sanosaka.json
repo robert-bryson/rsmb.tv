@@ -3,11 +3,13 @@
   "checkedOn": "2026-12-18",
   "sources": {
     "hakuba-sanosaka-new101-p1": "https://sanosaka.jp/wp/wp-content/uploads/2026/12/gelendemap_1210.jpg",
-    "operator-b1186a8b209d": "https://sanosaka.jp/restaurant/"
+    "operator-b1186a8b209d": "https://sanosaka.jp/restaurant/",
+    "large-area-parking-1": "https://sanosaka.jp/access/"
   },
   "sourceLabels": {
     "hakuba-sanosaka-new101-p1": "Undated map · p. 1",
-    "operator-b1186a8b209d": "Visitor information"
+    "operator-b1186a8b209d": "Visitor information",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -32,6 +34,53 @@
         "Equipment rentals",
         "Lift tickets",
         "Changing rooms and lockers"
+      ]
+    },
+    {
+      "name": "Lots 1 and 2",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        137.842715,
+        36.629559
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#16/36.629559/137.842715/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The operator’s P1 marker is 6 m east in this same western lot. P2 is across the tree strip. Only the open interior of P1 beside the railway is outlined.",
+        "result": "aligned",
+        "support": "https://www.google.com/maps/d/embed?mid=10Qchm5iOfp2JOQD2xQRdsjGj1X3STt0&ehbc=2E312F"
+      },
+      "sector": "Castor Plaza",
+      "outline": [
+        [
+          137.8425837,
+          36.6297182
+        ],
+        [
+          137.8429699,
+          36.6296837
+        ],
+        [
+          137.8429484,
+          36.6294943
+        ],
+        [
+          137.842648,
+          36.6295115
+        ],
+        [
+          137.8425837,
+          36.6295632
+        ],
+        [
+          137.8425837,
+          36.6297182
+        ]
       ]
     }
   ],

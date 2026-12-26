@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "purgatory-resort-0-p1": "https://www.purgatory.ski/wp-content/uploads/sites/2/2026/11/Purgatory_Winter26-27_TrailMap_Website.pdf",
-    "purgatory-resort-access5-p1": "https://www.purgatory.ski/wp-content/uploads/sites/2/2022/07/EV-Area-Map-2.pdf"
+    "purgatory-resort-access5-p1": "https://www.purgatory.ski/wp-content/uploads/sites/2/2022/07/EV-Area-Map-2.pdf",
+    "large-area-parking-1": "https://www.purgatory.ski/transportation-and-shuttle-services/"
   },
   "sourceLabels": {
     "purgatory-resort-0-p1": "2026/27 map · p. 1",
-    "purgatory-resort-access5-p1": "Undated map · p. 1"
+    "purgatory-resort-access5-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -109,6 +111,140 @@
         "outcome": "confirmed",
         "note": "The connected village wing includes the pin in both building layers."
       }
+    },
+    {
+      "name": "Main Village lot",
+      "kind": "Parking",
+      "osm": "way/339465701",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -107.812607,
+        37.6319234
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-107.812607,37.6319234&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The long village lot has parked rows beside the base road above the larger lower parking area."
+      },
+      "outline": [
+        [
+          -107.8133781,
+          37.6316192
+        ],
+        [
+          -107.8134143,
+          37.6315009
+        ],
+        [
+          -107.8134103,
+          37.6314443
+        ],
+        [
+          -107.8133507,
+          37.6313907
+        ],
+        [
+          -107.8133109,
+          37.6313403
+        ],
+        [
+          -107.8132831,
+          37.6312742
+        ],
+        [
+          -107.8132712,
+          37.6311829
+        ],
+        [
+          -107.8132433,
+          37.631101
+        ],
+        [
+          -107.8131837,
+          37.6311262
+        ],
+        [
+          -107.8123368,
+          37.6318221
+        ],
+        [
+          -107.8119432,
+          37.6321496
+        ],
+        [
+          -107.8118473,
+          37.6322401
+        ],
+        [
+          -107.8118849,
+          37.632323
+        ],
+        [
+          -107.8118634,
+          37.6324462
+        ],
+        [
+          -107.8116864,
+          37.6327457
+        ],
+        [
+          -107.811812,
+          37.6327101
+        ],
+        [
+          -107.8122014,
+          37.6325418
+        ],
+        [
+          -107.8126867,
+          37.6322315
+        ],
+        [
+          -107.8129093,
+          37.6320457
+        ],
+        [
+          -107.8129968,
+          37.6319292
+        ],
+        [
+          -107.8130962,
+          37.6316552
+        ],
+        [
+          -107.8132036,
+          37.6315293
+        ],
+        [
+          -107.8132632,
+          37.6314537
+        ],
+        [
+          -107.813299,
+          37.6314505
+        ],
+        [
+          -107.813295,
+          37.6314978
+        ],
+        [
+          -107.813128,
+          37.6317906
+        ],
+        [
+          -107.8130828,
+          37.631993
+        ],
+        [
+          -107.8133781,
+          37.6316192
+        ]
+      ],
+      "sector": "Purgatory Village"
     }
   ]
 }

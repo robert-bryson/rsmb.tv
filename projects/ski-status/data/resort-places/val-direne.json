@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://valdi.ski/tarifs-et-horaire/tarification.html"
+    "lodges0": "https://valdi.ski/tarifs-et-horaire/tarification.html",
+    "large-area-parking-1": "https://www.bonjourquebec.com/fr/repertoire/quoi-faire/parc-regional-de-val-d-irene/0q56"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking reference"
   },
   "places": [
     {
@@ -27,6 +29,80 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-67.572916,48.471925&level=17"
       }
+    },
+    {
+      "name": "Stationnement du chalet principal",
+      "kind": "Parking",
+      "osm": "way/1017490712",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -67.5712682,
+        48.4708963
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-67.5712682,48.4708963&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Québec’s tourism listing confirms on-site parking. The gravel bank runs southeast from the orange-roofed chalet to the road."
+      },
+      "outline": [
+        [
+          -67.572877,
+          48.4717281
+        ],
+        [
+          -67.5725819,
+          48.471937
+        ],
+        [
+          -67.5725235,
+          48.4719622
+        ],
+        [
+          -67.5723889,
+          48.4719868
+        ],
+        [
+          -67.5716928,
+          48.4715396
+        ],
+        [
+          -67.5708545,
+          48.4709126
+        ],
+        [
+          -67.5700598,
+          48.4704
+        ],
+        [
+          -67.5694692,
+          48.4700102
+        ],
+        [
+          -67.5696135,
+          48.4699165
+        ],
+        [
+          -67.569842,
+          48.4698057
+        ],
+        [
+          -67.5707272,
+          48.4704015
+        ],
+        [
+          -67.5712663,
+          48.4705828
+        ],
+        [
+          -67.572877,
+          48.4717281
+        ]
+      ],
+      "sector": "Chalet principal"
     }
   ]
 }

@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://huerfano.us/venue/cuchara-mountain-park-day-lodge/"
+    "lodges0": "https://huerfano.us/venue/cuchara-mountain-park-day-lodge/",
+    "large-area-parking-1": "https://cucharamountainpark.org/pages/plan-your-visit"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -28,6 +30,58 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.1262776,37.3477568,-105.1211924,37.3517992/900x900.jpg?collection=naip&item=co_m_3710548_nw_13_030_20230909_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2023-09-09"
       }
+    },
+    {
+      "name": "Cuchara Mountain Park visitor lot",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        -105.1233936,
+        37.3505131
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-105.1259362,37.3484919,-105.120851,37.3525343/900x900.jpg?collection=naip&item=co_m_3710548_nw_13_030_20230909_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-09",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The winter trail plan places cars beside the bend north of the lodge. Both flights show a compact open section inside the bend. The outline excludes the roads, trailer edge and separate eastern clearing.",
+        "result": "aligned",
+        "support": "https://cucharamountainpark.org/cdn/shop/files/MAP_TrailMap_NewLogo.png?v=1762518723"
+      },
+      "sector": "Day lodge",
+      "outline": [
+        [
+          -105.1235631,
+          37.3505131
+        ],
+        [
+          -105.1234049,
+          37.3506478
+        ],
+        [
+          -105.1232467,
+          37.350549
+        ],
+        [
+          -105.1232128,
+          37.3504323
+        ],
+        [
+          -105.123371,
+          37.3503873
+        ],
+        [
+          -105.1236196,
+          37.3504502
+        ],
+        [
+          -105.1235631,
+          37.3505131
+        ]
+      ]
     }
   ]
 }

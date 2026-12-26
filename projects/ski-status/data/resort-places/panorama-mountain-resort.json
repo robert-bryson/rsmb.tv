@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "panorama-mountain-resort-1-p1": "https://www.panoramaresort.com/assets/Maps/2024_NordicMap_16x10_WEB.pdf",
-    "panorama-mountain-resort-2-p1": "https://www.panoramaresort.com/assets/Maps/2024_Maps_VilliageMap_Winter_Horizontal.pdf"
+    "panorama-mountain-resort-2-p1": "https://www.panoramaresort.com/assets/Maps/2024_Maps_VilliageMap_Winter_Horizontal.pdf",
+    "large-area-parking-1": "https://www.panoramaresort.com/assets/Maps/2024_Maps_VilliageMap_Winter_Horizontal.pdf"
   },
   "sourceLabels": {
     "panorama-mountain-resort-1-p1": "Undated map · p. 1",
-    "panorama-mountain-resort-2-p1": "Undated map · p. 1"
+    "panorama-mountain-resort-2-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Resort map"
   },
   "places": [
     {
@@ -115,6 +117,104 @@
         "observation": "The detached check-in roof sits in the driveway loop at 2000 Panorama Drive.",
         "support": "https://www.panoramaresort.com/public/explore/cental-check-in-front-desk"
       }
+    },
+    {
+      "name": "Upper Village day parking",
+      "kind": "Parking",
+      "osm": "way/819245170",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -116.2395118,
+        50.4561167
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-116.2395118,50.4561167&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Parallel rows occupy the large lot near Ski Tip Lodge. Check local signs for overnight limits."
+      },
+      "outline": [
+        [
+          -116.2392013,
+          50.4566103
+        ],
+        [
+          -116.2391595,
+          50.4565857
+        ],
+        [
+          -116.2390842,
+          50.456541
+        ],
+        [
+          -116.2390215,
+          50.4565217
+        ],
+        [
+          -116.239107,
+          50.4561402
+        ],
+        [
+          -116.238867,
+          50.4560599
+        ],
+        [
+          -116.2388256,
+          50.4559929
+        ],
+        [
+          -116.2387931,
+          50.4559401
+        ],
+        [
+          -116.2389229,
+          50.4557958
+        ],
+        [
+          -116.2389599,
+          50.4557557
+        ],
+        [
+          -116.2392865,
+          50.4556302
+        ],
+        [
+          -116.2395453,
+          50.4555557
+        ],
+        [
+          -116.2398287,
+          50.4555596
+        ],
+        [
+          -116.2398904,
+          50.4556341
+        ],
+        [
+          -116.2399514,
+          50.4557832
+        ],
+        [
+          -116.2400992,
+          50.4558891
+        ],
+        [
+          -116.2397673,
+          50.4565616
+        ],
+        [
+          -116.2397109,
+          50.4566777
+        ],
+        [
+          -116.2392013,
+          50.4566103
+        ]
+      ],
+      "sector": "Upper Village"
     }
   ]
 }

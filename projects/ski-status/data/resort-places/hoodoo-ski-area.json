@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://hoodoo.com/directions/"
+    "lodges0": "https://hoodoo.com/directions/",
+    "large-area-parking-1": "https://hoodoo.com/wp-content/uploads/2025/02/Hoodoo-map-Web-digital.jpg"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,172 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.8742794,44.4066898,-121.8686206,44.4107322/900x900.jpg?collection=naip&item=or_m_4412134_sw_10_060_20240707&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-07-07"
       }
+    },
+    {
+      "name": "Hoodoo day parking",
+      "kind": "Parking",
+      "osm": "way/159251386",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -121.8714496,
+        44.4076888
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-121.8714496,44.4076888&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "A curved parking apron follows the access drive beside the tree line."
+      },
+      "outline": [
+        [
+          -121.8714249,
+          44.4091339
+        ],
+        [
+          -121.8708951,
+          44.40937
+        ],
+        [
+          -121.8705098,
+          44.40893
+        ],
+        [
+          -121.8704869,
+          44.4085263
+        ],
+        [
+          -121.8709904,
+          44.4078022
+        ],
+        [
+          -121.8710379,
+          44.4076719
+        ],
+        [
+          -121.8710494,
+          44.4075038
+        ],
+        [
+          -121.8710289,
+          44.4074359
+        ],
+        [
+          -121.8709398,
+          44.4074142
+        ],
+        [
+          -121.8713913,
+          44.4071223
+        ],
+        [
+          -121.8714983,
+          44.4070066
+        ],
+        [
+          -121.8715275,
+          44.4068605
+        ],
+        [
+          -121.8715064,
+          44.4066043
+        ],
+        [
+          -121.8714691,
+          44.4064619
+        ],
+        [
+          -121.8712099,
+          44.4063454
+        ],
+        [
+          -121.8710447,
+          44.4064493
+        ],
+        [
+          -121.8707064,
+          44.4062401
+        ],
+        [
+          -121.870769,
+          44.4061649
+        ],
+        [
+          -121.8707745,
+          44.4060685
+        ],
+        [
+          -121.8708401,
+          44.4060076
+        ],
+        [
+          -121.8713043,
+          44.4062436
+        ],
+        [
+          -121.8715514,
+          44.4063368
+        ],
+        [
+          -121.8716097,
+          44.4063785
+        ],
+        [
+          -121.871668,
+          44.4064373
+        ],
+        [
+          -121.8717129,
+          44.4066673
+        ],
+        [
+          -121.8717223,
+          44.4070636
+        ],
+        [
+          -121.8716553,
+          44.407079
+        ],
+        [
+          -121.8716867,
+          44.4073588
+        ],
+        [
+          -121.8720578,
+          44.4080361
+        ],
+        [
+          -121.8719531,
+          44.408093
+        ],
+        [
+          -121.8719346,
+          44.4080762
+        ],
+        [
+          -121.8716853,
+          44.408211
+        ],
+        [
+          -121.8713881,
+          44.4082697
+        ],
+        [
+          -121.8711538,
+          44.4085779
+        ],
+        [
+          -121.8711636,
+          44.408825
+        ],
+        [
+          -121.8714249,
+          44.4091339
+        ]
+      ],
+      "sector": "Main base"
     }
   ]
 }

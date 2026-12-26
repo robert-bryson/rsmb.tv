@@ -1,0 +1,696 @@
+{
+  "manifest": "manifests/20261224T184505Z.json",
+  "reviews": [
+    {
+      "area": "silverton-mountain",
+      "source": "https://silvertonmountain.com/experience/unguided/",
+      "before": {
+        "name": "Silverton Mountain base parking",
+        "kind": "Parking",
+        "note": "Winter parking area along Highway 110. Follow the parking attendant. The check-in tent is separate.",
+        "aerialPoint": true,
+        "precision": "site",
+        "point": [
+          -107.6654981,
+          37.884882
+        ],
+        "sheet": "parking0",
+        "positionCheck": {
+          "checkedOn": "2026-12-20",
+          "outcome": "deferred",
+          "note": "The resort’s directions lead to Highway 110 by the base. Follow the parking attendant to a skier space and leave the bus turnaround clear.",
+          "source": "https://silvertonmountain.com/town/directions/"
+        }
+      },
+      "original": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.6686167,37.8825868,-107.6634949,37.8866292/900x900.jpg?collection=naip&item=co_m_3710703_se_13_030_20230908_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "d201eb679f98873a303ffcf41058ec36664705eb5e57e0c63803cbca7de6fe32",
+        "captured": "2023-09-08"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://silvertonmountain.com/town/directions/",
+          "sha256": "40f1e5fbbee4fb4648411bbfb910bcefcfbefa559f54a06b8423a7d7d251c8ae"
+        },
+        {
+          "url": "https://silvertonmountain.com/experience/unguided/",
+          "sha256": "fe7a4842ed51b02b1ff595a23d95ee96f140b89b793fe26717d370c6c3969b9c"
+        }
+      ],
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.668059,37.8828608,-107.6629372,37.8869032/900x900.jpg?collection=naip&item=co_m_3710703_se_13_030_20230908_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "309bac340607f984d0c26dd8246cd8ec14de2c6a135f5ce87411c72632c1f2e0",
+        "captured": "2023-09-08"
+      },
+      "otherViews": [
+        {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-107.668059,37.8828608,-107.6629372,37.8869032/900x900.jpg?collection=naip&item=co_m_3710703_se_13_060_20210824&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "sha256": "bfdb60b820571c7b617c32e0096391ca560e9aa4f08a8f496695d49a1c92d735",
+          "captured": "2021-08-24"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-11985426.803,4563017.861,-11985110.046,4563334.619&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "7da90743af12f604d392c2499c9d5eb2547272cc3e7cd05c8c8988ecf6e83e8b"
+        }
+      ],
+      "observation": "Two flights show buses beside the road at the small turnout. Follow the parking attendant and leave the bus turnaround clear.",
+      "nextCheck": "Get a winter plowing plan or a signed view that separates skier spaces from the bus turnaround on Highway 110."
+    },
+    {
+      "area": "ischgl-samnaun",
+      "source": "https://www.samnaun.ch/de/parkplatz-bergbahnen-samnaun-ravaisch",
+      "before": {
+        "name": "Ravaisch Bergbahnen parking",
+        "kind": "Parking",
+        "osm": "way/1211316665",
+        "osmTimestamp": "2026-12-20T21:21:20Z",
+        "point": [
+          10.3739372,
+          46.951319
+        ],
+        "precision": "site",
+        "sheet": "large-parking-11-1",
+        "aerial": {
+          "result": "site",
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.3739372,46.951319&level=18",
+          "checkedOn": "2026-12-23",
+          "observation": "Cars line the riverside strip southwest of the bridge. Use signs for the visitor rows and keep the bus approach clear."
+        },
+        "parkingPoint": "area",
+        "sector": "Samnaun · Ravaisch"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=10.37265,46.95020,10.37591,46.95244&bboxSR=4326&imageSR=3857&size=660,660&format=jpg&f=image",
+        "sha256": "15d23379362e9011c822f7a18bb1f9bfee9d2d54184fc3d198bcc4fae27fd42f"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.samnaun.ch/de/zollfreies-einkaufserlebnis/kostenlose-parkplaetze",
+          "sha256": "e89033d116df659aad1d0eb33dbec848fce3b6bc8dfd1c09c8c460d1fa55314d"
+        },
+        {
+          "url": "https://www.samnaun.ch/de/parkplatz-bergbahnen-samnaun-ravaisch",
+          "sha256": "678430137a3f9d2d5a47057986821d45c1b80bf7af081a47ed3d2ac9fe8b40c7"
+        }
+      ],
+      "view": {
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/18/138626/92254.jpeg",
+        "sha256": "60837f08ec92863a9b3880a47fb097c90325a7ddfcd22a021d3cea3fce839891",
+        "code": "CH",
+        "zoom": 18
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1154638.289,5933948.593,1155004.525,5934314.829&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "e24fc92707277f9925669af168887c0e5b0d6175fc6a5d0b8341738a08b5ea5f"
+        }
+      ],
+      "observation": "The visitor bank follows the river southwest of the footbridge. The outline leaves the terminal forecourt, bus approach and bridge out.",
+      "reference": {
+        "point": [
+          10.374282,
+          46.951319
+        ],
+        "source": "https://www.samnaun.ch/de/parkplatz-bergbahnen-samnaun-ravaisch",
+        "type": "placement"
+      },
+      "boundary": [
+        [
+          6,
+          199
+        ],
+        [
+          72,
+          160
+        ],
+        [
+          82,
+          183
+        ],
+        [
+          18,
+          236
+        ],
+        [
+          6,
+          242
+        ],
+        [
+          6,
+          199
+        ]
+      ]
+    },
+    {
+      "area": "kronplatz",
+      "source": "https://maestrisciazzurra.it/news/funivie-san-vigilio-di-marebbe-spa-s-vigilio-bz/",
+      "before": {
+        "name": "Passo Furcia parking",
+        "kind": "Parking",
+        "osm": "way/232415606",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          11.9627515,
+          46.7234541
+        ],
+        "precision": "site",
+        "sheet": "large-parking-14-1",
+        "aerial": {
+          "result": "site",
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.9627515,46.7234541&level=18",
+          "checkedOn": "2026-12-23",
+          "observation": "The open gravel strip is southwest of Ruis by the forest. Its ends reach the trees. Check snow clearance and stay off the roadside."
+        },
+        "parkingPoint": "area",
+        "sector": "Passo Furcia"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=11.9616233,46.7226807,11.9638797,46.7242275&bboxSR=4326&imageSR=4326&size=512,512&format=jpg&f=image",
+        "sha256": "83022fa5f93ca6d87dff5229ea3051a3f9dd7c397595a5ef1e4fd2bb2bacab35"
+      },
+      "method": "mapped",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.suedtirol.info/de/de/information/mobilitaet/paesse-in-suedtirol/furkelpass",
+          "sha256": "05615838577ae4da12531b01f325d0d08d98bfa75eb1d47b8ddbc3791f494af1"
+        },
+        {
+          "url": "https://maestrisciazzurra.it/news/funivie-san-vigilio-di-marebbe-spa-s-vigilio-bz/",
+          "sha256": "57b774897b7b88fce794d7bc422bdb691e1f8ab4f30c8f68bda95f37747690c5"
+        }
+      ],
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1331505.062,5896868.643,1331869.749,5897233.329&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "c534d4b7fe3052e4b0fdbc0908f8057f8454f2d54c695847227008e3c63d728c"
+      },
+      "otherViews": [
+        {
+          "provider": "Esri Clarity",
+          "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/17/46248/69891",
+          "sha256": "56238f36e76fe34a0c8ebd6b6f66326b4009f7dff14dc3c85b4ebc6062ae7951",
+          "code": "CL",
+          "zoom": 17
+        }
+      ],
+      "observation": "The two views agree on the Ruis gravel bank below the access bend. The marker is now in the wider part with visible cars. Check snow clearance by the trees.",
+      "extract": {
+        "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=11.9584927,46.7205346,11.9670103,46.7263736",
+        "sha256": "ef2786bcfdaaeb611bb0739aa44f1608e0de471879934e1a481c8492a6a4ee1f"
+      },
+      "feature": "way/232415606",
+      "pixel": [
+        296,
+        226
+      ]
+    },
+    {
+      "area": "pebble-creek-ski-area",
+      "source": "https://pebblecreekskiarea.com/media/tgzduuen/2025-pebble-creek-map-update-9-3-2025-opt.jpg",
+      "before": {
+        "name": "Main base parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "precision": "site",
+        "point": [
+          -112.1600683,
+          42.7784751
+        ],
+        "sheet": "pebble-creek-ski-area-0-p1",
+        "positionCheck": {
+          "checkedOn": "2026-12-20",
+          "outcome": "confirmed",
+          "note": "The pin marks the western gravel row below the day lodge. Winter photos show parking behind the lodge. Follow signs for snow storage and overflow.",
+          "source": "https://pebblecreekskiarea.com/the-mountain/things-to-know/"
+        }
+      },
+      "original": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.1620388,42.7765213,-112.1565313,42.7805637/900x900.jpg?collection=naip&item=id_m_4211215_se_12_030_20250728&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "425889c2dded07bda2dca63d7a66b7081989fd23623cabc8b2aae3215693faf8",
+        "captured": "2025-07-28"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://pebblecreekskiarea.com/the-mountain/things-to-know/",
+          "sha256": "cdcb5a95787d15e4bcf30ec34411a2513f61194edabaa3eb8e01d0692f613df3"
+        },
+        {
+          "url": "https://pebblecreekskiarea.com/media/tgzduuen/2025-pebble-creek-map-update-9-3-2025-opt.jpg",
+          "sha256": "03bc839cbf0df1be3e5704c5cbf8647a8de2e852e86b77705de2f728517e6041"
+        }
+      ],
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.162822,42.7764539,-112.1573146,42.7804963/900x900.jpg?collection=naip&item=id_m_4211215_se_12_030_20250728&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "b2a0add9a019fe25879fe72e7afb1c1a1b3f7c1e616bc9f1dbf20bf160fd5261",
+        "captured": "2025-07-28"
+      },
+      "otherViews": [
+        {
+          "provider": "USDA NAIP",
+          "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.162822,42.7764539,-112.1573146,42.7804963/900x900.jpg?collection=naip&item=id_m_4211215_se_12_060_20230813_20231018&assets=image&asset_bidx=image%7C1%2C2%2C3",
+          "sha256": "f3968edf728038f64b720e95cd1cffd7eb86bb3e8ca50eb57eebf2868757335e",
+          "captured": "2023-08-13"
+        },
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-12485771.994,5278143.75,-12485431.387,5278484.357&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "a8f367d1b26b389aefc0c5b763d138cd72ab08968c0a9a44f7f35d1ba54836f8"
+        }
+      ],
+      "observation": "The main lot has two terraces. This section covers the western terrace below the day lodge, clear of the hairpin and the southern turnaround.",
+      "pixel": [
+        448,
+        394
+      ],
+      "boundary": [
+        [
+          430,
+          290
+        ],
+        [
+          478,
+          272
+        ],
+        [
+          460,
+          444
+        ],
+        [
+          432,
+          444
+        ],
+        [
+          430,
+          290
+        ]
+      ]
+    },
+    {
+      "area": "shiga-kogen-mountain-resort",
+      "source": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/Yakebi2627.pdf",
+      "before": {
+        "name": "Yakebitaiyama No. 1 gondola day parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          138.529422,
+          36.750559
+        ],
+        "precision": "site",
+        "sheet": "large-parking-18-1",
+        "aerial": {
+          "result": "site",
+          "provider": "GSI Japan",
+          "url": "https://maps.gsi.go.jp/#17/36.750559/138.529422/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+          "checkedOn": "2026-12-23",
+          "observation": "The open paved area across the road from Prince East serves the No. 1 gondola. Check signs for the day rows."
+        },
+        "sector": "Yakebitaiyama · East"
+      },
+      "original": {
+        "provider": "GSI Japan",
+        "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/17/115973/51130.jpg",
+        "sha256": "e78fbdacd8bb45199203ddb29f255f14ce0d41727cdb3064394e875031e418a8"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.princehotels.co.jp/file.jsp?id=531919",
+          "sha256": "0ad18653f71d7cb23adab641f09f725eb17d93dcdd8725e6bb6cf8bc13a607b9"
+        },
+        {
+          "url": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/Yakebi2627.pdf",
+          "sha256": "ba244e91c70434695ab36d31e5f5105ed2c61bc2268fcabcd1f678838ef9ec40"
+        }
+      ],
+      "view": {
+        "provider": "GSI Japan",
+        "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/18/231946/102261.jpg",
+        "sha256": "aa54ecbcb5ece791bfa721be038093829e4a6f108384916901728b2e7a77b394",
+        "code": "JP",
+        "zoom": 18
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15420868.71,4404238.72,15421180.724,4404550.734&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "c48961e97aeedc54ca3eb18b8b2dcdd3b287e76ff2e0edd035e9f132f66896dd"
+        }
+      ],
+      "observation": "The black parking symbol on the winter plan identifies the day lot across the road from Prince East. This section sits inside its curved perimeter, away from the hotel rows.",
+      "pixel": [
+        34,
+        129
+      ],
+      "boundary": [
+        [
+          6,
+          79
+        ],
+        [
+          77,
+          114
+        ],
+        [
+          42,
+          182
+        ],
+        [
+          7,
+          166
+        ],
+        [
+          6,
+          79
+        ]
+      ]
+    },
+    {
+      "area": "shiga-kogen-mountain-resort",
+      "source": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/Yakebi2627.pdf",
+      "before": {
+        "name": "Yakebitaiyama No. 2 gondola day parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          138.52424,
+          36.746433
+        ],
+        "precision": "site",
+        "sheet": "large-parking-19-1",
+        "aerial": {
+          "result": "site",
+          "provider": "GSI Japan",
+          "url": "https://maps.gsi.go.jp/#17/36.746433/138.52424/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+          "checkedOn": "2026-12-23",
+          "observation": "The open apron curves around the lower station at the west end of Prince South. Follow signs to the day section."
+        },
+        "sector": "Yakebitaiyama · South"
+      },
+      "original": {
+        "provider": "GSI Japan",
+        "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/17/115971/51132.jpg",
+        "sha256": "16c346e5e7dac17133496dbb88eefb0eced7b27dea170d50cc4bdd74110e9ea9"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.princehotels.co.jp/file.jsp?id=531919",
+          "sha256": "0ad18653f71d7cb23adab641f09f725eb17d93dcdd8725e6bb6cf8bc13a607b9"
+        },
+        {
+          "url": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/Yakebi2627.pdf",
+          "sha256": "ba244e91c70434695ab36d31e5f5105ed2c61bc2268fcabcd1f678838ef9ec40"
+        }
+      ],
+      "view": {
+        "provider": "GSI Japan",
+        "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/18/231942/102265.jpg",
+        "sha256": "752127301ca5bed37228b161da85291b8a026a799cce2976f8eee315e8e0a538",
+        "code": "JP",
+        "zoom": 18
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15420291.861,4403665.508,15420603.858,4403977.505&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "a185ef350269f6d1567ba2c74ef262684a084c5cc7c8c491aa5effdb7b11e1ee"
+        }
+      ],
+      "observation": "The winter plan separates No. 2 gondola parking from the hotel entrance to the east. The marked section stays inside the curve and off the outer drive.",
+      "boundary": [
+        [
+          30,
+          42
+        ],
+        [
+          69,
+          12
+        ],
+        [
+          117,
+          23
+        ],
+        [
+          74,
+          58
+        ],
+        [
+          32,
+          67
+        ],
+        [
+          30,
+          42
+        ]
+      ]
+    },
+    {
+      "area": "shiga-kogen-mountain-resort",
+      "source": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/Yakebi2627.pdf",
+      "before": {
+        "name": "Yakebitaiyama West day parking",
+        "kind": "Parking",
+        "aerialPoint": true,
+        "point": [
+          138.517245,
+          36.744524
+        ],
+        "precision": "site",
+        "sheet": "large-parking-20-1",
+        "aerial": {
+          "result": "site",
+          "provider": "GSI Japan",
+          "url": "https://maps.gsi.go.jp/#17/36.744524/138.517245/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+          "checkedOn": "2026-12-23",
+          "observation": "The outer apron sits between Prince West and the main road. Check the day parking signs before choosing a row."
+        },
+        "sector": "Yakebitaiyama · West"
+      },
+      "original": {
+        "provider": "GSI Japan",
+        "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/17/115968/51133.jpg",
+        "sha256": "951dfbab365c023baa78090f9397392ba11b0e62865ca6fba0189b21415f9b45"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.princehotels.co.jp/file.jsp?id=531919",
+          "sha256": "0ad18653f71d7cb23adab641f09f725eb17d93dcdd8725e6bb6cf8bc13a607b9"
+        },
+        {
+          "url": "https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/Yakebi2627.pdf",
+          "sha256": "ba244e91c70434695ab36d31e5f5105ed2c61bc2268fcabcd1f678838ef9ec40"
+        }
+      ],
+      "view": {
+        "provider": "GSI Japan",
+        "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/18/231937/102266.jpg",
+        "sha256": "af68812b773048abc6c35096d4f02304b13c5340f0f36d030fb0ba57353dfb06",
+        "code": "JP",
+        "zoom": 18
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15419513.185,4403400.307,15419825.174,4403712.296&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "04cc7366eff36297ed5f9b3a0ceb2850b4ec3fc19474be208aef63aa65a14b16"
+        }
+      ],
+      "observation": "The outer apron is on the road side of the Prince West parking complex. The section is set back from the hotel court and the road.",
+      "pixel": [
+        77,
+        198
+      ],
+      "boundary": [
+        [
+          46,
+          201
+        ],
+        [
+          125,
+          136
+        ],
+        [
+          164,
+          189
+        ],
+        [
+          123,
+          214
+        ],
+        [
+          51,
+          214
+        ],
+        [
+          46,
+          201
+        ]
+      ]
+    },
+    {
+      "area": "megeve",
+      "source": "https://www.megeve-tourisme.fr/commerce-service/parking-aerien-de-rochebrune/",
+      "before": {
+        "name": "Rochebrune surface parking",
+        "kind": "Parking",
+        "osm": "node/3382647020",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          6.6144036,
+          45.8512192
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "IGN France",
+          "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46708&TILECOL=67944&FORMAT=image/jpeg",
+          "checkedOn": "2026-12-24",
+          "observation": "The municipal waypoint and parking node both fall on the surface court by the cable car. Keep it separate from the underground garage.",
+          "result": "site"
+        },
+        "parkingPoint": "area",
+        "sector": "Rochebrune"
+      },
+      "original": {
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46708&TILECOL=67944&FORMAT=image/jpeg",
+        "sha256": "ddf5c7817f3e1525f7d2e74e9ce35862e39e87d8d267aaabd46dd15704abd04c"
+      },
+      "method": "section",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://cdn.iris-etourism.io/media/megeve/279585/f9dea2a5452f09b9.webp",
+          "sha256": "8040c772c589e56ca21dde76507156949c15fdd9fc017f44b7655b992f568c9c"
+        },
+        {
+          "url": "https://cdn.iris-etourism.io/media/megeve/279585/e6521cd7daa64f6c.webp",
+          "sha256": "5a77ca0e848251c5e815aea554882b3ec520660b2c4c95789b11cde1855a1c36"
+        },
+        {
+          "url": "https://www.megeve-tourisme.fr/commerce-service/parking-aerien-de-rochebrune/",
+          "sha256": "01725ac9700a6df47fbbc418a75663a8ae9f8c660b675faa39378b7ba74053d3"
+        }
+      ],
+      "view": {
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=18&TILEROW=93416&TILECOL=135888&FORMAT=image/jpeg",
+        "sha256": "a0ceb2a3ec14f78cde04b9d04ae2a19b21417722fff8770b3cfcd0a7c3353973",
+        "code": "FR",
+        "zoom": 18
+      },
+      "otherViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=736132.578,5756359.502,736491.503,5756718.427&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "a4a9dd2374068c9d5c0aba70b5e7682572c6b84d571c31474d86fe661932c156"
+        }
+      ],
+      "observation": "Cars and the signed parking photos support the surface strip behind the building. The tourism office lists a four-hour blue-disc limit. Check posted rules.",
+      "reference": {
+        "point": [
+          6.614499,
+          45.851193
+        ],
+        "source": "https://www.megeve-tourisme.fr/commerce-service/parking-aerien-de-rochebrune/",
+        "type": "parking"
+      },
+      "boundary": [
+        [
+          77,
+          151
+        ],
+        [
+          131,
+          122
+        ],
+        [
+          144,
+          138
+        ],
+        [
+          87,
+          167
+        ],
+        [
+          77,
+          151
+        ]
+      ]
+    },
+    {
+      "area": "kvitfjell",
+      "source": "https://www.alpinco.com/no/kvitfjell/parkering",
+      "before": {
+        "name": "Vestsiden Skitorget parking",
+        "kind": "Parking",
+        "osm": "node/9801917303",
+        "osmTimestamp": "2026-12-17T21:20:51Z",
+        "point": [
+          10.1106581,
+          61.4499487
+        ],
+        "precision": "site",
+        "sheet": "large-area-parking-1",
+        "aerial": {
+          "provider": "Esri World Imagery",
+          "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.1106581,61.4499487&level=18",
+          "checkedOn": "2026-12-24",
+          "observation": "The closer aerial view shows a dividing bank southwest of the marked ski parking. The point falls on the open east side.",
+          "result": "site"
+        },
+        "parkingPoint": "area",
+        "sector": "Vestsiden"
+      },
+      "original": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1125188.993,8729553.704,1125837.629,8730202.34&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "5ed36de68a839ebfeb80416e3b42d20a60afabeca1c61b04f98202a6f3694700"
+      },
+      "method": "site",
+      "checkedOn": "2026-12-24",
+      "guides": [
+        {
+          "url": "https://www.alpinco.com/no/kvitfjell/dette-ma-du-vite-om-vare-fjellsider",
+          "sha256": "7ea1af0d09f8f3be1c40b32466402b58557d2e65f50209c8f0966b15603424c5"
+        },
+        {
+          "url": "https://www.alpinco.com/no/kvitfjell/parkering",
+          "sha256": "6319375be4f1bd916a61908c276ca52b786917d0caafe00f21ff041906ff28ab"
+        }
+      ],
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1125251.765,8729616.476,1125774.858,8730139.569&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "a9603adacdbb5258cac878e276f6e6693a0fd25712aabefce7ac1685bc6f1642"
+      },
+      "otherViews": [],
+      "observation": "The Vestsiden guide and the mapped ski parking point agree on the open eastern bank at Skitorget. The dividing strip and outer access loop are visible.",
+      "nextCheck": "Confirm where winter parking ends and vehicle circulation begins with a clear orthophoto or a signed snow plan."
+    }
+  ]
+}

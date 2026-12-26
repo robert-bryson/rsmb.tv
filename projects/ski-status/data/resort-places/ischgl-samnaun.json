@@ -32,7 +32,13 @@
     "large-pair-18-5": "https://kitzloch.com/en/apres-ski/",
     "large-pair-18-6": "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/bruendl-sports-pardatschgratbahn_infra_100003144",
     "large-pair-18-7": "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/x-rental-hotel-elizabeth_infra_100004264",
-    "large-pair-18-8": "https://www.ischgl.com/en/plan-your-trip/mobility/parking"
+    "large-pair-18-8": "https://www.ischgl.com/en/plan-your-trip/mobility/parking",
+    "large-parking-10-1": "https://www.ischgl.com/en/plan-your-trip/ischgl-a-z/parking-lounge_infra_100001815",
+    "large-parking-10-2": "https://www.ischgl.com/en/plan-your-trip/mobility/parking",
+    "large-parking-10-3": "https://www.ischgl.com/de/silvrettaseilbahnag/winter/bergbahnen-ueberblick/fimbabahn",
+    "large-parking-10-4": "https://fimba.at/en/location-arrival/",
+    "large-parking-11-1": "https://www.samnaun.ch/de/parkplatz-bergbahnen-samnaun-ravaisch",
+    "large-parking-11-2": "https://www.samnaun.ch/de/zollfreies-einkaufserlebnis/kostenlose-parkplaetze"
   },
   "sourceLabels": {
     "ischgl-samnaun-0-p2": "2026/27 map · p. 2",
@@ -62,7 +68,13 @@
     "large-pair-18-5": "Visitor guide",
     "large-pair-18-6": "Visitor guide",
     "large-pair-18-7": "Visitor guide",
-    "large-pair-18-8": "Visitor guide"
+    "large-pair-18-8": "Visitor guide",
+    "large-parking-10-1": "Visitor guide",
+    "large-parking-10-2": "Visitor guide",
+    "large-parking-10-3": "Visitor guide",
+    "large-parking-10-4": "Visitor guide",
+    "large-parking-11-1": "Visitor guide",
+    "large-parking-11-2": "Visitor guide"
   },
   "places": [
     {
@@ -675,6 +687,74 @@
       "tenantSheets": {
         "X-Rental Elizabeth": "large-pair-18-7"
       }
+    },
+    {
+      "name": "Parking Lounge Ischgl",
+      "kind": "Parking",
+      "osm": "way/437032293",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.2916823,
+        47.0139494
+      ],
+      "precision": "point",
+      "sheet": "large-parking-10-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.2916823,47.0139494&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "This shared village garage is by the main road, about 300 m in a straight line from Fimbabahn. The pin locates the structure. Use the signed vehicle ramp."
+      },
+      "parkingPoint": "garage",
+      "sector": "Ischgl · Fimba"
+    },
+    {
+      "name": "Ravaisch Bergbahnen parking",
+      "kind": "Parking",
+      "point": [
+        10.3739372,
+        46.951319
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-11-1",
+      "aerial": {
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/18/138626/92254.jpeg",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The visitor bank follows the river southwest of the footbridge. The outline leaves the terminal forecourt, bus approach and bridge out.",
+        "result": "aligned",
+        "support": "https://www.samnaun.ch/de/zollfreies-einkaufserlebnis/kostenlose-parkplaetze"
+      },
+      "sector": "Samnaun · Ravaisch",
+      "outline": [
+        [
+          10.3738725,
+          46.9514084
+        ],
+        [
+          10.3742266,
+          46.9515512
+        ],
+        [
+          10.3742802,
+          46.951467
+        ],
+        [
+          10.3739369,
+          46.9512729
+        ],
+        [
+          10.3738725,
+          46.951251
+        ],
+        [
+          10.3738725,
+          46.9514084
+        ]
+      ],
+      "aerialPoint": true
     }
   ]
 }

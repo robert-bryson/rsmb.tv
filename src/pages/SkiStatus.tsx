@@ -86,6 +86,13 @@ function matchesStatus(filter: SkiStatusFilter, status: ResortStatus) {
     return filter === 'all' || matchesOperatingStatus(status, filter === 'today' ? 'open' : filter);
 }
 
+// Defer a hidden pane on entry, then retain its camera or result page across view changes.
+function useHasOpened(visible: boolean) {
+    const [opened, setOpened] = useState(visible);
+    if (visible && !opened) setOpened(true);
+    return visible || opened;
+}
+
 export default function SkiStatus() {
     usePageMetadata(staticPageMetadata('/projects/ski-status/map'));
     const { query, updateQuery, commitQuery, searchParams, updateParams } = useSearchQuery();
@@ -139,8 +146,7 @@ export default function SkiStatus() {
     const mountain = selected && searchParams.get('mountain');
     const mountainMode = mountain === '2d' || mountain === '3d' ? mountain : undefined;
     const showMap = view === 'map' || passMap || (wide && view !== 'table') || (comparing && !!mountainMode);
-    const [mapOpened, setMapOpened] = useState(showMap);
-    if (showMap && !mapOpened) setMapOpened(true);
+    const mapOpened = useHasOpened(showMap);
     const imageryMode = mountainMode ? readImageryMode(searchParams.get('imagery')) : 'terrain';
     const opacity = Number(searchParams.get('photoOpacity'));
     const scale = Number(searchParams.get('terrainScale'));
@@ -210,6 +216,7 @@ export default function SkiStatus() {
     const [locationRequest, setLocationRequest] = useState<{ place: string } | { results: true }>();
     const [drivingRequest, setDrivingRequest] = useState<SkiDrivingRequest>();
     const detailsOpen = Boolean(selected && searchParams.get('details') !== '0');
+    const listOpened = useHasOpened(showList && !detailsOpen);
     const showShortlist = shortlist && !detailsOpen && !mountainMode;
     const regionHeader = regions && !detailsOpen && !mountainMode;
     const showRegions = regionHeader && !passMap;
@@ -835,7 +842,7 @@ export default function SkiStatus() {
                     }}>Resort details</button>
                 </div>}
                 <div className="min-h-0 flex-1">
-                    {(mapOpened || showMap) && <ErrorBoundary fallback={<MapMessage failed />}><Suspense fallback={<MapMessage />}>
+                    {mapOpened && <ErrorBoundary fallback={<MapMessage failed />}><Suspense fallback={<MapMessage />}>
                         <SkiStatusMap featureDock={featureDock} areas={mapAreas} fitResults={comparison?.areas ?? (shortlist && pinned.length ? pinned : catalogLookup ? scoped : matching)}
                             coverage={comparison?.coverage} coverageName={comparedProduct?.name} regionKey={comparisonKey}
                             onCompareRegions={comparing ? undefined : () => setView('regions')}
@@ -920,7 +927,7 @@ export default function SkiStatus() {
                             onSort={setSort} onSelect={selectArea} onZoomLocation={zoomToLocation} /> : emptyResults}
                 </div>
             </section>}
-            {!compare && <aside ref={resultsSection} id="ski-results-pane" tabIndex={-1} aria-label="Resort results" hidden={!showList || detailsOpen} className="ski-sidebar flex min-h-0 min-w-0 flex-col">
+            {!compare && listOpened && <aside ref={resultsSection} id="ski-results-pane" tabIndex={-1} aria-label="Resort results" hidden={!showList || detailsOpen} className="ski-sidebar flex min-h-0 min-w-0 flex-col">
                 {browseCatalogAlternative}
                 {displayed.length > 0 ? <SkiAreaList areas={displayed} selectedId={selected?.id} statuses={statuses} conditions={browseConditions} colors={colors} archive={archive}
                     highlightedId={highlighted?.id} revealHighlight={linkResults && !!hoveredMarker}

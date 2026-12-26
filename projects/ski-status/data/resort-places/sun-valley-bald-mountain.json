@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "sun-valley-bald-mountain-0-p1": "https://www.sunvalley.com/getmedia/a75ad925-ada1-4ffe-ae8a-7dcf6840b228/2627_SV_Baldy_Map_26-27_2580X1456.pdf"
+    "sun-valley-bald-mountain-0-p1": "https://www.sunvalley.com/getmedia/a75ad925-ada1-4ffe-ae8a-7dcf6840b228/2627_SV_Baldy_Map_26-27_2580X1456.pdf",
+    "large-area-parking-1": "https://www.sunvalley.com/about/getting-here"
   },
   "sourceLabels": {
-    "sun-valley-bald-mountain-0-p1": "2026/27 map · p. 1"
+    "sun-valley-bald-mountain-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -49,6 +51,84 @@
         "outcome": "confirmed",
         "note": "Both outlines and the day lodge listing agree within this roof."
       }
+    },
+    {
+      "name": "River Run base parking",
+      "kind": "Parking",
+      "osm": "way/320156532",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -114.3650894,
+        43.6725495
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-114.3650894,43.6725495&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The broad graded lot is on the valley side of the River Run approach. Check winter signs during events."
+      },
+      "outline": [
+        [
+          -114.3659671,
+          43.6726832
+        ],
+        [
+          -114.3654616,
+          43.6720911
+        ],
+        [
+          -114.3649417,
+          43.6714821
+        ],
+        [
+          -114.3649227,
+          43.6714598
+        ],
+        [
+          -114.3647902,
+          43.6713996
+        ],
+        [
+          -114.3645683,
+          43.6713929
+        ],
+        [
+          -114.3643157,
+          43.6714954
+        ],
+        [
+          -114.3642048,
+          43.6716068
+        ],
+        [
+          -114.3642202,
+          43.6718386
+        ],
+        [
+          -114.3643711,
+          43.6728548
+        ],
+        [
+          -114.3644821,
+          43.6737061
+        ],
+        [
+          -114.3657977,
+          43.6730665
+        ],
+        [
+          -114.3659548,
+          43.672788
+        ],
+        [
+          -114.3659671,
+          43.6726832
+        ]
+      ],
+      "sector": "River Run"
     }
   ]
 }

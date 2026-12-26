@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://skimarble.com/trail-map/"
+    "lodges0": "https://skimarble.com/trail-map/",
+    "large-area-parking-1": "https://skimarble.com/wp-content/uploads/2026/02/MarbleMtn_TrailMap_2026_Updated.pdf"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -40,6 +42,68 @@
           "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-57.8310921,48.9481226&level=17"
         }
       }
+    },
+    {
+      "name": "Main Lodge lot",
+      "kind": "Parking",
+      "osm": "way/376555030",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -57.8341779,
+        48.9489028
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-57.8341779,48.9489028&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Parallel parking terraces with narrow tree dividers lie between the highway and lodge approach."
+      },
+      "outline": [
+        [
+          -57.8344209,
+          48.9496832
+        ],
+        [
+          -57.8326692,
+          48.9487733
+        ],
+        [
+          -57.8335278,
+          48.9481223
+        ],
+        [
+          -57.8341829,
+          48.9484536
+        ],
+        [
+          -57.8345812,
+          48.948256
+        ],
+        [
+          -57.8350238,
+          48.9483315
+        ],
+        [
+          -57.8353778,
+          48.9481513
+        ],
+        [
+          -57.8359598,
+          48.9485016
+        ],
+        [
+          -57.8347577,
+          48.9494247
+        ],
+        [
+          -57.8344209,
+          48.9496832
+        ]
+      ],
+      "sector": "Main Lodge"
     }
   ]
 }

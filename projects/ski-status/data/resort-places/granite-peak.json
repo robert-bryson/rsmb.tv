@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "granite-peak-0-p1": "https://www.skigranitepeak.com/sites/default/files/2025-11/GRANITE%20PEAK-01.6%2009292025forWEBkey.pdf"
+    "granite-peak-0-p1": "https://www.skigranitepeak.com/sites/default/files/2025-11/GRANITE%20PEAK-01.6%2009292025forWEBkey.pdf",
+    "large-area-parking-1": "https://www.skigranitepeak.com/mountain-info/arrival-guide"
   },
   "sourceLabels": {
-    "granite-peak-0-p1": "2025/26 map · p. 1"
+    "granite-peak-0-p1": "2025/26 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -49,6 +51,152 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-89.6858251,44.9270697,-89.6801154,44.9311121/900x900.jpg?collection=naip&item=wi_m_4408903_se_16_060_20240929&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-09-29"
       }
+    },
+    {
+      "name": "Main day lot",
+      "kind": "Parking",
+      "osm": "way/148285767",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -89.6826988,
+        44.930043
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-89.6826988,44.930043&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Several rows of cars lie immediately above the lodge and visible snow line."
+      },
+      "outline": [
+        [
+          -89.6844455,
+          44.9295797
+        ],
+        [
+          -89.6842733,
+          44.9304013
+        ],
+        [
+          -89.6842577,
+          44.9304725
+        ],
+        [
+          -89.6840519,
+          44.9304775
+        ],
+        [
+          -89.6811931,
+          44.9305064
+        ],
+        [
+          -89.6811735,
+          44.9301033
+        ],
+        [
+          -89.6811732,
+          44.9300694
+        ],
+        [
+          -89.68105,
+          44.930069
+        ],
+        [
+          -89.681049,
+          44.9300362
+        ],
+        [
+          -89.6810431,
+          44.9299598
+        ],
+        [
+          -89.6810582,
+          44.9298782
+        ],
+        [
+          -89.6810695,
+          44.9298588
+        ],
+        [
+          -89.6810844,
+          44.9298416
+        ],
+        [
+          -89.6811067,
+          44.9298315
+        ],
+        [
+          -89.6811435,
+          44.9298195
+        ],
+        [
+          -89.6812057,
+          44.9298089
+        ],
+        [
+          -89.6812423,
+          44.9297987
+        ],
+        [
+          -89.6813003,
+          44.92977
+        ],
+        [
+          -89.6814049,
+          44.929712
+        ],
+        [
+          -89.6814445,
+          44.9297
+        ],
+        [
+          -89.6814666,
+          44.9296922
+        ],
+        [
+          -89.6815298,
+          44.9296819
+        ],
+        [
+          -89.6815607,
+          44.9296739
+        ],
+        [
+          -89.6815897,
+          44.9296605
+        ],
+        [
+          -89.6816172,
+          44.9296391
+        ],
+        [
+          -89.6817007,
+          44.9296376
+        ],
+        [
+          -89.6818414,
+          44.9296308
+        ],
+        [
+          -89.6820046,
+          44.9296252
+        ],
+        [
+          -89.6825562,
+          44.9296087
+        ],
+        [
+          -89.6834609,
+          44.9295945
+        ],
+        [
+          -89.6844455,
+          44.9295797
+        ]
+      ],
+      "sector": "Main base"
     }
   ]
 }

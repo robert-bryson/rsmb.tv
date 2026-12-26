@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://wlnordic.ca/about"
+    "lodges0": "https://wlnordic.ca/about",
+    "large-area-parking-1": "https://wlnordic.ca/trails"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -28,6 +30,53 @@
         "observation": "The alternate view resolves the light rectangular lodge roof at the junction of the access road and trail clearing.",
         "support": "https://wlnordic.ca/about"
       }
+    },
+    {
+      "name": "Lodge lot",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        -122.132095,
+        52.2415
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "Province of British Columbia",
+        "url": "https://openmaps.gov.bc.ca/ecwp/ecw_wms.dll?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&FORMAT=image/jpeg&LAYERS=bc_bc_bc_xc1m_bcalb_1995_2004&STYLES=&WIDTH=512&HEIGHT=512&SRS=EPSG:4326&BBOX=-122.1331659,52.2408442,-122.1310241,52.2421558",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The section is inside the eastern parking area, east of the driveway and north of the trail crossing. The western lot and the approach to the lodge are separate.",
+        "result": "aligned",
+        "support": "https://crosscountrybc.ca/grand-opening-williams-lake-cross-country-ski-club-lodge-bull-mountain-xat%C5%9B%C5%ABll-first-nation"
+      },
+      "sector": "Bull Mountain Day Lodge",
+      "outline": [
+        [
+          -122.1322121,
+          52.2416178
+        ],
+        [
+          -122.132003,
+          52.2415692
+        ],
+        [
+          -122.1319193,
+          52.241459
+        ],
+        [
+          -122.1319862,
+          52.2414103
+        ],
+        [
+          -122.1321703,
+          52.241436
+        ],
+        [
+          -122.1322121,
+          52.2416178
+        ]
+      ]
     }
   ]
 }

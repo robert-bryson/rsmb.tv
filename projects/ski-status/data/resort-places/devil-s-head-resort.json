@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "lodges0": "https://www.devilsheadresort.com/ski-resort-mountain-sauk-merrimac-wi-wisconsin/trail-map/",
-    "devil-s-head-resort-0-p1": "https://www.devilsheadresort.com/wp-content/uploads/2023/05/IMG_4516-scaled-1.jpeg"
+    "devil-s-head-resort-0-p1": "https://www.devilsheadresort.com/wp-content/uploads/2023/05/IMG_4516-scaled-1.jpeg",
+    "large-area-parking-1": "https://www.devilsheadresort.com/ski-resort-mountain-sauk-merrimac-wi-wisconsin/trail-map/"
   },
   "sourceLabels": {
     "lodges0": "2026/27 directory",
-    "devil-s-head-resort-0-p1": "Undated map · p. 1"
+    "devil-s-head-resort-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -35,6 +37,68 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-89.6303667,43.4157968,-89.6248013,43.4198392/900x900.jpg?collection=naip&item=wi_m_4308935_se_16_060_20240928&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-09-28"
       }
+    },
+    {
+      "name": "Ski base parking",
+      "kind": "Parking",
+      "osm": "way/208286087",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -89.6293991,
+        43.4173224
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-89.6293991,43.4173224&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The dark cleared parking strip lies between the wooded edge and lodge buildings on the snowy view."
+      },
+      "outline": [
+        [
+          -89.6296403,
+          43.4184425
+        ],
+        [
+          -89.6286639,
+          43.4185086
+        ],
+        [
+          -89.6289543,
+          43.4178062
+        ],
+        [
+          -89.6291414,
+          43.416788
+        ],
+        [
+          -89.6292199,
+          43.4164241
+        ],
+        [
+          -89.6295976,
+          43.4161362
+        ],
+        [
+          -89.6298476,
+          43.4161536
+        ],
+        [
+          -89.6298427,
+          43.4164264
+        ],
+        [
+          -89.6298349,
+          43.4165428
+        ],
+        [
+          -89.6296403,
+          43.4184425
+        ]
+      ],
+      "sector": "Main base"
     }
   ]
 }

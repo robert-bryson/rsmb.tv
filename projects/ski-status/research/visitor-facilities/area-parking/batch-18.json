@@ -1,0 +1,885 @@
+{
+  "manifest": "manifests/20261224T084654Z.json",
+  "areas": [
+    {
+      "area": "mountain-high",
+      "checkedOn": "2026-12-24",
+      "review": "The broad paved parking fan meets the West base buildings just inside the road bend.",
+      "sources": {
+        "=1": {
+          "url": "https://www.mthigh.com/site/mountain/during-your-stay/parking.html",
+          "accessName": "West main parking",
+          "accessIndex": 1,
+          "label": "Winter parking guide",
+          "sha256": "631136490260032670fa6fef1746e2a5c3fcd89c8e18e9c3d75af33b4fb5e86e"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "West main parking",
+          "sector": "West Resort",
+          "source": "=1",
+          "observation": "The broad paved parking fan meets the West base buildings just inside the road bend.",
+          "view": "6e9e6d67df3d5bea25e25616c22c579a0f42af87b8b84d6578f734977a336db0",
+          "osm": "way/330801132",
+          "point": [
+            -117.6905076,
+            34.377396
+          ],
+          "group": "na27",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -117.6913537,
+              34.3777101
+            ],
+            [
+              -117.6909917,
+              34.3779295
+            ],
+            [
+              -117.6907137,
+              34.3780559
+            ],
+            [
+              -117.6904769,
+              34.3781033
+            ],
+            [
+              -117.6902362,
+              34.3779372
+            ],
+            [
+              -117.6898522,
+              34.3774676
+            ],
+            [
+              -117.689601,
+              34.3773652
+            ],
+            [
+              -117.6894242,
+              34.3772884
+            ],
+            [
+              -117.6892908,
+              34.3771322
+            ],
+            [
+              -117.689328,
+              34.3770631
+            ],
+            [
+              -117.6895451,
+              34.3769991
+            ],
+            [
+              -117.6900259,
+              34.3769504
+            ],
+            [
+              -117.6904229,
+              34.3767252
+            ],
+            [
+              -117.6905825,
+              34.3766887
+            ],
+            [
+              -117.6911981,
+              34.3770163
+            ],
+            [
+              -117.691528,
+              34.3772001
+            ],
+            [
+              -117.6912778,
+              34.377459
+            ],
+            [
+              -117.6913537,
+              34.3777101
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "waterville-valley-resort",
+      "checkedOn": "2026-12-24",
+      "review": "A long marked aisle of cars runs between the tree dividers. The individual lot number is uncertain.",
+      "sources": {
+        "=0": {
+          "url": "https://www.waterville.com/parking-shuttle",
+          "accessName": "Lots 1–9",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "9389567352e55bcd0c4cfc17393541d17aa8eb159bf208cd42bb18bd86e75832"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Waterville Valley day parking",
+          "sector": "Main base",
+          "source": "=0",
+          "observation": "A long marked aisle of cars runs between the tree dividers. The individual lot number is uncertain.",
+          "view": "cb878efba1d7534349206ae4de7584a34f103805f2afdf2dd53e38cdca7880c2",
+          "osm": "way/199727112",
+          "point": [
+            -71.5267631,
+            43.9660084
+          ],
+          "group": "na27",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -71.5269091,
+              43.9665354
+            ],
+            [
+              -71.526606,
+              43.9666725
+            ],
+            [
+              -71.526614,
+              43.9653443
+            ],
+            [
+              -71.5269252,
+              43.9653481
+            ],
+            [
+              -71.5269091,
+              43.9665354
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "burke-mountain-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The long outer bay on the bend is part of the parking terraces by Mid Burke Lodge, separate from Sherburne.",
+      "sources": {
+        "=": {
+          "url": "https://skiburke.com/the-mountain/uphill",
+          "accessName": "Mid Burke parking area",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "a0e2fc2282050563b1b634b0ce4897b0c7950cdbddec925e59fd39abf93f0b0f"
+        },
+        "#1": {
+          "url": "https://www.skiburke.com/images/Ski/Burke-Uphill-Map.pdf",
+          "label": "Resort map",
+          "sha256": "669064b8dfb921fbfb2ec3ad66125257b93056796fcbf52961acf3211a71839b"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Mid Burke parking",
+          "sector": "Mid Burke Lodge",
+          "source": "=",
+          "observation": "The long outer bay on the bend is part of the parking terraces by Mid Burke Lodge, separate from Sherburne.",
+          "view": "857821338b69ff78df0f2981afec79748e487271ff6f2421f54434589bb0fe02",
+          "osm": "way/562741365",
+          "point": [
+            -71.9010676,
+            44.5856197
+          ],
+          "group": "na28",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -71.9014799,
+              44.5851901
+            ],
+            [
+              -71.9012401,
+              44.585106
+            ],
+            [
+              -71.9006534,
+              44.5860599
+            ],
+            [
+              -71.9008896,
+              44.5861334
+            ],
+            [
+              -71.9014799,
+              44.5851901
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "hochzeiger-bergbahnen-pitztal-ag",
+      "checkedOn": "2026-12-24",
+      "review": "The marked P1 bay fills the bend below the station buildings. The operator describes the valley station lots separately from the event shuttle overflow.",
+      "sources": {
+        "#0": {
+          "url": "https://www.hochzeiger.com/media/hzbb-pano-pisten-winter-2026-27-de-info-screen.pdf",
+          "label": "2026/27 map",
+          "sha256": "fde1f99ef90dceb045e66869f0e4106cc8456141334b54ee66f867e2b95f83c3"
+        },
+        "ap174_1": {
+          "url": "https://www.hochzeiger.com/media/busverbindung-hochzeiger-rockt-2026-1.pdf",
+          "label": "Winter parking reference",
+          "sha256": "8ee864c056817018f3a0775368ca064e9970733a8ce293551dd8312796eda7f6"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "P1 Hochzeigerbahn parking",
+          "sector": "Liß valley station",
+          "source": "#0",
+          "observation": "The marked P1 bay fills the bend below the station buildings. The operator describes the valley station lots separately from the event shuttle overflow.",
+          "view": "4e45d5e9a5673d1082be7db2e7e0c958d9ad9bd7c368813b6f86b224ff56cc3b",
+          "osm": "way/133167890",
+          "point": [
+            10.756663,
+            47.1531643
+          ],
+          "group": "eu3",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              10.7563239,
+              47.1537284
+            ],
+            [
+              10.7560738,
+              47.1536387
+            ],
+            [
+              10.7562062,
+              47.1533292
+            ],
+            [
+              10.7565737,
+              47.1530437
+            ],
+            [
+              10.7568672,
+              47.1527842
+            ],
+            [
+              10.7570393,
+              47.1526691
+            ],
+            [
+              10.7572831,
+              47.1526001
+            ],
+            [
+              10.7573642,
+              47.1526908
+            ],
+            [
+              10.7573991,
+              47.1527953
+            ],
+            [
+              10.7565513,
+              47.1534318
+            ],
+            [
+              10.7563239,
+              47.1537284
+            ]
+          ],
+          "mappedName": "P1",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "big-powderhorn",
+      "checkedOn": "2026-12-24",
+      "review": "Vehicles are parked in front of the western lodge by the tree edge, distinct from the northern approach to Gun Barrel.",
+      "sources": {
+        "=1": {
+          "url": "https://bigpowderhorn.net/directions-parking/",
+          "accessName": "Caribou Lodge parking",
+          "accessIndex": 1,
+          "label": "Winter parking guide",
+          "sha256": "cac11ca5d73880ddaba8d05e9e47c3bc1c14e2ea155c611ea6a6933f1547ce1a"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Caribou Lodge parking",
+          "sector": "Caribou Lodge",
+          "source": "=1",
+          "observation": "Vehicles are parked in front of the western lodge by the tree edge, distinct from the northern approach to Gun Barrel.",
+          "view": "a391facb6007bfff08560745114c359cc5843cf0699819c6b102d9ab91728cdc",
+          "osm": "way/737322494",
+          "point": [
+            -90.097184,
+            46.5088267
+          ],
+          "group": "na28",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -90.0976026,
+              46.5089057
+            ],
+            [
+              -90.0975854,
+              46.5085188
+            ],
+            [
+              -90.0973158,
+              46.5084517
+            ],
+            [
+              -90.0966963,
+              46.5086215
+            ],
+            [
+              -90.0967996,
+              46.5089136
+            ],
+            [
+              -90.0966046,
+              46.508961
+            ],
+            [
+              -90.0963464,
+              46.5091821
+            ],
+            [
+              -90.0964382,
+              46.5092018
+            ],
+            [
+              -90.0969717,
+              46.5090597
+            ],
+            [
+              -90.0973503,
+              46.5090676
+            ],
+            [
+              -90.0974076,
+              46.5089333
+            ],
+            [
+              -90.0976026,
+              46.5089057
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "shames-mountain",
+      "checkedOn": "2026-12-24",
+      "review": "The gravel bank below the approach bend lies beside the lodge complex. Overnight use has separate rules.",
+      "sources": {
+        "=": {
+          "url": "https://mymountaincoop.ca/shames-mountain/getting-here/overnight-parking-policy/",
+          "accessName": "Lower parking lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "5adfc75995cd8a6437bf755905c82428c7067261d23c9797547f61b1f8c387ef"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Lower parking lot",
+          "sector": "Main lodge",
+          "source": "=",
+          "observation": "The gravel bank below the approach bend lies beside the lodge complex. Overnight use has separate rules.",
+          "view": "d2b5278c33593336b26ff4e54f3dc8fa07b1962c5ebf942821ab30833dbec60f",
+          "point": [
+            -128.952461,
+            54.485449
+          ],
+          "pixel": [
+            294,
+            222
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "ragged-mountain-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The named open parking bank follows the dividing tree line and road junction on the main approach.",
+      "sources": {
+        "=0": {
+          "url": "https://www.raggedmountainresort.com/about/",
+          "accessName": "Lots 1–5",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "d65278655f78635231cf3fdb3acbd7dd93ed454c47c705a386578deb8b138ba2"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Lot 3",
+          "sector": "Main base",
+          "source": "=0",
+          "observation": "The named open parking bank follows the dividing tree line and road junction on the main approach.",
+          "view": "e7f6d00481f2cc335c0fb5f2d27fc28fd1e41dff7d61e38dee98be62e3a82638",
+          "osm": "way/1471991781",
+          "point": [
+            -71.8415939,
+            43.4865018
+          ],
+          "group": "na28",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -71.8422631,
+              43.4872097
+            ],
+            [
+              -71.8424623,
+              43.4872614
+            ],
+            [
+              -71.8426127,
+              43.4872953
+            ],
+            [
+              -71.8426717,
+              43.4872997
+            ],
+            [
+              -71.8427388,
+              43.4872378
+            ],
+            [
+              -71.8428302,
+              43.4870283
+            ],
+            [
+              -71.8428201,
+              43.4869885
+            ],
+            [
+              -71.8427937,
+              43.486959
+            ],
+            [
+              -71.8427916,
+              43.4869133
+            ],
+            [
+              -71.8427957,
+              43.4868204
+            ],
+            [
+              -71.8427713,
+              43.4867983
+            ],
+            [
+              -71.8426331,
+              43.4867644
+            ],
+            [
+              -71.8424562,
+              43.4867275
+            ],
+            [
+              -71.842318,
+              43.4866832
+            ],
+            [
+              -71.8422529,
+              43.4866419
+            ],
+            [
+              -71.8421737,
+              43.4865638
+            ],
+            [
+              -71.8419968,
+              43.4863381
+            ],
+            [
+              -71.8418444,
+              43.4861508
+            ],
+            [
+              -71.8416533,
+              43.4859753
+            ],
+            [
+              -71.8415517,
+              43.4858898
+            ],
+            [
+              -71.8414195,
+              43.485819
+            ],
+            [
+              -71.8412894,
+              43.4857983
+            ],
+            [
+              -71.8412041,
+              43.4857851
+            ],
+            [
+              -71.8411696,
+              43.485704
+            ],
+            [
+              -71.8411341,
+              43.4857124
+            ],
+            [
+              -71.8410599,
+              43.4857297
+            ],
+            [
+              -71.8410862,
+              43.4857851
+            ],
+            [
+              -71.8410638,
+              43.4858219
+            ],
+            [
+              -71.8409784,
+              43.4858485
+            ],
+            [
+              -71.8409256,
+              43.4858809
+            ],
+            [
+              -71.8409012,
+              43.4859576
+            ],
+            [
+              -71.8409276,
+              43.4861331
+            ],
+            [
+              -71.8409479,
+              43.486229
+            ],
+            [
+              -71.8409012,
+              43.48626
+            ],
+            [
+              -71.8408117,
+              43.4862732
+            ],
+            [
+              -71.840732,
+              43.4862842
+            ],
+            [
+              -71.8407565,
+              43.4863759
+            ],
+            [
+              -71.8408849,
+              43.4863588
+            ],
+            [
+              -71.8409744,
+              43.4863573
+            ],
+            [
+              -71.8410191,
+              43.486406
+            ],
+            [
+              -71.8410862,
+              43.4865535
+            ],
+            [
+              -71.841139,
+              43.4866626
+            ],
+            [
+              -71.841137,
+              43.4867142
+            ],
+            [
+              -71.8411837,
+              43.486785
+            ],
+            [
+              -71.8412569,
+              43.4867894
+            ],
+            [
+              -71.8414033,
+              43.4867555
+            ],
+            [
+              -71.8415598,
+              43.4867393
+            ],
+            [
+              -71.8415923,
+              43.4867644
+            ],
+            [
+              -71.8415537,
+              43.4868012
+            ],
+            [
+              -71.8414236,
+              43.4868337
+            ],
+            [
+              -71.8411959,
+              43.4868691
+            ],
+            [
+              -71.841015,
+              43.4868676
+            ],
+            [
+              -71.8408792,
+              43.4868564
+            ],
+            [
+              -71.8408834,
+              43.4868866
+            ],
+            [
+              -71.8408902,
+              43.4869343
+            ],
+            [
+              -71.8410577,
+              43.4869325
+            ],
+            [
+              -71.8411512,
+              43.4869236
+            ],
+            [
+              -71.8413016,
+              43.4869045
+            ],
+            [
+              -71.8415028,
+              43.4868858
+            ],
+            [
+              -71.8416208,
+              43.4868764
+            ],
+            [
+              -71.8416797,
+              43.4868941
+            ],
+            [
+              -71.8418749,
+              43.4870505
+            ],
+            [
+              -71.8420598,
+              43.4871508
+            ],
+            [
+              -71.8422631,
+              43.4872097
+            ]
+          ],
+          "mappedName": "Lot 3",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "nub-s-nob",
+      "checkedOn": "2026-12-24",
+      "review": "The broad parking apron on the arrival road is north of the lodge, matching the day parking area on the ski plan.",
+      "sources": {
+        "=": {
+          "url": "https://www.nubsnob.com/wp-content/uploads/2024/10/36086_Downhill-scaled.jpg.webp",
+          "accessName": "Main day parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "85de89cf978d05a1f73465ea9e111109a17c7b994db6a149ab5b7599659981e3"
+        },
+        "#2": {
+          "url": "https://www.nubsnob.com/wp-content/uploads/2026/12/2026-Map-Front-1024x764.jpg",
+          "label": "Resort map",
+          "sha256": "837b585c8bf9b9d3157e99fff39b8d97a292370dc1cb9c360548bde71f4fab84"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main day parking",
+          "sector": "Main lodge",
+          "source": "=",
+          "observation": "The broad parking apron on the arrival road is north of the lodge, matching the day parking area on the ski plan.",
+          "view": "10fed1f0f95123d48a63a6948787d0e7156772e80b78f1c7fc6b6c88f9c6a467",
+          "point": [
+            -84.905063,
+            45.472275
+          ],
+          "pixel": [
+            242,
+            196
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "takasu-snow-park",
+      "checkedOn": "2026-12-24",
+      "review": "Vehicle rows fill the dark cleared surface next to a snow-covered bank at the base.",
+      "sources": {
+        "=": {
+          "url": "https://www.takasu.gr.jp/charge/",
+          "accessName": "Center House parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "865ccf05fa88ef8482c38113580f13bf6de852e27b7654b726dcc702f6778717"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Center House parking",
+          "sector": "Center House",
+          "source": "=",
+          "observation": "Vehicle rows fill the dark cleared surface next to a snow-covered bank at the base.",
+          "view": "bed62fa4397dedb4879b8bb830fd471cabf7c7260ba6622d54ef8ad5d243c1cd",
+          "osm": "way/959025992",
+          "point": [
+            136.8792263,
+            35.9984165
+          ],
+          "group": "as2",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              136.8772953,
+              35.9975789
+            ],
+            [
+              136.8778869,
+              35.9987089
+            ],
+            [
+              136.878577,
+              35.9985228
+            ],
+            [
+              136.8789385,
+              35.9990346
+            ],
+            [
+              136.8797601,
+              35.9988552
+            ],
+            [
+              136.8804667,
+              35.9999985
+            ],
+            [
+              136.8807296,
+              36.0001447
+            ],
+            [
+              136.8815102,
+              35.9999187
+            ],
+            [
+              136.8808282,
+              35.9986624
+            ],
+            [
+              136.8799491,
+              35.9966882
+            ],
+            [
+              136.8789796,
+              35.9969076
+            ],
+            [
+              136.8779361,
+              35.997313
+            ],
+            [
+              136.8772953,
+              35.9975789
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "hafjell",
+      "checkedOn": "2026-12-24",
+      "review": "The main bank of parking rows lies south of the gondola across the short approach. The small forecourt beside the buildings is excluded.",
+      "sources": {
+        "=": {
+          "url": "https://www.alpinco.com/en/hafjell/travel",
+          "accessName": "Skitorget parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "81de929e3b254af6068ca1d87781a7b5dfc12cef41f98f48be9a1463c2b9931a"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Skitorget parking",
+          "sector": "Skitorget",
+          "source": "=",
+          "observation": "The main bank of parking rows lies south of the gondola across the short approach. The small forecourt beside the buildings is excluded.",
+          "view": "115ba6e4d921e2e42b7be893e2b8baaa7c503e8c159100d9ab5b3a6a56833433",
+          "point": [
+            10.447202,
+            61.233789
+          ],
+          "pixel": [
+            257,
+            349
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    }
+  ]
+}

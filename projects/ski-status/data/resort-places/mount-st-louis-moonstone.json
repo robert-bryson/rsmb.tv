@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "mount-st-louis-moonstone-0-p1": "https://mountstlouis.com/pdf/MSLM-Trail-Guide-26-27.pdf"
+    "mount-st-louis-moonstone-0-p1": "https://mountstlouis.com/pdf/MSLM-Trail-Guide-26-27.pdf",
+    "large-area-parking-1": "https://mountstlouis.com/pdf/MSLM-Trail-Guide-26-27.pdf"
   },
   "sourceLabels": {
-    "mount-st-louis-moonstone-0-p1": "2026/27 map · p. 1"
+    "mount-st-louis-moonstone-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,108 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-79.666907,44.6231625&level=17"
       }
+    },
+    {
+      "name": "Mount St. Louis base parking",
+      "kind": "Parking",
+      "osm": "way/1151977058",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -79.6656917,
+        44.6222724
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-79.6656917,44.6222724&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The broad gravel parking bank follows the diagonal entrance road beside the base buildings."
+      },
+      "outline": [
+        [
+          -79.667878,
+          44.6213846
+        ],
+        [
+          -79.6675943,
+          44.6216889
+        ],
+        [
+          -79.6673642,
+          44.6221778
+        ],
+        [
+          -79.6667225,
+          44.6228168
+        ],
+        [
+          -79.6662194,
+          44.6216349
+        ],
+        [
+          -79.6661374,
+          44.6216602
+        ],
+        [
+          -79.6666297,
+          44.6228262
+        ],
+        [
+          -79.6666389,
+          44.6228817
+        ],
+        [
+          -79.6664694,
+          44.6231916
+        ],
+        [
+          -79.6658719,
+          44.6234686
+        ],
+        [
+          -79.6656621,
+          44.6234831
+        ],
+        [
+          -79.6653013,
+          44.623376
+        ],
+        [
+          -79.6646335,
+          44.6231778
+        ],
+        [
+          -79.663978,
+          44.6229832
+        ],
+        [
+          -79.6659004,
+          44.6216297
+        ],
+        [
+          -79.6661961,
+          44.6214935
+        ],
+        [
+          -79.6668488,
+          44.621204
+        ],
+        [
+          -79.6670155,
+          44.621279
+        ],
+        [
+          -79.6674728,
+          44.6210618
+        ],
+        [
+          -79.667878,
+          44.6213846
+        ]
+      ],
+      "sector": "Mount St. Louis"
     }
   ]
 }

@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.skithebeav.com/"
+    "lodges0": "https://www.skithebeav.com/",
+    "large-area-parking-1": "https://www.skithebeav.com/mountain/conditions/"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,108 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.5441574,41.9661268,-111.5387206,41.9701692/900x900.jpg?collection=naip&item=id_m_4111104_ne_12_030_20250630&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2025-06-30"
       }
+    },
+    {
+      "name": "Main base parking",
+      "kind": "Parking",
+      "osm": "way/317589199",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -111.539385,
+        41.9692223
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-111.539385,41.9692223&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The gravel lot wraps around the tree strip leading away from the lodge."
+      },
+      "outline": [
+        [
+          -111.5390066,
+          41.9693039
+        ],
+        [
+          -111.539299,
+          41.9688015
+        ],
+        [
+          -111.5393268,
+          41.9687553
+        ],
+        [
+          -111.5396211,
+          41.968452
+        ],
+        [
+          -111.5398604,
+          41.9683055
+        ],
+        [
+          -111.5403235,
+          41.9682157
+        ],
+        [
+          -111.5403626,
+          41.9682788
+        ],
+        [
+          -111.540152,
+          41.9684362
+        ],
+        [
+          -111.5399303,
+          41.9687658
+        ],
+        [
+          -111.5396774,
+          41.9693044
+        ],
+        [
+          -111.53964,
+          41.9695087
+        ],
+        [
+          -111.5399132,
+          41.9695532
+        ],
+        [
+          -111.539643,
+          41.9699937
+        ],
+        [
+          -111.539438,
+          41.9701738
+        ],
+        [
+          -111.5393415,
+          41.97019
+        ],
+        [
+          -111.5391107,
+          41.9702289
+        ],
+        [
+          -111.5386689,
+          41.9701592
+        ],
+        [
+          -111.5384823,
+          41.9699668
+        ],
+        [
+          -111.5386447,
+          41.9696765
+        ],
+        [
+          -111.5390066,
+          41.9693039
+        ]
+      ],
+      "sector": "Base lodge"
     }
   ]
 }

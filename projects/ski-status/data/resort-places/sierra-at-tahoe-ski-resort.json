@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "sierra-at-tahoe-ski-resort-0-p1": "https://sierraattahoe.com/wp-content/uploads/2025/11/trailmap_2025_updated-scaled-jpg.avif",
-    "lodges0": "https://sierraattahoe.com/trail-map/"
+    "lodges0": "https://sierraattahoe.com/trail-map/",
+    "large-area-parking-1": "https://sierraattahoe.com/parking/"
   },
   "sourceLabels": {
     "sierra-at-tahoe-ski-resort-0-p1": "Undated map · p. 1",
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -63,6 +65,88 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.0830945,38.7983148,-120.0779075,38.8023572/900x900.jpg?collection=naip&item=ca_m_3812016_sw_10_060_20240812&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-08-12"
       }
+    },
+    {
+      "name": "B Lot",
+      "kind": "Parking",
+      "osm": "way/38799009",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -120.0825275,
+        38.801225
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.0825275,38.801225&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The long narrow row of vehicles follows the terrace between two parking aisles."
+      },
+      "outline": [
+        [
+          -120.0837557,
+          38.8016787
+        ],
+        [
+          -120.0837431,
+          38.8017189
+        ],
+        [
+          -120.0835744,
+          38.8019066
+        ],
+        [
+          -120.0835321,
+          38.8019149
+        ],
+        [
+          -120.0833333,
+          38.8018228
+        ],
+        [
+          -120.0825677,
+          38.8014354
+        ],
+        [
+          -120.081321,
+          38.8007839
+        ],
+        [
+          -120.0812457,
+          38.8007622
+        ],
+        [
+          -120.0815342,
+          38.800535
+        ],
+        [
+          -120.0815841,
+          38.8005448
+        ],
+        [
+          -120.0825758,
+          38.8010621
+        ],
+        [
+          -120.0828002,
+          38.8011806
+        ],
+        [
+          -120.0836051,
+          38.8015792
+        ],
+        [
+          -120.083721,
+          38.8016363
+        ],
+        [
+          -120.0837557,
+          38.8016787
+        ]
+      ],
+      "sector": "Main base"
     }
   ]
 }

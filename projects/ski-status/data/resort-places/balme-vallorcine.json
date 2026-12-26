@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "balme-vallorcine-0-p1": "https://www.compagniedumontblanc.fr/Marketing/plans/hiver/Plan_Hiver_BLM.pdf"
+    "balme-vallorcine-0-p1": "https://www.compagniedumontblanc.fr/Marketing/plans/hiver/Plan_Hiver_BLM.pdf",
+    "large-area-parking-1": "https://domaineschamonix.montblancnaturalresort.com/en/acces-et-plans/balme"
   },
   "sourceLabels": {
-    "balme-vallorcine-0-p1": "Undated map · p. 1"
+    "balme-vallorcine-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -47,6 +49,208 @@
         "provider": "IGN France",
         "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46628&TILECOL=68065&FORMAT=image/jpeg"
       }
+    },
+    {
+      "name": "Le Tour car park",
+      "kind": "Parking",
+      "osm": "way/32859039",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        6.945107,
+        46.0034581
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=6.945107,46.0034581&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The paid lot has several vehicle rows above the village on the approach to the Charamillon gondola."
+      },
+      "outline": [
+        [
+          6.9441484,
+          46.0029235
+        ],
+        [
+          6.9442506,
+          46.0030109
+        ],
+        [
+          6.9443047,
+          46.0030728
+        ],
+        [
+          6.9443519,
+          46.0031269
+        ],
+        [
+          6.9444484,
+          46.0032458
+        ],
+        [
+          6.9444839,
+          46.0032993
+        ],
+        [
+          6.9445214,
+          46.0033757
+        ],
+        [
+          6.9445362,
+          46.0034214
+        ],
+        [
+          6.9445543,
+          46.0034586
+        ],
+        [
+          6.9445892,
+          46.0034903
+        ],
+        [
+          6.9446254,
+          46.0035178
+        ],
+        [
+          6.9446743,
+          46.0035504
+        ],
+        [
+          6.944732,
+          46.0035779
+        ],
+        [
+          6.9449503,
+          46.0036817
+        ],
+        [
+          6.9450599,
+          46.0037358
+        ],
+        [
+          6.945135,
+          46.0037637
+        ],
+        [
+          6.9452014,
+          46.0037782
+        ],
+        [
+          6.9452523,
+          46.0037791
+        ],
+        [
+          6.9453093,
+          46.0037721
+        ],
+        [
+          6.9453665,
+          46.0037683
+        ],
+        [
+          6.9454193,
+          46.0037732
+        ],
+        [
+          6.9454979,
+          46.0037925
+        ],
+        [
+          6.9455507,
+          46.0038115
+        ],
+        [
+          6.9455856,
+          46.0038265
+        ],
+        [
+          6.9456004,
+          46.0038347
+        ],
+        [
+          6.945641,
+          46.0038537
+        ],
+        [
+          6.9460009,
+          46.0040431
+        ],
+        [
+          6.9462727,
+          46.0040408
+        ],
+        [
+          6.9463668,
+          46.0040333
+        ],
+        [
+          6.9464642,
+          46.0040043
+        ],
+        [
+          6.946575,
+          46.0039286
+        ],
+        [
+          6.9465341,
+          46.003906
+        ],
+        [
+          6.9464854,
+          46.0038671
+        ],
+        [
+          6.9461106,
+          46.0036767
+        ],
+        [
+          6.9456593,
+          46.0034578
+        ],
+        [
+          6.9452605,
+          46.003258
+        ],
+        [
+          6.9448893,
+          46.0030794
+        ],
+        [
+          6.9446808,
+          46.0029387
+        ],
+        [
+          6.9446347,
+          46.0029775
+        ],
+        [
+          6.944449,
+          46.0028731
+        ],
+        [
+          6.9444131,
+          46.0029044
+        ],
+        [
+          6.9443588,
+          46.0029274
+        ],
+        [
+          6.9442698,
+          46.002931
+        ],
+        [
+          6.9442226,
+          46.002931
+        ],
+        [
+          6.9441484,
+          46.0029235
+        ]
+      ],
+      "sector": "Le Tour"
     }
   ]
 }

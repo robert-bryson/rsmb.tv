@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.canmore-ski.jp/"
+    "lodges0": "https://www.canmore-ski.jp/",
+    "large-area-parking-1": "https://files.skimap.org/eemni2qhkml3qkfbjzsxdj4sb0o7"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "2025/26 map"
   },
   "places": [
     {
@@ -26,6 +28,72 @@
         "provider": "GSI Japan",
         "url": "https://maps.gsi.go.jp/#17/43.7287013/142.5348433/&base=seamlessphoto&ls=seamlessphoto&disp=1"
       }
+    },
+    {
+      "name": "Canmore Ski Center parking",
+      "kind": "Parking",
+      "osm": "way/487987984",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        142.5343693,
+        43.7290232
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=142.5343693,43.7290232&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The mapped surface parking bank has vehicles directly beside the ski center at the bottom of the winter map."
+      },
+      "outline": [
+        [
+          142.534803,
+          43.7290872
+        ],
+        [
+          142.5344662,
+          43.7290843
+        ],
+        [
+          142.5344637,
+          43.7292402
+        ],
+        [
+          142.5343678,
+          43.7292729
+        ],
+        [
+          142.5342029,
+          43.7290956
+        ],
+        [
+          142.5340319,
+          43.729186
+        ],
+        [
+          142.533908,
+          43.7290625
+        ],
+        [
+          142.5344951,
+          43.7287736
+        ],
+        [
+          142.5345408,
+          43.7288159
+        ],
+        [
+          142.5347081,
+          43.7289708
+        ],
+        [
+          142.534803,
+          43.7290872
+        ]
+      ],
+      "sector": "Ski Center"
     }
   ]
 }

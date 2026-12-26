@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "mont-rigaud-0-p1": "https://montrigaud.com/wp-content/uploads/2026/08/Carte_pistes_ski_2027_Web_V6.pdf"
+    "mont-rigaud-0-p1": "https://montrigaud.com/wp-content/uploads/2026/08/Carte_pistes_ski_2027_Web_V6.pdf",
+    "large-area-parking-1": "https://montrigaud.com/se-rendre-a-la-montagne/"
   },
   "sourceLabels": {
-    "mont-rigaud-0-p1": "2026/27 map · p. 1"
+    "mont-rigaud-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -42,6 +44,133 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-74.3390598,45.4680827&level=17"
       }
+    },
+    {
+      "name": "Mont Rigaud visitor parking",
+      "kind": "Parking",
+      "point": [
+        -74.3402,
+        45.468744
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-74.3402,45.468744&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The western part of the customer lot has visible vehicle rows. Only this part of the two-part outline is shown. The separate private parking is excluded.",
+        "result": "aligned",
+        "support": "https://montrigaud.com/faq/"
+      },
+      "sector": "Base lodge",
+      "osm": "relation/13759761",
+      "osmTimestamp": "2022-02-04T14:11:47Z",
+      "outline": [
+        [
+          -74.3395654,
+          45.4680949
+        ],
+        [
+          -74.3396316,
+          45.4681548
+        ],
+        [
+          -74.339626,
+          45.4681958
+        ],
+        [
+          -74.3396087,
+          45.4683611
+        ],
+        [
+          -74.3395995,
+          45.4685679
+        ],
+        [
+          -74.33959,
+          45.4687347
+        ],
+        [
+          -74.3396425,
+          45.4687557
+        ],
+        [
+          -74.339696,
+          45.4687732
+        ],
+        [
+          -74.339792,
+          45.468907
+        ],
+        [
+          -74.3399044,
+          45.4690482
+        ],
+        [
+          -74.3399042,
+          45.4690824
+        ],
+        [
+          -74.341055,
+          45.4690931
+        ],
+        [
+          -74.3410304,
+          45.4689643
+        ],
+        [
+          -74.3409282,
+          45.4687347
+        ],
+        [
+          -74.3407807,
+          45.4687416
+        ],
+        [
+          -74.3407049,
+          45.4685241
+        ],
+        [
+          -74.3406372,
+          45.4683437
+        ],
+        [
+          -74.3405806,
+          45.4681766
+        ],
+        [
+          -74.3405126,
+          45.4679954
+        ],
+        [
+          -74.340438,
+          45.4680272
+        ],
+        [
+          -74.3403639,
+          45.4678716
+        ],
+        [
+          -74.3402983,
+          45.4678969
+        ],
+        [
+          -74.3402114,
+          45.4679305
+        ],
+        [
+          -74.3401654,
+          45.467852
+        ],
+        [
+          -74.3399471,
+          45.4679361
+        ],
+        [
+          -74.3395654,
+          45.4680949
+        ]
+      ]
     }
   ]
 }

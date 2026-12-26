@@ -1,0 +1,738 @@
+{
+  "manifest": "manifests/20261224T085438Z.json",
+  "areas": [
+    {
+      "area": "disentis",
+      "checkedOn": "2026-12-24",
+      "review": "The operator gives hourly visitor rates and a point by the road. The pin marks the large garage roof south of that point. A conflicting private access tag precludes using the polygon as visitor geometry.",
+      "sources": {
+        "ds261_2": {
+          "url": "https://www.andermatt-sedrun-disentis.ch/andermatt/en/service-providers/parkhaus-talstation-disentis",
+          "label": "Winter parking reference",
+          "sha256": "617a40cd217b0bea1b2be5133a09605d95ea6c85e68b6e44651bd27c89ade9a4"
+        },
+        "=0": {
+          "url": "https://www.andermatt-sedrun-disentis.ch/disentis-sedrun/en/pages/arrival-parking",
+          "accessName": "Mountain Railways parking garage",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "718b40ac71b18b2153c31583cdf4f63b8ecdbb12c50c2349c69612ebdf2afd6b"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Mountain Railways parking garage",
+          "sector": "Disentis valley station",
+          "source": "ds261_2",
+          "observation": "The operator gives hourly visitor rates and a point by the road. The pin marks the large garage roof south of that point. A conflicting private access tag precludes using the polygon as visitor geometry.",
+          "view": "cc8b648e9c1c0ef9f2e7342ee9a6be80a75060626cf244acd5aae10f6d515560",
+          "point": [
+            8.840331,
+            46.700171
+          ],
+          "pixel": [
+            256,
+            256
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true,
+          "comparison": [
+            8.84093215621973,
+            46.7006578491305
+          ],
+          "referenceSource": "https://www.andermatt-sedrun-disentis.ch/andermatt/en/service-providers/parkhaus-talstation-disentis"
+        }
+      ]
+    },
+    {
+      "area": "engstligenalp",
+      "checkedOn": "2026-12-24",
+      "review": "Rows of cars fill the trapezoidal parking lot directly next to the station.",
+      "sources": {
+        "=": {
+          "url": "https://engstligenalp.ch/anreise/",
+          "accessName": "Unter dem Birg car park",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "fa38a49664acb3613f6b9d9fcb1bc5f98bfe048d9e61a7f068d84a2de1c93f57"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Unter dem Birg car park",
+          "sector": "Unter dem Birg",
+          "source": "=",
+          "observation": "Rows of cars fill the trapezoidal parking lot directly next to the station.",
+          "view": "0515923f430d94ddb65700866850367245f602fe7eb166b21d9e16913652c301",
+          "osm": "way/33127854",
+          "point": [
+            7.5655979,
+            46.4591602
+          ],
+          "group": "eu7",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              7.5653916,
+              46.4588158
+            ],
+            [
+              7.5660026,
+              46.4588233
+            ],
+            [
+              7.5660069,
+              46.4590885
+            ],
+            [
+              7.5660474,
+              46.4592664
+            ],
+            [
+              7.5660585,
+              46.4593151
+            ],
+            [
+              7.5650971,
+              46.4594902
+            ],
+            [
+              7.5650191,
+              46.4595045
+            ],
+            [
+              7.5651781,
+              46.459148
+            ],
+            [
+              7.5653916,
+              46.4588158
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "la-tzoumaz",
+      "checkedOn": "2026-12-24",
+      "review": "The signed ski-in and ski-out parking area has vehicle rows at the bend above La Tzoumaz village, matching the winter access description.",
+      "sources": {
+        "=1": {
+          "url": "https://www.latzoumaz.ch/hiver/parkings/",
+          "accessName": "Le Taillay parking",
+          "accessIndex": 1,
+          "label": "Winter parking guide",
+          "sha256": "97910acaf2c434ed2e173b0d8165414710389e08194903f68e3d1f535c3aea9d"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Le Taillay parking",
+          "sector": "Le Taillay",
+          "source": "=1",
+          "observation": "The signed ski-in and ski-out parking area has vehicle rows at the bend above La Tzoumaz village, matching the winter access description.",
+          "view": "95ad9bc14c6426cb1ea9b9a3ad322c070a54ccca5836db874c22053287a27c12",
+          "osm": "way/286295609",
+          "point": [
+            7.2447024,
+            46.1341607
+          ],
+          "group": "eu8",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              7.2443343,
+              46.1339245
+            ],
+            [
+              7.2445818,
+              46.1334682
+            ],
+            [
+              7.2448106,
+              46.1336008
+            ],
+            [
+              7.2449507,
+              46.1339018
+            ],
+            [
+              7.24489,
+              46.1342125
+            ],
+            [
+              7.2447032,
+              46.1344099
+            ],
+            [
+              7.2444977,
+              46.1347076
+            ],
+            [
+              7.2444464,
+              46.1348532
+            ],
+            [
+              7.2442969,
+              46.1348274
+            ],
+            [
+              7.2445164,
+              46.1342966
+            ],
+            [
+              7.2444931,
+              46.1340248
+            ],
+            [
+              7.2443343,
+              46.1339245
+            ]
+          ],
+          "mappedName": "Ski-In & Ski-Out Parking",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "pejo-3000",
+      "checkedOn": "2026-12-24",
+      "review": "The small paved lot inside the loop shows vehicle rows near the gondola.",
+      "sources": {
+        "=": {
+          "url": "https://www.visitvaldisole.it/it/activity/peiopaese_areafaunistica-27933",
+          "accessName": "Peio Fonti gondola car park",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "81398e6f788bb7a0e69047ff288238d16877f82841e4af1bde5fb1f1dbdeeaa2"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Peio Fonti gondola car park",
+          "sector": "Peio Fonti",
+          "source": "=",
+          "observation": "The small paved lot inside the loop shows vehicle rows near the gondola.",
+          "view": "cce6e9512c23afd6f73e51fa199676bcf41e21ed52656821060a3254c3416958",
+          "osm": "way/236310811",
+          "point": [
+            10.6622654,
+            46.3555901
+          ],
+          "group": "eu10",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              10.6624282,
+              46.3553006
+            ],
+            [
+              10.6618845,
+              46.3553535
+            ],
+            [
+              10.6620386,
+              46.3558797
+            ],
+            [
+              10.6626481,
+              46.3557759
+            ],
+            [
+              10.6625996,
+              46.355625
+            ],
+            [
+              10.6625064,
+              46.3554806
+            ],
+            [
+              10.6624282,
+              46.3553006
+            ]
+          ],
+          "parkingPoint": "garage",
+          "precision": "point"
+        }
+      ]
+    },
+    {
+      "area": "petzen",
+      "checkedOn": "2026-12-24",
+      "review": "The parking apron beside the station buildings matches the ski guide’s description of parking by Petzen Nest. Separate uphill touring restrictions may apply.",
+      "sources": {
+        "pet265_2": {
+          "url": "https://www.snow-online.de/skigebiet/petzen.html",
+          "label": "Winter parking reference",
+          "sha256": "71f8fe688e588598da34d1414339f61f67d968a717f8e9b50129c427540c7807"
+        },
+        "#0": {
+          "url": "https://www.petzen.net/index.php?Itemid=1000000000000&catid=22&format=&id=27&option=com_dropfiles&preview=1&task=frontfile.download",
+          "label": "2026/27 map",
+          "sha256": "304f7ce9d604db80eb8c68e1ba2f2262dda7fb994b808714aaf03e06164499e5"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Petzen valley station parking",
+          "sector": "Valley station",
+          "source": "pet265_2",
+          "observation": "The parking apron beside the station buildings matches the ski guide’s description of parking by Petzen Nest. Separate uphill touring restrictions may apply.",
+          "view": "df51ec71446a9ef65e8b94bfa48b93d8ef0772340d424aae6b88db1cfb34358b",
+          "osm": "way/67509853",
+          "point": [
+            14.7741923,
+            46.5417392
+          ],
+          "group": "eu10",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              14.7745353,
+              46.5419333
+            ],
+            [
+              14.7744387,
+              46.542021
+            ],
+            [
+              14.7741774,
+              46.541932
+            ],
+            [
+              14.7740847,
+              46.5418835
+            ],
+            [
+              14.7739734,
+              46.5418291
+            ],
+            [
+              14.7738983,
+              46.5417562
+            ],
+            [
+              14.7738446,
+              46.5417009
+            ],
+            [
+              14.7738259,
+              46.5416585
+            ],
+            [
+              14.7738285,
+              46.541593
+            ],
+            [
+              14.7736005,
+              46.5415385
+            ],
+            [
+              14.7736174,
+              46.5414997
+            ],
+            [
+              14.7742537,
+              46.5416372
+            ],
+            [
+              14.7742791,
+              46.5415902
+            ],
+            [
+              14.7741155,
+              46.541557
+            ],
+            [
+              14.7741544,
+              46.5414574
+            ],
+            [
+              14.7743328,
+              46.5414813
+            ],
+            [
+              14.7744656,
+              46.5415219
+            ],
+            [
+              14.7744495,
+              46.5416105
+            ],
+            [
+              14.7744924,
+              46.5417193
+            ],
+            [
+              14.7745474,
+              46.5418254
+            ],
+            [
+              14.7745353,
+              46.5419333
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "stranda-ski-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The long named ski-center parking terrace is separated from the road by a narrow strip.",
+      "sources": {
+        "=": {
+          "url": "https://www.strandafjellet.no/no/parkering",
+          "accessName": "Stova 1957 parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "12841dd6cc3af2cb3d25fb0f070db355882e3601c1036a3d689950b0b1b26b07"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Stova 1957 parking",
+          "sector": "Furset",
+          "source": "=",
+          "observation": "The long named ski-center parking terrace is separated from the road by a narrow strip.",
+          "view": "905df30284009d77d4426b947ea76b88a0b2c4fd83271c8bddeaab23ba52f1da",
+          "osm": "way/319728913",
+          "point": [
+            6.8374154,
+            62.2917362
+          ],
+          "group": "eu13",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              6.8347172,
+              62.2922429
+            ],
+            [
+              6.8349995,
+              62.2924861
+            ],
+            [
+              6.8397075,
+              62.2913041
+            ],
+            [
+              6.8400051,
+              62.2912294
+            ],
+            [
+              6.8397228,
+              62.2909863
+            ],
+            [
+              6.8356901,
+              62.2920369
+            ],
+            [
+              6.8347172,
+              62.2922429
+            ]
+          ],
+          "mappedName": "Stranda skisenter",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "stuben-am-arlberg",
+      "checkedOn": "2026-12-24",
+      "review": "Vehicles line the outer bank on the village approach beside the highway.",
+      "sources": {
+        "=0": {
+          "url": "https://www.skiarlberg.at/en/st-anton/getting-here-parking",
+          "accessName": "Stuben car park",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "06fc2183a7ab5f39900761e18c186163d759419429d65212d7057a7a8f001640"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Stuben car park",
+          "sector": "Stuben village",
+          "source": "=0",
+          "observation": "Vehicles line the outer bank on the village approach beside the highway.",
+          "view": "9279d7e9be76136389d730de5923cfc40d68e00857544071322ccf5515a40ca5",
+          "osm": "way/100855772",
+          "point": [
+            10.1573459,
+            47.1387232
+          ],
+          "group": "eu13",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              10.1568357,
+              47.1387048
+            ],
+            [
+              10.1569393,
+              47.1385032
+            ],
+            [
+              10.1578145,
+              47.1387298
+            ],
+            [
+              10.1577201,
+              47.1389094
+            ],
+            [
+              10.1577027,
+              47.1389431
+            ],
+            [
+              10.1576475,
+              47.1389273
+            ],
+            [
+              10.1568357,
+              47.1387048
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "riksgransen",
+      "checkedOn": "2026-12-24",
+      "review": "The open parking bank occupies the junction on the village approach near E10, separate from the small building-side bays.",
+      "sources": {
+        "=": {
+          "url": "https://riksgransen.se/utbud-upplevelser/skidakning-spar/pister-langdspar/",
+          "accessName": "Riksgränsen village parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "a7dd1fe1466b79a773782bda7e67c4e9fdb49f00e62b105a9b346d3c6725d8e3"
+        },
+        "#0": {
+          "url": "https://laplandresorts.se/wp-content/uploads/sites/3/2026/03/riksgransen-pistkarta-web-1-scaled.jpg",
+          "label": "Resort map",
+          "sha256": "05e885b1cd0cbfde58d8fe2f4305e36bce0a1427f7c9dbb088bbcc4188dd3e94"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Riksgränsen village parking",
+          "sector": "E10 approach",
+          "source": "=",
+          "observation": "The open parking bank occupies the junction on the village approach near E10, separate from the small building-side bays.",
+          "view": "9469a74a8c459c9e604322cc5f6f92df271e9871b87b31eaa71ff39e7baee0e5",
+          "osm": "way/609476537",
+          "point": [
+            18.1238675,
+            68.4297936
+          ],
+          "group": "eu11",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              18.1225357,
+              68.4299717
+            ],
+            [
+              18.1239814,
+              68.4294224
+            ],
+            [
+              18.1241986,
+              68.4294658
+            ],
+            [
+              18.1248611,
+              68.429874
+            ],
+            [
+              18.1246734,
+              68.429945
+            ],
+            [
+              18.1238702,
+              68.4300633
+            ],
+            [
+              18.1228843,
+              68.4301649
+            ],
+            [
+              18.1225357,
+              68.4299717
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "snowriver-mountain-resort-jackson-creek-summit",
+      "checkedOn": "2026-12-24",
+      "review": "Parked cars line the cleared rectangle in front of the chalet above the pond.",
+      "sources": {
+        "=": {
+          "url": "https://www.snowriver.com/mountain-info/first-timers-guide",
+          "accessName": "Sugar Maple Chalet day parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "bc50a699aa87ed7d11c2ecc1ece94a16bdd1547e8c0b50d11c83352a03f7afd3"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Sugar Maple Chalet day parking",
+          "sector": "Sugar Maple Chalet",
+          "source": "=",
+          "observation": "Parked cars line the cleared rectangle in front of the chalet above the pond.",
+          "view": "b01eb656320b02a6bab73aa310e0a119357fe4bd306e3c090909eae312036a38",
+          "osm": "way/1481149033",
+          "point": [
+            -89.9708326,
+            46.4997511
+          ],
+          "group": "na43",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -89.9717133,
+              46.5000179
+            ],
+            [
+              -89.9717246,
+              46.4995227
+            ],
+            [
+              -89.9716445,
+              46.4994037
+            ],
+            [
+              -89.9706687,
+              46.4994131
+            ],
+            [
+              -89.9698662,
+              46.4994385
+            ],
+            [
+              -89.9700341,
+              46.5000984
+            ],
+            [
+              -89.9717133,
+              46.5000179
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "bjorkliden",
+      "checkedOn": "2026-12-24",
+      "review": "The parking area shows several vehicles on the lower approach beside the base building.",
+      "sources": {
+        "=0": {
+          "url": "https://bjorkliden.com/utbud-upplevelser/skidakning-spar/pister-langdspar/",
+          "accessName": "Lower ski-base parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "d5e58558b5ca56027340cde605a576af85800dc45eb7aefad8a817e197847902"
+        },
+        "#0": {
+          "url": "https://laplandresorts.se/wp-content/uploads/sites/2/2026/02/pistkarta-bln.png",
+          "label": "Resort map",
+          "sha256": "3de4ff0db012090f17f9837ae42cdf9f6a8e4f1808e54cfdd60e2cfa9548601f"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Lower ski-base parking",
+          "sector": "Kåppasliften",
+          "source": "=0",
+          "observation": "The parking area shows several vehicles on the lower approach beside the base building.",
+          "view": "e2e8f645217c3bfab252ee146217016bf97dc38b51b3954a73ceb602cbf1bab7",
+          "osm": "way/1117107966",
+          "point": [
+            18.68038,
+            68.403894
+          ],
+          "group": "eu5",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              18.6798723,
+              68.4037533
+            ],
+            [
+              18.6800716,
+              68.4037443
+            ],
+            [
+              18.680108,
+              68.4038528
+            ],
+            [
+              18.6794787,
+              68.4038815
+            ],
+            [
+              18.6795541,
+              68.404106
+            ],
+            [
+              18.6798087,
+              68.4040944
+            ],
+            [
+              18.6798434,
+              68.4041979
+            ],
+            [
+              18.681356,
+              68.404129
+            ],
+            [
+              18.6811751,
+              68.4035901
+            ],
+            [
+              18.679838,
+              68.4036511
+            ],
+            [
+              18.6798723,
+              68.4037533
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    }
+  ]
+}

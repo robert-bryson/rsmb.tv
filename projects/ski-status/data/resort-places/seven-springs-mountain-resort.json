@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "seven-springs-mountain-resort-0-p1": "https://www.7springs.com/-/aemasset/sitecore/seven-springs/trail-base-maps/winter-2025-2026/20251205_SN_winter-trail_map_001.pdf#page=1"
+    "seven-springs-mountain-resort-0-p1": "https://www.7springs.com/-/aemasset/sitecore/seven-springs/trail-base-maps/winter-2025-2026/20251205_SN_winter-trail_map_001.pdf#page=1",
+    "large-area-parking-1": "https://www.7springs.com/explore-the-resort/about-the-resort/getting-here.aspx"
   },
   "sourceLabels": {
-    "seven-springs-mountain-resort-0-p1": "2025/26 map · p. 1"
+    "seven-springs-mountain-resort-0-p1": "2025/26 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -49,6 +51,84 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-79.3102414,40.0220006,-79.3049626,40.026043/900x900.jpg?collection=naip&item=pa_m_4007962_se_17_060_20220509&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2022-05-09"
       }
+    },
+    {
+      "name": "Main Lodge Lot",
+      "kind": "Parking",
+      "osm": "way/246251953",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -79.2982594,
+        40.0245374
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-79.2982594,40.0245374&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "A narrow bank of parked cars lies alongside the lodge complex by the bend on the base area plan."
+      },
+      "outline": [
+        [
+          -79.2985944,
+          40.0260359
+        ],
+        [
+          -79.298991,
+          40.0254945
+        ],
+        [
+          -79.2986733,
+          40.0246913
+        ],
+        [
+          -79.2977713,
+          40.0234865
+        ],
+        [
+          -79.2972632,
+          40.023241
+        ],
+        [
+          -79.2970886,
+          40.0231566
+        ],
+        [
+          -79.2968453,
+          40.023039
+        ],
+        [
+          -79.2967464,
+          40.0231584
+        ],
+        [
+          -79.2973032,
+          40.0236346
+        ],
+        [
+          -79.2978168,
+          40.0243062
+        ],
+        [
+          -79.2981625,
+          40.0248619
+        ],
+        [
+          -79.2983226,
+          40.025256
+        ],
+        [
+          -79.298443,
+          40.0256476
+        ],
+        [
+          -79.2985944,
+          40.0260359
+        ]
+      ],
+      "sector": "Main Lodge"
     }
   ]
 }

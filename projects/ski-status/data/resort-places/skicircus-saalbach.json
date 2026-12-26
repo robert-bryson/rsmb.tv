@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "skicircus-saalbach-0-p1": "https://www.saalbach.com/en/download__9564855"
+    "skicircus-saalbach-0-p1": "https://www.saalbach.com/en/download__9564855",
+    "large-area-parking-1": "https://www.saalbach.com/en/service/info/parking"
   },
   "sourceLabels": {
-    "skicircus-saalbach-0-p1": "2026/27 map · p. 1"
+    "skicircus-saalbach-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking reference"
   },
   "places": [
     {
@@ -436,6 +438,108 @@
         "provider": "basemap.at",
         "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/45907/70117.jpeg"
       }
+    },
+    {
+      "name": "Schattberg X-press parking",
+      "kind": "Parking",
+      "osm": "way/120875813",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        12.6347902,
+        47.3904693
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.6347902,47.3904693&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The marked surface rows are beside the lift buildings. The garage has a separate entrance."
+      },
+      "outline": [
+        [
+          12.6345371,
+          47.3905888
+        ],
+        [
+          12.634458,
+          47.3902494
+        ],
+        [
+          12.634593,
+          47.3902555
+        ],
+        [
+          12.6346485,
+          47.390248
+        ],
+        [
+          12.6348172,
+          47.3901982
+        ],
+        [
+          12.6350324,
+          47.3901228
+        ],
+        [
+          12.6350778,
+          47.3901311
+        ],
+        [
+          12.6351032,
+          47.3901358
+        ],
+        [
+          12.6351092,
+          47.3902114
+        ],
+        [
+          12.6349088,
+          47.3902971
+        ],
+        [
+          12.6350296,
+          47.3904523
+        ],
+        [
+          12.6350527,
+          47.390445
+        ],
+        [
+          12.6350803,
+          47.3904815
+        ],
+        [
+          12.6350984,
+          47.3904779
+        ],
+        [
+          12.6351621,
+          47.3905746
+        ],
+        [
+          12.6347622,
+          47.3908158
+        ],
+        [
+          12.6345872,
+          47.3908125
+        ],
+        [
+          12.63457,
+          47.3907905
+        ],
+        [
+          12.6345454,
+          47.3906712
+        ],
+        [
+          12.6345371,
+          47.3905888
+        ]
+      ],
+      "sector": "Saalbach"
     }
   ]
 }

@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "bear-valley-adventure-company-0-p1": "https://www.bvadventures.com/s/BearValleyWinterMap.pdf",
-    "lodges0": "https://www.bvadventures.com/directions"
+    "lodges0": "https://www.bvadventures.com/directions",
+    "large-area-parking-1": "https://www.bvadventures.com/s/BearValleyWinterMap.pdf"
   },
   "sourceLabels": {
     "bear-valley-adventure-company-0-p1": "Undated map · p. 1",
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -91,6 +93,56 @@
         "observation": "The pin is inside the small mapped cabin. The rectangular structure and shifting shadow recur in the 2018, 2022 and 2024 views by Equipe Trail.",
         "support": "https://www.bvadventures.com/adventure-blog/the-three-hut-tour"
       }
+    },
+    {
+      "name": "Meadow Trailhead parking",
+      "kind": "Parking",
+      "osm": "way/474167725",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -120.0403244,
+        38.4625657
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.0403244,38.4625657&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The elongated parking bank lies on the village side of Highway 4 across from the trailhead approach on the winter plan."
+      },
+      "outline": [
+        [
+          -120.0396877,
+          38.4628138
+        ],
+        [
+          -120.0396635,
+          38.4625374
+        ],
+        [
+          -120.0397831,
+          38.462421
+        ],
+        [
+          -120.0405135,
+          38.4623176
+        ],
+        [
+          -120.0408076,
+          38.4623228
+        ],
+        [
+          -120.0410579,
+          38.4626697
+        ],
+        [
+          -120.0396877,
+          38.4628138
+        ]
+      ],
+      "sector": "Meadow Trailhead"
     }
   ]
 }

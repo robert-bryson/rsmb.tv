@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "lodges0": "https://skieaglecrest.com/lodge-rentals/",
-    "eaglecrest-ski-area-0-p1": "https://skieaglecrest.com/wp-content/uploads/2019/12/Map-Key-Only.pdf"
+    "eaglecrest-ski-area-0-p1": "https://skieaglecrest.com/wp-content/uploads/2019/12/Map-Key-Only.pdf",
+    "large-area-parking-1": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=124043"
   },
   "sourceLabels": {
     "lodges0": "2026/27 directory",
-    "eaglecrest-ski-area-0-p1": "Undated map · p. 1"
+    "eaglecrest-ski-area-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -44,6 +46,49 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-134.5158381,58.2763097&level=17"
       }
+    },
+    {
+      "name": "Main lot",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        -134.5163205,
+        58.2773553
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "USGS",
+        "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-14974492.883,8025679.446,-14974120.121,8026052.209&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The marker moves out of the driving aisle to the row beside the median on the lodge side of the crossover. The east strip and west strip have separate lanes.",
+        "result": "aligned",
+        "support": "https://juneau.org/newsroom-item/eaglecrest-parking-lot-closed-today-march-23-at-4-p-m-for-snow-removal"
+      },
+      "sector": "Fish Creek Lodge",
+      "outline": [
+        [
+          -134.5165036,
+          58.2774654
+        ],
+        [
+          -134.5164186,
+          58.2774963
+        ],
+        [
+          -134.5161701,
+          58.2772934
+        ],
+        [
+          -134.5162682,
+          58.2772625
+        ],
+        [
+          -134.5165036,
+          58.2774654
+        ]
+      ]
     }
   ]
 }

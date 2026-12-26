@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "levi-ski-resort-0-p2": "https://skiresort.levi.fi/hubfs/assets/WinterMaps/LEVItaskurinnekartta_2026-27.pdf#page=2",
-    "levi-ski-resort-0-p1": "https://skiresort.levi.fi/hubfs/assets/WinterMaps/LEVItaskurinnekartta_2026-27.pdf#page=1"
+    "levi-ski-resort-0-p1": "https://skiresort.levi.fi/hubfs/assets/WinterMaps/LEVItaskurinnekartta_2026-27.pdf#page=1",
+    "large-area-parking-1": "https://www.levi.fi/en/info/general/parking/"
   },
   "sourceLabels": {
     "levi-ski-resort-0-p2": "2026/27 map · p. 2",
-    "levi-ski-resort-0-p1": "2026/27 map · p. 1"
+    "levi-ski-resort-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -97,6 +99,96 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=24.8032405,67.8037653&level=16"
       }
+    },
+    {
+      "name": "Levi Zero Point parking",
+      "kind": "Parking",
+      "osm": "way/23448288",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        24.8102971,
+        67.8044757
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=24.8102971,67.8044757&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The named lot follows the pond edge and has vehicles along the west end."
+      },
+      "outline": [
+        [
+          24.8129181,
+          67.8049778
+        ],
+        [
+          24.8131946,
+          67.8047229
+        ],
+        [
+          24.8132494,
+          67.8046724
+        ],
+        [
+          24.8131363,
+          67.8046515
+        ],
+        [
+          24.8127,
+          67.804577
+        ],
+        [
+          24.8121228,
+          67.8044818
+        ],
+        [
+          24.811622,
+          67.8045483
+        ],
+        [
+          24.8111296,
+          67.8045208
+        ],
+        [
+          24.8104204,
+          67.804393
+        ],
+        [
+          24.8099492,
+          67.8042162
+        ],
+        [
+          24.8098523,
+          67.8040966
+        ],
+        [
+          24.8098809,
+          67.8040003
+        ],
+        [
+          24.8095589,
+          67.8039737
+        ],
+        [
+          24.8091764,
+          67.8041
+        ],
+        [
+          24.8088366,
+          67.8043373
+        ],
+        [
+          24.8125837,
+          67.8049278
+        ],
+        [
+          24.8129181,
+          67.8049778
+        ]
+      ],
+      "sector": "Zero Point"
     }
   ]
 }

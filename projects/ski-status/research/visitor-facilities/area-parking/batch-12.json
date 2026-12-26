@@ -1,0 +1,786 @@
+{
+  "manifest": "manifests/20261224T084125Z.json",
+  "areas": [
+    {
+      "area": "saddleback",
+      "checkedOn": "2026-12-24",
+      "review": "The narrow gravel bank lies parallel to the tree breaks on the loop below the lodge.",
+      "sources": {
+        "=": {
+          "url": "https://www.saddlebackmaine.com/wp-content/uploads/2024/12/Trail-map-web-compress.pdf",
+          "accessName": "Base Lodge parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "d2ad6c95a2061fa134033522ac561d47c4257c538698aef85acf4ef9a6748cc0"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Base Lodge parking",
+          "sector": "Base Lodge",
+          "source": "=",
+          "observation": "The narrow gravel bank lies parallel to the tree breaks on the loop below the lodge.",
+          "view": "c24f146d0c0b82cbbcfa2c17682c49bd3eba1abc9339a584ac092e7958601cd6",
+          "osm": "way/255093848",
+          "point": [
+            -70.5292866,
+            44.9450599
+          ],
+          "group": "na19",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -70.5311801,
+              44.9449176
+            ],
+            [
+              -70.529993,
+              44.9451133
+            ],
+            [
+              -70.5293344,
+              44.9451421
+            ],
+            [
+              -70.5287327,
+              44.9452341
+            ],
+            [
+              -70.5281702,
+              44.9453216
+            ],
+            [
+              -70.5279025,
+              44.9453633
+            ],
+            [
+              -70.5279684,
+              44.9452399
+            ],
+            [
+              -70.5281961,
+              44.9451248
+            ],
+            [
+              -70.5283831,
+              44.9449234
+            ],
+            [
+              -70.5284514,
+              44.9449364
+            ],
+            [
+              -70.528684,
+              44.9449809
+            ],
+            [
+              -70.5294727,
+              44.9449291
+            ],
+            [
+              -70.5310257,
+              44.9447622
+            ],
+            [
+              -70.5311801,
+              44.9447565
+            ],
+            [
+              -70.5312371,
+              44.9447968
+            ],
+            [
+              -70.5311801,
+              44.9449176
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "terry-peak",
+      "checkedOn": "2026-12-24",
+      "review": "The broad parking apron sits directly northwest of the lodge at the end of Stewart Slope Road.",
+      "sources": {
+        "=0": {
+          "url": "https://terrypeak.com/client_media/images/tp_map_2026.png",
+          "accessName": "Stewart Lodge lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "32c15bdbbc68fc29ae4ea57c41b08215c9e864b5cfdf585c7366affefeb9a869"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Stewart Lodge lot",
+          "sector": "Stewart Lodge",
+          "source": "=0",
+          "observation": "The broad parking apron sits directly northwest of the lodge at the end of Stewart Slope Road.",
+          "view": "aad2d389e9d6b6fb740e23a0d4018d978f9831093fd6e25a00ab023d87807a52",
+          "point": [
+            -103.840947,
+            44.335071
+          ],
+          "pixel": [
+            242,
+            178
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "lake-songhua-resort",
+      "checkedOn": "2026-12-24",
+      "review": "Long vehicle rows fill the two halves of the cleared lot on the visitor center approach. The winter report and visitor listing confirm resort parking.",
+      "sources": {
+        "ap113_2": {
+          "url": "https://m.ly.com/scenery_1/detailIntro/?sid=226710",
+          "label": "Winter parking reference",
+          "sha256": "1971eb7bd322e0350b24688e9b83af4709b0ee6511aeebc6141dda2ebcbe7757"
+        },
+        "ap113_1": {
+          "url": "https://www.sina.cn/news/detail/5358953036779052.html",
+          "label": "Winter parking reference",
+          "sha256": "207e4d741b8815b034d42e678d56bc3812a98115b785f31274b12d4f07de45d1"
+        },
+        "#0": {
+          "url": "https://www.princehotels.co.jp/syoukako/images_static/ski/coursemap.pdf",
+          "label": "2024/25 map",
+          "sha256": "dd41d339ad99b90276ee9831769da0d569fe89b6071be338aefbbb05dcb45ad6"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Lake Songhua resort parking",
+          "sector": "Visitor center",
+          "source": "ap113_2",
+          "observation": "Long vehicle rows fill the two halves of the cleared lot on the visitor center approach. The winter report and visitor listing confirm resort parking.",
+          "view": "a652e08a68586643d44501798eee05938789f4d14921f6a8f50a8e95c3e00e25",
+          "osm": "way/906745558",
+          "point": [
+            126.6177363,
+            43.6857792
+          ],
+          "group": "as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              126.6165277,
+              43.68615
+            ],
+            [
+              126.6166947,
+              43.6852013
+            ],
+            [
+              126.6189448,
+              43.6854086
+            ],
+            [
+              126.6187779,
+              43.686357
+            ],
+            [
+              126.617793,
+              43.6862664
+            ],
+            [
+              126.6165277,
+              43.68615
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "sugarbush-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The lodge-side parking apron has multiple marked vehicle rows east of the main buildings.",
+      "sources": {
+        "=0": {
+          "url": "https://www.sugarbush.com/mountain/terrain-and-maps",
+          "accessName": "Lincoln Peak lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "9536ae3aed0b1f519c48a3856057906ec5f7b3fdbef8787ad635256aaa4e5f30"
+        },
+        "#0": {
+          "url": "https://links.imagerelay.com/cdn/1980/ql/7d66b14e89414d4cb778d19f33660efc/2025-26-Sugarbush_Trail_Map.pdf",
+          "label": "2025/26 map",
+          "sha256": "75452599716a0d2d616e94566a5bc476db185d3e28589a686bd081c7d53e0f50"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Lincoln Peak parking",
+          "sector": "Lincoln Peak",
+          "source": "=0",
+          "observation": "The lodge-side parking apron has multiple marked vehicle rows east of the main buildings.",
+          "view": "d1737c01f3647a6f8a8690d262747c739e2eed9aa81a554a54045e15ef80dc61",
+          "osm": "way/44972390",
+          "point": [
+            -72.8932949,
+            44.1363819
+          ],
+          "group": "na19",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -72.8925374,
+              44.1371198
+            ],
+            [
+              -72.8935241,
+              44.1369864
+            ],
+            [
+              -72.8935928,
+              44.1370205
+            ],
+            [
+              -72.8936625,
+              44.1370872
+            ],
+            [
+              -72.8937069,
+              44.1371008
+            ],
+            [
+              -72.8938506,
+              44.1371046
+            ],
+            [
+              -72.8939774,
+              44.137094
+            ],
+            [
+              -72.8940418,
+              44.1370751
+            ],
+            [
+              -72.894082,
+              44.1370296
+            ],
+            [
+              -72.8941111,
+              44.1369774
+            ],
+            [
+              -72.8941876,
+              44.1367534
+            ],
+            [
+              -72.8942538,
+              44.1366144
+            ],
+            [
+              -72.8942464,
+              44.1365452
+            ],
+            [
+              -72.8943002,
+              44.1363809
+            ],
+            [
+              -72.894079,
+              44.1357742
+            ],
+            [
+              -72.894004,
+              44.1357205
+            ],
+            [
+              -72.8939316,
+              44.1356834
+            ],
+            [
+              -72.893652,
+              44.135644
+            ],
+            [
+              -72.8932258,
+              44.1356616
+            ],
+            [
+              -72.8930112,
+              44.1357309
+            ],
+            [
+              -72.8927912,
+              44.1358695
+            ],
+            [
+              -72.892464,
+              44.1360158
+            ],
+            [
+              -72.8922078,
+              44.1361372
+            ],
+            [
+              -72.8925374,
+              44.1371198
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "willamette-pass",
+      "checkedOn": "2026-12-24",
+      "review": "The long parking bank runs north from the lodge on the ski side of the highway. The opposite clearing is excluded.",
+      "sources": {
+        "=0": {
+          "url": "https://www.willamettepass.ski/getting-here-parking/",
+          "accessName": "Main ski lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "ac3b886b5941f0a3c80d22eae8aaf48d056edd2bebbf6ce5b9bb4bf56df63842"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main ski lot",
+          "sector": "Willamette Pass Lodge",
+          "source": "=0",
+          "observation": "The long parking bank runs north from the lodge on the ski side of the highway. The opposite clearing is excluded.",
+          "view": "7363dd37cd37cb8d4f659e7feba76045a92df46e654bd8838754375632038081",
+          "point": [
+            -122.037376,
+            43.602281
+          ],
+          "pixel": [
+            217,
+            157
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "mont-sainte-anne",
+      "checkedOn": "2026-12-24",
+      "review": "The triangular surface bay lies between the main entrance buildings and the larger bank of parked cars.",
+      "sources": {
+        "=": {
+          "url": "https://mont-sainte-anne.com/mise-a-jour-travaux-a-la-montagne/",
+          "accessName": "South P1 area",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "ff72938a5c9b650b37c6ae9e21ab19c2ded9fb5f5eb612a5f948f15da781c609"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "South P1 parking",
+          "sector": "South base",
+          "source": "=",
+          "observation": "The triangular surface bay lies between the main entrance buildings and the larger bank of parked cars.",
+          "view": "06064932d3a7ad003eda21571cca07d8575bba58d60b1366035be1464e8a33a9",
+          "osm": "way/616024302",
+          "point": [
+            -70.9059403,
+            47.0748112
+          ],
+          "group": "na20",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -70.9064812,
+              47.0747099
+            ],
+            [
+              -70.9055772,
+              47.0745255
+            ],
+            [
+              -70.905539,
+              47.0746216
+            ],
+            [
+              -70.9052339,
+              47.0745645
+            ],
+            [
+              -70.90515,
+              47.0746398
+            ],
+            [
+              -70.9059815,
+              47.075097
+            ],
+            [
+              -70.9064125,
+              47.0748216
+            ],
+            [
+              -70.9064812,
+              47.0747099
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "hakuba-happo-one",
+      "checkedOn": "2026-12-24",
+      "review": "The mapped Happo parking bank has rows of vehicles beside the village road in the cluster on the winter parking plan.",
+      "sources": {
+        "=0": {
+          "url": "https://www.happo-one.jp/access/parking/",
+          "accessName": "Six free ski-area lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "8d5cf13513f434c5a1d6c5649daaf708733a9d81e8319890367f07cba34c9a94"
+        },
+        "#1": {
+          "url": "https://www.happo-one.jp/wp2019/wp-content/themes/happo-one2020/img/access/parking_map.pdf",
+          "label": "Resort map",
+          "sha256": "651bc0d9ea37ecd87a3b6125458971799476463e3ac33d2e026f0e52ed76346f"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Happo village parking",
+          "sector": "Happo village",
+          "source": "=0",
+          "observation": "The mapped Happo parking bank has rows of vehicles beside the village road in the cluster on the winter parking plan.",
+          "view": "b0673501d3e0fe0d6fcd8016090b8b2efac93020f938b978d2c9a350232f247b",
+          "imagery": "GSI Japan",
+          "osm": "way/630138001",
+          "point": [
+            137.8436702,
+            36.6999759
+          ],
+          "group": "as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              137.844179,
+              36.6995636
+            ],
+            [
+              137.8437562,
+              36.6995832
+            ],
+            [
+              137.8429227,
+              36.6996745
+            ],
+            [
+              137.8429675,
+              36.699932
+            ],
+            [
+              137.8430792,
+              36.6999892
+            ],
+            [
+              137.8430522,
+              36.7001153
+            ],
+            [
+              137.8429059,
+              36.7000912
+            ],
+            [
+              137.8428827,
+              36.7002276
+            ],
+            [
+              137.8431016,
+              36.7003883
+            ],
+            [
+              137.8433903,
+              36.7003166
+            ],
+            [
+              137.8433984,
+              36.7001895
+            ],
+            [
+              137.8443091,
+              36.7000591
+            ],
+            [
+              137.844179,
+              36.6995636
+            ]
+          ],
+          "mappedName": "八方Ｐ",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "arai-mountain-resort",
+      "checkedOn": "2026-12-24",
+      "review": "This striped outer bay is on the station approach. The individual P1 and P2 numbers cannot be distinguished confidently.",
+      "sources": {
+        "=0": {
+          "url": "https://app.lottehotel.com/arai-resort/en/about/location",
+          "accessName": "P1",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "3a0f9d42d3cb02df793bc796b7c53595d6399a1484132fb8c59b5bef7aedd249"
+        },
+        "=1": {
+          "url": "https://app.lottehotel.com/arai-resort/en/about/location",
+          "accessName": "P2",
+          "accessIndex": 1,
+          "label": "Winter parking guide",
+          "sha256": "3a0f9d42d3cb02df793bc796b7c53595d6399a1484132fb8c59b5bef7aedd249"
+        }
+      },
+      "extracts": {
+        "g_118": {
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=138.1750484,36.9867052,138.1855196,36.9950688",
+          "sha256": "fc0856585eaed88ef2b065c88b09ffb6f392b8d73949dc0d0e137383c3cf395c"
+        }
+      },
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Village Station parking",
+          "sector": "Village Station",
+          "source": "=0",
+          "observation": "This striped outer bay is on the station approach. The individual P1 and P2 numbers cannot be distinguished confidently.",
+          "view": "f7799e04c5db8e8fa8a9ed865210aba4128119cd72d9ab992b453dcdd5244a41",
+          "imagery": "GSI Japan",
+          "osm": "way/1596639278",
+          "point": [
+            138.1841978,
+            36.9903767
+          ],
+          "group": "g_118",
+          "osmTimestamp": "2026-12-22T13:48:48Z",
+          "outline": [
+            [
+              138.1841636,
+              36.98974
+            ],
+            [
+              138.1844887,
+              36.9900193
+            ],
+            [
+              138.1849615,
+              36.9903262
+            ],
+            [
+              138.1842046,
+              36.9910133
+            ],
+            [
+              138.1839329,
+              36.9908148
+            ],
+            [
+              138.1838024,
+              36.9907195
+            ],
+            [
+              138.1836284,
+              36.990595
+            ],
+            [
+              138.1834807,
+              36.9903852
+            ],
+            [
+              138.1841636,
+              36.98974
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "rusutsu-resort",
+      "checkedOn": "2026-12-24",
+      "review": "Several long parking aisles with parked cars sit next to the hotel complex on the west side of Route 230.",
+      "sources": {
+        "=0": {
+          "url": "https://rusutsu.com/wp-content/uploads/trailmap_en-1.pdf",
+          "accessName": "West Mountain resort parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "9b51f5bcc25bed4821d8b0664ead1d04ff0688e3caea161d69a4c317bacb933e"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "West Mountain resort parking",
+          "sector": "West Mountain",
+          "source": "=0",
+          "observation": "Several long parking aisles with parked cars sit next to the hotel complex on the west side of Route 230.",
+          "view": "a8f5edd2b44c3216cfb5b9887fb8be52ef2412f51a2f860d6039b476ab5e49aa",
+          "osm": "way/1361082145",
+          "point": [
+            140.9033765,
+            42.753678
+          ],
+          "group": "as1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              140.9039503,
+              42.7523939
+            ],
+            [
+              140.9020551,
+              42.7533464
+            ],
+            [
+              140.903589,
+              42.7549621
+            ],
+            [
+              140.9047157,
+              42.7540294
+            ],
+            [
+              140.9042562,
+              42.7535438
+            ],
+            [
+              140.9045909,
+              42.7529318
+            ],
+            [
+              140.9043744,
+              42.7526578
+            ],
+            [
+              140.9041635,
+              42.7527354
+            ],
+            [
+              140.9039503,
+              42.7523939
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "corviglia",
+      "checkedOn": "2026-12-24",
+      "review": "The parking deck follows the road behind the valley station. The operator identifies the garage separately from outdoor spaces.",
+      "sources": {
+        "s120_1": {
+          "url": "https://www.mountains.ch/en/parking",
+          "label": "Winter parking reference",
+          "sha256": "38649f8d6fba206d4fb3c9f0eb7cada1b04c1f90fe42bba9348557de49ad03f2"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Pradè parking garage",
+          "sector": "Celerina",
+          "source": "s120_1",
+          "observation": "The parking deck follows the road behind the valley station. The operator identifies the garage separately from outdoor spaces.",
+          "view": "1be417d08d61f274583577aa0e4a57ddd439093e36d9604bf8913f2f15355c6d",
+          "osm": "way/22719877",
+          "point": [
+            9.8550651,
+            46.5127437
+          ],
+          "group": "eu2",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              9.8543792,
+              46.5128666
+            ],
+            [
+              9.8546779,
+              46.5129051
+            ],
+            [
+              9.8550461,
+              46.5129175
+            ],
+            [
+              9.8553801,
+              46.5129138
+            ],
+            [
+              9.8557429,
+              46.5128856
+            ],
+            [
+              9.8557134,
+              46.5127131
+            ],
+            [
+              9.8557055,
+              46.5126671
+            ],
+            [
+              9.8556959,
+              46.512611
+            ],
+            [
+              9.855691,
+              46.5125824
+            ],
+            [
+              9.8553463,
+              46.5126088
+            ],
+            [
+              9.8550479,
+              46.5126161
+            ],
+            [
+              9.8547218,
+              46.5126049
+            ],
+            [
+              9.8544575,
+              46.5125698
+            ],
+            [
+              9.8543792,
+              46.5128666
+            ]
+          ],
+          "mappedName": "Pradè",
+          "parkingPoint": "garage",
+          "precision": "point"
+        }
+      ]
+    }
+  ]
+}

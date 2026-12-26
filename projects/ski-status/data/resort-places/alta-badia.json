@@ -34,7 +34,11 @@
     "large-pair-15-2": "https://www.goldenrental.it/it/",
     "large-pair-15-3": "https://www.goldenrental.it/it/deposito.html",
     "large-pair-15-4": "https://www.altabadia.org/en/info/restaurants/detail/gastronomy/restaurant-la-sieia",
-    "large-pair-15-5": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/ski-and-snowboard-school-dolomites"
+    "large-pair-15-5": "https://www.altabadia.org/en/poi/what-to-do-in-alta-badia/detail/poi/ski-and-snowboard-school-dolomites",
+    "large-parking-29-1": "https://www.altabadia.org/it/poi/cosa-fare-in-alta-badia/dettaglio/poi/parcheggio-piazzale-sport-kostner-corvara",
+    "large-parking-29-2": "https://www.altabadia.org/it/poi/cosa-fare-in-alta-badia/dettaglio/poi/parcheggio-chiesa-vecchia-corvara",
+    "large-parking-29-3": "https://www.altabadia.org/it/alta-badia-come-arrivare-e-spostarsi/parcheggi",
+    "large-parking-29-4": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1321784.598,5868225.273,1322395.282,5868835.958&bboxSR=3857&imageSR=3857&size=900,900&format=jpg&f=image"
   },
   "sourceLabels": {
     "alta-badia-0-p1": "Undated map · p. 1",
@@ -66,7 +70,11 @@
     "large-pair-15-2": "Visitor guide",
     "large-pair-15-3": "Visitor guide",
     "large-pair-15-4": "Visitor guide",
-    "large-pair-15-5": "Visitor guide"
+    "large-pair-15-5": "Visitor guide",
+    "large-parking-29-1": "Visitor guide",
+    "large-parking-29-2": "Visitor guide",
+    "large-parking-29-3": "Visitor guide",
+    "large-parking-29-4": "Visitor guide"
   },
   "places": [
     {
@@ -950,6 +958,98 @@
       "tenantSheets": {
         "Golden Eagle ski depot": "large-pair-15-3"
       }
+    },
+    {
+      "name": "P12 Sport Kostner parking",
+      "kind": "Parking",
+      "osm": "way/1104093966",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8753478,
+        46.5472821
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-29-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8753478,46.5472821&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The narrow paved bay follows the storefront at the bend below the gondola. Check town parking limits."
+      },
+      "outline": [
+        [
+          11.875214,
+          46.5471711
+        ],
+        [
+          11.8754339,
+          46.5474281
+        ],
+        [
+          11.8754587,
+          46.5474348
+        ],
+        [
+          11.8754771,
+          46.5473861
+        ],
+        [
+          11.8752584,
+          46.5471346
+        ],
+        [
+          11.87523,
+          46.5471294
+        ],
+        [
+          11.875214,
+          46.5471711
+        ]
+      ],
+      "sector": "Corvara · Col Alto"
+    },
+    {
+      "name": "P1 Chiesa Vecchia parking",
+      "kind": "Parking",
+      "osm": "way/252774682",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.8764434,
+        46.546743
+      ],
+      "precision": "lot",
+      "sheet": "large-parking-29-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.8764434,46.546743&level=18",
+        "checkedOn": "2026-12-23",
+        "observation": "The roadside spaces are opposite the old church on Strada Col Alt. The tourism waypoint is near the edge of the row."
+      },
+      "outline": [
+        [
+          11.8762631,
+          46.54688
+        ],
+        [
+          11.876666,
+          46.5466409
+        ],
+        [
+          11.8766274,
+          46.5466059
+        ],
+        [
+          11.8762196,
+          46.5468442
+        ],
+        [
+          11.8762631,
+          46.54688
+        ]
+      ],
+      "sector": "Corvara · Col Alto"
     }
   ]
 }

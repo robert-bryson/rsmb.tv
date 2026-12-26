@@ -5,10 +5,14 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "hintertux-glacier-0-p1": "https://www.hintertuxergletscher.at/uploads/tx_bh/7024/pano_gletscher_2026-27_mitlegende.pdf"
+    "hintertux-glacier-0-p1": "https://www.hintertuxergletscher.at/uploads/tx_bh/7024/pano_gletscher_2026-27_mitlegende.pdf",
+    "large-area-parking-1": "https://www.hintertuxergletscher.at/en/information/plan-your-visit/getting-there-parking/",
+    "large-area-parking-2": "https://www.hintertuxergletscher.at/en/information/plan-your-visit/getting-there-parking/"
   },
   "sourceLabels": {
-    "hintertux-glacier-0-p1": "2026/27 map · p. 1"
+    "hintertux-glacier-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking reference",
+    "large-area-parking-2": "Winter parking reference"
   },
   "places": [
     {
@@ -95,6 +99,109 @@
         "outcome": "confirmed",
         "note": "Two outlines and the inn listing align beside the road."
       }
+    },
+    {
+      "name": "Hintertux Glacier surface parking",
+      "kind": "Parking",
+      "osm": "way/104410650",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.674864,
+        47.1090762
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.674864,47.1090762&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Rows of vehicles and tree dividers line the open lot east of the parking deck."
+      },
+      "outline": [
+        [
+          11.6753363,
+          47.1088743
+        ],
+        [
+          11.6750378,
+          47.1083344
+        ],
+        [
+          11.6746837,
+          47.108474
+        ],
+        [
+          11.6747064,
+          47.108526
+        ],
+        [
+          11.674121,
+          47.1087168
+        ],
+        [
+          11.6742986,
+          47.1090037
+        ],
+        [
+          11.6744743,
+          47.1093053
+        ],
+        [
+          11.6745024,
+          47.1093422
+        ],
+        [
+          11.6745308,
+          47.1093795
+        ],
+        [
+          11.6747433,
+          47.1096417
+        ],
+        [
+          11.6748627,
+          47.109818
+        ],
+        [
+          11.6755529,
+          47.1096156
+        ],
+        [
+          11.6754295,
+          47.1092441
+        ],
+        [
+          11.6753994,
+          47.1091246
+        ],
+        [
+          11.6753363,
+          47.1088743
+        ]
+      ],
+      "sector": "Glacier valley station"
+    },
+    {
+      "name": "Hintertux Glacier underground garage",
+      "kind": "Parking",
+      "osm": "way/1150483215",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.6738044,
+        47.1095512
+      ],
+      "precision": "point",
+      "sheet": "large-area-parking-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.6738044,47.1095512&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The mapped underground structure sits beneath the upper apron at the valley station. The winter guide confirms the garage. The pin indicates its site."
+      },
+      "parkingPoint": "garage",
+      "sector": "Glacier valley station"
     }
   ]
 }

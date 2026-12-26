@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "burke-mountain-resort-1-p1": "https://www.skiburke.com/images/Ski/Burke-Uphill-Map.pdf"
+    "burke-mountain-resort-1-p1": "https://www.skiburke.com/images/Ski/Burke-Uphill-Map.pdf",
+    "large-area-parking-1": "https://skiburke.com/the-mountain/uphill"
   },
   "sourceLabels": {
-    "burke-mountain-resort-1-p1": "Undated map · p. 1"
+    "burke-mountain-resort-1-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -44,6 +46,48 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-71.9190301,44.5856198,-71.9133539,44.5896622/900x900.jpg?collection=naip&item=vt_m_4407125_ne_19_030_20250920&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2025-09-20"
       }
+    },
+    {
+      "name": "Mid Burke parking",
+      "kind": "Parking",
+      "osm": "way/562741365",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -71.9010676,
+        44.5856197
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-71.9010676,44.5856197&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The long outer bay on the bend is part of the parking terraces by Mid Burke Lodge, separate from Sherburne."
+      },
+      "outline": [
+        [
+          -71.9014799,
+          44.5851901
+        ],
+        [
+          -71.9012401,
+          44.585106
+        ],
+        [
+          -71.9006534,
+          44.5860599
+        ],
+        [
+          -71.9008896,
+          44.5861334
+        ],
+        [
+          -71.9014799,
+          44.5851901
+        ]
+      ],
+      "sector": "Mid Burke Lodge"
     }
   ]
 }

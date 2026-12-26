@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "stoten-i-salen-0-p1": "https://www.stoten.se/wp-content/uploads/2025/07/Stoten_pistkarta_legend_6.2_web.pdf"
+    "stoten-i-salen-0-p1": "https://www.stoten.se/wp-content/uploads/2025/07/Stoten_pistkarta_legend_6.2_web.pdf",
+    "large-area-parking-1": "https://www.stoten.se/pistkarta/"
   },
   "sourceLabels": {
-    "stoten-i-salen-0-p1": "2026/27 map · p. 1"
+    "stoten-i-salen-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -49,6 +51,128 @@
         "observation": "The Swedish orthophoto shows the completed T-shaped lodge. Its two side wings and rear wing match the resort’s floor plan.",
         "support": "https://www.stoten.se/wp-content/uploads/2025/07/stoten_ski_lodge_soltorget.pdf"
       }
+    },
+    {
+      "name": "Stötentorget guest parking",
+      "kind": "Parking",
+      "osm": "way/22896833",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        12.8877351,
+        61.2670392
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=12.8877351,61.2670392&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The open bank between two access aisles is beside the central entrance, separate from the lodging courtyards."
+      },
+      "outline": [
+        [
+          12.8862911,
+          61.2673305
+        ],
+        [
+          12.8862758,
+          61.2672581
+        ],
+        [
+          12.8864221,
+          61.2671857
+        ],
+        [
+          12.8868587,
+          61.2670608
+        ],
+        [
+          12.8874722,
+          61.2668802
+        ],
+        [
+          12.8877761,
+          61.2668152
+        ],
+        [
+          12.8879547,
+          61.2667742
+        ],
+        [
+          12.8882036,
+          61.2667196
+        ],
+        [
+          12.8887931,
+          61.2665906
+        ],
+        [
+          12.8888903,
+          61.266611
+        ],
+        [
+          12.8890748,
+          61.2666955
+        ],
+        [
+          12.8891272,
+          61.2667847
+        ],
+        [
+          12.8888084,
+          61.2668949
+        ],
+        [
+          12.8888739,
+          61.2669212
+        ],
+        [
+          12.8886075,
+          61.267024
+        ],
+        [
+          12.8881949,
+          61.2671143
+        ],
+        [
+          12.8877299,
+          61.2672192
+        ],
+        [
+          12.8873391,
+          61.2673158
+        ],
+        [
+          12.8870072,
+          61.2673924
+        ],
+        [
+          12.8866753,
+          61.2674596
+        ],
+        [
+          12.886505,
+          61.2674879
+        ],
+        [
+          12.8863544,
+          61.2674732
+        ],
+        [
+          12.8862605,
+          61.2674596
+        ],
+        [
+          12.8862365,
+          61.2673956
+        ],
+        [
+          12.8862911,
+          61.2673305
+        ]
+      ],
+      "sector": "Stötentorget"
     }
   ]
 }

@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "brides-les-bains-basev-p1": "https://www.brides-les-bains.com/wp-content/uploads/2017/12/plan-de-ville-Brides-les-Bains.pdf"
+    "brides-les-bains-basev-p1": "https://www.brides-les-bains.com/wp-content/uploads/2017/12/plan-de-ville-Brides-les-Bains.pdf",
+    "large-area-parking-1": "https://www.brides-les-bains.com/ete/wp-content/uploads/sites/2/2023/07/Conditions-de-circulation.pdf#page=3"
   },
   "sourceLabels": {
-    "brides-les-bains-basev-p1": "Undated map · p. 1"
+    "brides-les-bains-basev-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -63,6 +65,49 @@
         "outcome": "confirmed",
         "note": "French building data and the mapped footprint agree at the end of the row."
       }
+    },
+    {
+      "name": "Parking de l’Olympe",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        6.5663427,
+        45.4510958
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=18&TILEROW=93833&TILECOL=135853&FORMAT=image/jpeg",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "The outlined car row is just above the Olympe bridge beside the trees. The shuttle stops farther uphill at the terminal. Check posted restrictions on arrival.",
+        "result": "aligned",
+        "support": "https://www.brides-les-bains.com/wp-content/uploads/2017/12/plan-de-ville-Brides-les-Bains.pdf"
+      },
+      "sector": "Olympe gondola",
+      "outline": [
+        [
+          6.5663588,
+          45.4511297
+        ],
+        [
+          6.5664071,
+          45.4511259
+        ],
+        [
+          6.5663213,
+          45.4510469
+        ],
+        [
+          6.566273,
+          45.4510507
+        ],
+        [
+          6.5663588,
+          45.4511297
+        ]
+      ]
     }
   ]
 }

@@ -12,6 +12,8 @@ const moduleId = 'virtual:ski-visitor-data';
 const resolvedId = `\0${moduleId}`;
 const featuresId = 'virtual:ski-feature-directory';
 const featuresResolved = `\0${featuresId}`;
+const placesId = 'virtual:ski-place-files';
+const placesResolved = `\0${placesId}`;
 const data = dirname(catalogPath);
 
 export function skiVisitorDataPlugin(): Plugin {
@@ -22,8 +24,16 @@ export function skiVisitorDataPlugin(): Plugin {
         resolveId(id) {
             if (id === moduleId) return resolvedId;
             if (id === featuresId) return featuresResolved;
+            if (id === placesId) return placesResolved;
         },
         async load(id) {
+            if (id === placesResolved) {
+                // In development the source paths are already valid URLs. Importing each
+                // URL as a module would block map startup on hundreds of extra requests.
+                const pattern = JSON.stringify('/projects/ski-status/data/resort-places/*.json');
+                if (!building) return `export default Object.fromEntries(Object.keys(import.meta.glob(${pattern})).map(path => [path, path]));`;
+                return `export default import.meta.glob(${pattern}, { eager: true, query: '?url&no-inline', import: 'default' });`;
+            }
             if (id !== resolvedId && id !== featuresResolved) return;
             this.addWatchFile(catalogPath);
             const [names, catalog] = await Promise.all([readdir(directory), readFile(catalogPath, 'utf8')]);

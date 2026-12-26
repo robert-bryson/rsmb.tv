@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "hakuba-47-0-p1": "https://www.hakubagoryu.jp/wp/wp-content/uploads/2026/10/342137c0adfef59f1c7a0a2a14633dfe.pdf"
+    "hakuba-47-0-p1": "https://www.hakubagoryu.jp/wp/wp-content/uploads/2026/10/342137c0adfef59f1c7a0a2a14633dfe.pdf",
+    "large-area-parking-1": "https://hakuba47.co.jp/en/getting-here"
   },
   "sourceLabels": {
-    "hakuba-47-0-p1": "Undated map · p. 1"
+    "hakuba-47-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,52 @@
         "provider": "GSI Japan",
         "url": "https://maps.gsi.go.jp/#18/36.684586/137.829164/&base=seamlessphoto&ls=seamlessphoto&disp=1"
       }
+    },
+    {
+      "name": "Hakuba47 base parking",
+      "kind": "Parking",
+      "osm": "way/944242195",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        137.8300067,
+        36.6848041
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=137.8300067,36.6848041&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The paved bay lies between the riverside road and base buildings, with a row of parked vehicles."
+      },
+      "outline": [
+        [
+          137.8290151,
+          36.6850449
+        ],
+        [
+          137.8290065,
+          36.6848453
+        ],
+        [
+          137.8300451,
+          36.6844048
+        ],
+        [
+          137.8309034,
+          36.6845287
+        ],
+        [
+          137.8309188,
+          36.6852034
+        ],
+        [
+          137.8290151,
+          36.6850449
+        ]
+      ],
+      "sector": "Mountain base"
     }
   ]
 }

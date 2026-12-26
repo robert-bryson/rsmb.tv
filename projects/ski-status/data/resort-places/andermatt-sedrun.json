@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "andermatt-sedrun-0-p1": "https://assets.contenthub.dev/u5sjtnkypgsp/b829d597c693e72811e7c78d2382d1b8/ASD_winterpanorama_wi27_web.pdf#page=1",
-    "andermatt-sedrun-0-p2": "https://assets.contenthub.dev/u5sjtnkypgsp/b829d597c693e72811e7c78d2382d1b8/ASD_winterpanorama_wi27_web.pdf#page=2"
+    "andermatt-sedrun-0-p2": "https://assets.contenthub.dev/u5sjtnkypgsp/b829d597c693e72811e7c78d2382d1b8/ASD_winterpanorama_wi27_web.pdf#page=2",
+    "large-area-parking-1": "https://www.andermatt-sedrun-disentis.ch/en/service-providers/andermatt-center"
   },
   "sourceLabels": {
     "andermatt-sedrun-0-p1": "2026/27 map · p. 1",
-    "andermatt-sedrun-0-p2": "2026/27 map · p. 2"
+    "andermatt-sedrun-0-p2": "2026/27 map · p. 2",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -86,6 +88,81 @@
         "provider": "swisstopo",
         "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68687/46277.jpeg"
       }
+    },
+    {
+      "name": "Andermatt station P1 and P2",
+      "kind": "Parking",
+      "osm": "way/101923574",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        8.5930802,
+        46.6390139
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "swisstopo",
+        "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/16/34332/23146.jpeg",
+        "checkedOn": "2026-12-24",
+        "observation": "The winter plan shows P1 and P2 beside one another. The operator point and the pin are within the same eastern parking bank. The pin stays off the neighboring service apron.",
+        "result": "aligned",
+        "support": "https://images.contenthub.dev/u5sjtnkypgsp/f7669c31a24cb08668033bec0b599771/2022-11-PARKING-ANDERMATT-WINTER-2023-A4.pdf"
+      },
+      "outline": [
+        [
+          8.5922653,
+          46.639544
+        ],
+        [
+          8.5922778,
+          46.6395063
+        ],
+        [
+          8.5922869,
+          46.6394533
+        ],
+        [
+          8.5923654,
+          46.6390957
+        ],
+        [
+          8.5926262,
+          46.6383678
+        ],
+        [
+          8.5935233,
+          46.6385895
+        ],
+        [
+          8.593392,
+          46.6388851
+        ],
+        [
+          8.5937707,
+          46.6390069
+        ],
+        [
+          8.5934408,
+          46.6394654
+        ],
+        [
+          8.5929608,
+          46.6393317
+        ],
+        [
+          8.5927819,
+          46.6396601
+        ],
+        [
+          8.5927303,
+          46.6396488
+        ],
+        [
+          8.5922653,
+          46.639544
+        ]
+      ],
+      "sector": "Gütsch-Express"
     }
   ]
 }

@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "telemark-nordic-center-0-p1": "https://telemarknordic.com/wp-content/uploads/2024/01/Telemark-Ski-Trails-Jan-2024.pdf"
+    "telemark-nordic-center-0-p1": "https://telemarknordic.com/wp-content/uploads/2024/01/Telemark-Ski-Trails-Jan-2024.pdf",
+    "large-area-parking-1": "https://telemarknordic.com/how-to-find-us/"
   },
   "sourceLabels": {
-    "telemark-nordic-center-0-p1": "2024 map · p. 1"
+    "telemark-nordic-center-0-p1": "2024 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,56 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.714911,49.863053&level=17"
       }
+    },
+    {
+      "name": "Telemark main trailside parking",
+      "kind": "Parking",
+      "osm": "way/1111162156",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -119.7133952,
+        49.8632684
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-119.7133952,49.8632684&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The gravel apron has vehicles at its edges beside the chalet and access junction."
+      },
+      "outline": [
+        [
+          -119.7137077,
+          49.8633579
+        ],
+        [
+          -119.7136497,
+          49.8630664
+        ],
+        [
+          -119.7133782,
+          49.8630785
+        ],
+        [
+          -119.7131046,
+          49.8632462
+        ],
+        [
+          -119.7130635,
+          49.8634704
+        ],
+        [
+          -119.7134025,
+          49.8634355
+        ],
+        [
+          -119.7137077,
+          49.8633579
+        ]
+      ],
+      "sector": "Chalet"
     }
   ]
 }

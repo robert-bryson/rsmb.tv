@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "revelstoke-0-p1": "https://www.revelstokemountainresort.com/site/assets/files/2840/27-map_2.pdf",
-    "revelstoke-1-p1": "https://www.revelstokemountainresort.com/site/assets/files/19486/village_map_-_60x48_-_print.pdf"
+    "revelstoke-1-p1": "https://www.revelstokemountainresort.com/site/assets/files/19486/village_map_-_60x48_-_print.pdf",
+    "large-area-parking-1": "https://www.revelstokemountainresort.com/site/assets/files/19486/village_map_-_60x48_-_print.pdf"
   },
   "sourceLabels": {
     "revelstoke-0-p1": "2026/27 map · p. 1",
-    "revelstoke-1-p1": "Undated map · p. 1"
+    "revelstoke-1-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -65,6 +67,80 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.1642354,50.9582747&level=17"
       }
+    },
+    {
+      "name": "Village day parking",
+      "kind": "Parking",
+      "osm": "way/397731587",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -118.1637423,
+        50.960334
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-118.1637423,50.960334&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Striped parking lies across the loop from the village. The adjacent construction site is excluded."
+      },
+      "outline": [
+        [
+          -118.1644266,
+          50.9606995
+        ],
+        [
+          -118.1637567,
+          50.9608983
+        ],
+        [
+          -118.1635818,
+          50.9607829
+        ],
+        [
+          -118.1633193,
+          50.9604589
+        ],
+        [
+          -118.1630347,
+          50.9602744
+        ],
+        [
+          -118.1629633,
+          50.9601407
+        ],
+        [
+          -118.1630039,
+          50.9600619
+        ],
+        [
+          -118.1638004,
+          50.9597727
+        ],
+        [
+          -118.1638837,
+          50.9597697
+        ],
+        [
+          -118.1642267,
+          50.9601026
+        ],
+        [
+          -118.1643742,
+          50.9603628
+        ],
+        [
+          -118.1644721,
+          50.9606024
+        ],
+        [
+          -118.1644266,
+          50.9606995
+        ]
+      ],
+      "sector": "Camozzi Road"
     }
   ]
 }

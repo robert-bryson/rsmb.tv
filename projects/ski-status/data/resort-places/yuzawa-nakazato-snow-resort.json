@@ -6,11 +6,13 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "lodges1": "https://www.yuzawa-nakazato.com/winter/access/",
-    "lodges0": "https://www.yuzawa-nakazato.com/winter/facilities/ski-center/"
+    "lodges0": "https://www.yuzawa-nakazato.com/winter/facilities/ski-center/",
+    "large-area-parking-1": "https://www.yuzawa-nakazato.com/winter/access/"
   },
   "sourceLabels": {
     "lodges1": "2026/27 directory",
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -44,6 +46,68 @@
         "provider": "GSI Japan",
         "url": "https://maps.gsi.go.jp/#18/36.909757/138.849008/&base=seamlessphoto&ls=seamlessphoto&disp=1"
       }
+    },
+    {
+      "name": "Nakazato ski base parking",
+      "kind": "Parking",
+      "osm": "way/504313942",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.8488899,
+        36.9116476
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=138.8488899,36.9116476&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The long cleared parking bank runs between the railway and the ski field on the way from the Ski Center to Mountain Terrace. The lot number is uncertain."
+      },
+      "outline": [
+        [
+          138.8486058,
+          36.9127693
+        ],
+        [
+          138.8491847,
+          36.9127757
+        ],
+        [
+          138.8490775,
+          36.9124155
+        ],
+        [
+          138.8491124,
+          36.9117249
+        ],
+        [
+          138.8491878,
+          36.9106483
+        ],
+        [
+          138.849102,
+          36.9106134
+        ],
+        [
+          138.8488713,
+          36.9105196
+        ],
+        [
+          138.8487453,
+          36.9106097
+        ],
+        [
+          138.8486889,
+          36.9111115
+        ],
+        [
+          138.8486058,
+          36.9127693
+        ]
+      ],
+      "sector": "Ski Center"
     }
   ]
 }

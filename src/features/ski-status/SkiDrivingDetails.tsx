@@ -71,7 +71,7 @@ function Parking({ areaId, arrival, units }: { areaId: string; arrival?: Driving
     return <section aria-label="Parking and directions">
         <h3>{arrival?.name ?? 'Parking'}</h3>
         {arrival && <>
-            <DrivingArrivalDetails arrival={arrival} />
+            <DrivingArrivalDetails arrival={arrival} visitor={visitor} />
             <DriveDistance destination={arrival.point} units={units} />
         </>}
         {lots.length > 0 && <details className="ski-driving-group">

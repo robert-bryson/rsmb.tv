@@ -6,11 +6,15 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "lodges1": "https://www.mtbachelor.com/the-mountain/winter-maps/base-areas/",
-    "lodges0": "https://www.mtbachelor.com/the-mountain/winter-maps/base-areas/"
+    "lodges0": "https://www.mtbachelor.com/the-mountain/winter-maps/base-areas/",
+    "large-area-parking-1": "https://cms.mtbachelor.com/sites/default/files/2025-01/W2425BaseArea_ParkingMaps_-02_0.jpg",
+    "large-area-parking-2": "https://cms.mtbachelor.com/sites/default/files/2025-01/W2425BaseArea_ParkingMaps_-01_0.jpg"
   },
   "sourceLabels": {
     "lodges1": "2026/27 directory",
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking reference",
+    "large-area-parking-2": "Winter parking reference"
   },
   "places": [
     {
@@ -46,6 +50,282 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.6809749,44.0008438,-121.6753551,44.0048862/900x900.jpg?collection=naip&item=or_m_4412159_se_10_060_20240814&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-08-14"
       }
+    },
+    {
+      "name": "West Village parking",
+      "kind": "Parking",
+      "osm": "way/307528092",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -121.6808963,
+        44.0044213
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-121.6808963,44.0044213&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The main apron lies between the Nordic Center and the alpine base. Check signs for premium and overnight sections."
+      },
+      "outline": [
+        [
+          -121.678405,
+          44.0038975
+        ],
+        [
+          -121.6796835,
+          44.0038918
+        ],
+        [
+          -121.6797276,
+          44.0032273
+        ],
+        [
+          -121.6809141,
+          44.0032806
+        ],
+        [
+          -121.6818241,
+          44.0033382
+        ],
+        [
+          -121.6826155,
+          44.0034512
+        ],
+        [
+          -121.6828882,
+          44.0035429
+        ],
+        [
+          -121.6831046,
+          44.0036921
+        ],
+        [
+          -121.6833951,
+          44.004159
+        ],
+        [
+          -121.683561,
+          44.0046195
+        ],
+        [
+          -121.6835373,
+          44.004918
+        ],
+        [
+          -121.6833002,
+          44.0052272
+        ],
+        [
+          -121.682986,
+          44.0055534
+        ],
+        [
+          -121.6826955,
+          44.0056152
+        ],
+        [
+          -121.6822687,
+          44.0055661
+        ],
+        [
+          -121.6819071,
+          44.0054766
+        ],
+        [
+          -121.6815395,
+          44.0053487
+        ],
+        [
+          -121.6812164,
+          44.0053402
+        ],
+        [
+          -121.6801049,
+          44.0052527
+        ],
+        [
+          -121.6796959,
+          44.0051717
+        ],
+        [
+          -121.679269,
+          44.0050459
+        ],
+        [
+          -121.6788155,
+          44.0049287
+        ],
+        [
+          -121.6785725,
+          44.0048199
+        ],
+        [
+          -121.6784006,
+          44.0046942
+        ],
+        [
+          -121.678285,
+          44.0045406
+        ],
+        [
+          -121.6782938,
+          44.0044682
+        ],
+        [
+          -121.678405,
+          44.0038975
+        ]
+      ],
+      "sector": "West Village"
+    },
+    {
+      "name": "Sunrise parking",
+      "kind": "Parking",
+      "osm": "way/307527024",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -121.6611055,
+        43.9930252
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-121.6611055,43.9930252&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "A long parking section follows the inside of the loop beside Sunrise Lodge. Bus lanes and drop-off areas have separate rules."
+      },
+      "outline": [
+        [
+          -121.663047,
+          43.9939495
+        ],
+        [
+          -121.6618565,
+          43.993219
+        ],
+        [
+          -121.6612951,
+          43.9928746
+        ],
+        [
+          -121.6611205,
+          43.9926998
+        ],
+        [
+          -121.6610438,
+          43.9925575
+        ],
+        [
+          -121.661029,
+          43.9924638
+        ],
+        [
+          -121.6610752,
+          43.9924079
+        ],
+        [
+          -121.6611168,
+          43.9923494
+        ],
+        [
+          -121.6610595,
+          43.9921593
+        ],
+        [
+          -121.6610346,
+          43.9921627
+        ],
+        [
+          -121.6609976,
+          43.992047
+        ],
+        [
+          -121.6608923,
+          43.9920071
+        ],
+        [
+          -121.6607232,
+          43.9919732
+        ],
+        [
+          -121.6605997,
+          43.991954
+        ],
+        [
+          -121.6604968,
+          43.9919745
+        ],
+        [
+          -121.6604164,
+          43.9920171
+        ],
+        [
+          -121.660373,
+          43.9920676
+        ],
+        [
+          -121.6604044,
+          43.9921899
+        ],
+        [
+          -121.6604294,
+          43.9924651
+        ],
+        [
+          -121.6604746,
+          43.9927995
+        ],
+        [
+          -121.6605208,
+          43.9929105
+        ],
+        [
+          -121.6606751,
+          43.9930288
+        ],
+        [
+          -121.6608507,
+          43.9931425
+        ],
+        [
+          -121.6613811,
+          43.9934449
+        ],
+        [
+          -121.6624557,
+          43.9940684
+        ],
+        [
+          -121.6625647,
+          43.9940964
+        ],
+        [
+          -121.6627135,
+          43.9940851
+        ],
+        [
+          -121.6628197,
+          43.9940665
+        ],
+        [
+          -121.6629265,
+          43.9940688
+        ],
+        [
+          -121.6629831,
+          43.9940128
+        ],
+        [
+          -121.663047,
+          43.9939495
+        ]
+      ],
+      "sector": "Sunrise"
     }
   ]
 }

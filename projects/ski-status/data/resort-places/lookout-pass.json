@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://skilookout.com/hours-of-operation/"
+    "lodges0": "https://skilookout.com/hours-of-operation/",
+    "large-area-parking-1": "https://skilookout.com/directions/"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -38,6 +40,96 @@
           47.456109
         ]
       }
+    },
+    {
+      "name": "Main parking",
+      "kind": "Parking",
+      "osm": "way/828505884",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -115.6967496,
+        47.456255
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.6967496,47.456255&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The paved parking bays run along the lodge side of the approach beside I-90."
+      },
+      "outline": [
+        [
+          -115.696438,
+          47.4554276
+        ],
+        [
+          -115.6962271,
+          47.4555068
+        ],
+        [
+          -115.6963978,
+          47.4557151
+        ],
+        [
+          -115.6964816,
+          47.455817
+        ],
+        [
+          -115.6965318,
+          47.4561475
+        ],
+        [
+          -115.6965519,
+          47.4564305
+        ],
+        [
+          -115.6965853,
+          47.4567022
+        ],
+        [
+          -115.6966824,
+          47.4571414
+        ],
+        [
+          -115.6969671,
+          47.4569987
+        ],
+        [
+          -115.6970709,
+          47.4569127
+        ],
+        [
+          -115.6970072,
+          47.4565527
+        ],
+        [
+          -115.6969503,
+          47.456195
+        ],
+        [
+          -115.6969135,
+          47.4558147
+        ],
+        [
+          -115.6968833,
+          47.4556449
+        ],
+        [
+          -115.6967996,
+          47.4555294
+        ],
+        [
+          -115.696582,
+          47.4553687
+        ],
+        [
+          -115.696438,
+          47.4554276
+        ]
+      ],
+      "sector": "Day lodge"
     }
   ]
 }

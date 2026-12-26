@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://skiblackmountain.org/about-1"
+    "lodges0": "https://skiblackmountain.org/about-1",
+    "large-area-parking-1": "https://skiblackmountain.org/maps"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,68 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-70.6162326,44.5750308,-70.6105574,44.5790732/900x900.jpg?collection=naip&item=me_m_4407028_nw_19_030_20230927_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2023-09-27"
       }
+    },
+    {
+      "name": "Base parking",
+      "kind": "Parking",
+      "osm": "way/255072250",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -70.6134434,
+        44.576547
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-70.6134434,44.576547&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The paved bank has two rows beside the lodge and a grass median to the east."
+      },
+      "outline": [
+        [
+          -70.6134149,
+          44.5767764
+        ],
+        [
+          -70.6132308,
+          44.5769453
+        ],
+        [
+          -70.6131494,
+          44.5769176
+        ],
+        [
+          -70.6130609,
+          44.5768823
+        ],
+        [
+          -70.6135989,
+          44.5761487
+        ],
+        [
+          -70.6136723,
+          44.5761793
+        ],
+        [
+          -70.613744,
+          44.5762092
+        ],
+        [
+          -70.6137405,
+          44.5762697
+        ],
+        [
+          -70.6137652,
+          44.5762899
+        ],
+        [
+          -70.6134149,
+          44.5767764
+        ]
+      ],
+      "sector": "Base lodge"
     }
   ]
 }

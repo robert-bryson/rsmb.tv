@@ -3,11 +3,13 @@
   "checkedOn": "2026-12-18",
   "sources": {
     "asessippi-ski-area-resort-0-p1": "https://asessippi.com/wp-content/uploads/2025/11/Asessippi-Trail-Map-Informational-2025-26-Compressed.pdf",
-    "operator-3b1bc2cfaceb": "https://asessippi.com/test-page-visitors-guide/"
+    "operator-3b1bc2cfaceb": "https://asessippi.com/test-page-visitors-guide/",
+    "large-area-parking-1": "https://asessippi.com/wp-content/uploads/2025/11/Asessippi-Trail-Map-Informational-2025-26-Compressed.pdf"
   },
   "sourceLabels": {
     "asessippi-ski-area-resort-0-p1": "2025/26 map · p. 1",
-    "operator-3b1bc2cfaceb": "Visitor information"
+    "operator-3b1bc2cfaceb": "Visitor information",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -41,6 +43,27 @@
         "Snow school",
         "Rentals"
       ]
+    },
+    {
+      "name": "Day Lodge parking",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        -101.339976,
+        50.951816
+      ],
+      "precision": "site",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-101.339976,50.951816&level=18",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "Use the day lodge approach and follow the parking signs. The marker is near the car row south of the bus area. Keep bus access clear.",
+        "result": "site",
+        "support": "https://asessippi.com/wp-content/uploads/2021/06/Bus-Info-Sheet.pdf"
+      },
+      "sector": "Day Lodge"
     }
   ],
   "imagery": {

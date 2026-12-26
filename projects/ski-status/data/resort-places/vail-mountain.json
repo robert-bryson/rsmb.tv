@@ -6,11 +6,15 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "vail-mountain-0-p1": "https://scene7.vailresorts.com/is/image/vailresorts/20261014_VL_front-side-winter-trail-partners_map_001?fit=constrain%2C1&hei=2467&resMode=sharp2&wid=4000",
-    "vail-mountain-1-p1": "https://scene7.vailresorts.com/is/image/vailresorts/20261014_VL_back-bowls-winter-trail-partners_map_001-1?fit=constrain%2C1&hei=2000&resMode=sharp2&wid=4000"
+    "vail-mountain-1-p1": "https://scene7.vailresorts.com/is/image/vailresorts/20261014_VL_back-bowls-winter-trail-partners_map_001-1?fit=constrain%2C1&hei=2000&resMode=sharp2&wid=4000",
+    "large-area-parking-1": "https://discovervail.com/parking-in-vail/",
+    "large-area-parking-2": "https://discovervail.com/parking-in-vail/"
   },
   "sourceLabels": {
     "vail-mountain-0-p1": "2026/27 map · p. 1",
-    "vail-mountain-1-p1": "2026/27 map · p. 1"
+    "vail-mountain-1-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking guide",
+    "large-area-parking-2": "Winter parking guide"
   },
   "places": [
     {
@@ -147,6 +151,48 @@
         "observation": "The operator places the yurt by Eagle Bahn’s upper station. The round roof there matches the named footprint. The valley pin was a different center.",
         "support": "https://www.walkingmountains.org/locations/nature-discovery-center-vail/"
       }
+    },
+    {
+      "name": "Vail Village Parking Structure",
+      "kind": "Parking",
+      "osm": "way/432160774",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -106.3726641,
+        39.642241
+      ],
+      "precision": "point",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-106.3726641,39.642241&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The long parking structure follows the frontage road beside the transportation center. Use the signed garage entrance."
+      },
+      "parkingPoint": "garage",
+      "sector": "Vail Village"
+    },
+    {
+      "name": "Lionshead Parking Structure",
+      "kind": "Parking",
+      "osm": "way/208190099",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -106.3859954,
+        39.644687
+      ],
+      "precision": "point",
+      "sheet": "large-area-parking-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-106.3859954,39.644687&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The parking deck beside the west frontage road has marked rows on its roof. Follow the garage signs."
+      },
+      "parkingPoint": "garage",
+      "sector": "Lionshead"
     }
   ]
 }

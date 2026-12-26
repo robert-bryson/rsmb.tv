@@ -1,0 +1,1409 @@
+{
+  "manifest": "manifests/20261224T083917Z.json",
+  "areas": [
+    {
+      "area": "mt-buller",
+      "checkedOn": "2026-12-24",
+      "review": "The outer parking terrace at the hairpin wraps around a tree island. Follow staff assignments on arrival.",
+      "sources": {
+        "=0": {
+          "url": "https://www.mtbuller.com.au/winter/resort-entry",
+          "accessName": "Public day car parks",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "56b3ead503fd34c7211d041f0e5e9607c3a66e8755daab5626778b75d4e87fd4"
+        },
+        "#1": {
+          "url": "https://www.mtbuller.com.au/hubfs/arv_buller_sightseer_map_2025_online-1.pdf?hsLang=en-au",
+          "label": "2025 map",
+          "sha256": "7cd6d144bb1a362d77dfac5bf8694269f01a4fec75877b81136a22f786a337ed"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Horse Hill Carpark",
+          "sector": "Horse Hill",
+          "source": "=0",
+          "observation": "The outer parking terrace at the hairpin wraps around a tree island. Follow staff assignments on arrival.",
+          "view": "6b3bcf3c6b41ce1649ae893088022905b0c1c1b294f342442f228ee32ce46ebf",
+          "osm": "way/166090615",
+          "point": [
+            146.4549797,
+            -37.1396523
+          ],
+          "group": "oc1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              146.4561373,
+              -37.140887
+            ],
+            [
+              146.456391,
+              -37.1407259
+            ],
+            [
+              146.4563971,
+              -37.1404932
+            ],
+            [
+              146.45615,
+              -37.140249
+            ],
+            [
+              146.4560556,
+              -37.1400096
+            ],
+            [
+              146.4559104,
+              -37.1397467
+            ],
+            [
+              146.4556133,
+              -37.1394129
+            ],
+            [
+              146.4553568,
+              -37.1390054
+            ],
+            [
+              146.4551044,
+              -37.1387484
+            ],
+            [
+              146.4548953,
+              -37.1386378
+            ],
+            [
+              146.454591,
+              -37.1385273
+            ],
+            [
+              146.4544149,
+              -37.1384177
+            ],
+            [
+              146.4542862,
+              -37.1385327
+            ],
+            [
+              146.4540409,
+              -37.138783
+            ],
+            [
+              146.4539795,
+              -37.1389833
+            ],
+            [
+              146.4540485,
+              -37.1394722
+            ],
+            [
+              146.4541737,
+              -37.139739
+            ],
+            [
+              146.4543583,
+              -37.1396825
+            ],
+            [
+              146.45454,
+              -37.1398513
+            ],
+            [
+              146.4547687,
+              -37.1400345
+            ],
+            [
+              146.4554946,
+              -37.1405679
+            ],
+            [
+              146.4558879,
+              -37.1408504
+            ],
+            [
+              146.4561373,
+              -37.140887
+            ]
+          ],
+          "mappedName": "Horse Hill Carpark",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "kitzsteinhorn",
+      "checkedOn": "2026-12-24",
+      "review": "The forest-side P1 bay follows the curved edge of the valley station parking complex. The bank of parked cars lies between the river and the Kaprun Center buildings.",
+      "sources": {
+        "=0": {
+          "url": "https://www.kitzsteinhorn.at/en/service/information/directions-parking",
+          "accessName": "Kitzsteinhorn valley station parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "f612ca0d31a08a741826e9b706063f2543020e85470925b0c34b0ef91481116f"
+        },
+        "=1": {
+          "url": "https://www.kitzsteinhorn.at/en/service/information/directions-parking",
+          "accessName": "Maiskogel valley station parking",
+          "accessIndex": 1,
+          "label": "Winter parking guide",
+          "sha256": "f612ca0d31a08a741826e9b706063f2543020e85470925b0c34b0ef91481116f"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Kitzsteinhorn P1 parking",
+          "sector": "Gletscherjet 1",
+          "source": "=0",
+          "observation": "The forest-side P1 bay follows the curved edge of the valley station parking complex.",
+          "view": "f0ec4cc5dc6886c88a8b685ccd6e7072f23d3ee27d36f99561ced14b4d80d4c0",
+          "osm": "way/269142981",
+          "point": [
+            12.7278175,
+            47.2292037
+          ],
+          "group": "eu1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              12.7275056,
+              47.2293153
+            ],
+            [
+              12.7276678,
+              47.2294938
+            ],
+            [
+              12.7280983,
+              47.2297688
+            ],
+            [
+              12.7283424,
+              47.2298262
+            ],
+            [
+              12.7286656,
+              47.2298116
+            ],
+            [
+              12.7288709,
+              47.2297998
+            ],
+            [
+              12.7288359,
+              47.2296413
+            ],
+            [
+              12.7286696,
+              47.2295257
+            ],
+            [
+              12.7285228,
+              47.2294214
+            ],
+            [
+              12.7278972,
+              47.228982
+            ],
+            [
+              12.7275163,
+              47.2285813
+            ],
+            [
+              12.7274881,
+              47.228737
+            ],
+            [
+              12.7270884,
+              47.2286488
+            ],
+            [
+              12.7270362,
+              47.2287197
+            ],
+            [
+              12.727071,
+              47.2287798
+            ],
+            [
+              12.7273272,
+              47.2290767
+            ],
+            [
+              12.7275056,
+              47.2293153
+            ]
+          ],
+          "precision": "lot"
+        },
+        {
+          "kind": "Parking",
+          "name": "Maiskogel valley station parking",
+          "sector": "Kaprun Center",
+          "source": "=1",
+          "observation": "The bank of parked cars lies between the river and the Kaprun Center buildings.",
+          "view": "89b6380a3bef9a5e5b642078e712044f58e0ff470bb73a25d9e14a1db71b83ac",
+          "osm": "way/113280752",
+          "point": [
+            12.7579437,
+            47.2746581
+          ],
+          "group": "eu1",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              12.7574156,
+              47.2751915
+            ],
+            [
+              12.7576348,
+              47.274474
+            ],
+            [
+              12.7576683,
+              47.2743634
+            ],
+            [
+              12.7578797,
+              47.2742953
+            ],
+            [
+              12.7578533,
+              47.2742523
+            ],
+            [
+              12.7577264,
+              47.274177
+            ],
+            [
+              12.757737,
+              47.2740479
+            ],
+            [
+              12.757925,
+              47.2740784
+            ],
+            [
+              12.7579801,
+              47.2740873
+            ],
+            [
+              12.7582549,
+              47.2741985
+            ],
+            [
+              12.7583447,
+              47.2743168
+            ],
+            [
+              12.7583077,
+              47.2746682
+            ],
+            [
+              12.7578902,
+              47.2751988
+            ],
+            [
+              12.7578483,
+              47.2752683
+            ],
+            [
+              12.7574156,
+              47.2751915
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "beidahu-ski-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The resort-operated surface lot has dense marked parking rows beside the visitor complex, separate from the indoor garage.",
+      "sources": {
+        "bd93_0": {
+          "url": "https://66ski.com/pages/guides/beidahuguide.html",
+          "label": "Winter parking reference",
+          "sha256": "372bb9774bf8f180f2a94dce08f6599d42d3c9dd1d2aca21dd580b7e52c6fe82"
+        },
+        "#0": {
+          "url": "https://factsheets.clubmed/zh-tw/factsheet_beic_winter.pdf",
+          "label": "2020/21 map",
+          "sha256": "fed2767624e0992679026ec8f91ebc4705faa08e667d2303d24c71d7ce105ea8"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Beidahu outdoor parking",
+          "sector": "Visitor center",
+          "source": "bd93_0",
+          "observation": "The resort-operated surface lot has dense marked parking rows beside the visitor complex, separate from the indoor garage.",
+          "view": "1b2004ee09e570bbe6d6b6fc5cf5d4f80b86f66e87cab16e0e739126d5442c4f",
+          "osm": "way/1291642620",
+          "point": [
+            126.6114893,
+            43.4186424
+          ],
+          "group": "as0",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              126.61151,
+              43.4193287
+            ],
+            [
+              126.6123887,
+              43.4184314
+            ],
+            [
+              126.6114686,
+              43.4179561
+            ],
+            [
+              126.61059,
+              43.4188534
+            ],
+            [
+              126.61151,
+              43.4193287
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "hudson-bay-mountain",
+      "checkedOn": "2026-12-24",
+      "review": "The gravel bank is set between the base road and a straight forest edge.",
+      "sources": {
+        "=": {
+          "url": "https://www.hudsonbaymountain.com/_files/ugd/736eb6_18e11b76be004a9b9e319654db6acfd8.pdf",
+          "accessName": "Main base lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "7afabd792b102cb4c5fd7b61e1efd6a78c2bec28f01e858489db7dbc20c774a3"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Hudson Bay Mountain base parking",
+          "sector": "Main base",
+          "source": "=",
+          "observation": "The gravel bank is set between the base road and a straight forest edge.",
+          "view": "40dabf72643ff37eb1126ac715098a15893c6c93548094ca6709f4185d2cdfea",
+          "osm": "way/1135215379",
+          "point": [
+            -127.2694735,
+            54.7645909
+          ],
+          "group": "na16",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -127.2679532,
+              54.764515
+            ],
+            [
+              -127.2685808,
+              54.764091
+            ],
+            [
+              -127.2712737,
+              54.7647502
+            ],
+            [
+              -127.2710216,
+              54.7650071
+            ],
+            [
+              -127.2708339,
+              54.7650907
+            ],
+            [
+              -127.2697985,
+              54.7648926
+            ],
+            [
+              -127.2679532,
+              54.764515
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "eldora-mountain-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The lower parking tier splits around the wooded dividers below the larger upper apron.",
+      "sources": {
+        "=": {
+          "url": "https://www.eldora.com/the-mountain/mountain-info/getting-to-eldora",
+          "accessName": "Eldora base parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "bb6f1d33f54d222184ff3afde20273a1ee667c4fc387f46c171fbbe91ad7d36b"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Eldora base parking",
+          "sector": "Main base",
+          "source": "=",
+          "observation": "The lower parking tier splits around the wooded dividers below the larger upper apron.",
+          "view": "a59a30d51c21913e7c9661a21358bae779509be0b5b38fbf1c7995dd69f3c7a7",
+          "osm": "way/154719906",
+          "point": [
+            -105.5802877,
+            39.9367941
+          ],
+          "group": "na16",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -105.5832999,
+              39.9379257
+            ],
+            [
+              -105.5833301,
+              39.9376183
+            ],
+            [
+              -105.5833318,
+              39.9375436
+            ],
+            [
+              -105.5833314,
+              39.9375144
+            ],
+            [
+              -105.583119,
+              39.9374832
+            ],
+            [
+              -105.5827299,
+              39.9374737
+            ],
+            [
+              -105.5825016,
+              39.937468
+            ],
+            [
+              -105.582359,
+              39.9374609
+            ],
+            [
+              -105.5820792,
+              39.9372378
+            ],
+            [
+              -105.5819222,
+              39.9370224
+            ],
+            [
+              -105.5817486,
+              39.9371686
+            ],
+            [
+              -105.5816069,
+              39.9369764
+            ],
+            [
+              -105.581443,
+              39.9366198
+            ],
+            [
+              -105.5814589,
+              39.9363853
+            ],
+            [
+              -105.5815098,
+              39.9362222
+            ],
+            [
+              -105.581415,
+              39.9361171
+            ],
+            [
+              -105.5812056,
+              39.9359982
+            ],
+            [
+              -105.5810962,
+              39.9358738
+            ],
+            [
+              -105.580809,
+              39.9357935
+            ],
+            [
+              -105.580151,
+              39.9356861
+            ],
+            [
+              -105.5799261,
+              39.9356626
+            ],
+            [
+              -105.579893,
+              39.9357684
+            ],
+            [
+              -105.5797794,
+              39.9358569
+            ],
+            [
+              -105.5795307,
+              39.9360041
+            ],
+            [
+              -105.5793594,
+              39.9360228
+            ],
+            [
+              -105.5789697,
+              39.9361706
+            ],
+            [
+              -105.5788013,
+              39.9364276
+            ],
+            [
+              -105.5787573,
+              39.9366326
+            ],
+            [
+              -105.5788605,
+              39.9367158
+            ],
+            [
+              -105.579029,
+              39.9366373
+            ],
+            [
+              -105.5795812,
+              39.9365634
+            ],
+            [
+              -105.5792835,
+              39.9366505
+            ],
+            [
+              -105.5789525,
+              39.9368561
+            ],
+            [
+              -105.5781708,
+              39.937329
+            ],
+            [
+              -105.5788558,
+              39.9372483
+            ],
+            [
+              -105.5795383,
+              39.9370209
+            ],
+            [
+              -105.5798309,
+              39.9368826
+            ],
+            [
+              -105.5800932,
+              39.9368581
+            ],
+            [
+              -105.580671,
+              39.9369859
+            ],
+            [
+              -105.581036,
+              39.9371134
+            ],
+            [
+              -105.58132,
+              39.9373807
+            ],
+            [
+              -105.581721,
+              39.9375827
+            ],
+            [
+              -105.581996,
+              39.9377057
+            ],
+            [
+              -105.582259,
+              39.9378085
+            ],
+            [
+              -105.582386,
+              39.9378459
+            ],
+            [
+              -105.5830875,
+              39.937922
+            ],
+            [
+              -105.5832999,
+              39.9379257
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "hintertux-glacier",
+      "checkedOn": "2026-12-24",
+      "review": "Rows of vehicles and tree dividers line the open lot east of the parking deck. The mapped underground structure sits beneath the upper apron at the valley station. The winter guide confirms the garage. The pin indicates its site.",
+      "sources": {
+        "ap96_1": {
+          "url": "https://www.hintertuxergletscher.at/en/information/plan-your-visit/getting-there-parking/",
+          "label": "Winter parking reference",
+          "sha256": "85c2c5f4f976a5e4a9c4edf176c144c1d76d0351fb85f041c6974c8cbc68b5b9"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Hintertux Glacier surface parking",
+          "sector": "Glacier valley station",
+          "source": "ap96_1",
+          "observation": "Rows of vehicles and tree dividers line the open lot east of the parking deck.",
+          "view": "896460d6fe66e6de1be1afc3f95077710f1cfa731ff8c8b7ae6ab0af505fbd4a",
+          "osm": "way/104410650",
+          "point": [
+            11.674864,
+            47.1090762
+          ],
+          "group": "eu2",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              11.6753363,
+              47.1088743
+            ],
+            [
+              11.6750378,
+              47.1083344
+            ],
+            [
+              11.6746837,
+              47.108474
+            ],
+            [
+              11.6747064,
+              47.108526
+            ],
+            [
+              11.674121,
+              47.1087168
+            ],
+            [
+              11.6742986,
+              47.1090037
+            ],
+            [
+              11.6744743,
+              47.1093053
+            ],
+            [
+              11.6745024,
+              47.1093422
+            ],
+            [
+              11.6745308,
+              47.1093795
+            ],
+            [
+              11.6747433,
+              47.1096417
+            ],
+            [
+              11.6748627,
+              47.109818
+            ],
+            [
+              11.6755529,
+              47.1096156
+            ],
+            [
+              11.6754295,
+              47.1092441
+            ],
+            [
+              11.6753994,
+              47.1091246
+            ],
+            [
+              11.6753363,
+              47.1088743
+            ]
+          ],
+          "mappedName": "Parkplatz Hintertuxer Gletscher",
+          "precision": "lot"
+        },
+        {
+          "kind": "Parking",
+          "name": "Hintertux Glacier underground garage",
+          "sector": "Glacier valley station",
+          "source": "ap96_1",
+          "observation": "The mapped underground structure sits beneath the upper apron at the valley station. The winter guide confirms the garage. The pin indicates its site.",
+          "view": "bee96d423361783c4ea4b49a689fda17f4b256ea6652e89ae3b36f50fc93f99e",
+          "osm": "way/1150483215",
+          "point": [
+            11.6738044,
+            47.1095512
+          ],
+          "group": "eu2",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              11.6737729,
+              47.1100986
+            ],
+            [
+              11.6731802,
+              47.1098485
+            ],
+            [
+              11.6729066,
+              47.1096404
+            ],
+            [
+              11.6729039,
+              47.1095765
+            ],
+            [
+              11.6729924,
+              47.1095126
+            ],
+            [
+              11.6731158,
+              47.1095345
+            ],
+            [
+              11.6733148,
+              47.109399
+            ],
+            [
+              11.6742986,
+              47.1090037
+            ],
+            [
+              11.6744743,
+              47.1093053
+            ],
+            [
+              11.6745024,
+              47.1093422
+            ],
+            [
+              11.6745308,
+              47.1093795
+            ],
+            [
+              11.6747433,
+              47.1096417
+            ],
+            [
+              11.6738346,
+              47.1099763
+            ],
+            [
+              11.6738668,
+              47.1100183
+            ],
+            [
+              11.6738051,
+              47.1100475
+            ],
+            [
+              11.6737729,
+              47.1100986
+            ]
+          ],
+          "mappedName": "Parkplatz Hintertuxer Gletscher",
+          "parkingPoint": "garage",
+          "precision": "point"
+        }
+      ]
+    },
+    {
+      "area": "okemo-mountain-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The two side-by-side parking terraces and dividing strip match the Clock Tower arrival plan.",
+      "sources": {
+        "=": {
+          "url": "https://www.okemo.com/explore-the-resort/about-the-resort/getting-here.aspx",
+          "accessName": "Clock Tower and Jackson Gore lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide"
+        },
+        "#1": {
+          "url": "https://www.okemo.com/-/aemasset/sitecore/okemo/maps/20221128_OK_Clock-Tower-Base-Area-Parking_map_001.pdf",
+          "label": "2022 map",
+          "sha256": "4248ea2e7817cfedb675e13d29c400556bfef2ebe42162d585bcb11d4e665014"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Clock Tower base parking",
+          "sector": "Clock Tower",
+          "source": "=",
+          "observation": "The two side-by-side parking terraces and dividing strip match the Clock Tower arrival plan.",
+          "view": "da58f1a796fe2c3d83af43d351dd3fcb466ec1aeedec7bb6d38b9d1277abd8c4",
+          "osm": "way/107914785",
+          "point": [
+            -72.7165176,
+            43.3994409
+          ],
+          "group": "na17",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -72.7170146,
+              43.4006044
+            ],
+            [
+              -72.7172023,
+              43.4000354
+            ],
+            [
+              -72.7169609,
+              43.3993065
+            ],
+            [
+              -72.7167625,
+              43.3988777
+            ],
+            [
+              -72.7161187,
+              43.3984451
+            ],
+            [
+              -72.7157969,
+              43.3983671
+            ],
+            [
+              -72.7157432,
+              43.3985386
+            ],
+            [
+              -72.7159578,
+              43.3992675
+            ],
+            [
+              -72.7162153,
+              43.3998872
+            ],
+            [
+              -72.7164567,
+              43.4001484
+            ],
+            [
+              -72.7167732,
+              43.4003355
+            ],
+            [
+              -72.7167786,
+              43.4004173
+            ],
+            [
+              -72.716226,
+              43.4001055
+            ],
+            [
+              -72.7160275,
+              43.3997508
+            ],
+            [
+              -72.7158022,
+              43.3991194
+            ],
+            [
+              -72.7156252,
+              43.3985503
+            ],
+            [
+              -72.7155984,
+              43.3983087
+            ],
+            [
+              -72.7151639,
+              43.3982775
+            ],
+            [
+              -72.7149976,
+              43.3983866
+            ],
+            [
+              -72.7149278,
+              43.39864
+            ],
+            [
+              -72.7152282,
+              43.398831
+            ],
+            [
+              -72.7156252,
+              43.3998833
+            ],
+            [
+              -72.7160114,
+              43.4001874
+            ],
+            [
+              -72.7168,
+              43.4005966
+            ],
+            [
+              -72.7170146,
+              43.4006044
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "ski-santa-fe",
+      "checkedOn": "2026-12-24",
+      "review": "The named curved parking bay lies between switchbacks at the NM 475 road end.",
+      "sources": {
+        "=": {
+          "url": "https://www.skisantafe.com/getting-here/parking",
+          "accessName": "Base area parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "12b3b064f14467f7554e3d436351109843f9c612d6d00d85d9138e8a2c8c8196"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Lower Parking Lot",
+          "sector": "Base lodge",
+          "source": "=",
+          "observation": "The named curved parking bay lies between switchbacks at the NM 475 road end.",
+          "view": "68a090da4639ad59c3ce295f94fd12d3066bc84a794be98e5b323f99ccb19409",
+          "osm": "way/104595682",
+          "point": [
+            -105.8034582,
+            35.7958434
+          ],
+          "group": "na17",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -105.8021117,
+              35.7955312
+            ],
+            [
+              -105.8022072,
+              35.7954728
+            ],
+            [
+              -105.8023624,
+              35.7955439
+            ],
+            [
+              -105.8025914,
+              35.7956396
+            ],
+            [
+              -105.8028342,
+              35.7956734
+            ],
+            [
+              -105.8031534,
+              35.7956987
+            ],
+            [
+              -105.8034101,
+              35.7957128
+            ],
+            [
+              -105.8036876,
+              35.7957465
+            ],
+            [
+              -105.8040102,
+              35.7957831
+            ],
+            [
+              -105.8044127,
+              35.7957972
+            ],
+            [
+              -105.8045688,
+              35.7957634
+            ],
+            [
+              -105.804561,
+              35.795832
+            ],
+            [
+              -105.8042969,
+              35.7959887
+            ],
+            [
+              -105.8040083,
+              35.7961175
+            ],
+            [
+              -105.8038902,
+              35.7961537
+            ],
+            [
+              -105.8037429,
+              35.796185
+            ],
+            [
+              -105.8036198,
+              35.7961966
+            ],
+            [
+              -105.803487,
+              35.7962097
+            ],
+            [
+              -105.8033489,
+              35.796214
+            ],
+            [
+              -105.8032131,
+              35.7962133
+            ],
+            [
+              -105.8031075,
+              35.7962031
+            ],
+            [
+              -105.8030098,
+              35.7961863
+            ],
+            [
+              -105.802905,
+              35.7961629
+            ],
+            [
+              -105.8028172,
+              35.7961294
+            ],
+            [
+              -105.8027196,
+              35.7960791
+            ],
+            [
+              -105.8025501,
+              35.7959763
+            ],
+            [
+              -105.80249,
+              35.7959313
+            ],
+            [
+              -105.8023534,
+              35.7958272
+            ],
+            [
+              -105.8021851,
+              35.7956798
+            ],
+            [
+              -105.8021117,
+              35.7955312
+            ]
+          ],
+          "mappedName": "Lower Parking Lot",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "hochfuegen-hochzillertal",
+      "checkedOn": "2026-12-24",
+      "review": "The rectangular roof with solar panels matches the mapped multi-storey garage at the valley station.",
+      "sources": {
+        "ap99_1": {
+          "url": "https://www.hochzillertal.com/skiregion/lifte-und-pisten",
+          "label": "Winter parking reference",
+          "sha256": "a64b1050ba74f7761c28973984e92565bbd4c31c63b18771831aa335f6163a45"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Hochzillertal parking garage",
+          "sector": "Kaltenbach",
+          "source": "ap99_1",
+          "observation": "The rectangular roof with solar panels matches the mapped multi-storey garage at the valley station.",
+          "view": "3a81be13fe53d07fd9245dedd50b6070f488dac879c0cc887c0b5ca77d3c1dc6",
+          "osm": "way/129102776",
+          "point": [
+            11.8755999,
+            47.2888648
+          ],
+          "group": "eu2",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              11.8749376,
+              47.2890834
+            ],
+            [
+              11.8749744,
+              47.2890168
+            ],
+            [
+              11.87499,
+              47.2889885
+            ],
+            [
+              11.8750618,
+              47.2890068
+            ],
+            [
+              11.8753841,
+              47.2884232
+            ],
+            [
+              11.8761903,
+              47.288628
+            ],
+            [
+              11.8758599,
+              47.2892262
+            ],
+            [
+              11.8758376,
+              47.2892666
+            ],
+            [
+              11.8758156,
+              47.2893065
+            ],
+            [
+              11.8749376,
+              47.2890834
+            ]
+          ],
+          "mappedName": "Hochzillertal",
+          "parkingPoint": "garage",
+          "precision": "point"
+        }
+      ]
+    },
+    {
+      "area": "brian-head-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The two gravel arms wrap around a short tree strip beside the white lodge roof.",
+      "sources": {
+        "=0": {
+          "url": "https://www.brianhead.com/getting-here/",
+          "accessName": "Navajo Lodge lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "e60b97fe559f1f58452674fb1f24a4b1e1c874ff3e6d3e00c4dff67ba3bde804"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Navajo Lodge parking",
+          "sector": "Navajo Lodge",
+          "source": "=0",
+          "observation": "The two gravel arms wrap around a short tree strip beside the white lodge roof.",
+          "view": "1a47a1133dd1d658587215691277ae715803102a4d21ac8a60499d7147d8fffa",
+          "osm": "way/1464505489",
+          "point": [
+            -112.8505116,
+            37.703216
+          ],
+          "group": "na17",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -112.8494865,
+              37.7024
+            ],
+            [
+              -112.8488454,
+              37.7030048
+            ],
+            [
+              -112.8487408,
+              37.7032404
+            ],
+            [
+              -112.8489071,
+              37.703459
+            ],
+            [
+              -112.8489983,
+              37.7034314
+            ],
+            [
+              -112.8497547,
+              37.7028011
+            ],
+            [
+              -112.849972,
+              37.7026886
+            ],
+            [
+              -112.8504977,
+              37.7025762
+            ],
+            [
+              -112.8506506,
+              37.7025571
+            ],
+            [
+              -112.8507069,
+              37.7025634
+            ],
+            [
+              -112.8507257,
+              37.7025889
+            ],
+            [
+              -112.8506532,
+              37.7026441
+            ],
+            [
+              -112.8504521,
+              37.7027056
+            ],
+            [
+              -112.8500927,
+              37.7028436
+            ],
+            [
+              -112.8496662,
+              37.7031237
+            ],
+            [
+              -112.849465,
+              37.7034059
+            ],
+            [
+              -112.8493255,
+              37.7037688
+            ],
+            [
+              -112.8493524,
+              37.7039556
+            ],
+            [
+              -112.849398,
+              37.7041847
+            ],
+            [
+              -112.8494382,
+              37.704276
+            ],
+            [
+              -112.8497574,
+              37.7043142
+            ],
+            [
+              -112.8499022,
+              37.7042272
+            ],
+            [
+              -112.8501219,
+              37.704112
+            ],
+            [
+              -112.8502399,
+              37.7040526
+            ],
+            [
+              -112.8503418,
+              37.7040271
+            ],
+            [
+              -112.8505905,
+              37.7040481
+            ],
+            [
+              -112.8509161,
+              37.7038919
+            ],
+            [
+              -112.8510553,
+              37.7037343
+            ],
+            [
+              -112.8513557,
+              37.703365
+            ],
+            [
+              -112.8515757,
+              37.7028769
+            ],
+            [
+              -112.8514257,
+              37.7025719
+            ],
+            [
+              -112.8511146,
+              37.7023873
+            ],
+            [
+              -112.8507471,
+              37.7022133
+            ],
+            [
+              -112.8504092,
+              37.7021178
+            ],
+            [
+              -112.8500524,
+              37.7023555
+            ],
+            [
+              -112.8498459,
+              37.7024425
+            ],
+            [
+              -112.8496903,
+              37.7024785
+            ],
+            [
+              -112.8495669,
+              37.7024531
+            ],
+            [
+              -112.8494865,
+              37.7024
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    }
+  ]
+}

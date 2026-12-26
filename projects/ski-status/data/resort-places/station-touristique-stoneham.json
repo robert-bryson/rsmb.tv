@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "station-touristique-stoneham-0-p1": "https://ski-stoneham.com/wp-content/uploads/2020/11/sto_carte_sto_2021.pdf"
+    "station-touristique-stoneham-0-p1": "https://ski-stoneham.com/wp-content/uploads/2020/11/sto_carte_sto_2021.pdf",
+    "large-area-parking-1": "https://ski-stoneham.com/wp-content/uploads/2020/11/sto_carte_sto_2021.pdf"
   },
   "sourceLabels": {
-    "station-touristique-stoneham-0-p1": "Undated map · p. 1"
+    "station-touristique-stoneham-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -39,6 +41,84 @@
           "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-71.3829755,47.027705&level=17"
         }
       }
+    },
+    {
+      "name": "Stoneham base parking",
+      "kind": "Parking",
+      "osm": "way/231008472",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -71.3818416,
+        47.028068
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-71.3818416,47.028068&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The broad rectangular area with parallel grass dividers lies on the main village approach beside the hotel."
+      },
+      "outline": [
+        [
+          -71.3815643,
+          47.0266504
+        ],
+        [
+          -71.3809796,
+          47.0269759
+        ],
+        [
+          -71.3806124,
+          47.0274788
+        ],
+        [
+          -71.3808884,
+          47.0279997
+        ],
+        [
+          -71.3817872,
+          47.0290512
+        ],
+        [
+          -71.3822208,
+          47.0296465
+        ],
+        [
+          -71.3830081,
+          47.0296392
+        ],
+        [
+          -71.3836396,
+          47.0294772
+        ],
+        [
+          -71.3832324,
+          47.0286175
+        ],
+        [
+          -71.3824009,
+          47.0276962
+        ],
+        [
+          -71.3829695,
+          47.0275079
+        ],
+        [
+          -71.3823794,
+          47.0264895
+        ],
+        [
+          -71.3818003,
+          47.0266797
+        ],
+        [
+          -71.3815643,
+          47.0266504
+        ]
+      ],
+      "sector": "Main base"
     }
   ]
 }

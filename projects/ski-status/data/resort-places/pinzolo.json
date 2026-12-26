@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.ski.it/ski/documenti-file/live/A1264972_Cartina_FFM_2026-2027low.pdf"
+    "lodges0": "https://www.ski.it/ski/documenti-file/live/A1264972_Cartina_FFM_2026-2027low.pdf",
+    "large-area-parking-1": "https://www.ski.it/ski/documenti-file/live/A1264972_Cartina_FFM_2026-2027low.pdf"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,88 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.7657124,46.1635157&level=17"
       }
+    },
+    {
+      "name": "Pinzolo gondola parking",
+      "kind": "Parking",
+      "osm": "way/87526650",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        10.7649184,
+        46.1638906
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=10.7649184,46.1638906&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The broad gravel bank lies across the road from the valley station and its smaller forecourt."
+      },
+      "outline": [
+        [
+          10.7649513,
+          46.1632837
+        ],
+        [
+          10.7653367,
+          46.1633025
+        ],
+        [
+          10.7652989,
+          46.1636256
+        ],
+        [
+          10.7652079,
+          46.1644044
+        ],
+        [
+          10.7651758,
+          46.1644741
+        ],
+        [
+          10.7651151,
+          46.1644974
+        ],
+        [
+          10.7645476,
+          46.1642035
+        ],
+        [
+          10.7645852,
+          46.1636478
+        ],
+        [
+          10.7645404,
+          46.1635713
+        ],
+        [
+          10.7645156,
+          46.1635274
+        ],
+        [
+          10.7644784,
+          46.1635019
+        ],
+        [
+          10.7646916,
+          46.1634254
+        ],
+        [
+          10.7648056,
+          46.1633564
+        ],
+        [
+          10.7648839,
+          46.1633021
+        ],
+        [
+          10.7649513,
+          46.1632837
+        ]
+      ],
+      "sector": "Pinzolo"
     }
   ]
 }

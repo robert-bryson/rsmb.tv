@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "kandatsu-snow-resort-base6-p1": "https://www.kandatsu.com/ksr/wp-content/themes/connectitheme/assets/img/access/parking-map.png"
+    "kandatsu-snow-resort-base6-p1": "https://www.kandatsu.com/ksr/wp-content/themes/connectitheme/assets/img/access/parking-map.png",
+    "large-area-parking-1": "https://www.kandatsu.com/access/"
   },
   "sourceLabels": {
-    "kandatsu-snow-resort-base6-p1": "Undated map · p. 1"
+    "kandatsu-snow-resort-base6-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,92 @@
         "provider": "GSI Japan",
         "url": "https://maps.gsi.go.jp/#18/36.911415/138.812531/&base=seamlessphoto&ls=seamlessphoto&disp=1"
       }
+    },
+    {
+      "name": "Kandatsu day parking",
+      "kind": "Parking",
+      "osm": "way/676535569",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.8131787,
+        36.9122992
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=138.8131787,36.9122992&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The open bank adjoins the Ground Base building on the parking plan. No distinction between reserved and regular stalls is inferred."
+      },
+      "outline": [
+        [
+          138.8125553,
+          36.9122673
+        ],
+        [
+          138.8124323,
+          36.9117785
+        ],
+        [
+          138.8129176,
+          36.9116776
+        ],
+        [
+          138.8128561,
+          36.9114449
+        ],
+        [
+          138.8134835,
+          36.9113163
+        ],
+        [
+          138.8135637,
+          36.9114965
+        ],
+        [
+          138.8134908,
+          36.9116554
+        ],
+        [
+          138.8134967,
+          36.9117845
+        ],
+        [
+          138.8135708,
+          36.9120436
+        ],
+        [
+          138.8136367,
+          36.9122664
+        ],
+        [
+          138.8139638,
+          36.912983
+        ],
+        [
+          138.8135945,
+          36.9132799
+        ],
+        [
+          138.8133514,
+          36.913282
+        ],
+        [
+          138.8131796,
+          36.9126734
+        ],
+        [
+          138.8129823,
+          36.9123579
+        ],
+        [
+          138.8125553,
+          36.9122673
+        ]
+      ],
+      "sector": "Ground Base"
     }
   ]
 }

@@ -6,11 +6,15 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "alyeska-resort-property-p1": "https://www.alyeskaresort.com/wp-content/uploads/2026/10/Alyeska-Resort-Property-Map-8.5x11.pdf",
-    "alyeska-resort-winter-p1": "https://www.alyeskaresort.com/wp-content/uploads/2024/05/Summer_Winter-2024-Trail-Map-UPDATED.pdf#page=1"
+    "alyeska-resort-winter-p1": "https://www.alyeskaresort.com/wp-content/uploads/2024/05/Summer_Winter-2024-Trail-Map-UPDATED.pdf#page=1",
+    "large-area-parking-1": "https://www.alyeskaresort.com/wp-content/uploads/2026/10/Alyeska-Resort-Property-Map-8.5x11.pdf",
+    "large-area-parking-2": "https://www.alyeskaresort.com/wp-content/uploads/2026/10/Alyeska-Resort-Property-Map-8.5x11.pdf"
   },
   "sourceLabels": {
     "alyeska-resort-property-p1": "2026 map · p. 1",
-    "alyeska-resort-winter-p1": "2024 map · p. 1"
+    "alyeska-resort-winter-p1": "2024 map · p. 1",
+    "large-area-parking-1": "2026 map",
+    "large-area-parking-2": "2026 map"
   },
   "places": [
     {
@@ -44,6 +48,126 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-149.0804393,60.9615096&level=17"
       }
+    },
+    {
+      "name": "Alyeska Resort parking – tram side",
+      "kind": "Parking",
+      "osm": "way/153320089",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -149.0991219,
+        60.9712829
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-149.0991219,60.9712829&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "Rows of cars lie inside the Arlberg Avenue loop on the north side of the hotel, matching the property plan."
+      },
+      "outline": [
+        [
+          -149.0991563,
+          60.9719064
+        ],
+        [
+          -149.0997952,
+          60.9713806
+        ],
+        [
+          -149.099543,
+          60.97125
+        ],
+        [
+          -149.1001855,
+          60.9709081
+        ],
+        [
+          -149.0997316,
+          60.9706593
+        ],
+        [
+          -149.0989408,
+          60.9710573
+        ],
+        [
+          -149.0981818,
+          60.9716213
+        ],
+        [
+          -149.0991563,
+          60.9719064
+        ]
+      ],
+      "sector": "Aerial Tram"
+    },
+    {
+      "name": "Alyeska Resort parking – west",
+      "kind": "Parking",
+      "osm": "way/153320091",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -149.1039918,
+        60.9712883
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-149.1039918,60.9712883&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The trees between parking bays and the diagonal road separate this bank from the hotel loop and Nordic spa."
+      },
+      "outline": [
+        [
+          -149.1064534,
+          60.9710928
+        ],
+        [
+          -149.1061388,
+          60.9711689
+        ],
+        [
+          -149.1020161,
+          60.9721659
+        ],
+        [
+          -149.1015328,
+          60.9718248
+        ],
+        [
+          -149.1022358,
+          60.9713344
+        ],
+        [
+          -149.1028216,
+          60.9710715
+        ],
+        [
+          -149.1034952,
+          60.9708441
+        ],
+        [
+          -149.1046814,
+          60.9705314
+        ],
+        [
+          -149.1057212,
+          60.9704106
+        ],
+        [
+          -149.1061736,
+          60.9708321
+        ],
+        [
+          -149.1064534,
+          60.9710928
+        ]
+      ],
+      "sector": "Aerial Tram"
     }
   ]
 }

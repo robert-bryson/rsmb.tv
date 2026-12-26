@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "megeve-0-p1": "https://forfait.megeve.com/hiver/wp-content/uploads/sites/7/2026/12/Plan-pistes-doc-Megeve-BD-26-27_compressed.pdf#page=1"
+    "megeve-0-p1": "https://forfait.megeve.com/hiver/wp-content/uploads/sites/7/2026/12/Plan-pistes-doc-Megeve-BD-26-27_compressed.pdf#page=1",
+    "large-area-parking-1": "https://www.megeve-tourisme.fr/commerce-service/parking-aerien-de-rochebrune/"
   },
   "sourceLabels": {
-    "megeve-0-p1": "2026/27 map · p. 1"
+    "megeve-0-p1": "2026/27 map · p. 1",
+    "large-area-parking-1": "Winter parking reference"
   },
   "places": [
     {
@@ -158,6 +160,49 @@
         "provider": "IGN France",
         "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46718&TILECOL=67943&FORMAT=image/jpeg"
       }
+    },
+    {
+      "name": "Rochebrune surface parking",
+      "kind": "Parking",
+      "point": [
+        6.6144036,
+        45.8512192
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=18&TILEROW=93416&TILECOL=135888&FORMAT=image/jpeg",
+        "method": "winter",
+        "checkedOn": "2026-12-24",
+        "observation": "Cars and the signed parking photos support the surface strip behind the building. The tourism office lists a four-hour blue-disc limit. Check posted rules.",
+        "result": "aligned",
+        "support": "https://cdn.iris-etourism.io/media/megeve/279585/f9dea2a5452f09b9.webp"
+      },
+      "sector": "Rochebrune",
+      "outline": [
+        [
+          6.6141826,
+          45.8511963
+        ],
+        [
+          6.6144723,
+          45.8513046
+        ],
+        [
+          6.614542,
+          45.8512449
+        ],
+        [
+          6.6142362,
+          45.8511365
+        ],
+        [
+          6.6141826,
+          45.8511963
+        ]
+      ],
+      "aerialPoint": true
     }
   ]
 }

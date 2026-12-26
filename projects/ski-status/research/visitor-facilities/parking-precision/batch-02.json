@@ -1,0 +1,368 @@
+{
+  "manifest": "manifests/20261224T173726Z.json",
+  "reviews": [
+    {
+      "area": "brighton-resort",
+      "name": "Brighton main parking",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.58744,40.5964778,-111.582116,40.6005202/900x900.jpg?collection=naip&item=ut_m_4011128_nw_12_060_20240830&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "77caf29e8b22b9272bc5ca9277e09ce839a78b4407c0c7fe757c11d70fe6e00d",
+        "captured": "2024-08-30"
+      },
+      "observation": "This section of the main lot includes the curved vehicle rows below Brighton Center. It stops south of the through road. Check the winter reservation signs.",
+      "guide": {
+        "sha256": "fdad00a7fb248ffb79df91cba96f941da09f38ff39842554444670d0e723f837",
+        "url": "https://www.brightonresort.com/getting-here-and-parking/winter-parking-and-reservations/winter-parking-guide"
+      },
+      "boundary": [
+        [
+          396,
+          288
+        ],
+        [
+          536,
+          312
+        ],
+        [
+          564,
+          358
+        ],
+        [
+          542,
+          392
+        ],
+        [
+          604,
+          412
+        ],
+        [
+          540,
+          466
+        ],
+        [
+          472,
+          546
+        ],
+        [
+          444,
+          642
+        ],
+        [
+          394,
+          668
+        ],
+        [
+          402,
+          578
+        ],
+        [
+          410,
+          460
+        ],
+        [
+          396,
+          288
+        ]
+      ]
+    },
+    {
+      "area": "powder-king-mountain-resort",
+      "name": "Powder King main parking",
+      "checkedOn": "2026-12-24",
+      "method": "mapped",
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13649333.03,7432426.349,-13648787.611,7432971.768&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "523cf58b7f51434a3ccd3fc97294adfc386cf5b96c80b6e732b1ad1ba389d209"
+      },
+      "observation": "This gravel terrace is within the provincial plan’s day parking area. The road loop and separate storage strip bound the lot. Follow winter signs for the open terraces.",
+      "extract": {
+        "sha256": "f522288d94b8f4f3cda06f7e6cfc2b6f188690328eaf00aaebc5b3d8e57fab62",
+        "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-122.6173638,55.3600322,-122.6058262,55.3665898"
+      },
+      "feature": "way/101261003",
+      "additionalViews": [
+        {
+          "provider": "Esri Clarity",
+          "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/16/20613/10447",
+          "sha256": "3ef0445188843a416c62b5b762b260fb0c1ac7421ff743862b6995b8bb02acbe",
+          "code": "CL",
+          "zoom": 16
+        }
+      ]
+    },
+    {
+      "area": "aspen-mountain",
+      "name": "Rio Grande Parking Plaza",
+      "checkedOn": "2026-12-24",
+      "method": "garage",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.8204177,39.1894225,-106.8152019,39.1934649/900x900.jpg?collection=naip&item=co_m_3910650_nw_13_030_20230907_20240104&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "46d3e682bd34e997097ddb4eca0c8e839ee294e570606016902ddee7a1b8fcc7",
+        "captured": "2023-09-07"
+      },
+      "observation": "The city confirms this garage on the south side of Rio Grande Place. The mapped location is at the circular plaza by the service drive. Follow garage signs to the ramp.",
+      "extract": {
+        "sha256": "2aef45ecab6329477a3dfd879e541ac79d6c347c2eb57d5febd8211a1ff0a59e",
+        "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-106.8220403,39.1881649,-106.8135793,39.1947225"
+      },
+      "guide": {
+        "sha256": "2dbaf7f132be237b7c47efabc1680f1d5f05437b493cfb33584ed42dab34ba80",
+        "url": "https://www.aspen.gov/1678/Rio-Grande-Parking-Garage"
+      },
+      "additionalViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-11891048.703,4748986.949,-11890759.686,4749275.967&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "a56bb7530d9e56eeea52f8ad03862e574d42f2ee3918f53c080a70332ede7425"
+        }
+      ]
+    },
+    {
+      "area": "megeve",
+      "name": "Rochebrune surface parking",
+      "checkedOn": "2026-12-24",
+      "method": "site",
+      "view": {
+        "provider": "IGN France",
+        "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=46708&TILECOL=67944&FORMAT=image/jpeg",
+        "sha256": "ddf5c7817f3e1525f7d2e74e9ce35862e39e87d8d267aaabd46dd15704abd04c",
+        "code": "FR",
+        "zoom": 17
+      },
+      "observation": "The municipal waypoint and parking node both fall on the surface court by the cable car. Keep it separate from the underground garage.",
+      "nextCheck": "Obtain a winter stall plan separating the surface court from the access lanes.",
+      "additionalViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=736089.507,5756316.431,736534.574,5756761.498&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "90e33919f48362fcb14e2c3f71ffd210397fddee38e17071b0d7a651b095f588"
+        }
+      ]
+    },
+    {
+      "area": "kvitfjell",
+      "name": "Vestsiden Skitorget parking",
+      "checkedOn": "2026-12-24",
+      "method": "site",
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=1125188.993,8729553.704,1125837.629,8730202.34&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "5ed36de68a839ebfeb80416e3b42d20a60afabeca1c61b04f98202a6f3694700"
+      },
+      "observation": "The closer aerial view shows a dividing bank southwest of the marked ski parking. The point falls on the open east side.",
+      "nextCheck": "Obtain signed parking limits at Vestsiden and a clear second orthophoto."
+    },
+    {
+      "area": "eaglecrest-ski-area",
+      "name": "Main lot",
+      "checkedOn": "2026-12-24",
+      "method": "site",
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-14974676.433,8025663.344,-14974086.852,8026252.925&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "ae5f0bf3ed5b3163f813a1528f2234eb441dac2d040a91df9db2bd0072c5c440"
+      },
+      "observation": "The east parking strip runs beside the wooded median north of the lodges. The pin is now farther inside the strip.",
+      "nextCheck": "Check the winter boundary between parking rows and the drive along Fish Creek Road.",
+      "pixel": [
+        270,
+        259
+      ]
+    },
+    {
+      "area": "baldy-mountain-resort",
+      "name": "Day parking",
+      "checkedOn": "2026-12-24",
+      "method": "site",
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13273412.457,6300345.492,-13272938.497,6300819.452&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "2d70339485409a0ea20bad995b7d75c43c465a05375ca7096cb0cea852f2e046"
+      },
+      "observation": "The day parking symbols on the village map correspond to the clearing south of the lodge. The pin is now east of the drive.",
+      "nextCheck": "Verify plowed limits where the road meets the downhill side of the clearing.",
+      "pixel": [
+        280,
+        258
+      ]
+    },
+    {
+      "area": "terry-peak",
+      "name": "Stewart Lodge lot",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-103.8437728,44.3330498,-103.8381212,44.3370922/900x900.jpg?collection=naip&item=sd_m_4410342_nw_13_030_20250820&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "110cfe2a336ff21ce55b43d0447a29e520276ec943cbc32e35afd1c5082c6c9f",
+        "captured": "2025-08-20"
+      },
+      "observation": "The traced section northwest of Stewart Lodge stops short of the buildings. Parking rows are visible on the uphill side of the approach.",
+      "boundary": [
+        [
+          306,
+          472
+        ],
+        [
+          320,
+          458
+        ],
+        [
+          452,
+          362
+        ],
+        [
+          608,
+          278
+        ],
+        [
+          648,
+          298
+        ],
+        [
+          660,
+          358
+        ],
+        [
+          606,
+          428
+        ],
+        [
+          546,
+          500
+        ],
+        [
+          500,
+          506
+        ],
+        [
+          494,
+          514
+        ],
+        [
+          424,
+          512
+        ],
+        [
+          408,
+          554
+        ],
+        [
+          334,
+          564
+        ],
+        [
+          306,
+          472
+        ]
+      ]
+    },
+    {
+      "area": "willamette-pass",
+      "name": "Main ski lot",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-122.0401672,43.6002598,-122.0345848,43.6043022/900x900.jpg?collection=naip&item=or_m_4312232_ne_10_060_20240930&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "ef4c6fac4bbd12d658305f8fb0bfe0cb14d1eb69be676a76e76bb8cee3da8770",
+        "captured": "2024-09-30"
+      },
+      "observation": "The ski-side parking bank runs north from the lodge. The highway, trees, and lower turning area are outside the outline.",
+      "boundary": [
+        [
+          362,
+          308
+        ],
+        [
+          412,
+          258
+        ],
+        [
+          450,
+          280
+        ],
+        [
+          476,
+          380
+        ],
+        [
+          496,
+          536
+        ],
+        [
+          498,
+          618
+        ],
+        [
+          478,
+          688
+        ],
+        [
+          432,
+          702
+        ],
+        [
+          410,
+          548
+        ],
+        [
+          386,
+          362
+        ],
+        [
+          362,
+          308
+        ]
+      ]
+    },
+    {
+      "area": "pico-mountain",
+      "name": "Pico day lot",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.84627,43.6606698,-72.840682,43.6647122/900x900.jpg?collection=naip&item=vt_m_4307218_sw_18_030_20250815&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "020d8f29adc916deca1a8a6ccedc10893d45b2b3564da519c4ca206f53232a49",
+        "captured": "2025-08-15"
+      },
+      "observation": "This section covers the west parking rows between the trees and the entrance aisle. The island and the lodging frontage are excluded.",
+      "pixel": [
+        392,
+        450
+      ],
+      "boundary": [
+        [
+          262,
+          366
+        ],
+        [
+          444,
+          328
+        ],
+        [
+          488,
+          512
+        ],
+        [
+          418,
+          552
+        ],
+        [
+          308,
+          578
+        ],
+        [
+          262,
+          366
+        ]
+      ]
+    }
+  ]
+}

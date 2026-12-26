@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "carters-xc-ski-center-0-p1": "https://images.squarespace-cdn.com/content/v1/5f4fed6d23ecef4d6b3aa7e4/aa82573e-28cf-414c-9195-46bb1e539344/CarterXCskiTrails_small.jpg"
+    "carters-xc-ski-center-0-p1": "https://images.squarespace-cdn.com/content/v1/5f4fed6d23ecef4d6b3aa7e4/aa82573e-28cf-414c-9195-46bb1e539344/CarterXCskiTrails_small.jpg",
+    "large-area-parking-1": "https://images.squarespace-cdn.com/content/v1/5f4fed6d23ecef4d6b3aa7e4/aa82573e-28cf-414c-9195-46bb1e539344/CarterXCskiTrails_small.jpg"
   },
   "sourceLabels": {
-    "carters-xc-ski-center-0-p1": "2022 map · p. 1"
+    "carters-xc-ski-center-0-p1": "2022 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,49 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-70.7890202,44.4643308,-70.7833558,44.4683732/900x900.jpg?collection=naip&item=me_m_4407034_ne_19_030_20230927_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2023-09-27"
       }
+    },
+    {
+      "name": "Willowbrook Lodge lot",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        -70.7855264,
+        44.4657801
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-70.7879431,44.4637858,-70.7822789,44.4678282/900x900.jpg?collection=naip&item=me_m_4407034_ne_19_030_20230927_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2023-09-27",
+        "checkedOn": "2026-12-24",
+        "observation": "The trail plan marks parking by Willowbrook Lodge. Cars are visible southwest of the roof on the gravel bank inside the drive. The field entrance is excluded.",
+        "result": "aligned",
+        "support": "https://www.cartersxcski.com/location"
+      },
+      "sector": "Willowbrook Lodge",
+      "outline": [
+        [
+          -70.7855641,
+          44.4658519
+        ],
+        [
+          -70.7853376,
+          44.4657621
+        ],
+        [
+          -70.7853753,
+          44.4656992
+        ],
+        [
+          -70.7856271,
+          44.4657621
+        ],
+        [
+          -70.7855641,
+          44.4658519
+        ]
+      ]
     }
   ]
 }

@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "togari-onsen-snow-resort-1-p1": "https://togari.jp/winter/core_w/wp-content/uploads/2025/12/TOGARI_Field-Map-2025_JP.pdf"
+    "togari-onsen-snow-resort-1-p1": "https://togari.jp/winter/core_w/wp-content/uploads/2025/12/TOGARI_Field-Map-2025_JP.pdf",
+    "large-area-parking-1": "https://togari.jp/winter/access/"
   },
   "sourceLabels": {
-    "togari-onsen-snow-resort-1-p1": "2025/26 map · p. 1"
+    "togari-onsen-snow-resort-1-p1": "2025/26 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -42,6 +44,52 @@
         "provider": "GSI Japan",
         "url": "https://maps.gsi.go.jp/#18/36.9374045/138.3938076/&base=seamlessphoto&ls=seamlessphoto&disp=1"
       }
+    },
+    {
+      "name": "Sky Dragon Field parking",
+      "kind": "Parking",
+      "osm": "way/706114961",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.3934026,
+        36.9381286
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/36.9381286/138.3934026/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-24",
+        "observation": "The paved bank follows the approach beside Nozomi no Yu, across the divider from the bath building."
+      },
+      "outline": [
+        [
+          138.3938226,
+          36.9384492
+        ],
+        [
+          138.3939058,
+          36.9383591
+        ],
+        [
+          138.393887,
+          36.9382112
+        ],
+        [
+          138.3929965,
+          36.9378081
+        ],
+        [
+          138.392857,
+          36.9380204
+        ],
+        [
+          138.3938226,
+          36.9384492
+        ]
+      ],
+      "sector": "Sky Dragon Field"
     }
   ]
 }

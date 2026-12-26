@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "innsbruck-region-baseski-p2": "https://www.stubaier-gletscher.com/fileadmin/userdaten/stubaier-gletscher/Downloads/Downloads_EN/Stubaier-Gletscher-Pistenplan-Winter-EN.pdf#page=2"
+    "innsbruck-region-baseski-p2": "https://www.stubaier-gletscher.com/fileadmin/userdaten/stubaier-gletscher/Downloads/Downloads_EN/Stubaier-Gletscher-Pistenplan-Winter-EN.pdf#page=2",
+    "large-area-parking-1": "https://www.stubaier-gletscher.com/fileadmin/userdaten/stubaier-gletscher/Downloads/Downloads_EN/Stubaier-Gletscher-Pistenplan-Winter-EN.pdf"
   },
   "sourceLabels": {
-    "innsbruck-region-baseski-p2": "2026/27 map · p. 2"
+    "innsbruck-region-baseski-p2": "2026/27 map · p. 2",
+    "large-area-parking-1": "2026/27 map"
   },
   "places": [
     {
@@ -74,6 +76,76 @@
         "provider": "basemap.at",
         "url": "https://maps.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/17/46103/69584.jpeg"
       }
+    },
+    {
+      "name": "Stubai Glacier parking C",
+      "kind": "Parking",
+      "osm": "way/84541307",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        11.159708,
+        47.0131468
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=11.159708,47.0131468&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The marked C parking terrace parallels the river at the glacier valley stations. This pin serves the mapped Stubai sector of the regional pass."
+      },
+      "outline": [
+        [
+          11.1592294,
+          47.0134183
+        ],
+        [
+          11.1591277,
+          47.0132042
+        ],
+        [
+          11.1591067,
+          47.0131158
+        ],
+        [
+          11.1591277,
+          47.0130232
+        ],
+        [
+          11.1591808,
+          47.0129538
+        ],
+        [
+          11.1594462,
+          47.0129146
+        ],
+        [
+          11.1599813,
+          47.0128815
+        ],
+        [
+          11.1602821,
+          47.0128754
+        ],
+        [
+          11.1603175,
+          47.013358
+        ],
+        [
+          11.1598929,
+          47.013361
+        ],
+        [
+          11.1595965,
+          47.0133821
+        ],
+        [
+          11.1592294,
+          47.0134183
+        ]
+      ],
+      "sector": "Mutterberg – Stubai Glacier"
     }
   ]
 }

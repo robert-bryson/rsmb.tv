@@ -1,0 +1,1271 @@
+{
+  "manifest": "manifests/20261224T082706Z.json",
+  "areas": [
+    {
+      "area": "kicking-horse",
+      "checkedOn": "2026-12-24",
+      "review": "The cleared triangular lot is beside the lodge access road. Check the resort for construction restrictions.",
+      "sources": {
+        "=": {
+          "url": "https://kickinghorseresort.com/wp-content/uploads/2025/12/KHMR_base_map-2025.pdf",
+          "accessName": "Day Lodge lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "36d8811f7003eeb13074b8f88924e19cc76702625a47fda59e96579fed73bef8"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Day Lodge parking",
+          "sector": "Day Lodge",
+          "source": "=",
+          "observation": "The cleared triangular lot is beside the lodge access road. Check the resort for construction restrictions.",
+          "view": "d72d0ece8a2696cdf2a87ba76221e9363618d9400706053ec44c38905eec28e5",
+          "osm": "way/172464391",
+          "point": [
+            -117.049192,
+            51.2992876
+          ],
+          "group": "na2",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -117.0498322,
+              51.298887
+            ],
+            [
+              -117.0495349,
+              51.2988165
+            ],
+            [
+              -117.049216,
+              51.2987126
+            ],
+            [
+              -117.0490198,
+              51.2986482
+            ],
+            [
+              -117.0487891,
+              51.2987284
+            ],
+            [
+              -117.0484584,
+              51.2987219
+            ],
+            [
+              -117.0482765,
+              51.2987428
+            ],
+            [
+              -117.0482047,
+              51.2988261
+            ],
+            [
+              -117.048197,
+              51.2989175
+            ],
+            [
+              -117.0482739,
+              51.2990088
+            ],
+            [
+              -117.0484892,
+              51.2990905
+            ],
+            [
+              -117.0488147,
+              51.2994319
+            ],
+            [
+              -117.049153,
+              51.299605
+            ],
+            [
+              -117.0493811,
+              51.2997796
+            ],
+            [
+              -117.0494811,
+              51.2999223
+            ],
+            [
+              -117.0496298,
+              51.2999271
+            ],
+            [
+              -117.0497349,
+              51.2998886
+            ],
+            [
+              -117.0496503,
+              51.2994383
+            ],
+            [
+              -117.0497554,
+              51.2994046
+            ],
+            [
+              -117.0496272,
+              51.2990953
+            ],
+            [
+              -117.0497579,
+              51.298996
+            ],
+            [
+              -117.0498322,
+              51.298887
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "banff-sunshine",
+      "checkedOn": "2026-12-24",
+      "review": "The long lot runs up the valley to the terminal. Reserved rows and overflow have separate rules.",
+      "sources": {
+        "=": {
+          "url": "https://www.skibanff.com/plan/getting-here/parking",
+          "accessName": "Main day lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "71a09f91dfa01cc798adb8f3509d1d1dfe4f88648705456d209467752c29bee5"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main day lot",
+          "sector": "Sunshine Gondola",
+          "source": "=",
+          "observation": "The long lot runs up the valley to the terminal. Reserved rows and overflow have separate rules.",
+          "view": "620b00db875c65a42ee9d61c77da8103d94c664fda3ba63ac911ad2878c24d0f",
+          "osm": "way/1473520920",
+          "point": [
+            -115.7668408,
+            51.1152141
+          ],
+          "group": "na2",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -115.7638387,
+              51.1155693
+            ],
+            [
+              -115.7640845,
+              51.1156792
+            ],
+            [
+              -115.7645191,
+              51.1156544
+            ],
+            [
+              -115.7651098,
+              51.115778
+            ],
+            [
+              -115.7660979,
+              51.1156923
+            ],
+            [
+              -115.7661218,
+              51.1155084
+            ],
+            [
+              -115.7670904,
+              51.1155598
+            ],
+            [
+              -115.7670843,
+              51.1156092
+            ],
+            [
+              -115.767319,
+              51.1155956
+            ],
+            [
+              -115.767577,
+              51.1155628
+            ],
+            [
+              -115.7681024,
+              51.1154076
+            ],
+            [
+              -115.7692065,
+              51.1150064
+            ],
+            [
+              -115.7694903,
+              51.1149135
+            ],
+            [
+              -115.7696924,
+              51.1147846
+            ],
+            [
+              -115.7694949,
+              51.1146867
+            ],
+            [
+              -115.7692643,
+              51.1146502
+            ],
+            [
+              -115.7688705,
+              51.1147878
+            ],
+            [
+              -115.7685492,
+              51.11484
+            ],
+            [
+              -115.7681466,
+              51.1148792
+            ],
+            [
+              -115.7677101,
+              51.1149004
+            ],
+            [
+              -115.7674575,
+              51.1149779
+            ],
+            [
+              -115.7671905,
+              51.1151206
+            ],
+            [
+              -115.7665894,
+              51.1151079
+            ],
+            [
+              -115.7659043,
+              51.1150256
+            ],
+            [
+              -115.765554,
+              51.1150922
+            ],
+            [
+              -115.7652743,
+              51.1150583
+            ],
+            [
+              -115.765088,
+              51.1150681
+            ],
+            [
+              -115.7650341,
+              51.1151173
+            ],
+            [
+              -115.7650779,
+              51.1154554
+            ],
+            [
+              -115.7646465,
+              51.1154468
+            ],
+            [
+              -115.7643697,
+              51.1154756
+            ],
+            [
+              -115.7641855,
+              51.115504
+            ],
+            [
+              -115.7638387,
+              51.1155693
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "snowmass",
+      "checkedOn": "2026-12-24",
+      "review": "Striped rows sit immediately below Two Creeks Café on the loop. Check morning permit rules.",
+      "sources": {
+        "=1": {
+          "url": "https://www.aspensnowmass.com/visit/parking-and-getting-around",
+          "accessName": "Lot E and Two Creeks",
+          "accessIndex": 1,
+          "label": "Winter parking guide",
+          "sha256": "41a3865cf63b4b1d9c3cb369f0c54c0ae9663a81e90cc991788f4bf2444446ec"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Two Creeks parking",
+          "sector": "Two Creeks",
+          "source": "=1",
+          "observation": "Striped rows sit immediately below Two Creeks Café on the loop. Check morning permit rules.",
+          "view": "bc140f88f6ed2a8536a190058c595037e42fbc0ef1affa9d9a94701247f136f6",
+          "osm": "way/232152249",
+          "point": [
+            -106.9200644,
+            39.212553
+          ],
+          "group": "na2",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -106.9202311,
+              39.2130042
+            ],
+            [
+              -106.9195939,
+              39.212781
+            ],
+            [
+              -106.9197112,
+              39.2125799
+            ],
+            [
+              -106.9194236,
+              39.2124792
+            ],
+            [
+              -106.91963,
+              39.2121254
+            ],
+            [
+              -106.9196973,
+              39.212149
+            ],
+            [
+              -106.9197247,
+              39.2121019
+            ],
+            [
+              -106.9205823,
+              39.2124023
+            ],
+            [
+              -106.9202311,
+              39.2130042
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "silverstar-mountain-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The broad curved lot follows the approach below the village. Check signs for designated day rows.",
+      "sources": {
+        "#1": {
+          "url": "https://cms.skisilverstar.com/sites/default/files/2025-10/2025-26-Village-Map-11x17%20optimised.pdf",
+          "label": "2025/26 map",
+          "sha256": "aae96ce4dacc36a3cb9bb77497bb385d56e639cee2e6e4c9f2a1f4c533767b9b"
+        },
+        "=": {
+          "url": "https://www.skisilverstar.com/the-mountain/visitor-guide/getting-around/",
+          "accessName": "SilverStar village and day parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "20460b888341a6cccf6075298de0e429fece4ec29b448596a54366f0f59db11d"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Village day parking",
+          "sector": "Silver Star Road",
+          "source": "#1",
+          "observation": "The broad curved lot follows the approach below the village. Check signs for designated day rows.",
+          "view": "415879a237a201f0ec54767b9fd16163ef356b6c059439cbe045ec40f61af5f2",
+          "osm": "way/101146028",
+          "point": [
+            -119.0570957,
+            50.3580255
+          ],
+          "group": "na2",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -119.0588582,
+              50.3583112
+            ],
+            [
+              -119.0594499,
+              50.3579784
+            ],
+            [
+              -119.0600649,
+              50.3574023
+            ],
+            [
+              -119.0598002,
+              50.3572284
+            ],
+            [
+              -119.0588582,
+              50.3579287
+            ],
+            [
+              -119.0585779,
+              50.3581224
+            ],
+            [
+              -119.0584032,
+              50.3582229
+            ],
+            [
+              -119.0583048,
+              50.3582299
+            ],
+            [
+              -119.0578773,
+              50.3581373
+            ],
+            [
+              -119.0574569,
+              50.3578691
+            ],
+            [
+              -119.0570303,
+              50.3574494
+            ],
+            [
+              -119.0567251,
+              50.3567566
+            ],
+            [
+              -119.0565071,
+              50.3567019
+            ],
+            [
+              -119.0561412,
+              50.3570248
+            ],
+            [
+              -119.0562269,
+              50.3576605
+            ],
+            [
+              -119.0568341,
+              50.3585049
+            ],
+            [
+              -119.056912,
+              50.3588376
+            ],
+            [
+              -119.0572779,
+              50.3591505
+            ],
+            [
+              -119.0579551,
+              50.3593492
+            ],
+            [
+              -119.0580486,
+              50.3592648
+            ],
+            [
+              -119.0576671,
+              50.3589072
+            ],
+            [
+              -119.0576671,
+              50.3586439
+            ],
+            [
+              -119.0578228,
+              50.3585396
+            ],
+            [
+              -119.0582432,
+              50.3584949
+            ],
+            [
+              -119.0588582,
+              50.3583112
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "whitewater-mountain-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The narrow cleared strip runs beside the access road at the base. Follow the posted traffic pattern.",
+      "sources": {
+        "=": {
+          "url": "https://whitewatermountainresort.com/getting-here/",
+          "accessName": "Whitewater day skier parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "b65f3baa46c13979c4a2f84a81d0e11c01c62afb36713b8191b819c217b95ed0"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "A-lot parking",
+          "sector": "Whitewater",
+          "source": "=",
+          "observation": "The narrow cleared strip runs beside the access road at the base. Follow the posted traffic pattern.",
+          "view": "f25ea935e488c9ac53c8277f839c5e20dbe6ffad5d10e05209e60da26c432d25",
+          "osm": "way/396623693",
+          "point": [
+            -117.1463701,
+            49.4444109
+          ],
+          "group": "na3",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -117.1484498,
+              49.4457542
+            ],
+            [
+              -117.1484898,
+              49.445703
+            ],
+            [
+              -117.1475556,
+              49.4451314
+            ],
+            [
+              -117.1472467,
+              49.4449985
+            ],
+            [
+              -117.1466516,
+              49.4445762
+            ],
+            [
+              -117.145934,
+              49.4435898
+            ],
+            [
+              -117.1459658,
+              49.4431497
+            ],
+            [
+              -117.14585,
+              49.4430676
+            ],
+            [
+              -117.1454414,
+              49.443311
+            ],
+            [
+              -117.1455561,
+              49.4435739
+            ],
+            [
+              -117.1456537,
+              49.4438021
+            ],
+            [
+              -117.146128,
+              49.4443213
+            ],
+            [
+              -117.1465512,
+              49.4447897
+            ],
+            [
+              -117.1477359,
+              49.4456094
+            ],
+            [
+              -117.1484498,
+              49.4457542
+            ]
+          ],
+          "mappedName": "A-lot Carpark",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "northstar-california-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The paid area is on the wooded village approach. Check the reservation calendar.",
+      "sources": {
+        "=": {
+          "url": "https://www.northstarcalifornia.com/explore-the-resort/about-the-resort/getting-here.aspx",
+          "accessName": "Preferred Paid Lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "06690f7671428a3cf24f0ca771f125857ad320167871786bcf94e9ca93578b67"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Preferred Paid Lot",
+          "sector": "Northstar Village",
+          "source": "=",
+          "observation": "The paid area is on the wooded village approach. Check the reservation calendar.",
+          "view": "4c7652bac6663d553e5d37bbd521dde144d28f6c2c96b6679b7fbecde0b42285",
+          "osm": "way/238556725",
+          "point": [
+            -120.1198199,
+            39.2764289
+          ],
+          "group": "na3",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -120.1207862,
+              39.2770673
+            ],
+            [
+              -120.1206387,
+              39.2771857
+            ],
+            [
+              -120.120488,
+              39.2770032
+            ],
+            [
+              -120.1203249,
+              39.2768057
+            ],
+            [
+              -120.1199387,
+              39.2767912
+            ],
+            [
+              -120.1198394,
+              39.2768514
+            ],
+            [
+              -120.1191635,
+              39.276486
+            ],
+            [
+              -120.11937,
+              39.2760831
+            ],
+            [
+              -120.1195042,
+              39.2758507
+            ],
+            [
+              -120.1196758,
+              39.2757157
+            ],
+            [
+              -120.1197944,
+              39.2756806
+            ],
+            [
+              -120.1198233,
+              39.2756721
+            ],
+            [
+              -120.1199977,
+              39.2756742
+            ],
+            [
+              -120.1202391,
+              39.2758133
+            ],
+            [
+              -120.1203973,
+              39.2759316
+            ],
+            [
+              -120.1204537,
+              39.2761247
+            ],
+            [
+              -120.1204429,
+              39.2764133
+            ],
+            [
+              -120.1205088,
+              39.2766598
+            ],
+            [
+              -120.1205349,
+              39.2767576
+            ],
+            [
+              -120.1207862,
+              39.2770673
+            ]
+          ],
+          "mappedName": "Premium Preffered Paid Parking",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "keystone-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The large rectangular lot lies between the highway and River Run Village. Use the signed pedestrian route.",
+      "sources": {
+        "=": {
+          "url": "https://www.keystoneresort.com/explore-the-resort/about-the-resort/getting-here.aspx",
+          "accessName": "River Run Gondola Lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "b6415ccf4badc8f248c739120f1f8cf7a02eac052ccd335f6aeb00e80b2716cf"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "River Run Gondola Lot",
+          "sector": "River Run",
+          "source": "=",
+          "observation": "The large rectangular lot lies between the highway and River Run Village. Use the signed pedestrian route.",
+          "view": "ee38033a1a5dc467c63f38c4684abdd8508570da80da371db44f91dac15650ca",
+          "osm": "way/119324580",
+          "point": [
+            -105.9438042,
+            39.6088608
+          ],
+          "group": "na3",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -105.9462961,
+              39.6088418
+            ],
+            [
+              -105.9456652,
+              39.6090618
+            ],
+            [
+              -105.9451771,
+              39.6091238
+            ],
+            [
+              -105.9442061,
+              39.6093511
+            ],
+            [
+              -105.9432137,
+              39.6094958
+            ],
+            [
+              -105.9421301,
+              39.609628
+            ],
+            [
+              -105.9416811,
+              39.6095169
+            ],
+            [
+              -105.9413769,
+              39.6092468
+            ],
+            [
+              -105.9413662,
+              39.6088418
+            ],
+            [
+              -105.9414735,
+              39.6084285
+            ],
+            [
+              -105.941511,
+              39.6081681
+            ],
+            [
+              -105.9419616,
+              39.6081929
+            ],
+            [
+              -105.9421923,
+              39.6080937
+            ],
+            [
+              -105.94282,
+              39.6081971
+            ],
+            [
+              -105.9433457,
+              39.6082797
+            ],
+            [
+              -105.9439411,
+              39.6081681
+            ],
+            [
+              -105.9448638,
+              39.6081516
+            ],
+            [
+              -105.9457221,
+              39.6081805
+            ],
+            [
+              -105.9461566,
+              39.6083128
+            ],
+            [
+              -105.9462585,
+              39.6085277
+            ],
+            [
+              -105.9463229,
+              39.6087219
+            ],
+            [
+              -105.9462961,
+              39.6088418
+            ]
+          ],
+          "mappedName": "River Run Parking Lot",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "revelstoke",
+      "checkedOn": "2026-12-24",
+      "review": "Striped parking lies across the loop from the village. The adjacent construction site is excluded.",
+      "sources": {
+        "=0": {
+          "url": "https://www.revelstokemountainresort.com/site/assets/files/19486/village_map_-_60x48_-_print.pdf",
+          "accessName": "Village P1 and P3",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "76dbd58a589e658bc51b6c1960153a2fac9ddacd78a9e6172a288dd48a4f11c9"
+        },
+        "=1": {
+          "url": "https://www.revelstokemountainresort.com/real-estate/camozzi-road-open/",
+          "accessName": "Public day parking",
+          "accessIndex": 1,
+          "label": "Winter parking guide",
+          "sha256": "e5318e107574d63f9474d9e37031caf781f6c69c974753f792f1cd1c4fac503d"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Village day parking",
+          "sector": "Camozzi Road",
+          "source": "=0",
+          "observation": "Striped parking lies across the loop from the village. The adjacent construction site is excluded.",
+          "view": "1469233c8caa861c8619bbcafb7f4ed2e11d3216a7818668ec1ba33b68b9922a",
+          "osm": "way/397731587",
+          "point": [
+            -118.1637423,
+            50.960334
+          ],
+          "group": "na3",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -118.1644266,
+              50.9606995
+            ],
+            [
+              -118.1637567,
+              50.9608983
+            ],
+            [
+              -118.1635818,
+              50.9607829
+            ],
+            [
+              -118.1633193,
+              50.9604589
+            ],
+            [
+              -118.1630347,
+              50.9602744
+            ],
+            [
+              -118.1629633,
+              50.9601407
+            ],
+            [
+              -118.1630039,
+              50.9600619
+            ],
+            [
+              -118.1638004,
+              50.9597727
+            ],
+            [
+              -118.1638837,
+              50.9597697
+            ],
+            [
+              -118.1642267,
+              50.9601026
+            ],
+            [
+              -118.1643742,
+              50.9603628
+            ],
+            [
+              -118.1644721,
+              50.9606024
+            ],
+            [
+              -118.1644266,
+              50.9606995
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "snowbasin-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The lower curved row matches the named parking section between the two approach lanes. The next curved row has its own aisle and is separated from Earl’s A by a planted strip.",
+      "sources": {
+        "=": {
+          "url": "https://www.snowbasin.com/about/getting-here/",
+          "accessName": "Earl’s, Maples, Canyon Rim, Wildcat and Green Pond lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "f4a7c595c8572f338a56c852ac105a7b4afe4d7b571ca7522214467b8911daad"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Earl’s A",
+          "sector": "Earl’s",
+          "source": "=",
+          "observation": "The lower curved row matches the named parking section between the two approach lanes.",
+          "view": "56ccabef603e091f91ed2dd43e590eb9e6cb6da6433e7f4aeb5119f0b6b4ceba",
+          "osm": "way/136016444",
+          "point": [
+            -111.8572775,
+            41.216786
+          ],
+          "group": "na3",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -111.8581179,
+              41.2168828
+            ],
+            [
+              -111.8579033,
+              41.2169333
+            ],
+            [
+              -111.8576539,
+              41.2169696
+            ],
+            [
+              -111.8573883,
+              41.2169817
+            ],
+            [
+              -111.8571577,
+              41.2169817
+            ],
+            [
+              -111.856868,
+              41.2169595
+            ],
+            [
+              -111.8565676,
+              41.2169071
+            ],
+            [
+              -111.8564147,
+              41.2168687
+            ],
+            [
+              -111.8564779,
+              41.2167106
+            ],
+            [
+              -111.8565273,
+              41.2167113
+            ],
+            [
+              -111.8566454,
+              41.2166105
+            ],
+            [
+              -111.856699,
+              41.2166044
+            ],
+            [
+              -111.8569297,
+              41.2166347
+            ],
+            [
+              -111.8571818,
+              41.2166528
+            ],
+            [
+              -111.8573335,
+              41.2166541
+            ],
+            [
+              -111.8575573,
+              41.2166448
+            ],
+            [
+              -111.8577692,
+              41.2166205
+            ],
+            [
+              -111.8579677,
+              41.2165903
+            ],
+            [
+              -111.8581018,
+              41.2167356
+            ],
+            [
+              -111.8581179,
+              41.2168828
+            ]
+          ],
+          "mappedName": "Earl's A",
+          "precision": "lot"
+        },
+        {
+          "kind": "Parking",
+          "name": "Earl’s B",
+          "sector": "Earl’s",
+          "source": "=",
+          "observation": "The next curved row has its own aisle and is separated from Earl’s A by a planted strip.",
+          "view": "d17e9de27e0a1bb7adef0cf14f8477c1ba4838fb4c240e2c61af33229d9d63ca",
+          "osm": "way/136016333",
+          "point": [
+            -111.8570875,
+            41.2171529
+          ],
+          "group": "na3",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -111.8576512,
+              41.2173489
+            ],
+            [
+              -111.8573857,
+              41.2173711
+            ],
+            [
+              -111.8570906,
+              41.2173671
+            ],
+            [
+              -111.8567848,
+              41.2173408
+            ],
+            [
+              -111.8564844,
+              41.2172864
+            ],
+            [
+              -111.8562752,
+              41.2172299
+            ],
+            [
+              -111.856353,
+              41.2170321
+            ],
+            [
+              -111.8563813,
+              41.2170153
+            ],
+            [
+              -111.8564376,
+              41.2169346
+            ],
+            [
+              -111.8566615,
+              41.2169857
+            ],
+            [
+              -111.8568787,
+              41.217018
+            ],
+            [
+              -111.857127,
+              41.2170375
+            ],
+            [
+              -111.8574166,
+              41.2170435
+            ],
+            [
+              -111.8576592,
+              41.2170241
+            ],
+            [
+              -111.8578604,
+              41.2169978
+            ],
+            [
+              -111.8578792,
+              41.2170523
+            ],
+            [
+              -111.857878,
+              41.2171444
+            ],
+            [
+              -111.8577102,
+              41.2173106
+            ],
+            [
+              -111.8576727,
+              41.2173065
+            ],
+            [
+              -111.8576512,
+              41.2173207
+            ],
+            [
+              -111.8576512,
+              41.2173489
+            ]
+          ],
+          "mappedName": "Earl's B",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "panorama-mountain-resort",
+      "checkedOn": "2026-12-24",
+      "review": "Parallel rows occupy the large lot near Ski Tip Lodge. Check local signs for overnight limits.",
+      "sources": {
+        "#2": {
+          "url": "https://www.panoramaresort.com/assets/Maps/2024_Maps_VilliageMap_Winter_Horizontal.pdf",
+          "label": "Resort map",
+          "sha256": "ec574cd4817ca000f034a4601aee044b429d0c2215219fb5a4ae7fec1b6e96c5"
+        },
+        "=": {
+          "url": "https://www.panoramaresort.com/public/planning/first-time-visitor-guide-winter",
+          "accessName": "Upper and Lower Village day lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "dbed2da268ecea5e24e34cc881809b56acd962346ee7685c51200e32f38f141b"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Upper Village day parking",
+          "sector": "Upper Village",
+          "source": "#2",
+          "observation": "Parallel rows occupy the large lot near Ski Tip Lodge. Check local signs for overnight limits.",
+          "view": "18674f25e7a56584504f833bb4248a732c6493acd08cbed28a852cfbdead54a7",
+          "osm": "way/819245170",
+          "point": [
+            -116.2395118,
+            50.4561167
+          ],
+          "group": "na4",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -116.2392013,
+              50.4566103
+            ],
+            [
+              -116.2391595,
+              50.4565857
+            ],
+            [
+              -116.2390842,
+              50.456541
+            ],
+            [
+              -116.2390215,
+              50.4565217
+            ],
+            [
+              -116.239107,
+              50.4561402
+            ],
+            [
+              -116.238867,
+              50.4560599
+            ],
+            [
+              -116.2388256,
+              50.4559929
+            ],
+            [
+              -116.2387931,
+              50.4559401
+            ],
+            [
+              -116.2389229,
+              50.4557958
+            ],
+            [
+              -116.2389599,
+              50.4557557
+            ],
+            [
+              -116.2392865,
+              50.4556302
+            ],
+            [
+              -116.2395453,
+              50.4555557
+            ],
+            [
+              -116.2398287,
+              50.4555596
+            ],
+            [
+              -116.2398904,
+              50.4556341
+            ],
+            [
+              -116.2399514,
+              50.4557832
+            ],
+            [
+              -116.2400992,
+              50.4558891
+            ],
+            [
+              -116.2397673,
+              50.4565616
+            ],
+            [
+              -116.2397109,
+              50.4566777
+            ],
+            [
+              -116.2392013,
+              50.4566103
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    }
+  ]
+}

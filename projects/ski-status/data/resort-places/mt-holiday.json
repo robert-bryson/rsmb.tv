@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://mt-holiday.com/wp-content/uploads/2024/10/24-25-Mt-Holiday-Trail-Map.pdf"
+    "lodges0": "https://mt-holiday.com/wp-content/uploads/2024/10/24-25-Mt-Holiday-Trail-Map.pdf",
+    "large-area-parking-1": "https://mt-holiday.com/wp-content/uploads/2024/10/24-25-Mt-Holiday-Trail-Map.pdf"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,72 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-85.5172817,44.7414868,-85.5115903,44.7455292/900x900.jpg?collection=naip&item=mi_m_4408520_ne_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-09-17"
       }
+    },
+    {
+      "name": "Mt. Holiday main lot",
+      "kind": "Parking",
+      "osm": "way/1239469023",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -85.514391,
+        44.7438832
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-85.514391,44.7438832&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The road curves around the parking apron on the north side of the day lodge."
+      },
+      "outline": [
+        [
+          -85.5146499,
+          44.7441065
+        ],
+        [
+          -85.5146086,
+          44.7436547
+        ],
+        [
+          -85.5141607,
+          44.7436358
+        ],
+        [
+          -85.5141425,
+          44.7437323
+        ],
+        [
+          -85.5140588,
+          44.743778
+        ],
+        [
+          -85.5141923,
+          44.743928
+        ],
+        [
+          -85.5142542,
+          44.7439047
+        ],
+        [
+          -85.5142348,
+          44.7440254
+        ],
+        [
+          -85.5142421,
+          44.7440884
+        ],
+        [
+          -85.5142688,
+          44.7441306
+        ],
+        [
+          -85.5146499,
+          44.7441065
+        ]
+      ],
+      "sector": "Day lodge"
     }
   ]
 }

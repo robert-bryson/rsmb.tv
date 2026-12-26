@@ -1,0 +1,992 @@
+{
+  "manifest": "manifests/20261224T084550Z.json",
+  "areas": [
+    {
+      "area": "whitecap-mountains-resort",
+      "checkedOn": "2026-12-24",
+      "review": "The open apron at the road junction below the lakeshore serves the ski base on the winter plan. The wooded strip north of it is excluded.",
+      "sources": {
+        "=": {
+          "url": "https://whitecapresort.com/images//WhitecapMountains-Big.pdf",
+          "accessName": "Main resort parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "58df198f15712b6920afc4e25b976f28c0529114eab9493e5670be578c9e32ae"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Whitecap base parking",
+          "sector": "Base area",
+          "source": "=",
+          "observation": "The open apron at the road junction below the lakeshore serves the ski base on the winter plan. The wooded strip north of it is excluded.",
+          "view": "7fcc5b30bee74f8df20ecc1a971943d22c5fa8a618609a5d2e1b96e915260406",
+          "point": [
+            -90.39394,
+            46.408025
+          ],
+          "pixel": [
+            239,
+            232
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "whiteface",
+      "checkedOn": "2026-12-24",
+      "review": "The wooded bank has a broad central clearing beside the main access road. The named lot occupies a separate clearing along the curve of the approach.",
+      "sources": {
+        "=0": {
+          "url": "https://whiteface.com/mountain/free-parking-shuttle/",
+          "accessName": "River, Lake Placid and Wilmington lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "River Parking Lot",
+          "sector": "Main base",
+          "source": "=0",
+          "observation": "The wooded bank has a broad central clearing beside the main access road.",
+          "view": "026f58043f21a134e6e3b6878ccd7c3d258271379de06221d7bd4f539eb92c9b",
+          "osm": "way/248718344",
+          "point": [
+            -73.8589322,
+            44.3542202
+          ],
+          "group": "na26",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -73.8588174,
+              44.3546338
+            ],
+            [
+              -73.8586195,
+              44.3546658
+            ],
+            [
+              -73.858449,
+              44.3546169
+            ],
+            [
+              -73.8583032,
+              44.3545055
+            ],
+            [
+              -73.8582193,
+              44.3543749
+            ],
+            [
+              -73.8584318,
+              44.3541989
+            ],
+            [
+              -73.8584688,
+              44.3541178
+            ],
+            [
+              -73.8585836,
+              44.3539988
+            ],
+            [
+              -73.8587707,
+              44.3538768
+            ],
+            [
+              -73.8589476,
+              44.3537985
+            ],
+            [
+              -73.8592037,
+              44.3537746
+            ],
+            [
+              -73.8598259,
+              44.3539126
+            ],
+            [
+              -73.8595613,
+              44.3541364
+            ],
+            [
+              -73.8592656,
+              44.3543771
+            ],
+            [
+              -73.8589989,
+              44.3545596
+            ],
+            [
+              -73.8588174,
+              44.3546338
+            ]
+          ],
+          "mappedName": "River Parking Lot",
+          "precision": "lot"
+        },
+        {
+          "kind": "Parking",
+          "name": "Lake Placid Lot",
+          "sector": "Main base",
+          "source": "=0",
+          "observation": "The named lot occupies a separate clearing along the curve of the approach.",
+          "view": "c340f222a1577c8df8a22d03aa3fa8c542e78dc94d84051a1d5560c56353183d",
+          "osm": "way/248718341",
+          "point": [
+            -73.8582917,
+            44.3525939
+          ],
+          "group": "na26",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -73.8592334,
+              44.352528
+            ],
+            [
+              -73.8585546,
+              44.3528237
+            ],
+            [
+              -73.8579348,
+              44.3531831
+            ],
+            [
+              -73.8577295,
+              44.3532188
+            ],
+            [
+              -73.8575034,
+              44.3532007
+            ],
+            [
+              -73.8571007,
+              44.3529387
+            ],
+            [
+              -73.85692,
+              44.3528211
+            ],
+            [
+              -73.8574483,
+              44.3526184
+            ],
+            [
+              -73.8580974,
+              44.3523183
+            ],
+            [
+              -73.8586545,
+              44.3519691
+            ],
+            [
+              -73.8592398,
+              44.3523995
+            ],
+            [
+              -73.8592334,
+              44.352528
+            ]
+          ],
+          "mappedName": "Lake Placid Lot",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "hakuba-goryu",
+      "checkedOn": "2026-12-24",
+      "review": "The tile shows vehicles in the parking court next to the large valley station buildings.",
+      "sources": {
+        "=0": {
+          "url": "https://www.hakubagoryu.jp/en/getting-here-en/",
+          "accessName": "Goryu base lots",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "234af3d3db7f7c668b25d3e09d664fc0183287e19f99deb0aabb68ff929cc91e"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Goryu base parking",
+          "sector": "Goryu",
+          "source": "=0",
+          "observation": "The tile shows vehicles in the parking court next to the large valley station buildings.",
+          "view": "79df2b5fa52b8f8c8cab5013c6391ef4a8b7c5340f56949ef67fb967bcd52d1b",
+          "imagery": "GSI Japan",
+          "osm": "way/700439943",
+          "point": [
+            137.8362287,
+            36.6639651
+          ],
+          "group": "as2",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              137.836872,
+              36.6638423
+            ],
+            [
+              137.8362598,
+              36.6646478
+            ],
+            [
+              137.8359503,
+              36.6646395
+            ],
+            [
+              137.8354654,
+              36.664303
+            ],
+            [
+              137.8358712,
+              36.6636602
+            ],
+            [
+              137.8365934,
+              36.6635527
+            ],
+            [
+              137.8366691,
+              36.6633071
+            ],
+            [
+              137.8368857,
+              36.6632823
+            ],
+            [
+              137.836872,
+              36.6638423
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "pitztal-glacier",
+      "checkedOn": "2026-12-24",
+      "review": "The narrow row of vehicles runs beside the drive at the valley station. The wider rectangular bay is north of the dividing drive and P2.",
+      "sources": {
+        "=0": {
+          "url": "https://www.pitztaler-gletscher.at/anreise-und-routenplaner",
+          "accessName": "Glacier Express parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "b616289b8887a067cc0ea718432578d4763f27793830c1ab0f75835bbe2860c0"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Glacier Express P2 parking",
+          "sector": "Mittelberg",
+          "source": "=0",
+          "observation": "The narrow row of vehicles runs beside the drive at the valley station.",
+          "view": "77aa13c9b6cb0c62f8cb9f8af9658a2910fd8e4f4d023e489d02fcd9134527ac",
+          "osm": "way/655682707",
+          "point": [
+            10.8722989,
+            46.9587325
+          ],
+          "group": "eu3",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              10.8721559,
+              46.9584424
+            ],
+            [
+              10.8726051,
+              46.9583215
+            ],
+            [
+              10.8728251,
+              46.9583417
+            ],
+            [
+              10.8735841,
+              46.9582794
+            ],
+            [
+              10.8736825,
+              46.9585066
+            ],
+            [
+              10.8731711,
+              46.9587023
+            ],
+            [
+              10.8719856,
+              46.9589614
+            ],
+            [
+              10.8718099,
+              46.9591417
+            ],
+            [
+              10.8717093,
+              46.9591856
+            ],
+            [
+              10.8716208,
+              46.9589495
+            ],
+            [
+              10.8715282,
+              46.9585907
+            ],
+            [
+              10.8721559,
+              46.9584424
+            ]
+          ],
+          "mappedName": "Parkplatz P2",
+          "precision": "lot"
+        },
+        {
+          "kind": "Parking",
+          "name": "Glacier Express P3 parking",
+          "sector": "Mittelberg",
+          "source": "=0",
+          "observation": "The wider rectangular bay is north of the dividing drive and P2.",
+          "view": "b884ce77a9ff495057946ca11140d4a99154bb50b0487cfabc2a2bc35dd38843",
+          "osm": "way/655682713",
+          "point": [
+            10.8725678,
+            46.9591607
+          ],
+          "group": "eu3",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              10.8719856,
+              46.9589614
+            ],
+            [
+              10.8731711,
+              46.9587023
+            ],
+            [
+              10.8734983,
+              46.9590904
+            ],
+            [
+              10.8721956,
+              46.9596192
+            ],
+            [
+              10.8718149,
+              46.9593204
+            ],
+            [
+              10.8718099,
+              46.9591417
+            ],
+            [
+              10.8719856,
+              46.9589614
+            ]
+          ],
+          "mappedName": "Parkplatz P3",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "sun-valley-dollar-mountain",
+      "checkedOn": "2026-12-24",
+      "review": "Marked angled rows fan out between the highway and the lodge.",
+      "sources": {
+        "=": {
+          "url": "https://www.sunvalley.com/getmedia/98c2ed08-7882-42ce-8f76-87a3a74a0aef/Gary_Milliken_SUN-VALLEY-all-01-3-09222025forWEB.pdf",
+          "accessName": "Dollar Mountain day parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "8ab9ea303927d89a41a4cb1d2eaad9f19a72e4e0f27cfbe17717885c733108f8"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Dollar Mountain day parking",
+          "sector": "Dollar Lodge",
+          "source": "=",
+          "observation": "Marked angled rows fan out between the highway and the lodge.",
+          "view": "507f2ab39c1de734ab8d200f07b33c7066d2c9ff3e1d40bedbb480115b1dbbed",
+          "osm": "way/1210440055",
+          "point": [
+            -114.3468092,
+            43.6913979
+          ],
+          "group": "na26",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -114.346889,
+              43.6908733
+            ],
+            [
+              -114.3467254,
+              43.6907511
+            ],
+            [
+              -114.3462989,
+              43.6908307
+            ],
+            [
+              -114.3462989,
+              43.6908578
+            ],
+            [
+              -114.3462238,
+              43.6908733
+            ],
+            [
+              -114.346484,
+              43.6915754
+            ],
+            [
+              -114.3466127,
+              43.691686
+            ],
+            [
+              -114.3463954,
+              43.6919866
+            ],
+            [
+              -114.3465993,
+              43.6920447
+            ],
+            [
+              -114.3468005,
+              43.6917887
+            ],
+            [
+              -114.3472457,
+              43.6914746
+            ],
+            [
+              -114.346889,
+              43.6908733
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "cannon-mountain",
+      "checkedOn": "2026-12-24",
+      "review": "The alternate clear aerial shows cars in the lodge-side lot directly above the roof, obscured in the first image.",
+      "sources": {
+        "=0": {
+          "url": "https://www.cannonmt.com/directions",
+          "accessName": "Main lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "a6991a2020b02eb7ab51ffc762c03b66680a9956c91a55fb960a02092a177071"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Lot 2",
+          "sector": "Notchview Lodge",
+          "source": "=0",
+          "observation": "The alternate clear aerial shows cars in the lodge-side lot directly above the roof, obscured in the first image.",
+          "view": "b54860692fd7a15e746c214a98e851dcd4c4d8976e6c2ce74345dcda626ee853",
+          "imagery": "Esri Clarity",
+          "osm": "way/255562687",
+          "point": [
+            -71.7011605,
+            44.1779949
+          ],
+          "group": "na26",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -71.7017226,
+              44.1784851
+            ],
+            [
+              -71.7015527,
+              44.1784724
+            ],
+            [
+              -71.7007147,
+              44.1780835
+            ],
+            [
+              -71.7006912,
+              44.1780216
+            ],
+            [
+              -71.700727,
+              44.1777653
+            ],
+            [
+              -71.7013186,
+              44.177677
+            ],
+            [
+              -71.7015219,
+              44.1777344
+            ],
+            [
+              -71.7016821,
+              44.1777344
+            ],
+            [
+              -71.7016328,
+              44.1775753
+            ],
+            [
+              -71.7020457,
+              44.1775046
+            ],
+            [
+              -71.7021073,
+              44.1777079
+            ],
+            [
+              -71.7020334,
+              44.1778714
+            ],
+            [
+              -71.7018608,
+              44.1778316
+            ],
+            [
+              -71.7017376,
+              44.1778449
+            ],
+            [
+              -71.7016328,
+              44.1779244
+            ],
+            [
+              -71.7016205,
+              44.1780526
+            ],
+            [
+              -71.7016637,
+              44.1783089
+            ],
+            [
+              -71.7017226,
+              44.1784851
+            ]
+          ],
+          "mappedName": "Lot 2",
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "red-river-ski-summer-area",
+      "checkedOn": "2026-12-24",
+      "review": "The rectangular lot of vehicles is across from the Youth Center on the main base diagram. The resort FAQ confirms day parking.",
+      "sources": {
+        "ap167_1": {
+          "url": "https://www.redriverskiarea.com/explore/plan-your-escape/faqs/",
+          "label": "Winter parking reference",
+          "sha256": "110497e53e6e9eba30d808760cb3939ef525a99263751c1ad8cb2c615b4679c0"
+        },
+        "#3": {
+          "url": "https://www.redriverskiarea.com/upload/photos/page_70_rr_base_area_winter_2025_outl_flt.pdf",
+          "label": "Resort map",
+          "sha256": "af80af25e52c46c0db3a404d1d31dccd16a65e5a1f137f4408c66419541487ab"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Red River base parking",
+          "sector": "Main base",
+          "source": "ap167_1",
+          "observation": "The rectangular lot of vehicles is across from the Youth Center on the main base diagram. The resort FAQ confirms day parking.",
+          "view": "93409b691ea33b98ea487dff7de48da92b37b9321dcdcf170d9feb4306d20beb",
+          "osm": "way/846884940",
+          "point": [
+            -105.4122547,
+            36.7069786
+          ],
+          "group": "na27",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -105.4123687,
+              36.7064788
+            ],
+            [
+              -105.4127984,
+              36.7065949
+            ],
+            [
+              -105.4123127,
+              36.7074784
+            ],
+            [
+              -105.4117196,
+              36.7072051
+            ],
+            [
+              -105.4123687,
+              36.7064788
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "seven-springs-mountain-resort",
+      "checkedOn": "2026-12-24",
+      "review": "A narrow bank of parked cars lies alongside the lodge complex by the bend on the base area plan.",
+      "sources": {
+        "=3": {
+          "url": "https://www.7springs.com/explore-the-resort/about-the-resort/getting-here.aspx",
+          "accessName": "Main Lodge Lot",
+          "accessIndex": 3,
+          "label": "Winter parking guide",
+          "sha256": "a4e0ab7bfab71dd6cd382296ef1fa756f994670826a05d74be0a395ed5658859"
+        },
+        "#1": {
+          "url": "https://www.7springs.com/-/aemasset/sitecore/seven-springs/trail-base-maps/20221122_SN_base-area_map_001.pdf",
+          "label": "2022 map",
+          "sha256": "92dfde3d77246911af5eacb7afafa4134c5d5c76f7ed1dff20f7c769d05b3015"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main Lodge Lot",
+          "sector": "Main Lodge",
+          "source": "=3",
+          "observation": "A narrow bank of parked cars lies alongside the lodge complex by the bend on the base area plan.",
+          "view": "27e33312ff53f742ddf3bc7c70948b50acfeb63a23a89fac77ddcf0aa500c563",
+          "osm": "way/246251953",
+          "point": [
+            -79.2982594,
+            40.0245374
+          ],
+          "group": "na27",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -79.2985944,
+              40.0260359
+            ],
+            [
+              -79.298991,
+              40.0254945
+            ],
+            [
+              -79.2986733,
+              40.0246913
+            ],
+            [
+              -79.2977713,
+              40.0234865
+            ],
+            [
+              -79.2972632,
+              40.023241
+            ],
+            [
+              -79.2970886,
+              40.0231566
+            ],
+            [
+              -79.2968453,
+              40.023039
+            ],
+            [
+              -79.2967464,
+              40.0231584
+            ],
+            [
+              -79.2973032,
+              40.0236346
+            ],
+            [
+              -79.2978168,
+              40.0243062
+            ],
+            [
+              -79.2981625,
+              40.0248619
+            ],
+            [
+              -79.2983226,
+              40.025256
+            ],
+            [
+              -79.298443,
+              40.0256476
+            ],
+            [
+              -79.2985944,
+              40.0260359
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "pajarito-mountain",
+      "checkedOn": "2026-12-24",
+      "review": "The long narrow cleared bank follows the approach above the lodge buildings.",
+      "sources": {
+        "=": {
+          "url": "https://www.pajarito.ski/pajarito-transformation-2026/",
+          "accessName": "Pajarito parking lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "4398e98446d2dbf1a717c9e1c34a643351f87fc8c57ec82bf30dab157de66277"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Pajarito parking lot",
+          "sector": "Main lodge",
+          "source": "=",
+          "observation": "The long narrow cleared bank follows the approach above the lodge buildings.",
+          "view": "ef1a979443f1c4c7d36b246d679295cd795b4107fc440de090b86cdc0114837d",
+          "osm": "way/331240129",
+          "point": [
+            -106.3891908,
+            35.8947113
+          ],
+          "group": "na27",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -106.3916868,
+              35.8958239
+            ],
+            [
+              -106.3914831,
+              35.8958162
+            ],
+            [
+              -106.3911807,
+              35.8958703
+            ],
+            [
+              -106.3904518,
+              35.8957595
+            ],
+            [
+              -106.3898788,
+              35.8954965
+            ],
+            [
+              -106.389083,
+              35.8948776
+            ],
+            [
+              -106.3884496,
+              35.8944624
+            ],
+            [
+              -106.3881568,
+              35.8944573
+            ],
+            [
+              -106.3874183,
+              35.8944392
+            ],
+            [
+              -106.3859572,
+              35.8941195
+            ],
+            [
+              -106.385292,
+              35.8938564
+            ],
+            [
+              -106.3852824,
+              35.8936269
+            ],
+            [
+              -106.3854256,
+              35.8935522
+            ],
+            [
+              -106.3859572,
+              35.8937481
+            ],
+            [
+              -106.3875424,
+              35.8941117
+            ],
+            [
+              -106.3880931,
+              35.8941865
+            ],
+            [
+              -106.3883414,
+              35.8941349
+            ],
+            [
+              -106.3885981,
+              35.8941481
+            ],
+            [
+              -106.3886383,
+              35.8941502
+            ],
+            [
+              -106.3890767,
+              35.8943309
+            ],
+            [
+              -106.3894077,
+              35.8945836
+            ],
+            [
+              -106.3897929,
+              35.894924
+            ],
+            [
+              -106.3904168,
+              35.8953288
+            ],
+            [
+              -106.3910025,
+              35.8954836
+            ],
+            [
+              -106.3914417,
+              35.895597
+            ],
+            [
+              -106.3916166,
+              35.8955891
+            ],
+            [
+              -106.3917855,
+              35.8955815
+            ],
+            [
+              -106.3921673,
+              35.8956406
+            ],
+            [
+              -106.3922789,
+              35.895695
+            ],
+            [
+              -106.3922789,
+              35.8957904
+            ],
+            [
+              -106.392228,
+              35.8958317
+            ],
+            [
+              -106.3919829,
+              35.8958523
+            ],
+            [
+              -106.3916868,
+              35.8958239
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "mona-yongpyong",
+      "checkedOn": "2026-12-24",
+      "review": "A clear alternate aerial shows the marked parking rows south of Dragon Plaza beside the main approach on the resort plan.",
+      "sources": {
+        "=0": {
+          "url": "https://www.yongpyong.co.kr/kor/guide/resortGuideMap.do",
+          "accessName": "Dragon Plaza public base parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "f65ae3077db96b25ad8aa42932f321cfa705509107d1b91a3b831b8c50d34508"
+        },
+        "#2": {
+          "url": "https://www.yongpyong.co.kr/images/kor/guide/img_resort_map.png",
+          "label": "Resort map",
+          "sha256": "6af08e6ec40b9a3304bc1dfb9e47d0ffd37a009f1d136d4ffce4ad574edc4065"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Dragon Plaza parking",
+          "sector": "Dragon Plaza",
+          "source": "=0",
+          "observation": "A clear alternate aerial shows the marked parking rows south of Dragon Plaza beside the main approach on the resort plan.",
+          "view": "28ab37ca25404f3c230d61ac8d1504791d63fe6588da1ed55554be5d28fb681e",
+          "imagery": "Esri Clarity",
+          "osm": "way/473058962",
+          "point": [
+            128.6780648,
+            37.6427311
+          ],
+          "group": "as2",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              128.6777657,
+              37.6436403
+            ],
+            [
+              128.6783333,
+              37.6435198
+            ],
+            [
+              128.6787464,
+              37.6434321
+            ],
+            [
+              128.6785921,
+              37.6428318
+            ],
+            [
+              128.6778088,
+              37.6418264
+            ],
+            [
+              128.6774664,
+              37.6418219
+            ],
+            [
+              128.6777657,
+              37.6436403
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    }
+  ]
+}

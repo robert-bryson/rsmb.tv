@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "brundage-mountain-resort-0-p1": "https://brundage.com/content/uploads/2026/11/2025-26_FrontsideMap-2.jpg"
+    "brundage-mountain-resort-0-p1": "https://brundage.com/content/uploads/2026/11/2025-26_FrontsideMap-2.jpg",
+    "large-area-parking-1": "https://brundage.com/directions-parking/"
   },
   "sourceLabels": {
-    "brundage-mountain-resort-0-p1": "2025/26 map · p. 1"
+    "brundage-mountain-resort-0-p1": "2025/26 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,84 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.1584187,45.0027718,-116.1527013,45.0068142/900x900.jpg?collection=naip&item=id_m_4511663_se_11_030_20250820&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2025-08-20"
       }
+    },
+    {
+      "name": "Main Lot",
+      "kind": "Parking",
+      "osm": "way/1347691559",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -116.1562509,
+        45.0055459
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-116.1562509,45.0055459&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The rounded corners and dividing road match the Main Lot on the arrival diagram."
+      },
+      "outline": [
+        [
+          -116.1565186,
+          45.0060509
+        ],
+        [
+          -116.1571451,
+          45.0056169
+        ],
+        [
+          -116.1571126,
+          45.0055465
+        ],
+        [
+          -116.1563022,
+          45.0049576
+        ],
+        [
+          -116.1561759,
+          45.0049412
+        ],
+        [
+          -116.1560551,
+          45.0049646
+        ],
+        [
+          -116.1558228,
+          45.0050989
+        ],
+        [
+          -116.1554648,
+          45.0053683
+        ],
+        [
+          -116.15539,
+          45.0054991
+        ],
+        [
+          -116.15539,
+          45.0056594
+        ],
+        [
+          -116.1560816,
+          45.0060862
+        ],
+        [
+          -116.1562479,
+          45.0061507
+        ],
+        [
+          -116.1564258,
+          45.0061159
+        ],
+        [
+          -116.1565186,
+          45.0060509
+        ]
+      ],
+      "sector": "Main Lodge"
     }
   ]
 }

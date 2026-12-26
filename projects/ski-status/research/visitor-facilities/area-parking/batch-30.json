@@ -1,0 +1,631 @@
+{
+  "manifest": "manifests/20261224T090026Z.json",
+  "areas": [
+    {
+      "area": "garnet-hill-xc",
+      "checkedOn": "2026-12-24",
+      "review": "A row of cars lines the lodge forecourt. The lodge describes this as its main parking lot, separate from the ski shop.",
+      "sources": {
+        "ga291b_1": {
+          "url": "https://www.garnet-hill.com/about/",
+          "label": "Winter parking reference",
+          "sha256": "c6cf47db2746215d4be62cbb9b9a6d8b388716587f3add6a4d47d1c6f4f57206"
+        },
+        "#0": {
+          "url": "https://www.garnet-hill.com/wp-content/uploads/2025/12/Ski-Map-Dec-18-2025.pdf",
+          "label": "2025 map",
+          "sha256": "a5f6feff6d58ad3fc1edc9242d52309dcfe437a880cb28af64c221debe94bf3a"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Garnet Hill Lodge parking",
+          "sector": "Log House",
+          "source": "ga291b_1",
+          "observation": "A row of cars lines the lodge forecourt. The lodge describes this as its main parking lot, separate from the ski shop.",
+          "view": "3dc2e0ec206920d87b7e53b67e2c661e4c3ae8ce2b2523d18de5d69df559a759",
+          "osm": "way/1089338206",
+          "point": [
+            -74.1068528,
+            43.7123647
+          ],
+          "group": "na40",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -74.1070796,
+              43.7120732
+            ],
+            [
+              -74.1068895,
+              43.7120476
+            ],
+            [
+              -74.1066239,
+              43.7121155
+            ],
+            [
+              -74.1067031,
+              43.7124043
+            ],
+            [
+              -74.1068303,
+              43.7123673
+            ],
+            [
+              -74.1069969,
+              43.7126359
+            ],
+            [
+              -74.1070597,
+              43.7126818
+            ],
+            [
+              -74.1072423,
+              43.7126636
+            ],
+            [
+              -74.1070129,
+              43.7123688
+            ],
+            [
+              -74.10702,
+              43.712304
+            ],
+            [
+              -74.1070129,
+              43.7122133
+            ],
+            [
+              -74.1070475,
+              43.712186
+            ],
+            [
+              -74.1070796,
+              43.7120732
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "hardwood-ski-and-bike",
+      "checkedOn": "2026-12-24",
+      "review": "The alternate aerial clears the cloud cover and shows the vehicle bank east of the main buildings on the services plan.",
+      "sources": {
+        "=0": {
+          "url": "https://hardwoodskiandbike.ca/trail-conditions/",
+          "accessName": "Main and upper parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "26bf8b690d2a6971f2c841cda2586dbdcb672bf3c5909a919ad21d543c175ff4"
+        },
+        "#1": {
+          "url": "https://hardwoodskiandbike.ca/wp-content/uploads/2023/12/Winter-2023-Services-Map.png",
+          "label": "2023 map",
+          "sha256": "486729c0a36140a7bba636027e53f77fcc12208d4f435bf01c8386fcc9b51a40"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Main parking",
+          "sector": "Main entrance",
+          "source": "=0",
+          "observation": "The alternate aerial clears the cloud cover and shows the vehicle bank east of the main buildings on the services plan.",
+          "view": "421fb81e01e7f57a419d2648afe2b82cc92296ab36c8fd90a247a70823ee9a18",
+          "imagery": "Esri Clarity",
+          "osm": "way/525821391",
+          "point": [
+            -79.5908106,
+            44.5177958
+          ],
+          "group": "na40",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -79.5900347,
+              44.5176745
+            ],
+            [
+              -79.5910316,
+              44.5180524
+            ],
+            [
+              -79.5910479,
+              44.5180327
+            ],
+            [
+              -79.5911805,
+              44.5180885
+            ],
+            [
+              -79.5914236,
+              44.5179456
+            ],
+            [
+              -79.5913696,
+              44.5178264
+            ],
+            [
+              -79.5903093,
+              44.5175114
+            ],
+            [
+              -79.5900453,
+              44.5175031
+            ],
+            [
+              -79.5900347,
+              44.5176745
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "high-point-xc-ski-center",
+      "checkedOn": "2026-12-24",
+      "review": "The small approach loop at the lodge is west of the park road on the winter arrival diagram. The larger distant clearing is excluded.",
+      "sources": {
+        "ap293_1": {
+          "url": "https://www.xcskihighpoint.com/directions",
+          "label": "Winter parking reference",
+          "sha256": "c74dc672141e7a2acd6bdb4386ca9a267b4727833270849988f87699ecddadb5"
+        },
+        "#2": {
+          "url": "https://www.indyskipass.com/sites/default/files/styles/scale_320/public/2023-11/High-Point-XC-Trail-Map.png?itok=XIbsHF4R",
+          "label": "Resort map",
+          "sha256": "2437cafdf0962606021eded72a0642873173cb4bce1e16c14e0ae85789dbed7f"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Ski center lodge parking",
+          "sector": "Ski lodge",
+          "source": "ap293_1",
+          "observation": "The small approach loop at the lodge is west of the park road on the winter arrival diagram. The larger distant clearing is excluded.",
+          "view": "72703804de6962810b2b72a7797040c72a26338c1bdca6c3339171ef87ba5b8a",
+          "point": [
+            -74.667916,
+            41.319895
+          ],
+          "pixel": [
+            244,
+            280
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "island-lake-cat-skiing",
+      "checkedOn": "2026-12-24",
+      "review": "The winter map places the lower gate at the Rail Trail and Lazy Lizard junction. The aerial shows a clearing there. The small mapped polygon does not establish the full pickup area.",
+      "sources": {
+        "=0": {
+          "url": "https://www.islandlakelodge.com/directions",
+          "accessName": "Island Lake winter snowcat pickup lot",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "9e24f20e16406564ff9d7dc06ed55ed226f868804c48d75fd01f94c799ba79d5"
+        },
+        "lg294_0": {
+          "url": "https://ferniervresort.com/wp-content/uploads/pdfs/trails/fernie-winter-trails.pdf",
+          "label": "Winter parking reference",
+          "sha256": "429b36310ddd110d432bf2ca784b0c661f6fb6f5c8f44ea0b2d58f00becc0a2a"
+        }
+      },
+      "extracts": {
+        "g_294m": {
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-115.1390099,49.4851022,-115.1095181,49.5042578",
+          "sha256": "78ccba0fafa57576dfacc9cc9d466a15eac83575f621343c9c7ace13dd8c58c2"
+        }
+      },
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Island Lake winter snowcat pickup lot",
+          "sector": "Island Lake lower gate",
+          "source": "=0",
+          "observation": "The winter map places the lower gate at the Rail Trail and Lazy Lizard junction. The aerial shows a clearing there. The small mapped polygon does not establish the full pickup area.",
+          "view": "75a221d33169983305320ee12626f0fa0d6232eb362948c2dc533e69024cfdca",
+          "osm": "way/1539471760",
+          "point": [
+            -115.1135067,
+            49.4920444
+          ],
+          "group": "g_294m",
+          "osmTimestamp": "2026-07-15T14:33:12Z",
+          "outline": [
+            [
+              -115.1136446,
+              49.4921281
+            ],
+            [
+              -115.1136073,
+              49.4919643
+            ],
+            [
+              -115.1133644,
+              49.4919607
+            ],
+            [
+              -115.1134018,
+              49.4920941
+            ],
+            [
+              -115.1136446,
+              49.4921281
+            ]
+          ],
+          "parkingPoint": "area",
+          "precision": "site"
+        }
+      ]
+    },
+    {
+      "area": "kenora-nordic-biathlon-club",
+      "checkedOn": "2026-12-24",
+      "review": "The broad gravel apron at the road end lies directly west of the chalet and matches the club’s Nordic trail access instructions.",
+      "sources": {
+        "=": {
+          "url": "https://www.skikenora.ca/cross-country/",
+          "accessName": "Mount Evergreen Chalet parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "683d2eab5470369cc565690c69daeaeba2048cd2e3d0335f2b66b8150ff4e21c"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Mount Evergreen Chalet parking",
+          "sector": "Mount Evergreen Chalet",
+          "source": "=",
+          "observation": "The broad gravel apron at the road end lies directly west of the chalet and matches the club’s Nordic trail access instructions.",
+          "view": "09984a95bb1104a71cfb132b8d415958987201710f14b503e2cb3ae9118de4ec",
+          "point": [
+            -94.414288,
+            49.79335
+          ],
+          "pixel": [
+            223,
+            245
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "lech-am-arlberg",
+      "checkedOn": "2026-12-24",
+      "review": "The named garage lies below the short plaza between buildings at the Rüfikopf base. The pin locates the structure.",
+      "sources": {
+        "=1": {
+          "url": "https://www.lechzuers.com/en/arriving/car",
+          "accessName": "Green Garage Rüfiplatz",
+          "accessIndex": 1,
+          "label": "Winter parking guide",
+          "sha256": "a898cfbfa4c1a8e0e989590c7a6ae12643f92a15f3bab0cddd2eb28ae276c900"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Green Garage Rüfiplatz",
+          "sector": "Rüfikopf",
+          "source": "=1",
+          "observation": "The named garage lies below the short plaza between buildings at the Rüfikopf base. The pin locates the structure.",
+          "view": "37118e82ec8777a784644eb57b8b6613e4c5cf1799327162da4d512487442f5a",
+          "osm": "way/156872009",
+          "point": [
+            10.141961,
+            47.2079497
+          ],
+          "group": "eu8",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              10.1417612,
+              47.2079091
+            ],
+            [
+              10.1418487,
+              47.2081306
+            ],
+            [
+              10.1421385,
+              47.2080679
+            ],
+            [
+              10.1421535,
+              47.2079765
+            ],
+            [
+              10.1420852,
+              47.2077688
+            ],
+            [
+              10.1419806,
+              47.2077872
+            ],
+            [
+              10.1419765,
+              47.2078208
+            ],
+            [
+              10.1419729,
+              47.20785
+            ],
+            [
+              10.1417612,
+              47.2079091
+            ]
+          ],
+          "mappedName": "Rüfiplatz Parkgarage",
+          "parkingPoint": "garage",
+          "precision": "point"
+        }
+      ]
+    },
+    {
+      "area": "manning-park-xc",
+      "checkedOn": "2026-12-24",
+      "review": "The winter-serviced customer parking bay fronts the long building inside the resort entrance.",
+      "sources": {
+        "=0": {
+          "url": "https://manningpark.com/wp-content/uploads/2026/04/Nordic-Trail-Map-2020-21.pdf",
+          "accessName": "Nordic Centre and Main Lodge parking",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "8f22f9b61d8b677fd8c4f4d07cc229e434610a21c2d75bd44a47c91fe771ff2d"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Nordic Centre and Main Lodge parking",
+          "sector": "Nordic Centre",
+          "source": "=0",
+          "observation": "The winter-serviced customer parking bay fronts the long building inside the resort entrance.",
+          "view": "f845ba0cd1969842c2f5fb37f0faf6ba43205a3dedc53bb7b37c4ba54e787915",
+          "osm": "way/379505947",
+          "point": [
+            -120.7870214,
+            49.0631881
+          ],
+          "group": "na41",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              -120.7873947,
+              49.0634522
+            ],
+            [
+              -120.7872894,
+              49.0634365
+            ],
+            [
+              -120.7869131,
+              49.0632717
+            ],
+            [
+              -120.7869484,
+              49.063237
+            ],
+            [
+              -120.7868808,
+              49.0632072
+            ],
+            [
+              -120.7868455,
+              49.0632417
+            ],
+            [
+              -120.7866446,
+              49.0631532
+            ],
+            [
+              -120.786689,
+              49.0631099
+            ],
+            [
+              -120.7865802,
+              49.063062
+            ],
+            [
+              -120.7867088,
+              49.0629239
+            ],
+            [
+              -120.7875657,
+              49.0632949
+            ],
+            [
+              -120.7873947,
+              49.0634522
+            ]
+          ],
+          "precision": "lot"
+        }
+      ]
+    },
+    {
+      "area": "mike-wiegele-heli",
+      "checkedOn": "2026-12-24",
+      "review": "The Blue River guest listing confirms parking, but neither the winter resort information nor the aerial distinguishes guest stalls from helicopter operations and service space. Request a winter check-in or vehicle arrival diagram.",
+      "sources": {
+        "ap298_0": {
+          "url": "https://www.wiegele.com/properties/blue-river-resort",
+          "label": "Winter parking reference",
+          "sha256": "5a0a596e3c08b3e4ec3ac17740751954d6dcd44660ade648ab9b0732250bd24c"
+        },
+        "mp298_1": {
+          "url": "https://www.gother.com/en-us/hotels/canada/british-columbia/blue-river/mike-wiegele-helicopter-skiing-resort",
+          "label": "Winter parking reference",
+          "sha256": "b137475e31e5efc515c4fc5768c119f5db6f83bcf6565e826b75f6587a16c07b"
+        }
+      },
+      "extracts": {},
+      "additions": [],
+      "nextCheck": "The Blue River guest listing confirms parking, but neither the winter resort information nor the aerial distinguishes guest stalls from helicopter operations and service space. Request a winter check-in or vehicle arrival diagram.",
+      "otherViews": [
+        {
+          "sha256": "9a5788ae1927f4486b86fe34ffa4c9b28dd0b05d255b1b3b8de5611d567aab7d",
+          "point": [
+            -119.3036395,
+            52.1131119
+          ],
+          "provider": "Esri World Imagery"
+        }
+      ]
+    },
+    {
+      "area": "plain-valley-ski-trails",
+      "checkedOn": "2026-12-24",
+      "review": "The operator describes the trailhead across the road from Plain Hardware. The pin marks the cleared parking apron on the trail side of the street.",
+      "sources": {
+        "ap299_1": {
+          "url": "https://www.skiplain.com/clinics-lessons",
+          "label": "Winter parking reference",
+          "sha256": "c1a660e7942d69872436199dde7980f854c13b6dfe779ebf7e543d7a13ff964c"
+        },
+        "pla299_0": {
+          "url": "https://www.skiplain.com/post/groomer-s-report-friday-2-23-24",
+          "label": "Winter parking reference",
+          "sha256": "c31f281600747f4aaaaa37a57e6438d3437cb87ef9c4059720c99cefe52a7b74"
+        },
+        "#0": {
+          "url": "https://www.skiplain.com/_files/ugd/8c1def_65c3d41731b04b5b8b9c73e792be35b9.pdf",
+          "label": "2026/27 map",
+          "sha256": "01b2b2b7b7e0e2a20472b2a3c7c06cb411f512d455e9575947bd40c1f36181e8"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Meadow Loop Trailhead parking",
+          "sector": "Meadow Loop",
+          "source": "ap299_1",
+          "observation": "The operator describes the trailhead across the road from Plain Hardware. The pin marks the cleared parking apron on the trail side of the street.",
+          "view": "522a55246365d665fb186967eb83e6325c569a5107cf9d384d032f651adaac7b",
+          "point": [
+            -120.656816,
+            47.759004
+          ],
+          "pixel": [
+            354,
+            208
+          ],
+          "precision": "site",
+          "imagery": "Esri World Imagery",
+          "aerialPoint": true
+        }
+      ]
+    },
+    {
+      "area": "st-anton-am-arlberg",
+      "checkedOn": "2026-12-24",
+      "review": "The named vehicle bank follows the long bend between the valley road and lift access.",
+      "sources": {
+        "=0": {
+          "url": "https://www.skiarlberg.at/en/st-anton/getting-here-parking",
+          "accessName": "Nassereinbahn car park",
+          "accessIndex": 0,
+          "label": "Winter parking guide",
+          "sha256": "06fc2183a7ab5f39900761e18c186163d759419429d65212d7057a7a8f001640"
+        }
+      },
+      "extracts": {},
+      "additions": [
+        {
+          "kind": "Parking",
+          "name": "Nassereinbahn P1 parking",
+          "sector": "Nasserein",
+          "source": "=0",
+          "observation": "The named vehicle bank follows the long bend between the valley road and lift access.",
+          "view": "95a4f7524292701cca69d75eb91bc547dfb41e1daabb851c362b49cc2746a140",
+          "osm": "way/48199777",
+          "point": [
+            10.2758947,
+            47.1353542
+          ],
+          "group": "eu12",
+          "osmTimestamp": "2026-12-17T21:20:51Z",
+          "outline": [
+            [
+              10.2750428,
+              47.1350189
+            ],
+            [
+              10.2753375,
+              47.1352205
+            ],
+            [
+              10.2758887,
+              47.1355444
+            ],
+            [
+              10.2762978,
+              47.1356968
+            ],
+            [
+              10.2767256,
+              47.1357625
+            ],
+            [
+              10.2768154,
+              47.135507
+            ],
+            [
+              10.27672,
+              47.1354857
+            ],
+            [
+              10.2763394,
+              47.1354094
+            ],
+            [
+              10.2760429,
+              47.135267
+            ],
+            [
+              10.2754816,
+              47.1350127
+            ],
+            [
+              10.2751836,
+              47.1349459
+            ],
+            [
+              10.2751205,
+              47.1349574
+            ],
+            [
+              10.2750428,
+              47.1350189
+            ]
+          ],
+          "mappedName": "Parkplatz Nasserein",
+          "precision": "lot"
+        }
+      ]
+    }
+  ]
+}

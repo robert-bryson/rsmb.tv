@@ -36,7 +36,8 @@ For one unverified partner, follow its pass link. For several, remove the produc
   If the download fails, area filters still work. Leave the field and select it again to retry.
 - Pan the map to cancel a pending move to a search result.
   Press Escape to close the active panel. Press Escape again to remove the landmark.
-- Search covers [598 resorts and 46,103 feature records](research/visitor-facilities/two-destinations/README.md#search-coverage). A mapped result opens its line, place, camera or point. **No mapped position** opens the resort with the matching name. Unnamed lifts and trail sections have descriptive, numbered labels.
+- Search covers [598 resorts and 46,301 feature records](research/visitor-facilities/parking-onsite/README.md#search-coverage). A mapped result opens its line, place, camera or point. **No mapped position** opens the resort with the matching name. Unnamed lifts and trail sections have descriptive, numbered labels.
+  Search treats punctuation-only names as missing. For example, search for `Zao unnamed downhill run 1` to open the mapped run.
 - Select one or more pass buttons. An area matches if any selected pass gives included access. **Results** lists the matching passes if you select more than one. Select an active pass again to remove it. Pass filters keep the map at its current position and zoom. Select **Fit results** to zoom to the matches.
 - Open **Filters**. Browse **Continents**, **Countries**, or **States & provinces**. You can also search all three groups by name or code. For example, **CA** finds Canada and California.
 - Select **Include**, then select one or more places. An area can match any included place. Select **Exclude** to hide areas in a place. Exclusions take priority.
@@ -88,7 +89,9 @@ Season closures stay visible for future dates. Select **Today** to restore the p
 Check the report time and service warning before you use a lift count.
 
 Choose an approach under **Getting there**. The choice stays with the resort when you open and close its details.
-The **Parking** row shows the lot for a verified arrival. Otherwise, open **All resort lots** to compare available options.
+The **Parking** row shows the lot for a verified arrival.
+Open **Lots in the access guide** to compare other seasonal options when no arrival matches.
+The resort map can show additional parking sites without verified access information.
 **Last reported** identifies a saved road bulletin when the agency feed is unavailable or out of date.
 Road reports and camera images have their own times. Check them again before you leave.
 
@@ -232,31 +235,37 @@ Check the source and time. **Last reported** describes older evidence. **Status 
 Escape dismisses one item per press. Close an open menu or viewer first, then a preview, then the selected feature.
 Selecting empty map space also clears the feature. **Refit mountain** returns to the whole resort.
 
-Select **Layers → Resort places** to show buildings, parking and other visitor sites.
-The [412 areas with map references](research/visitor-facilities/two-destinations/current.csv) have 1,813 visitor pins, 2,304 menu entries and 245 parking outlines.
-The [24-base review](research/visitor-facilities/two-destinations/README.md) added 131 destinations at 14 resorts. All 24 bases now have at least five destinations and three categories. Mapped parking rose from nine to 19 bases. See [parking decisions](research/visitor-facilities/two-destinations/parking.csv), [category coverage](research/visitor-facilities/two-destinations/categories.csv), [all 84 bases and 37 mountain sectors](research/visitor-facilities/two-destinations/sectors.csv) and [position checks](research/visitor-facilities/two-destinations/locations.csv).
-The [32-base review](research/visitor-facilities/single-bases/README.md) added 163 destinations at 13 resorts, including 103 that share a pin. See [coverage by base](research/visitor-facilities/single-bases/bases.csv), [all 84 bases and 37 mountain sectors](research/visitor-facilities/single-bases/sectors.csv) and [position checks](research/visitor-facilities/single-bases/locations.csv). Five of the 60 new pins are approximate.
-The [large-area review](research/visitor-facilities/large-areas/README.md) expanded 16 areas from 28 to 345 entries across 84 bases and 37 mountain sectors. Place cards identify the sector. Six of the 183 new pins mark approximate sites. The [base breakdown](research/visitor-facilities/large-areas/bases.csv) gives counts by category and precision.
-The [pilot](research/map-pilot/README.md) covered nine areas. The [first expansion](research/visitor-facilities/README.md) checked 403 more.
-The [village review](research/visitor-facilities/village-review/README.md) added 340 entries.
-The [aerial review](research/visitor-facilities/aerial-review/coverage.csv) added 78 entries for the remaining 21 areas.
-The [aerial expansion](research/visitor-facilities/aerial-expansion/README.md) covered the other 391 areas in 40 groups.
-The [second review](research/visitor-facilities/aerial-followup/README.md) checked all 86 flagged locations at 63 areas. Three pins moved, 58 matched visible features and 25 needed more precise evidence.
-The [position review](research/visitor-facilities/precision-review/README.md) revisited those 25 in three groups. Six moved and five matched their existing positions. That left [16 locations at 14 areas](research/visitor-facilities/precision-review/queue.csv) with site-level evidence.
-The [site review](research/visitor-facilities/site-review/README.md) checked those 16 in two batches. Five shelter pins moved to measured roofs and four buildings matched in place. That left [seven locations at six areas](research/visitor-facilities/site-review/queue.csv). The [measurements](research/visitor-facilities/site-review/measurements.csv) distinguish local survey dates from project years.
-The [access review](research/visitor-facilities/access-review/README.md) checked the seven remaining locations. Two Sun Peaks shops and the Björkliden ski-pass building moved to supported positions. The Lutsen grounds pin moved onto a path and stays approximate. [Four checks remain](research/visitor-facilities/access-review/queue.csv).
-The [four-site review](research/visitor-facilities/field-review/README.md) moved the Ice Bar estimate 12.5 m and added five selectable building outlines to the Eagle Ridge Resort card. Its [progress table](research/visitor-facilities/field-review/progress.csv) preserves the earlier aerial grades.
+#### Find a resort place
 
-The [December 20 position review](research/visitor-facilities/catalog-review/README.md) checked 265 pins at 162 areas. The [winter follow-up](research/visitor-facilities/winter-review/README.md) revisited 28 positions, the [entrance review](research/visitor-facilities/entrance-review/README.md) checked nine and the [arrival review](research/visitor-facilities/arrival-review/README.md) checked six. The [current results](research/visitor-facilities/arrival-review/current.csv) show 221 confirmed in place, 39 moved and [five positions still open](research/visitor-facilities/arrival-review/remaining.csv). Six earlier corrections also moved primary lodges. That review ended with 1,508 pins and 1,693 searchable destinations at 412 areas. The place card shows the latest finding. Download the area file to see the original coordinate for each move.
-The selected place links to its aerial source. A matching roof or parking surface alone cannot confirm a tenant, entrance or winter access.
-An approximate parking marker identifies a site. Check signs for entrances and winter restrictions.
-Choose a pin or use **Go to…** to find a café or service inside a building.
-The card gives the location type, links to the evidence and offers a **Places data** download.
-The expansion labels the map edition or directory source. Some sheets are older or undated.
-When a tenant and its building use different pages, **Source** opens the tenant evidence and **Building** opens the host evidence.
-Select a parking lot to see its outline, if available. Verify the entrance, access rules and hours with the resort.
-Press **Escape** to close the card. Focus returns to the original control if it is still visible.
-The selection leaves driving destinations unchanged.
+1. Select **Layers → Resort places** to show buildings, parking and other visitor sites.
+2. Choose a pin or open **Go to…** to find a place by name.
+3. Check the location type, review date and source on the place card.
+4. Press **Escape** to close the card. Focus returns to the original control if it is still visible.
+
+**Source** opens the evidence for the selected place. **Building** opens a separate source for the host building, if available.
+Some sources have no date. The aerial view can help you identify a roof or a parking surface.
+Use **Places data** to download the selected area's records.
+
+#### Interpret a parking pin
+
+| Map item | What it shows |
+| --- | --- |
+| Lot outline | The mapped boundary. The blue fill excludes islands inside the lot. |
+| Parking section | Only the part of the lot that the review could identify. |
+| Approximate parking area | The general site. The limits remain uncertain. |
+| Parking garage | The building or site. Select **Show** on the card to find a linked approach, if available. |
+| Road junction | The turn toward a garage. Follow signs to the entry lane. |
+| Parking entrance | The mapped entrance. Check local signs for winter restrictions. |
+
+At Avet, Möslbahn, Täsch and Disentis, the garage and approach cards link to each other.
+At Moonlight, Montage and Perca, the place card links to an alternative day lot.
+Selecting a place leaves the driving destination unchanged. Confirm access, fees, reservations and hours with the resort.
+
+The [visitor inventory](research/visitor-facilities/parking-onsite/current.csv) covers 412 areas, 2,185 pins and 2,676 searchable entries.
+Of these areas, [408 have parking](research/visitor-facilities/parking-onsite/areas.csv). The map shows 534 complete lot outlines and 60 partial outlines.
+See the [winter photographs and operator guidance](research/visitor-facilities/parking-onsite/README.md), [five approximate sites](research/visitor-facilities/parking-onsite/followups.csv) and [four areas without parking pins](research/visitor-facilities/area-parking/README.md#four-areas-without-a-pin).
+
+#### Adjust the terrain
 
 In 3D, **Layers → Vertical exaggeration** offers true height, 1.25× and 1.5×. Extra height makes small ridges easier to see and changes apparent steepness.
 
@@ -407,7 +416,10 @@ The downhill and night skiing filters exclude both areas. The downhill filter re
 Both areas remain available in a name search without these filters.
 There are 336 direct Wikipedia links and 26 verified Google Maps destinations.
 All 598 areas have a bundled resort icon.
-The map loads its markers before it requests the icons. The **Resort icons** layer shows a mountain symbol until an icon is available. [Catalog review](../../docs/reviews/2026-11-21-ski-status-catalog-coverage.md) · [Data quality batches](research/data-quality-log.md) · [Icon index](data/runtime-icons.json)
+The map loads its markers first. It requests icons for individual markers in view as groups split.
+The **Resort icons** layer shows a mountain symbol until an icon is available.
+The map keeps loaded icons when you pan. A background retry also retries missing icons.
+[Catalog review](../../docs/reviews/2026-11-21-ski-status-catalog-coverage.md) · [Data quality batches](research/data-quality-log.md) · [Icon index](data/runtime-icons.json)
 
 | Published field | Areas |
 | --- | ---: |
@@ -757,6 +769,19 @@ npx vitest run scripts/__tests__/productionBuild.test.ts
 The test checks each JavaScript file against the 1,400 kB limit after minification.
 The ski page loads the catalog on entry. Resort details and the data panel load snow history on demand.
 Keep snow history out of modules that the map or results list imports at startup.
+The phone map mounts the results list when the user first opens it. It keeps the expanded list across view changes.
+Vite lists the available place files without requesting each URL from the development server.
+The production build keeps each place file as a separate JSON download with a hashed name.
+
+Check the report sources, operator snow reports and source inventory after a collector change.
+
+```bash
+npm run test:ski-collectors
+```
+
+The [collector tests](vitest.collectors.config.ts) use local fixtures. They do not contact resort websites.
+Each of the three files must reach 80% coverage for statements, branches, functions and lines.
+See `coverage/ski-collectors/coverage-summary.json` for the results by file.
 
 Run the project tests with V8 coverage. Use the same test filters and source paths for each comparison.
 
@@ -791,19 +816,22 @@ They delay a snow tile and the detailed report. They also check recovery after n
 A test ridge hides an upper lift station in 3D. The station must appear again in 2D.
 They compare every marker with the catalog and repeat a search around the June Mountain entrance after a reload.
 At phone width, they check that the snow chart scrolls behind the resort heading.
+The mobile driving test delays the basemap while the user selects a parking approach.
+It checks the route, map focus and keyboard controls when the map becomes ready.
 
 ```bash
 npm run test:e2e -- tests/e2e/ski-status.spec.ts --project=chromium
 ```
 
-CI runs the 3D terrain and imagery tests on one Chromium worker.
-This prevents two large scenes from competing for the software renderer.
+CI runs the Chromium smoke tests on one worker.
+This keeps flight globes, maps, and terrain from competing for the software renderer.
+The terrain and imagery tests have a separate time limit.
 Add the `@ski-terrain` tag to new tests that render these scenes.
 To use the same settings locally, run the command below.
 Omit `--grep @ski-terrain` to run the full Chromium suite.
 
 ```bash
-PLAYWRIGHT_SPLIT_TERRAIN=1 npm run test:e2e -- --grep @ski-terrain
+PLAYWRIGHT_SPLIT_TERRAIN=1 npm run test:e2e -- --workers=1 --grep @ski-terrain
 ```
 
 Run the WebKit smoke tests. These tests cover map controls, sharing, downloads, and report failures.
@@ -840,6 +868,73 @@ cp "$asset_root/runtime/terrain/$checksum/resort-terrain.pmtiles" "$work/"
 cp "$work/terrain.pmtiles" tests/fixtures/ski-status/terrain.pmtiles
 )
 ```
+
+### Mobile map startup
+
+The map shows the globe through zoom 7.5. It changes smoothly to Mercator by zoom 8.5.
+Resort links open at zoom 9. At this scale, MapLibre can skip the globe depth pass on the first frame.
+The mountain view and tilted previews keep their fixed Mercator projection.
+
+Run each timing check separately. Each page has a 390 × 844 viewport and a cold browser cache.
+The test measures time from navigation until the basemap and ski area source are ready.
+Each page has a five-second budget. A local background fixture excludes live provider latency.
+The Playwright server omits JavaScript source maps for dependencies. This keeps debugging data
+out of each MapLibre worker download. Application source maps remain available.
+
+#### Chromium resort view
+
+Each repetition opens two pages in one Chromium browser. The pages share the graphics process.
+The test applies a 4× CPU slowdown.
+
+```bash
+SKI_MAP_PERFORMANCE=1 npm run test:e2e -- tests/e2e/ski-map-performance.spec.ts --project=chromium --workers=1 --repeat-each=6 --trace=off
+```
+
+On December 26, 2026, a local comparison used Chromium 161 on an Apple M4 Pro.
+It opened The Summit at Snoqualmie six times in pairs with the same Vite server and local terrain archive.
+
+| Time from navigation | Default globe transition | Earlier transition |
+| --- | ---: | ---: |
+| Median | 5,058 ms | 2,824 ms |
+| Slowest | 5,954 ms | 3,239 ms |
+| Pages over five seconds | 6 of 12 | 0 of 12 |
+
+A second check alternated the projections for eight pages each.
+The median time to the first frame with a queryable selected resort marker fell from 2,731 ms to 2,040 ms.
+
+#### WebKit globe view
+
+Each repetition opens ten pages at the same time in one WebKit browser.
+The test records the ready state inside each page. It also runs the normal five-second
+Playwright check and opens **Layers**. This detects delays in polling and user input after the first frame.
+
+```bash
+PLAYWRIGHT_WEBKIT=1 SKI_MAP_PERFORMANCE=1 npm run test:e2e -- tests/e2e/ski-map-performance.spec.ts --project=webkit --workers=1 --repeat-each=3 --trace=off
+```
+
+On December 26, 2026, a local comparison used WebKit 27.2 on an Apple M4 Pro.
+Each run used the same local icons and terrain archive. The initial phone view requested
+3 resort logos instead of 598. The globe no longer loads the visitor directory for a closed parking card.
+Directions and the official parking link remain available if that directory fails to load.
+
+| Measure across three groups of ten pages | Before | After |
+| --- | ---: | ---: |
+| Median time to ready | 4,710 ms | 3,033 ms |
+| Slowest time to ready | 5,552 ms | 3,346 ms |
+| Pages ready after five seconds | 9 of 30 | 0 of 30 |
+| Playwright readiness timeouts | 22 of 30 | 0 of 30 |
+| Median time from navigation to confirmation that Layers opened | 8,448 ms | 3,549 ms |
+
+A second run of the updated map had no timeouts in 30 pages. Its median time to ready
+was 2,024 ms. Local CPU load affects these results.
+
+To measure the app change separately, a local check alternated two Vite builds in test mode.
+Each build used three groups of ten cold WebKit pages and the same background fixture.
+Both builds met the five-second limit. Median time to ready changed from 1.28 s to 1.32 s.
+The main improvement was the first interaction. Median time from navigation until the
+**Layers** panel appeared in the page fell from 2.78 s to 1.68 s.
+In a separate single-page check, WebKit recorded 639 resources before the change and 43 after it.
+Decoded resource size fell from 10.22 MB to 6.09 MB, measured 2.3 s after map readiness.
 
 ### Lighthouse
 
@@ -1100,7 +1195,8 @@ Keep the link for manual checks. Review access before you enable the adapter aga
 [Garnet Hill](https://www.garnet-hill.com/outdoor-center/winter-sports/trail-conditions/) repeatedly returned HTTP 403 on GitHub.
 Each hosted run starts with a new request journal. The [hosted source list](scripts/conditions-report-sources.ts) suspends this page across runs.
 Keep the official link and the forecast. The personal collector uses its own access checks.
-Before you remove the suspension, confirm that the operator permits hosted collection and verify access from the hosted runner.
+Before you remove the suspension, confirm that the operator permits hosted collection.
+Then verify access from the hosted runner.
 
 Jay Peak reports a snow-depth range and named lifts.
 Its timestamp omits the year. The collector accepts it on a matching local ski day.
@@ -1252,6 +1348,11 @@ Prefer a dated operator report. Keep the regional source as a fallback and measu
 npm run ski:sources -- --output .cache/ski-sources.json
 ```
 
+Use an existing output directory. The command replaces the file only after it writes the complete inventory.
+On POSIX systems, only the owner can read or write the new file.
+If the output path is a symbolic link, the command replaces the link and leaves its target intact.
+Add `--json` to print the inventory instead of the summary.
+
 | Service | Areas | Personal sources | Default hosted sources | No operating source |
 | --- | ---: | ---: | ---: | ---: |
 | Downhill | 534 | 439 | 131 | 95 |
@@ -1330,11 +1431,13 @@ Compare seven complete days before drawing conclusions about a new provider.
   Use each lift’s own update time. A page build time cannot date a lift.
 - The [4 Vallées reader](scripts/operator-snow-source.ts) gets Verbier and La Tzoumaz in one request.
   Match the lift and trail panels and their update times for each sector. Exclude the Le Châble–Verbier village gondola.
+  Require an open ski lift and an open ski run. Ignore sledding runs in the same panel.
   Keep the lift panel time on each named lift. Neither Alpine reader uses a sector list to set a resort total.
 - The [Mt. Bachelor reader](scripts/bachelor-source.ts) requires matching bulletin times and an explicit statement about alpine service or a full-day closure.
   Nordic service, access routes and untimed lift lists cannot establish downhill skiing.
 - [Montana Snowbowl](https://www.montanasnowbowl.com/trails-report/index.php) dates the lift and trail tables together.
-  Require an explicitly open chair or T-bar and a downhill run. Hours alone indicate a schedule. Closed lifts do not prove a full-day closure.
+  Require an open chair or T-bar and a named downhill run marked open.
+  Hours alone indicate a schedule. Closed lifts do not prove a full-day closure.
 - For [Great Glen](https://greatglentrails.com/snow-report/) and Garnet Hill, require a dated open trail measure and positive classic or skate distance.
   Great Glen can label a morning or afternoon update and use an ordinal date. Keep the date on the bulletin.
   If the bulletin omits the year, accept it only when the month and day match the current local ski day.
@@ -1659,7 +1762,7 @@ Use `npm run ski:status` before opening the personal map. The hosted collector e
 When the hosted reader removes a personal bulletin, it discards the bulletin's status, counts and snow summary.
 It keeps independent terrain and SNOTEL readings with their own sources and times. Other eligible providers and forecasts remain available.
 The [Loveland report](https://skiloveland.com/snow-report/) needs a dated heading and consistent lift, trail and acreage counts.
-The comma before the year is optional. Use the local bulletin time for the daily report only.
+The comma before the year is optional. Use the local bulletin time only for the daily report.
 If all three open counts fall to zero, withdraw the previous skiing confirmation. Keep the status unknown until the operator confirms a closure.
 
 The collector processes reports before forecasts. It keeps a new hosted catalog in draft until both checks pass.

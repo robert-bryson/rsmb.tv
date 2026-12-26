@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.fairmonthotsprings.com/fairmont-hot-springs-ski-area"
+    "lodges0": "https://www.fairmonthotsprings.com/fairmont-hot-springs-ski-area",
+    "large-area-parking-1": "https://document-tc.galaxy.tf/wdpdf-db5so183ffl9taa5ok9hpjeqf/file.pdf?download=true"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Resort map"
   },
   "places": [
     {
@@ -26,6 +28,128 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.825818,50.338918&level=17"
       }
+    },
+    {
+      "name": "Ski Chalet parking",
+      "kind": "Parking",
+      "osm": "way/1126753867",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -115.8261144,
+        50.33939
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.8261144,50.33939&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The parking strip follows the loop along the ski chalet frontage. Its mapped outline is distinct from the upper lots."
+      },
+      "outline": [
+        [
+          -115.826422,
+          50.3392158
+        ],
+        [
+          -115.8263469,
+          50.3391328
+        ],
+        [
+          -115.8265239,
+          50.3388418
+        ],
+        [
+          -115.8266017,
+          50.3387468
+        ],
+        [
+          -115.8265896,
+          50.3386637
+        ],
+        [
+          -115.8264528,
+          50.3386466
+        ],
+        [
+          -115.8263147,
+          50.338674
+        ],
+        [
+          -115.8262503,
+          50.3387819
+        ],
+        [
+          -115.8262034,
+          50.338983
+        ],
+        [
+          -115.8261873,
+          50.3391208
+        ],
+        [
+          -115.8261202,
+          50.3391936
+        ],
+        [
+          -115.8259794,
+          50.339227
+        ],
+        [
+          -115.8259392,
+          50.3392561
+        ],
+        [
+          -115.8259405,
+          50.3393802
+        ],
+        [
+          -115.8258748,
+          50.3395223
+        ],
+        [
+          -115.8258386,
+          50.3396892
+        ],
+        [
+          -115.8258386,
+          50.3398655
+        ],
+        [
+          -115.8259794,
+          50.340011
+        ],
+        [
+          -115.8261108,
+          50.3401334
+        ],
+        [
+          -115.8262865,
+          50.3401171
+        ],
+        [
+          -115.8262503,
+          50.339898
+        ],
+        [
+          -115.8262114,
+          50.3396943
+        ],
+        [
+          -115.8262235,
+          50.3395094
+        ],
+        [
+          -115.826308,
+          50.3393639
+        ],
+        [
+          -115.826422,
+          50.3392158
+        ]
+      ],
+      "sector": "Ski Chalet"
     }
   ]
 }

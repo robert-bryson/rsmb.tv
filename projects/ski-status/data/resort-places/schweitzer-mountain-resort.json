@@ -7,12 +7,14 @@
   "sources": {
     "schweitzer-mountain-resort-1-p1": "https://www.schweitzer.com/-/media/schweitzer/pdfs-and-maps/maps/schweitzer-wintertrailmap-2025-26-2outbackbowl-web1920.jpg?rev=bb2172d506214f4aa545509e356bd914",
     "schweitzer-mountain-resort-0-p1": "https://www.schweitzer.com/-/media/schweitzer/pdfs-and-maps/schweitzer-wintertrailmap-2025-26-1schweitzerbowl-lettersize.jpg?rev=e2018acaa4624aa89e02f4a603d741d5",
-    "schweitzer-mountain-resort-2-p1": "https://www.schweitzer.com/-/media/schweitzer/pdfs-and-maps/maps/schweitzer-wintertrailmap-2025-26-3nordic-web1920.jpg?rev=3fc1398fd64f430d98e8a37cf5517aee"
+    "schweitzer-mountain-resort-2-p1": "https://www.schweitzer.com/-/media/schweitzer/pdfs-and-maps/maps/schweitzer-wintertrailmap-2025-26-3nordic-web1920.jpg?rev=3fc1398fd64f430d98e8a37cf5517aee",
+    "large-area-parking-1": "https://www.schweitzer.com/mountain-info/shuttles-parking"
   },
   "sourceLabels": {
     "schweitzer-mountain-resort-1-p1": "2025/26 map · p. 1",
     "schweitzer-mountain-resort-0-p1": "2025/26 map · p. 1",
-    "schweitzer-mountain-resort-2-p1": "2025/26 map · p. 1"
+    "schweitzer-mountain-resort-2-p1": "2025/26 map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -65,6 +67,148 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.6261973,48.3659909,-116.6201125,48.3700333/900x900.jpg?collection=naip&item=id_m_4811644_nw_11_030_20250822&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2025-08-22"
       }
+    },
+    {
+      "name": "Gateway Lot",
+      "kind": "Parking",
+      "osm": "way/328308324",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -116.6211511,
+        48.3668514
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-116.6211511,48.3668514&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The gravel lot fills the clearing between the two approach roads."
+      },
+      "outline": [
+        [
+          -116.6212035,
+          48.3661716
+        ],
+        [
+          -116.6208585,
+          48.3664795
+        ],
+        [
+          -116.6207961,
+          48.3665512
+        ],
+        [
+          -116.6207609,
+          48.3666348
+        ],
+        [
+          -116.6207498,
+          48.3667935
+        ],
+        [
+          -116.6207795,
+          48.3670137
+        ],
+        [
+          -116.6207758,
+          48.3671269
+        ],
+        [
+          -116.6207128,
+          48.3672893
+        ],
+        [
+          -116.6206776,
+          48.3673705
+        ],
+        [
+          -116.6206878,
+          48.367416
+        ],
+        [
+          -116.620735,
+          48.3674529
+        ],
+        [
+          -116.6209126,
+          48.3674808
+        ],
+        [
+          -116.6210091,
+          48.367496
+        ],
+        [
+          -116.6210942,
+          48.3675243
+        ],
+        [
+          -116.6212239,
+          48.3675858
+        ],
+        [
+          -116.6213109,
+          48.3676005
+        ],
+        [
+          -116.6213998,
+          48.3676005
+        ],
+        [
+          -116.6214516,
+          48.3675722
+        ],
+        [
+          -116.6214961,
+          48.3675095
+        ],
+        [
+          -116.6215164,
+          48.3674246
+        ],
+        [
+          -116.6214905,
+          48.3671441
+        ],
+        [
+          -116.6215053,
+          48.3670002
+        ],
+        [
+          -116.621534,
+          48.3668845
+        ],
+        [
+          -116.6215905,
+          48.3667074
+        ],
+        [
+          -116.6216146,
+          48.3665709
+        ],
+        [
+          -116.6215923,
+          48.36647
+        ],
+        [
+          -116.6214831,
+          48.3662338
+        ],
+        [
+          -116.6214072,
+          48.3661588
+        ],
+        [
+          -116.6212813,
+          48.3661022
+        ],
+        [
+          -116.6212035,
+          48.3661716
+        ]
+      ],
+      "sector": "Gateway"
     }
   ]
 }

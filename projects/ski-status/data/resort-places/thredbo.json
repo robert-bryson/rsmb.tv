@@ -6,11 +6,15 @@
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
     "thredbo-0-p1": "https://cdn.thredbo.com.au/wp-content/uploads/2026/05/29115602/260325-1-Winter-2026-Tear-off-Trail_lowres.pdf#page=1",
-    "thredbo-0-p2": "https://cdn.thredbo.com.au/wp-content/uploads/2026/05/29115602/260325-1-Winter-2026-Tear-off-Trail_lowres.pdf#page=2"
+    "thredbo-0-p2": "https://cdn.thredbo.com.au/wp-content/uploads/2026/05/29115602/260325-1-Winter-2026-Tear-off-Trail_lowres.pdf#page=2",
+    "large-area-parking-1": "https://www.thredbo.com.au/about-thredbo/getting-here/parking/",
+    "large-area-parking-2": "https://www.thredbo.com.au/about-thredbo/getting-here/parking/"
   },
   "sourceLabels": {
     "thredbo-0-p1": "2026 map · p. 1",
-    "thredbo-0-p2": "2026 map · p. 2"
+    "thredbo-0-p2": "2026 map · p. 2",
+    "large-area-parking-1": "Winter parking guide",
+    "large-area-parking-2": "Winter parking guide"
   },
   "places": [
     {
@@ -251,6 +255,126 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.3110427,-36.4993842&level=17"
       }
+    },
+    {
+      "name": "Friday Flat day parking",
+      "kind": "Parking",
+      "osm": "way/230922344",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        148.3138263,
+        -36.4982758
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.3138263,-36.4982758&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "A long marked day parking bank runs between two parallel parking aisles."
+      },
+      "outline": [
+        [
+          148.3122861,
+          -36.4989979
+        ],
+        [
+          148.3129115,
+          -36.4990951
+        ],
+        [
+          148.3145366,
+          -36.4981715
+        ],
+        [
+          148.3145452,
+          -36.4985648
+        ],
+        [
+          148.3146324,
+          -36.4985568
+        ],
+        [
+          148.3146679,
+          -36.4984667
+        ],
+        [
+          148.3146547,
+          -36.4974565
+        ],
+        [
+          148.3136159,
+          -36.4980875
+        ],
+        [
+          148.3122512,
+          -36.4988997
+        ],
+        [
+          148.3122861,
+          -36.4989979
+        ]
+      ],
+      "sector": "Friday Flat"
+    },
+    {
+      "name": "P4 Parking",
+      "kind": "Parking",
+      "osm": "way/846633138",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        148.3140551,
+        -36.498803
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-2",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=148.3140551,-36.498803&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The lower marked bay follows the river side of the parking complex."
+      },
+      "outline": [
+        [
+          148.3129115,
+          -36.4990951
+        ],
+        [
+          148.3134824,
+          -36.499185
+        ],
+        [
+          148.3136569,
+          -36.4992105
+        ],
+        [
+          148.3138963,
+          -36.4994346
+        ],
+        [
+          148.3147178,
+          -36.4989582
+        ],
+        [
+          148.3146324,
+          -36.4985568
+        ],
+        [
+          148.3145452,
+          -36.4985648
+        ],
+        [
+          148.3145366,
+          -36.4981715
+        ],
+        [
+          148.3129115,
+          -36.4990951
+        ]
+      ],
+      "sector": "Friday Flat"
     }
   ]
 }

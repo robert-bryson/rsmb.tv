@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "brighton-resort-0-p1": "https://cdn.sanity.io/files/8ts88bij/brighton/f5251791e4be7a7700f556616794e9796b474d18.pdf"
+    "brighton-resort-0-p1": "https://cdn.sanity.io/files/8ts88bij/brighton/f5251791e4be7a7700f556616794e9796b474d18.pdf",
+    "large-area-parking-1": "https://www.brightonresort.com/getting-here-and-parking"
   },
   "sourceLabels": {
-    "brighton-resort-0-p1": "Undated map · p. 1"
+    "brighton-resort-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,77 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.586407,40.5963158,-111.581083,40.6003582/900x900.jpg?collection=naip&item=ut_m_4011128_nw_12_060_20240830&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-08-30"
       }
+    },
+    {
+      "name": "Brighton main parking",
+      "kind": "Parking",
+      "aerialPoint": true,
+      "point": [
+        -111.584778,
+        40.598499
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.58744,40.5964778,-111.582116,40.6005202/900x900.jpg?collection=naip&item=ut_m_4011128_nw_12_060_20240830&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "captured": "2024-08-30",
+        "checkedOn": "2026-12-24",
+        "observation": "This section of the main lot includes the curved vehicle rows below Brighton Center. It stops south of the through road. Check the winter reservation signs.",
+        "result": "aligned",
+        "support": "https://www.brightonresort.com/getting-here-and-parking/winter-parking-and-reservations/winter-parking-guide"
+      },
+      "sector": "Brighton Center",
+      "outline": [
+        [
+          -111.5850974,
+          40.5992266
+        ],
+        [
+          -111.5842693,
+          40.5991188
+        ],
+        [
+          -111.5841036,
+          40.5989122
+        ],
+        [
+          -111.5842338,
+          40.5987595
+        ],
+        [
+          -111.583867,
+          40.5986697
+        ],
+        [
+          -111.5842456,
+          40.5984271
+        ],
+        [
+          -111.5846479,
+          40.5980678
+        ],
+        [
+          -111.5848135,
+          40.5976366
+        ],
+        [
+          -111.5851093,
+          40.5975198
+        ],
+        [
+          -111.5850619,
+          40.5979241
+        ],
+        [
+          -111.5850146,
+          40.5984541
+        ],
+        [
+          -111.5850974,
+          40.5992266
+        ]
+      ]
     }
   ]
 }

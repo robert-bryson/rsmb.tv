@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.mtbohemia.com/directions/"
+    "lodges0": "https://www.mtbohemia.com/directions/",
+    "large-area-parking-1": "https://www.mtbohemia.com/about/"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking reference"
   },
   "places": [
     {
@@ -32,6 +34,68 @@
         "outcome": "confirmed",
         "note": "Both images show the circular roof at the east end of the yurt cluster."
       }
+    },
+    {
+      "name": "Mount Bohemia parking",
+      "kind": "Parking",
+      "osm": "way/567201107",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -88.0238162,
+        47.3879439
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-88.0238162,47.3879439&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The long narrow clearing backs onto the forest across from the base yurts, matching the operator’s Little Boho parking description."
+      },
+      "outline": [
+        [
+          -88.0253555,
+          47.388881
+        ],
+        [
+          -88.0222086,
+          47.387568
+        ],
+        [
+          -88.0215745,
+          47.3873034
+        ],
+        [
+          -88.0218445,
+          47.3870068
+        ],
+        [
+          -88.0231093,
+          47.3875344
+        ],
+        [
+          -88.0232294,
+          47.3874024
+        ],
+        [
+          -88.0245243,
+          47.3879424
+        ],
+        [
+          -88.0244241,
+          47.3880525
+        ],
+        [
+          -88.0256457,
+          47.3885621
+        ],
+        [
+          -88.0253555,
+          47.388881
+        ]
+      ],
+      "sector": "Basecamp"
     }
   ]
 }

@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "operator-e623c87e4bc1": "https://www.muikamachi.com/ski/facility.php"
+    "operator-e623c87e4bc1": "https://www.muikamachi.com/ski/facility.php",
+    "large-area-parking-1": "https://www.muikamachi.com/access.php"
   },
   "sourceLabels": {
-    "operator-e623c87e4bc1": "Operator directory"
+    "operator-e623c87e4bc1": "Operator directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,64 @@
         "provider": "GSI Japan",
         "url": "https://maps.gsi.go.jp/#18/37.07096/138.8465486/&base=seamlessphoto&ls=seamlessphoto&disp=1"
       }
+    },
+    {
+      "name": "Muika day parking",
+      "kind": "Parking",
+      "osm": "way/626857456",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        138.8470403,
+        37.0716552
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "GSI Japan",
+        "url": "https://maps.gsi.go.jp/#17/37.0716552/138.8470403/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+        "checkedOn": "2026-12-24",
+        "observation": "A row of vehicles occupies the paved rectangle beside the hotel and the curving approach."
+      },
+      "outline": [
+        [
+          138.8465498,
+          37.0717696
+        ],
+        [
+          138.8470328,
+          37.0720561
+        ],
+        [
+          138.8474085,
+          37.0720593
+        ],
+        [
+          138.8476718,
+          37.0717827
+        ],
+        [
+          138.8476526,
+          37.0717027
+        ],
+        [
+          138.8468022,
+          37.0712512
+        ],
+        [
+          138.8467478,
+          37.0713078
+        ],
+        [
+          138.846494,
+          37.0715717
+        ],
+        [
+          138.8465498,
+          37.0717696
+        ]
+      ],
+      "sector": "Ski center"
     }
   ]
 }

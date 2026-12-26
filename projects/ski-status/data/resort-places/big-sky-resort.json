@@ -79,7 +79,13 @@
       },
       "food": [
         "Moonlight Tavern (members and guests)"
-      ]
+      ],
+      "parkingAccess": {
+        "checkedOn": "2026-12-23",
+        "note": "Moonlight Lodge is private. For day skiing, park at Madison Base or Mountain Village.",
+        "target": "Madison Base Lot",
+        "source": "https://www.moonlightbasin.com/real-estate/"
+      }
     },
     {
       "name": "Snowcrest Lodge",
@@ -153,7 +159,13 @@
       },
       "services": [
         "Spa Montage Big Sky"
-      ]
+      ],
+      "parkingAccess": {
+        "checkedOn": "2026-12-23",
+        "note": "Dining and shopping are open to visitors. The hotel lists valet only. For day skiing, park at Mountain Village or Madison Base. The Exchange Lot is paid.",
+        "target": "Exchange Lot",
+        "source": "https://www.montage.com/bigsky/faqs/"
+      }
     },
     {
       "name": "The Exchange",

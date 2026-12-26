@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.latzoumaz.ch/move-se-deplacer-transport-et-mobilite/"
+    "lodges0": "https://www.latzoumaz.ch/move-se-deplacer-transport-et-mobilite/",
+    "large-area-parking-1": "https://www.latzoumaz.ch/hiver/parkings/"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -26,6 +28,76 @@
         "provider": "swisstopo",
         "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/17/68169/46554.jpeg"
       }
+    },
+    {
+      "name": "Le Taillay parking",
+      "kind": "Parking",
+      "osm": "way/286295609",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        7.2447024,
+        46.1341607
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=7.2447024,46.1341607&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The signed ski-in and ski-out parking area has vehicle rows at the bend above La Tzoumaz village, matching the winter access description."
+      },
+      "outline": [
+        [
+          7.2443343,
+          46.1339245
+        ],
+        [
+          7.2445818,
+          46.1334682
+        ],
+        [
+          7.2448106,
+          46.1336008
+        ],
+        [
+          7.2449507,
+          46.1339018
+        ],
+        [
+          7.24489,
+          46.1342125
+        ],
+        [
+          7.2447032,
+          46.1344099
+        ],
+        [
+          7.2444977,
+          46.1347076
+        ],
+        [
+          7.2444464,
+          46.1348532
+        ],
+        [
+          7.2442969,
+          46.1348274
+        ],
+        [
+          7.2445164,
+          46.1342966
+        ],
+        [
+          7.2444931,
+          46.1340248
+        ],
+        [
+          7.2443343,
+          46.1339245
+        ]
+      ],
+      "sector": "Le Taillay"
     }
   ]
 }

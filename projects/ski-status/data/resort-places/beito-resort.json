@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://beito.com/beitostolen-skisenter/"
+    "lodges0": "https://beito.com/beitostolen-skisenter/",
+    "large-area-parking-1": "https://beito.com/hvordan-reise-til-beitostolen/"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -31,6 +33,176 @@
         "outcome": "confirmed",
         "note": "Both shapes support the hotel where its long wing meets the courtyard."
       }
+    },
+    {
+      "name": "P7 Skiparkering nedre",
+      "kind": "Parking",
+      "osm": "way/672353584",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        8.90084,
+        61.2484259
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=8.90084,61.2484259&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The long parking bank below the resort hotel is the largest in the lower cluster identified by the operator."
+      },
+      "outline": [
+        [
+          8.9009869,
+          61.2486219
+        ],
+        [
+          8.9008336,
+          61.2485939
+        ],
+        [
+          8.900291,
+          61.2485473
+        ],
+        [
+          8.9002696,
+          61.248506
+        ],
+        [
+          8.9000201,
+          61.2484828
+        ],
+        [
+          8.8999021,
+          61.2483551
+        ],
+        [
+          8.899945,
+          61.2482686
+        ],
+        [
+          8.9001301,
+          61.2482299
+        ],
+        [
+          8.9010616,
+          61.2483149
+        ],
+        [
+          8.9011582,
+          61.24832
+        ],
+        [
+          8.9013459,
+          61.2483349
+        ],
+        [
+          8.9016477,
+          61.2483587
+        ],
+        [
+          8.9016852,
+          61.24836
+        ],
+        [
+          8.9017148,
+          61.2483587
+        ],
+        [
+          8.9017349,
+          61.2483574
+        ],
+        [
+          8.9017523,
+          61.2483581
+        ],
+        [
+          8.9017697,
+          61.2483594
+        ],
+        [
+          8.9017818,
+          61.2483626
+        ],
+        [
+          8.9017912,
+          61.2483678
+        ],
+        [
+          8.9017986,
+          61.2483721
+        ],
+        [
+          8.9018046,
+          61.2483787
+        ],
+        [
+          8.9018059,
+          61.2483852
+        ],
+        [
+          8.9018046,
+          61.2483903
+        ],
+        [
+          8.9018006,
+          61.2483955
+        ],
+        [
+          8.9017912,
+          61.2484
+        ],
+        [
+          8.9017805,
+          61.2484045
+        ],
+        [
+          8.9017523,
+          61.2484136
+        ],
+        [
+          8.9017241,
+          61.2484207
+        ],
+        [
+          8.9017054,
+          61.248429
+        ],
+        [
+          8.9016879,
+          61.2484407
+        ],
+        [
+          8.9016772,
+          61.2484523
+        ],
+        [
+          8.9016678,
+          61.2484632
+        ],
+        [
+          8.9016557,
+          61.2484742
+        ],
+        [
+          8.9016764,
+          61.2484996
+        ],
+        [
+          8.9016799,
+          61.2485238
+        ],
+        [
+          8.9016222,
+          61.2485483
+        ],
+        [
+          8.9009869,
+          61.2486219
+        ]
+      ],
+      "sector": "Beito Resort Hotel"
     }
   ]
 }

@@ -1,0 +1,374 @@
+{
+  "manifest": "manifests/20261224T173922Z.json",
+  "reviews": [
+    {
+      "area": "mt-abram",
+      "name": "Mainside lot",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-70.709846,44.3783848,-70.70419,44.3824272/900x900.jpg?collection=naip&item=me_m_4407035_sw_19_030_20230927_20240103&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "a6b9b603b5f736501f3e6e5e978874e1dc5d5a1979298bb5a9592fe90db063e0",
+        "captured": "2023-09-27"
+      },
+      "observation": "The parking section sits between the lodge and the solar panels. The northern access lane and the buildings are excluded.",
+      "boundary": [
+        [
+          366,
+          426
+        ],
+        [
+          412,
+          406
+        ],
+        [
+          504,
+          376
+        ],
+        [
+          620,
+          410
+        ],
+        [
+          608,
+          458
+        ],
+        [
+          536,
+          492
+        ],
+        [
+          418,
+          508
+        ],
+        [
+          358,
+          484
+        ],
+        [
+          366,
+          426
+        ]
+      ]
+    },
+    {
+      "area": "the-highlands-at-harbor-springs",
+      "name": "Day Lodge visitor parking",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9363861,45.4670908,-84.9306219,45.4711332/900x900.jpg?collection=naip&item=mi_m_4508433_ne_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "55c4ebf2c3de071aecf6e6f4bd1802d8c9a8143719a4096f20d93e6daa0ebbd3",
+        "captured": "2024-09-17"
+      },
+      "observation": "The day lodge lot is east of the lawn and south of the hotel loop. The outline stops short of the separate southern apron.",
+      "boundary": [
+        [
+          300,
+          336
+        ],
+        [
+          408,
+          336
+        ],
+        [
+          522,
+          360
+        ],
+        [
+          636,
+          352
+        ],
+        [
+          638,
+          504
+        ],
+        [
+          310,
+          496
+        ],
+        [
+          300,
+          336
+        ]
+      ]
+    },
+    {
+      "area": "jay-peak-resort",
+      "name": "Main Hotel Jay lot",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-72.5070523,44.9364714,-72.5013417,44.9405138/900x900.jpg?collection=naip&item=vt_m_4407204_ne_18_030_20250811&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "79692c19e2653006226230661fda48ffaa02de7366c12d4a2a0167ed2333bc64",
+        "captured": "2025-08-11"
+      },
+      "observation": "The hotel’s outdoor rows lie between the covered area and the frontage road. Only the surface section with visible cars is outlined.",
+      "pixel": [
+        402,
+        400
+      ],
+      "boundary": [
+        [
+          310,
+          388
+        ],
+        [
+          356,
+          342
+        ],
+        [
+          424,
+          386
+        ],
+        [
+          550,
+          466
+        ],
+        [
+          502,
+          462
+        ],
+        [
+          390,
+          446
+        ],
+        [
+          356,
+          430
+        ],
+        [
+          310,
+          388
+        ]
+      ]
+    },
+    {
+      "area": "titus-mountain",
+      "name": "Lower base lot",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-74.2392327,44.7620908,-74.2335393,44.7661332/900x900.jpg?collection=naip&item=ny_m_4407415_sw_18_060_20240728&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "7404e3edb60e91f2fce5c3efea029d6105bd7101c6bd8a7559f2400747629a2d",
+        "captured": "2024-07-28"
+      },
+      "observation": "This is the lower gravel terrace at Johnson Road. The berm separates it from the higher parking rows.",
+      "boundary": [
+        [
+          388,
+          424
+        ],
+        [
+          434,
+          396
+        ],
+        [
+          500,
+          392
+        ],
+        [
+          546,
+          424
+        ],
+        [
+          508,
+          470
+        ],
+        [
+          434,
+          488
+        ],
+        [
+          378,
+          482
+        ],
+        [
+          388,
+          424
+        ]
+      ]
+    },
+    {
+      "area": "white-pine-resort",
+      "name": "Base lodge parking",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-109.7621236,42.9756528,-109.7565984,42.9796952/900x900.jpg?collection=naip&item=wy_m_4210902_ne_12_060_20240821&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "2d98e54debd646b17572f8e9491da04c18be4fa79c2c2d71ca8306402cc36c18",
+        "captured": "2024-08-21"
+      },
+      "observation": "The outlined part of the gravel apron runs west from the lodge. It stops before the buildings and the turn near the base.",
+      "boundary": [
+        [
+          220,
+          482
+        ],
+        [
+          378,
+          406
+        ],
+        [
+          516,
+          370
+        ],
+        [
+          596,
+          370
+        ],
+        [
+          560,
+          430
+        ],
+        [
+          440,
+          482
+        ],
+        [
+          292,
+          528
+        ],
+        [
+          220,
+          482
+        ]
+      ]
+    },
+    {
+      "area": "hakuba-iwatake",
+      "name": "Central lot",
+      "checkedOn": "2026-12-24",
+      "method": "site",
+      "view": {
+        "provider": "GSI Japan",
+        "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/16/57864/25573.jpg",
+        "sha256": "103f910f9dd639fa19ba0d92292cf3c0478dcd61034c5da33194bd40855693f8",
+        "code": "JP",
+        "zoom": 16
+      },
+      "observation": "Both the GSI view and the closer aerial put the marker amid the central vehicle rows across from the gondola. The operator distinguishes this lot from the other ski lots.",
+      "nextCheck": "Obtain the parking aisle limits by White Plaza before outlining the whole block.",
+      "additionalViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=15346257.649,4399423.709,15346644.372,4399810.432&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "4c777494f81718ac03579f394d4c41dc5d4e1a3999d2fa6eb375f2c02ef46a91"
+        }
+      ]
+    },
+    {
+      "area": "blue-knob-all-season-resort",
+      "name": "Summit ski-area lot",
+      "checkedOn": "2026-12-24",
+      "method": "site",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-78.565094,40.2857688,-78.5597946,40.2898112/900x900.jpg?collection=naip&item=pa_m_4007844_sw_17_060_20220630&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "5ce031a0e5707a23c285efef0284ec2c8ea715f26b2e737d0b72f814f0f1c7b9",
+        "captured": "2022-06-30"
+      },
+      "observation": "The mapped area spans grass and Overland Pass. The revised point sits on the paved turnout immediately below Summit Lodge.",
+      "nextCheck": "Confirm which parts of the turnout and grass edge are used for winter parking.",
+      "pixel": [
+        462,
+        396
+      ]
+    },
+    {
+      "area": "whitecap-mountains-resort",
+      "name": "Whitecap base parking",
+      "checkedOn": "2026-12-24",
+      "method": "site",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-90.3968713,46.4060038,-90.3910087,46.4100462/900x900.jpg?collection=naip&item=wi_m_4609037_se_15_060_20240909&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "da1bc8def34207000d547a99700e436214fafda9903bb5088571109422e06b21",
+        "captured": "2024-09-09"
+      },
+      "observation": "The old point was on a grass divider. The open apron beside the curved building west of the junction is visible in both views.",
+      "nextCheck": "Verify the visitor rows on a ground-level winter plan before drawing a boundary.",
+      "additionalViews": [
+        {
+          "provider": "Esri World Imagery",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-10062832.166,5845753.56,-10062382.577,5846203.149&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+          "sha256": "c3eeb7c2840669ed97f7a6bc181320843ced09dfa17bed0d0482045e4553a2b6"
+        }
+      ],
+      "pixel": [
+        362,
+        456
+      ]
+    },
+    {
+      "area": "shames-mountain",
+      "name": "Lower parking lot",
+      "checkedOn": "2026-12-24",
+      "method": "site",
+      "view": {
+        "provider": "Esri World Imagery",
+        "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-14355189.118,7262369.097,-14354655.472,7262902.743&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image",
+        "sha256": "0549c4a9643a59a93371df520207ec7ab8c0c6686e08dc5babf010403a5959cd"
+      },
+      "observation": "The lower gravel area is beside the switchback. Its central divider is visible in the close view. Follow the posted overnight rules.",
+      "nextCheck": "Confirm the snow storage limits and the overnight section relative to the driveway.",
+      "additionalViews": [
+        {
+          "provider": "Esri Clarity",
+          "url": "https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/16/20891/9292",
+          "sha256": "e3a0ce5cc8c5fc3b0367bdf16cef33976354c9bf25f4f4316384379f3484a317",
+          "code": "CL",
+          "zoom": 16
+        }
+      ],
+      "guide": {
+        "sha256": "038a79e2615ae79ab13b93677914ba392eacc5c37c24e98a4e3f8f3b10811459",
+        "url": "https://mymountaincoop.ca/shames-mountain/getting-here/get-to-shames/"
+      }
+    },
+    {
+      "area": "nub-s-nob",
+      "name": "Main day parking",
+      "checkedOn": "2026-12-24",
+      "method": "section",
+      "view": {
+        "provider": "USDA NAIP",
+        "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.9079453,45.4702538,-84.9021807,45.4742962/900x900.jpg?collection=naip&item=mi_m_4508433_ne_16_060_20240917&assets=image&asset_bidx=image%7C1%2C2%2C3",
+        "sha256": "fbbbead954e7fb150ddf73896fc461cc52ccfc2d9f42e86ed5b01a494b8c57ba",
+        "captured": "2024-09-17"
+      },
+      "observation": "The striped lot north of the lodge is distinct from the unmarked overflow ground to the west. The outline covers the main parking rows.",
+      "boundary": [
+        [
+          420,
+          348
+        ],
+        [
+          584,
+          368
+        ],
+        [
+          560,
+          518
+        ],
+        [
+          522,
+          554
+        ],
+        [
+          390,
+          540
+        ],
+        [
+          420,
+          348
+        ]
+      ]
+    }
+  ]
+}

@@ -7,12 +7,14 @@
   "sources": {
     "banff-sunshine-3-p1": "https://live-skibanff.pantheonsite.io/sites/default/files/2026-10/Village%26BaseArea_0.pdf",
     "banff-sunshine-0-p1": "https://www.skibanff.com/sites/default/files/2026-07/25_TrailMap_GoatsEye_web.pdf",
-    "banff-sunshine-1-p1": "https://www.skibanff.com/sites/default/files/2026-07/SSV25_TrailMap_LookOut_web.pdf"
+    "banff-sunshine-1-p1": "https://www.skibanff.com/sites/default/files/2026-07/SSV25_TrailMap_LookOut_web.pdf",
+    "large-area-parking-1": "https://www.skibanff.com/plan/getting-here/parking"
   },
   "sourceLabels": {
     "banff-sunshine-3-p1": "Undated map · p. 1",
     "banff-sunshine-0-p1": "Undated map · p. 1",
-    "banff-sunshine-1-p1": "Undated map · p. 1"
+    "banff-sunshine-1-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -62,6 +64,160 @@
         "provider": "Esri World Imagery",
         "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.7838759,51.0783218&level=17"
       }
+    },
+    {
+      "name": "Main day lot",
+      "kind": "Parking",
+      "osm": "way/1473520920",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -115.7668408,
+        51.1152141
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-115.7668408,51.1152141&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The long lot runs up the valley to the terminal. Reserved rows and overflow have separate rules."
+      },
+      "outline": [
+        [
+          -115.7638387,
+          51.1155693
+        ],
+        [
+          -115.7640845,
+          51.1156792
+        ],
+        [
+          -115.7645191,
+          51.1156544
+        ],
+        [
+          -115.7651098,
+          51.115778
+        ],
+        [
+          -115.7660979,
+          51.1156923
+        ],
+        [
+          -115.7661218,
+          51.1155084
+        ],
+        [
+          -115.7670904,
+          51.1155598
+        ],
+        [
+          -115.7670843,
+          51.1156092
+        ],
+        [
+          -115.767319,
+          51.1155956
+        ],
+        [
+          -115.767577,
+          51.1155628
+        ],
+        [
+          -115.7681024,
+          51.1154076
+        ],
+        [
+          -115.7692065,
+          51.1150064
+        ],
+        [
+          -115.7694903,
+          51.1149135
+        ],
+        [
+          -115.7696924,
+          51.1147846
+        ],
+        [
+          -115.7694949,
+          51.1146867
+        ],
+        [
+          -115.7692643,
+          51.1146502
+        ],
+        [
+          -115.7688705,
+          51.1147878
+        ],
+        [
+          -115.7685492,
+          51.11484
+        ],
+        [
+          -115.7681466,
+          51.1148792
+        ],
+        [
+          -115.7677101,
+          51.1149004
+        ],
+        [
+          -115.7674575,
+          51.1149779
+        ],
+        [
+          -115.7671905,
+          51.1151206
+        ],
+        [
+          -115.7665894,
+          51.1151079
+        ],
+        [
+          -115.7659043,
+          51.1150256
+        ],
+        [
+          -115.765554,
+          51.1150922
+        ],
+        [
+          -115.7652743,
+          51.1150583
+        ],
+        [
+          -115.765088,
+          51.1150681
+        ],
+        [
+          -115.7650341,
+          51.1151173
+        ],
+        [
+          -115.7650779,
+          51.1154554
+        ],
+        [
+          -115.7646465,
+          51.1154468
+        ],
+        [
+          -115.7643697,
+          51.1154756
+        ],
+        [
+          -115.7641855,
+          51.115504
+        ],
+        [
+          -115.7638387,
+          51.1155693
+        ]
+      ],
+      "sector": "Sunshine Gondola"
     }
   ]
 }

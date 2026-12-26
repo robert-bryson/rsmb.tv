@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "mont-edouard-0-p1": "https://images.squarespace-cdn.com/content/v1/5ebec2555f0d06531312eeb2/1734547227193-VV6RPKGHQFI2F7KP3JV3/Capture+d%E2%80%99e%CC%81cran%2C+le+2024-12-18+a%CC%80+13.39.39.png"
+    "mont-edouard-0-p1": "https://images.squarespace-cdn.com/content/v1/5ebec2555f0d06531312eeb2/1734547227193-VV6RPKGHQFI2F7KP3JV3/Capture+d%E2%80%99e%CC%81cran%2C+le+2024-12-18+a%CC%80+13.39.39.png",
+    "large-area-parking-1": "https://www.montedouard.com/fr/ski-de-fond"
   },
   "sourceLabels": {
-    "mont-edouard-0-p1": "Undated map · p. 1"
+    "mont-edouard-0-p1": "Undated map · p. 1",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -31,6 +33,112 @@
         "outcome": "confirmed",
         "note": "The mapped center wing and the bistro listing coincide. Tree shadows obscure part of the roof."
       }
+    },
+    {
+      "name": "Main lot",
+      "kind": "Parking",
+      "osm": "way/495285461",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -70.28967,
+        48.1688506
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-70.28967,48.1688506&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "The two open terraces wrap around an angled strip of trees on the main approach."
+      },
+      "outline": [
+        [
+          -70.2896966,
+          48.1690002
+        ],
+        [
+          -70.2905174,
+          48.1686461
+        ],
+        [
+          -70.2908699,
+          48.1687748
+        ],
+        [
+          -70.2907302,
+          48.1690364
+        ],
+        [
+          -70.2897792,
+          48.1693203
+        ],
+        [
+          -70.2883318,
+          48.1688474
+        ],
+        [
+          -70.2878489,
+          48.1686896
+        ],
+        [
+          -70.2876285,
+          48.1688915
+        ],
+        [
+          -70.2896528,
+          48.169582
+        ],
+        [
+          -70.2904326,
+          48.1696805
+        ],
+        [
+          -70.2913956,
+          48.1696135
+        ],
+        [
+          -70.2914883,
+          48.1692094
+        ],
+        [
+          -70.2914817,
+          48.1690719
+        ],
+        [
+          -70.2913753,
+          48.1688635
+        ],
+        [
+          -70.2911159,
+          48.168726
+        ],
+        [
+          -70.2894199,
+          48.1681793
+        ],
+        [
+          -70.288928,
+          48.1680207
+        ],
+        [
+          -70.2885755,
+          48.1682603
+        ],
+        [
+          -70.2881971,
+          48.1684392
+        ],
+        [
+          -70.2886466,
+          48.1686074
+        ],
+        [
+          -70.2896966,
+          48.1690002
+        ]
+      ],
+      "sector": "Main lodge"
     }
   ]
 }

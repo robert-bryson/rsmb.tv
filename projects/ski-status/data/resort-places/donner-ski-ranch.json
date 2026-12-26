@@ -5,10 +5,12 @@
   "attribution": "© OpenStreetMap contributors",
   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
   "sources": {
-    "lodges0": "https://www.donnerskiranch.com/contact"
+    "lodges0": "https://www.donnerskiranch.com/contact",
+    "large-area-parking-1": "https://www.donnerskiranch.com/pricing"
   },
   "sourceLabels": {
-    "lodges0": "2026/27 directory"
+    "lodges0": "2026/27 directory",
+    "large-area-parking-1": "Winter parking guide"
   },
   "places": [
     {
@@ -27,6 +29,80 @@
         "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.3333326,39.3160988,-120.3281074,39.3201412/900x900.jpg?collection=naip&item=ca_m_3912046_nw_10_060_20240730&assets=image&asset_bidx=image%7C1%2C2%2C3",
         "captured": "2024-07-30"
       }
+    },
+    {
+      "name": "Donner Ski Ranch day parking",
+      "kind": "Parking",
+      "osm": "way/51939939",
+      "osmTimestamp": "2026-12-17T21:20:51Z",
+      "point": [
+        -120.330288,
+        39.3178369
+      ],
+      "precision": "lot",
+      "sheet": "large-area-parking-1",
+      "aerial": {
+        "result": "aligned",
+        "provider": "Esri World Imagery",
+        "url": "https://www.arcgis.com/apps/mapviewer/index.html?basemap=satellite&center=-120.330288,39.3178369&level=18",
+        "checkedOn": "2026-12-24",
+        "observation": "A triangular paved apron fills the space between the lodge and the highway."
+      },
+      "outline": [
+        [
+          -120.3311404,
+          39.3175215
+        ],
+        [
+          -120.330767,
+          39.3178246
+        ],
+        [
+          -120.330703,
+          39.3178766
+        ],
+        [
+          -120.330486,
+          39.3180527
+        ],
+        [
+          -120.330325,
+          39.3181523
+        ],
+        [
+          -120.3300461,
+          39.3179531
+        ],
+        [
+          -120.3298637,
+          39.3179531
+        ],
+        [
+          -120.3298101,
+          39.3177954
+        ],
+        [
+          -120.3295418,
+          39.3175547
+        ],
+        [
+          -120.3299388,
+          39.3175796
+        ],
+        [
+          -120.3304216,
+          39.3175879
+        ],
+        [
+          -120.3307757,
+          39.3175713
+        ],
+        [
+          -120.3311404,
+          39.3175215
+        ]
+      ],
+      "sector": "Main lodge"
     }
   ]
 }
