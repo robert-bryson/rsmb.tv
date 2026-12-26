@@ -32,7 +32,7 @@ import { mountainZoomTransition, resortDetailMinZoom, resortPreviewMinZoom, reso
 import { matchesSkiLocation, skiRegionName } from './skiGeography';
 import { captureSkiMapArea, encodeSkiMapArea, encodeSkiMapCamera, readSkiMapArea, skiMapAreaContains, skiMapMaxZoom, skiMapMinZoom, type SkiMapArea } from './skiMapArea';
 import { addAreaLayers, addPassBadges, addResortImages, areaFeatures, filterPassBadges, loadPassImages, loadResortImages, markerLayers,
-    pointLayer, resortIconLayer, selectionSource, sourceId } from './skiMapLayers';
+    pointLayer, resortIconLayer, selectionSource, sourceId, visibleResortIcons } from './skiMapLayers';
 import { imagerySource, naipDetailSource, reliefMinZoom, reliefSource, revealSkiMapOverlay, snowDepthMaxZoom, snowDepthMinZoom, snowDepthSource, surfaceSource, syncSkiMapOverlays,
     watchImagery, type SkiMapOverlaySource } from './skiMapOverlays';
 import { addHighwayShieldImages, regionalRoadLayer, skiBrowseProjection, skiGlobeStyle, stateBoundaryLayer } from './skiMapStyle';
@@ -234,7 +234,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
     const mapRef = useRef<maplibre.Map | null>(null);
     const recoveryRef = useRef<ReturnType<typeof recoverBasemap> | null>(null);
     const passImages = useRef<ReturnType<typeof loadPassImages> | undefined>(undefined);
-    const resortImages = useRef<{ archive?: SkiArchive; loading: ReturnType<typeof loadResortImages> }>(undefined);
+    const resortImages = useRef<{ archive?: SkiArchive; requested: Set<string> }>(undefined);
     const passLayers = useRef(false);
     const previews = useRef<ReturnType<typeof connectMapPreviews>>(undefined);
     const [preview, setPreview] = useState<MapPreview>();
@@ -499,15 +499,18 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
         });
     });
     const syncResortIcons = useEffectEvent((map: maplibre.Map) => {
-        // Load the map and fallback markers before requesting the catalog artwork.
+        if (!visible || !viewport || hideMarkers || map.isMoving()) return;
         if (!ready || basemap === 'loading' || coverage || colors !== 'default' || !map.getLayer(resortIconLayer)) return;
         if (!resortImages.current || resortImages.current.archive !== archive) {
-            resortImages.current = { archive, loading: loadResortImages(archive) };
+            resortImages.current = { archive, requested: new Set() };
         }
-        const request = resortImages.current;
-        void request.loading.then(images => {
-            if (resortImages.current === request && mapRef.current === map
-                && current().colors === 'default' && map.getLayer(resortIconLayer)) addResortImages(map, images);
+        const cache = resortImages.current;
+        const ids = visibleResortIcons(areasById.values(), viewport.area, grouping?.appear).filter(id => !cache.requested.has(id));
+        if (!ids.length) return;
+        // Remember misses until a new archive or style provides a reason to retry.
+        for (const id of ids) cache.requested.add(id);
+        void loadResortImages(ids, archive).then(images => {
+            if (resortImages.current === cache && mapRef.current === map && map.getLayer(resortIconLayer)) addResortImages(map, images);
         });
     });
     const zoomControl = useRef<ReturnType<typeof mountainZoom>>(undefined);
@@ -969,8 +972,9 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
     }, [colors, selected]);
 
     useEffect(() => {
-        if (mapRef.current) syncResortIcons(mapRef.current);
-    }, [ready, basemap, colors, archive, coverage]);
+        // An interrupted pan can settle on the same viewport after the markers changed.
+        if (mapRef.current && !moving) syncResortIcons(mapRef.current);
+    }, [ready, basemap, colors, archive, coverage, visible, viewport, moving, hideMarkers, areasById, grouping]);
 
     const closeLayers = useCallback(() => {
         setLayersOpen(false);

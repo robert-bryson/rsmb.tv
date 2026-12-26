@@ -416,7 +416,10 @@ The downhill and night skiing filters exclude both areas. The downhill filter re
 Both areas remain available in a name search without these filters.
 There are 336 direct Wikipedia links and 26 verified Google Maps destinations.
 All 598 areas have a bundled resort icon.
-The map loads its markers before it requests the icons. The **Resort icons** layer shows a mountain symbol until an icon is available. [Catalog review](../../docs/reviews/2026-11-21-ski-status-catalog-coverage.md) · [Data quality batches](research/data-quality-log.md) · [Icon index](data/runtime-icons.json)
+The map loads its markers first. It requests icons for individual markers in view as groups split.
+The **Resort icons** layer shows a mountain symbol until an icon is available.
+The map keeps loaded icons when you pan. A background retry also retries missing icons.
+[Catalog review](../../docs/reviews/2026-11-21-ski-status-catalog-coverage.md) · [Data quality batches](research/data-quality-log.md) · [Icon index](data/runtime-icons.json)
 
 | Published field | Areas |
 | --- | ---: |
@@ -872,10 +875,16 @@ The map shows the globe through zoom 7.5. It changes smoothly to Mercator by zoo
 Resort links open at zoom 9. At this scale, MapLibre can skip the globe depth pass on the first frame.
 The mountain view and tilted previews keep their fixed Mercator projection.
 
-Run the timing check separately from other tests. Each repetition opens two 390 × 844 pages in one Chromium browser.
-The pages have separate caches and share the graphics process. The test applies a 4× CPU slowdown.
-It reports milliseconds from navigation until the basemap and ski area source are ready.
-Each page has a five-second budget. The local background fixture excludes live provider latency.
+Run each timing check separately. Each page has a 390 × 844 viewport and a cold browser cache.
+The test measures time from navigation until the basemap and ski area source are ready.
+Each page has a five-second budget. A local background fixture excludes live provider latency.
+The Playwright server omits JavaScript source maps for dependencies. This keeps debugging data
+out of each MapLibre worker download. Application source maps remain available.
+
+#### Chromium resort view
+
+Each repetition opens two pages in one Chromium browser. The pages share the graphics process.
+The test applies a 4× CPU slowdown.
 
 ```bash
 SKI_MAP_PERFORMANCE=1 npm run test:e2e -- tests/e2e/ski-map-performance.spec.ts --project=chromium --workers=1 --repeat-each=6 --trace=off
@@ -892,6 +901,40 @@ It opened The Summit at Snoqualmie six times in pairs with the same Vite server 
 
 A second check alternated the projections for eight pages each.
 The median time to the first frame with a queryable selected resort marker fell from 2,731 ms to 2,040 ms.
+
+#### WebKit globe view
+
+Each repetition opens ten pages at the same time in one WebKit browser.
+The test records the ready state inside each page. It also runs the normal five-second
+Playwright check and opens **Layers**. This detects delays in polling and user input after the first frame.
+
+```bash
+PLAYWRIGHT_WEBKIT=1 SKI_MAP_PERFORMANCE=1 npm run test:e2e -- tests/e2e/ski-map-performance.spec.ts --project=webkit --workers=1 --repeat-each=3 --trace=off
+```
+
+On December 26, 2026, a local comparison used WebKit 27.2 on an Apple M4 Pro.
+Each run used the same local icons and terrain archive. The initial phone view requested
+3 resort logos instead of 598. The globe no longer loads the visitor directory for a closed parking card.
+Directions and the official parking link remain available if that directory fails to load.
+
+| Measure across three groups of ten pages | Before | After |
+| --- | ---: | ---: |
+| Median time to ready | 4,710 ms | 3,033 ms |
+| Slowest time to ready | 5,552 ms | 3,346 ms |
+| Pages ready after five seconds | 9 of 30 | 0 of 30 |
+| Playwright readiness timeouts | 22 of 30 | 0 of 30 |
+| Median time from navigation to confirmation that Layers opened | 8,448 ms | 3,549 ms |
+
+A second run of the updated map had no timeouts in 30 pages. Its median time to ready
+was 2,024 ms. Local CPU load affects these results.
+
+To measure the app change separately, a local check alternated two Vite builds in test mode.
+Each build used three groups of ten cold WebKit pages and the same background fixture.
+Both builds met the five-second limit. Median time to ready changed from 1.28 s to 1.32 s.
+The main improvement was the first interaction. Median time from navigation until the
+**Layers** panel appeared in the page fell from 2.78 s to 1.68 s.
+In a separate single-page check, WebKit recorded 639 resources before the change and 43 after it.
+Decoded resource size fell from 10.22 MB to 6.09 MB, measured 2.3 s after map readiness.
 
 ### Lighthouse
 

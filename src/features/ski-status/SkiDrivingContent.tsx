@@ -4,7 +4,8 @@ import { drivingProviderNames, drivingTimeZone, type DrivingPoint } from '../../
 import type { DrivingArrival } from '../../../shared/skiDrivingCatalog';
 import { cameraViewLabel, drivingCameraImage, drivingDirections, drivingProviderZones, drivingReportLabels,
     type DrivingCameraView, type DrivingFeature, type DrivingReportView } from './drivingView';
-import { skiResortAccess } from './resortAccessData';
+import type { ResortAccess } from '../../../shared/skiResortAccess';
+import { useResortAccess } from './useResortAccess';
 import { DrivingLink } from './SkiDrivingNotice';
 
 export function DrivingTime({ value, zone }: { value: string; zone: string }) {
@@ -90,8 +91,7 @@ function directionsUrl([lon, lat]: DrivingPoint) {
     return `https://www.google.com/maps/dir/?${new URLSearchParams({ api: '1', destination: `${lat},${lon}`, travelmode: 'driving' })}`;
 }
 
-export function DrivingArrivalDetails({ arrival }: { arrival: DrivingArrival }) {
-    const visitor = skiResortAccess.get(arrival.areaId);
+export function DrivingArrivalDetails({ arrival, visitor }: { arrival: DrivingArrival; visitor?: ResortAccess }) {
     const lot = visitor?.parking?.find(lot => lot.name === arrival.parkingRecord);
     const shuttle = visitor?.shuttle;
     return <div className="ski-driving-arrival">
@@ -110,9 +110,10 @@ export function DrivingArrivalDetails({ arrival }: { arrival: DrivingArrival }) 
 }
 
 export function DrivingFeatureDetails({ feature, now }: { feature: DrivingFeature; now: number }) {
+    const visitor = useResortAccess(feature.kind === 'parking' ? feature.arrival.areaId : undefined);
     switch (feature.kind) {
         case 'camera': return <DrivingCameraDetails key={feature.id} camera={feature.camera} now={now} expanded />;
-        case 'parking': return <DrivingArrivalDetails arrival={feature.arrival} />;
+        case 'parking': return <DrivingArrivalDetails arrival={feature.arrival} visitor={visitor} />;
         case 'report': return <DrivingReport report={feature.report} />;
         case 'pass': return <>
             <p>{feature.pass.road} · <DrivingLink href={feature.pass.source}>Crossing source</DrivingLink></p>

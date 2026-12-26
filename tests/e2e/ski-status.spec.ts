@@ -30,7 +30,7 @@ const nearbyPeakLayer = 'ski-nearby-peaks';
 
 type ReviewWindow = Window & {
     skiStatusMap?: MapLibreMap;
-    resortIconRequestStates?: Set<string>;
+    resortIconRequests?: { url: string; state: string }[];
 };
 
 async function serveReports(page: Page, generatedAt: string, reports: ResortReport[], overview?: ResortReport[]) {
@@ -130,6 +130,12 @@ const basePoints = new Map(Object.entries(resortBases.bases));
 const lodgePoints = new Map(Object.entries(resortLodges.lodges));
 const terrainPoint = (id: string) => terrainPoints.get(id) as [number, number];
 const resortPoint = (id: string) => (lodgePoints.get(id)?.coordinates ?? basePoints.get(id)?.coordinates ?? terrainPoint(id)) as [number, number];
+
+async function showResortIcon(renderer: JSHandle<MapLibreMap>, id: string) {
+    await renderer.evaluate((map, center) => { map.jumpTo({ center, zoom: 8.6 }); }, resortPoint(id));
+    await expect.poll(() => renderer.evaluate((map, id) => map.hasImage(`ski-resort-image-${id}`)
+        && map.queryRenderedFeatures({ layers: ['ski-area-icons'] }).some(feature => feature.properties.areaId === id), id)).toBe(true);
+}
 
 async function expectMountain(page: Page, renderer: JSHandle<MapLibreMap>, id: string, top: [number, number]) {
     await expect(page.getByRole('button', { name: '2D', pressed: true })).toBeVisible();
@@ -299,16 +305,20 @@ test('reports partial conditions and retains the last verified snapshot through 
     await expect(reportCount).toHaveText('1');
 });
 
-test('defers hidden results and place files on a phone and preserves the expanded list', { tag: '@ski-webkit' }, async ({ page }) => {
+test('defers hidden results, place files and visitor data on a phone and preserves the expanded list', { tag: '@ski-webkit' }, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await prepare(page);
     let placeRequests = 0;
+    let visitorRequests = 0;
     page.on('request', request => {
-        if (new URL(request.url()).pathname.includes('/resort-places/')) placeRequests++;
+        const pathname = new URL(request.url()).pathname;
+        if (pathname.includes('/resort-places/')) placeRequests++;
+        if (pathname.includes('virtual:ski-visitor-data')) visitorRequests++;
     });
     await page.goto(`${path}?view=map&status=all`);
     await expect(page.getByTestId('ski-status-map')).toBeAttached();
     expect(placeRequests).toBe(0);
+    expect(visitorRequests).toBe(0);
     const rows = page.locator('#ski-results-pane .ski-result');
     await expect(rows).toHaveCount(0);
 
@@ -1525,6 +1535,7 @@ test('uses NAS icon previews in results and details and opens archived trail map
     });
 
     const renderer = await captureMap(page);
+    await showResortIcon(renderer, 'big-moose');
     sendArchive();
     await expect.poll(() => renderer.evaluate(map => {
         if (!map.hasImage('ski-resort-image-big-moose')) return [];
@@ -4919,12 +4930,13 @@ test('selects the closest ski area where two markers overlap', async ({ page }) 
 test('draws individual resort icons and changes the marker mode without moving the camera', async ({ page }) => {
     await prepare(page);
     await page.addInitScript(() => {
-        const states = new Set<string>();
-        (window as ReviewWindow).resortIconRequestStates = states;
+        const requests: NonNullable<ReviewWindow['resortIconRequests']> = [];
+        (window as ReviewWindow).resortIconRequests = requests;
         const src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src')!;
         Object.defineProperty(HTMLImageElement.prototype, 'src', { ...src, set(this: HTMLImageElement, url: string) {
             if (!this.isConnected && url.includes('/runtime/resort-icons/')) {
-                states.add(document.querySelector<HTMLElement>('[data-testid="ski-status-map"]')?.dataset.mapState ?? 'missing');
+                const state = document.querySelector<HTMLElement>('[data-testid="ski-status-map"]')?.dataset.mapState ?? 'missing';
+                requests.push({ url, state });
             }
             src.set!.call(this, url);
         } });
@@ -4937,9 +4949,18 @@ test('draws individual resort icons and changes the marker mode without moving t
     const resortIcons = () => renderer.evaluate(map => map.queryRenderedFeatures({ layers: ['ski-area-icons'] })
         .map(feature => feature.properties.areaId));
     await expect.poll(resortIcons).toEqual(expect.arrayContaining(['alta', 'snowbird', 'beaver-mountain']));
+    const iconRequests = () => page.evaluate(() => (window as ReviewWindow).resortIconRequests!);
+    expect((await iconRequests()).some(({ url }) => url.endsWith('/alta.png'))).toBe(false);
+    await showResortIcon(renderer, 'alta');
+    expect(await renderer.evaluate(map => map.hasImage('ski-resort-image-heavenly'))).toBe(false);
+    await showResortIcon(renderer, 'heavenly');
+    await showResortIcon(renderer, 'alta');
     await expect.poll(() => renderer.evaluate(map => map.hasImage('ski-area-mountain') && map.hasImage('ski-resort-image-alta')
         && map.hasImage('ski-resort-image-heavenly'))).toBe(true);
-    expect(await page.evaluate(() => [...(window as ReviewWindow).resortIconRequestStates!])).toEqual(['ready']);
+    const requests = await iconRequests();
+    expect(requests.filter(({ url }) => url.endsWith('/alta.png'))).toHaveLength(1);
+    expect(new Set(requests.map(({ state }) => state))).toEqual(new Set(['ready']));
+    await renderer.evaluate(map => { map.jumpTo({ center: [-100, 44], zoom: 1.5 }); });
     const start = await renderer.evaluate(map => {
         const source = map.getSource<GeoJSONSource>('ski-areas')!.serialize();
         if (typeof source.data === 'string' || source.data.type !== 'FeatureCollection') throw new Error('Missing resort points');
@@ -4967,6 +4988,8 @@ test('draws individual resort icons and changes the marker mode without moving t
 test('uses contrasting logo backings and explains missing operating reports on hover', async ({ page }) => {
     await prepare(page);
     const renderer = await captureMap(page);
+    await showResortIcon(renderer, 'alta');
+    await showResortIcon(renderer, 'stowe');
     const backings = () => renderer.evaluate(map => ['stowe', 'alta'].map(id => {
         const image = map.hasImage(`ski-resort-image-${id}`) && map.getImage(`ski-resort-image-${id}`).data;
         if (!image) return null;
@@ -4976,9 +4999,6 @@ test('uses contrasting logo backings and explains missing operating reports on h
     if (hasIcons) await expect.poll(backings).toEqual([[237, 245, 250, 255], [24, 41, 56, 255]]);
 
     const center = resortPoint('stowe');
-    await renderer.evaluate((map, center) => { map.jumpTo({ center, zoom: 8.6 }); }, center);
-    await expect.poll(() => renderer.evaluate(map => map.queryRenderedFeatures({ layers: ['ski-area-icons'] })
-        .some(feature => feature.properties.areaId === 'stowe'))).toBe(true);
     const position = await renderer.evaluate((map, center) => map.project(center), center);
     await page.getByTestId('ski-status-map').locator('canvas').hover({ position: { x: position.x, y: position.y } });
     const preview = page.getByRole('group', { name: 'Stowe Mountain Resort map preview' });
@@ -5075,10 +5095,11 @@ test('shows a mountain when a resort icon fails and restores the icons after a b
         return route.abort();
     });
     const renderer = await captureMap(page, { state: 'degraded' });
-    await findWhaleback(page, renderer);
+    // Keep a second resort in the same viewport to check a successful load alongside the failure.
+    await renderer.evaluate((map, center) => { map.jumpTo({ center, zoom: 8 }); }, resortPoint('whaleback'));
     const icons = () => renderer.evaluate(map => ({
         mountain: map.hasImage('ski-area-mountain'),
-        available: map.hasImage('ski-resort-image-heavenly'),
+        available: map.hasImage('ski-resort-image-eastman-cross-country'),
         missing: map.hasImage('ski-resort-image-whaleback'),
         whaleback: map.queryRenderedFeatures({ layers: ['ski-area-icons'] }).some(feature => feature.properties.areaId === 'whaleback'),
     }));
@@ -6078,6 +6099,8 @@ test('selects a directional parking approach and opens a driving marker with the
     await page.keyboard.press('Enter');
     const card = page.getByRole('dialog', { name: 'Summit East upper lot', exact: true });
     await expect(card.getByRole('link', { name: 'Get directions' })).toBeVisible();
+    await expect(card.getByRole('link', { name: 'Parking terms' })).toHaveAttribute('href', 'https://www.summitatsnoqualmie.com/parking-guide');
+    await expect(card.getByText(/all day on paid dates/)).toBeVisible();
     await expect(card.getByRole('button', { name: 'Close driving information' })).toBeFocused();
     const layerButton = page.getByRole('button', { name: 'Layers', exact: true });
     await layerButton.click();
