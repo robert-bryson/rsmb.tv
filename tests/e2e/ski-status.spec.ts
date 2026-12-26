@@ -3225,7 +3225,7 @@ test('previews motion and tilts in place on the All resorts map without selectin
             zoom: map.getZoom(),
             tilting: map.getPitch() > 0 && map.getPitch() < 40,
             terrain: map.getTerrain()?.source,
-        }))).toEqual({ zooming: true, zoom: 10.75, tilting: true, terrain: 'ski-surface-dem' });
+        }))).toEqual({ zooming: true, zoom: expect.closeTo(10.75, 10), tilting: true, terrain: 'ski-surface-dem' });
         await renderer.evaluate(async (map, { clock, duration }) => {
             const end = map.once('moveend');
             clock.setNow(clock.now() + duration / 2);
