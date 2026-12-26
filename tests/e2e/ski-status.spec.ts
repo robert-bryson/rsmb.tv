@@ -314,6 +314,7 @@ test('starts the mobile renderer while the ski page is still downloading', { tag
     const pending = new Promise<void>(resolve => { releasePage = resolve; });
     let pageRequested = false;
     let mapRequested = false;
+    const rawCatalog: string[] = [];
     await page.route(/\/SkiStatus(?:\.tsx|-[\w-]+\.js)(?:\?|$)/, async route => {
         pageRequested = true;
         await pending;
@@ -321,6 +322,11 @@ test('starts the mobile renderer while the ski page is still downloading', { tag
     });
     page.on('request', request => {
         if (skiMapModule.test(request.url())) mapRequested = true;
+        const { pathname, searchParams } = new URL(request.url());
+        // The attribution control still needs links to the original downloads.
+        if (!searchParams.has('url') && /\/ski-status\/data\/(areas|locations|passes-[\d-]+|resort-bases|resort-lodges)\.json$/.test(pathname)) {
+            rawCatalog.push(pathname);
+        }
     });
     try {
         await page.goto(`${path}?status=all&view=map`, { waitUntil: 'commit' });
@@ -331,6 +337,42 @@ test('starts the mobile renderer while the ski page is still downloading', { tag
     }
     await expect(page.locator('[data-route-path]')).toHaveAttribute('data-route-path', path);
     await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
+    expect(rawCatalog).toEqual([]);
+});
+
+async function prepareMapWorkers(page: Page, width: number) {
+    await page.setViewportSize({ width, height: 844 });
+    await prepare(page);
+    await page.goto(`${path}?status=all&view=table`);
+    await expect(comparison(page)).toBeVisible();
+    // Exercise the same pool size even on runners that report fewer CPU cores.
+    await page.evaluate(async modulePath => (await import(modulePath)).setWorkerCount(3), mapModule);
+}
+
+for (const { width, count } of [{ width: 390, count: 1 }, { width: 1280, count: 3 }]) {
+    test(`sizes the globe worker pool at ${width}px and preserves the default`, { tag: '@ski-webkit' }, async ({ page }) => {
+        await prepareMapWorkers(page, width);
+        const workers: string[] = [];
+        page.on('worker', worker => workers.push(worker.url()));
+        await selectView(page, 'Map');
+        await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
+        expect(workers.filter(url => url.includes('maplibre-gl-worker'))).toHaveLength(count);
+        expect(await page.evaluate(async modulePath => (await import(modulePath)).getWorkerCount(), mapModule)).toBe(3);
+    });
+}
+
+test('restores the worker default when the phone cannot create a WebGL context', { tag: '@ski-webkit' }, async ({ page }) => {
+    await prepareMapWorkers(page, 390);
+    await page.evaluate(() => {
+        HTMLCanvasElement.prototype.getContext = new Proxy(HTMLCanvasElement.prototype.getContext, {
+            apply(target, canvas, args) {
+                return args[0].includes('webgl') ? null : Reflect.apply(target, canvas, args);
+            },
+        });
+    });
+    await selectView(page, 'Map');
+    await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'error');
+    expect(await page.evaluate(async modulePath => (await import(modulePath)).getWorkerCount(), mapModule)).toBe(3);
 });
 
 test('keeps mobile results usable if the parallel map import fails', { tag: '@ski-webkit' }, async ({ page }) => {
@@ -357,6 +399,7 @@ test('defers hidden results, place files and visitor data on a phone and preserv
     await expect(page.getByTestId('ski-status-map')).toBeAttached();
     expect(placeRequests).toBe(0);
     expect(visitorRequests).toBe(0);
+    await expect(page.locator('#ski-columns')).toHaveCount(0);
     const rows = page.locator('#ski-results-pane .ski-result');
     await expect(rows).toHaveCount(0);
 

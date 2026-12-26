@@ -988,6 +988,46 @@ five pages of each revision together for three rounds. The median fell from 16.1
 Each revision missed the budget on all 15 pages. The two-page bundled command above passed
 four repetitions per browser. The slowest of its 16 pages took 3.37 s.
 
+#### Ten-page WebKit follow-up
+
+Run the development check above or use this command for ten cold mobile pages of the bundle.
+The default bundled check still uses two pages. Both checks keep the five-second limit,
+wait for the resort source, and open **Layers**. The report includes the time the canvas
+entered the page. Use it to separate page startup from the wait for the map data.
+
+```bash
+SKI_MAP_WEBKIT_STRESS=1 npm run test:ski-map-performance -- --project=webkit --repeat-each=4
+```
+
+On a narrow screen, an overview below zoom 7 now starts one MapLibre worker.
+WebKit previously started three on the test Mac. The map keeps its initial pool when you
+zoom in. A direct resort visit or a wide screen still uses the default pool size.
+The app creates column controls only in Compare. Vite also serves the validated catalog
+in development. Each page skips five raw data imports and their validation.
+
+On December 26, 2026, a local comparison used WebKit 27.2 on an Apple M4 Pro.
+Groups of ten pages alternated between commit `6781f596` and the update. The launch order
+reversed after each pair. Both versions used the same local assets and background style.
+The table shows medians from navigation and the slowest page, in milliseconds.
+Each CPU worker ran a separate calculation during the check.
+
+| Load | Pages per version | Ready before | Ready after | Slowest before | Slowest after |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Development, 6 CPU workers | 40 | 3,025 | 2,695 | 3,661 | 3,224 |
+| Bundle, 6 CPU workers | 40 | 1,684 | 1,544 | 1,988 | 2,012 |
+| Development, 6 CPU workers and Vitest | 40 | 3,184 | 2,922 | 3,939 | 3,472 |
+| Development, 9 CPU workers and Vitest | 20 | 3,242 | 3,069 | 3,692 | 3,362 |
+
+In the bundle, the median wait from canvas attachment to readiness fell from 686 to 483 ms.
+The median time until **Layers** opened fell from 2,089 to 1,964 ms.
+Both versions passed every group in the table. In two earlier development runs with six
+CPU workers, all 20 pages of the original version took 14–18 seconds. The same version
+then passed 20 of 20 pages before the fix. Host load varied. These results show a shorter
+typical wait but do not establish the cause of the worst stalls.
+
+For the final check, Vite started with an empty cache. All 30 updated pages met the limit
+with six CPU workers. Median readiness was 2,646 ms. The slowest page took 3,285 ms.
+
 ### Lighthouse
 
 The November 20, 2026 checks used Lighthouse 13.6.0. The previews used `vite build --mode test` and the live CARTO basemap. The checks used the default mobile settings and the desktop preset.

@@ -16,8 +16,13 @@ async function instrument(page: Page, throttle: boolean) {
     }
     // Timestamp the change in the page. Locator polling can miss an entire busy frame.
     await page.addInitScript(() => {
+        let canvasAttached = false;
         const observer = new MutationObserver(() => {
             const map = document.querySelector('[data-testid="ski-status-map"]');
+            if (!canvasAttached && map?.querySelector('.maplibregl-canvas')) {
+                performance.mark('ski-map-canvas');
+                canvasAttached = true;
+            }
             if (map?.getAttribute('data-map-state') !== 'ready') return;
             performance.mark('ski-map-ready');
             observer.disconnect();
@@ -32,7 +37,7 @@ test('mobile ski maps render within five seconds under contention', async ({ bro
     const webkit = browserName === 'webkit';
     const mobile = bundled ? { isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : {};
     const globe = bundled || webkit;
-    const count = webkit && !bundled ? 10 : 2;
+    const count = webkit && (!bundled || process.env.SKI_MAP_WEBKIT_STRESS === '1') ? 10 : 2;
     const pages = await Promise.all(Array.from({ length: count }, () => browser.newPage({ baseURL, viewport, ...mobile })));
     try {
         await Promise.all(pages.map(page => instrument(page, !webkit)));
@@ -46,10 +51,16 @@ test('mobile ski maps render within five seconds under contention', async ({ bro
                 await expect(page.getByRole('dialog', { name: 'Map layers' })).toBeVisible();
             }
             const mark = await page.waitForFunction(() => performance.getEntriesByName('ski-map-ready')[0]?.startTime);
-            return { ready: await mark.jsonValue(), layers: globe ? await page.evaluate(() => performance.now()) : undefined };
+            const ready = await mark.jsonValue();
+            return page.evaluate(ready => ({
+                canvas: performance.getEntriesByName('ski-map-canvas')[0]?.startTime,
+                ready,
+                layers: performance.now(),
+            }), ready);
         }));
         const readyMs = samples.map(sample => sample.ready);
-        const report = { browser: browser.version(), bundled, viewport, ...mobile, cpuSlowdown: webkit ? 1 : cpuSlowdown, readyMs,
+        const report = { browser: browser.version(), bundled, viewport, ...mobile, cpuSlowdown: webkit ? 1 : cpuSlowdown,
+            canvasAttachedMs: samples.map(sample => sample.canvas), readyMs,
             layersVisibleMs: globe ? samples.map(sample => sample.layers) : undefined };
         console.log('Mobile ski map startup', report);
         await testInfo.attach('ski-map-startup', { body: JSON.stringify(report), contentType: 'application/json' });

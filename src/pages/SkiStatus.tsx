@@ -986,11 +986,11 @@ export default function SkiStatus() {
             }}
             onShowResults={() => { if (!wide && view === 'map') setView('results'); }}
             onUnitsChange={setUnits} onChangeLocation={toggleLocationFilter} setParam={setParam} updateParams={updateSkiParams} />
-        <SkiDialog dialog={columnsDialog} id="ski-columns" title="Columns">
+        {view === 'table' && <SkiDialog dialog={columnsDialog} id="ski-columns" title="Columns">
             <SkiColumnSettings columns={columnPreference} tripDate={tripDate} onChange={columns => {
                 setColumns(columns);
                 if (!columns.includes(sort.key)) setParam('sort', undefined);
             }} />
-        </SkiDialog>
+        </SkiDialog>}
     </main>;
 }

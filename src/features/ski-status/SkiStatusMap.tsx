@@ -62,6 +62,21 @@ const markerClickDelay = 300;
 const overviewCenter: [number, number] = [-100, 44];
 const providerStyle = () => cartoVectorStyleUrl('dark-matter');
 
+function createSkiMap(options: maplibre.MapOptions) {
+    // WebKit can start three copies of the worker for a phone-sized globe.
+    // MapLibre acquires the pool synchronously when it constructs the style.
+    const workers = maplibre.getWorkerCount();
+    if (workers <= 1 || (options.zoom ?? 0) >= regionZoom || window.matchMedia('(min-width: 64rem)').matches) {
+        return new maplibre.Map(options);
+    }
+    maplibre.setWorkerCount(1);
+    try {
+        return new maplibre.Map(options);
+    } finally {
+        maplibre.setWorkerCount(workers);
+    }
+}
+
 export interface SkiTerrainRequest {
     id: string;
     feature?: FeatureRow;
@@ -694,7 +709,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
             if (!container.current) return;
             let instance: maplibre.Map;
             try {
-                instance = new maplibre.Map({
+                instance = createSkiMap({
                     container: container.current, style: providerStyle(), transformStyle: skiGlobeStyle,
                     ...initialCamera(container.current),
                     pixelRatio: Math.min(window.devicePixelRatio, 1.5), fadeDuration: 0,

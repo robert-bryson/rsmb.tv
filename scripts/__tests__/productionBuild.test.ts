@@ -2,6 +2,7 @@
 import { SourceMap } from 'node:module';
 import { gzipSync } from 'node:zlib';
 import fs from 'node:fs';
+import { basename } from 'node:path';
 import { build, createLogger, createServer, type InlineConfig, type Rolldown } from 'vite';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { cameraFrameSources, cameraImageSources } from '../../shared/skiCameraSources';
@@ -60,6 +61,28 @@ it('maps generated utilities to the Tailwind and site stylesheets in development
         expect(sources).toContainEqual(expect.stringMatching(/src[/\\]index\.css$/));
     } finally {
         warn.mockRestore();
+        await server.close();
+    }
+});
+
+it('serves the validated catalog once without duplicating its payload in a development source map', async () => {
+    const server = await createServer({
+        mode: 'development',
+        logLevel: 'silent',
+        server: { middlewareMode: true, hmr: false, ws: false, watch: null },
+        optimizeDeps: { noDiscovery: true, include: [] },
+    });
+    try {
+        const result = await server.transformRequest('/src/features/ski-status/catalogData.ts');
+        if (!result) throw new Error('Missing ski catalog');
+        expect(result.code.startsWith('export default JSON.parse(')).toBe(true);
+        expect(result.map?.mappings?.length ?? 0).toBe(0);
+        // These inputs must restart the server when edited, just like the schema.
+        expect(server.config.configFileDependencies.map(file => basename(file))).toEqual(expect.arrayContaining([
+            'areas.json', 'locations.json', expect.stringMatching(/^passes-\d{4}-\d{2}\.json$/),
+            'resort-bases.json', 'resort-lodges.json', 'catalogSchema.ts',
+        ]));
+    } finally {
         await server.close();
     }
 });
