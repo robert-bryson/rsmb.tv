@@ -3062,19 +3062,30 @@ test('previews motion and tilts in place on the All resorts map without selectin
     await renderer.evaluate(map => { map.easeTo({ zoom: 9, duration: 250 }); });
     await expect.poll(() => mapCamera(page)?.pitch).toBe(0);
     await expect.poll(() => renderer.evaluate(map => map.getTerrain())).toBeNull();
-    const tiltedDuringZoom = await renderer.evaluate(async map => {
-        let draped = false;
-        const sample = () => {
-            if (map.getPitch() > 0 && map.getZoom() < 12.5 && map.getTerrain()?.source === 'ski-surface-dem') draped = true;
-        };
-        map.on('zoom', sample);
-        const end = map.once('moveend');
-        map.easeTo({ zoom: 12.5, duration: 1200 });
-        await end;
-        map.off('zoom', sample);
-        return draped;
+    // Hold the real zoom midway so a slow renderer cannot skip every intermediate frame.
+    const clock = await page.evaluateHandle(async () => {
+        const mapModule = '/src/maps/maplibre.ts';
+        const { now, setNow, restoreNow } = await import(mapModule) as typeof import('maplibre-gl');
+        return { now, setNow, restoreNow };
     });
-    expect(tiltedDuringZoom).toBe(true);
+    try {
+        await renderer.evaluate((map, time) => {
+            const start = time.now();
+            time.setNow(start);
+            map.easeTo({ zoom: 12.5, duration: 1200 });
+            time.setNow(start + 600);
+        }, clock);
+        await expect.poll(() => renderer.evaluate(map => map.isZooming() && map.getPitch() > 0
+            && map.getZoom() < 12.5 && map.getTerrain()?.source === 'ski-surface-dem')).toBe(true);
+        await renderer.evaluate(async (map, time) => {
+            const end = map.once('moveend');
+            time.setNow(time.now() + 600);
+            await end;
+        }, clock);
+    } finally {
+        await clock.evaluate(time => time.restoreNow());
+        await clock.dispose();
+    }
     await expect.poll(() => mapCamera(page)?.pitch).toBe(40);
     await expect(motion).toBeVisible();
     await modes.getByRole('button', { name: '2D' }).click();
