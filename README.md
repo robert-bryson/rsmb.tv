@@ -251,7 +251,8 @@ the cache override. Sharing a cache can cause HTTP 504 errors when a page loads 
 Flight-data generation requires network access to download the public U.S. state boundaries.
 CI installs Chromium and WebKit before browser tests.
 Set `PLAYWRIGHT_WEBKIT=1` to include WebKit in the local fixture suite.
-Performance measurement tests run only in Chromium because they require its DevTools Protocol.
+Performance tests that use the Chrome DevTools Protocol run only in Chromium.
+The optional [ski map startup tests](projects/ski-status/readme.md#mobile-map-startup) also run in WebKit.
 The flight layout-shift check also requires Chromium's Layout Instability API.
 WebKit runs the other flight startup and accessibility checks.
 CI also runs map layout, trip chapter, gallery, and post-link fixtures in WebKit.

@@ -1,0 +1,63 @@
+// @vitest-environment node
+import { once } from 'node:events';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import icons from '../../projects/ski-status/data/runtime-icons.json' with { type: 'json' };
+import { skiArchiveIndexUrl } from '../../shared/skiArchive.ts';
+import { skiAssetUrl, skiRuntimeIconFile } from '../../shared/skiAssets.ts';
+import { passIconUrls } from '../../src/features/ski-status/passIcons.ts';
+import { benchmarkHeader, serveSkiMapBenchmark, skiStylePath } from '../ski-map-fixtures.ts';
+
+const headers = { [benchmarkHeader]: '1' };
+const server = createServer((request, response) => {
+    // A 404 distinguishes a handoff to the normal asset server from a fixture.
+    serveSkiMapBenchmark(request, response, error => response.writeHead(error ? 500 : 404).end());
+});
+let root: string;
+let origin: string;
+
+beforeAll(async () => {
+    root = await mkdtemp(join(tmpdir(), 'ski-map-icons-'));
+    vi.stubEnv('SKI_ASSETS_ROOT', root);
+    await mkdir(join(root, 'runtime/pass-icons'), { recursive: true });
+    await writeFile(join(root, 'runtime/pass-icons/ikon.png'), 'must still go through checksum validation');
+    server.listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Missing fixture server address');
+    origin = `http://127.0.0.1:${address.port}`;
+});
+
+afterAll(async () => {
+    vi.unstubAllEnvs();
+    await server[Symbol.asyncDispose]();
+    if (root) await rm(root, { recursive: true, force: true });
+});
+
+describe('ski map benchmark server', () => {
+    it('substitutes only missing, registered icons in a partial asset directory', async () => {
+        const file = 'resort-icons/alta.png';
+        const resort = skiAssetUrl(skiRuntimeIconFile(file, icons[file]));
+        for (const path of [passIconUrls.epic, resort]) {
+            const response = await fetch(origin + path, { headers });
+            expect(response.status).toBe(200);
+            expect(response.headers.get('content-type')).toBe('image/png');
+        }
+        for (const path of [passIconUrls.ikon, resort.replace(icons[file], '0'.repeat(64)), resort + '/extra']) {
+            expect((await fetch(origin + path, { headers })).status).toBe(404);
+        }
+    });
+
+    it('leaves ordinary pages and writes alone, even on fixture paths', async () => {
+        const style = skiStylePath + '?key=browser-test-key';
+        for (const path of [style, skiArchiveIndexUrl, passIconUrls.epic, '/']) {
+            const response = await fetch(origin + path);
+            expect(response.status).toBe(404);
+            expect(response.headers.has('content-security-policy')).toBe(false);
+            expect((await fetch(origin + path, { method: 'POST', headers })).status).toBe(404);
+        }
+    });
+});

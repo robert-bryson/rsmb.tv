@@ -1,11 +1,11 @@
 import { expect, type Page } from '@playwright/test';
 import type { StyleSpecification } from 'maplibre-gl';
-import { baseStyle, benchmarkHeader, fixtureIcon, hasIcons, iconPath, skiStyleUrl } from '../../../scripts/ski-map-fixtures.ts';
+import { setTimeout as delay } from 'node:timers/promises';
+import { baseStyle, benchmarkHeader, fixtureIcon, needsFixtureIcon, skiStyleUrl } from '../../../scripts/ski-map-fixtures.ts';
 import { skiArchiveIndexUrl } from '../../../shared/skiArchive.ts';
 
-export { baseStyle, hasIcons, skiStyleUrl };
 export const path = '/projects/ski-status/map';
-export const styleUrl = skiStyleUrl + '*';
+export const styleUrlGlob = skiStyleUrl + '*';
 
 // WebKit pauses every request when any Playwright route is installed. Under
 // contention, even unrelated module imports wait for the Node driver. Keep
@@ -24,16 +24,43 @@ export async function prepareBenchmark(page: Pick<Page, 'addInitScript' | 'emula
     }, skiStyleUrl);
 }
 
+function readPageTimings(page: Page) {
+    return page.evaluate(() => {
+        if (location.href === 'about:blank') return null;
+        const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+        const mark = (name: string) => performance.getEntriesByName(name, 'mark')[0]?.startTime;
+        return {
+            start: performance.timeOrigin,
+            dom: navigation?.domContentLoadedEventEnd || null,
+            canvas: mark('ski-map-canvas'),
+            ready: mark('ski-map-ready'),
+            layers: mark('ski-map-layers'),
+        };
+    }).catch(() => null);
+}
+
+// Read the marks during teardown. Bound the wait for an unresponsive renderer
+// so it cannot prevent the other pages' measurements from reaching the report.
+export async function skiMapTimings(pages: Page[], globe: boolean) {
+    const deadline = delay(5_000, null, { ref: false });
+    const samples = await Promise.all(pages.map(page => Promise.race([readPageTimings(page), deadline])));
+    const starts = samples.flatMap(sample => sample ? [sample.start] : []);
+    return {
+        navigationSpreadMs: starts.length ? Math.max(...starts) - Math.min(...starts) : null,
+        domContentLoadedMs: samples.map(sample => sample?.dom ?? null),
+        canvasAttachedMs: samples.map(sample => sample?.canvas ?? null),
+        readyMs: samples.map(sample => sample?.ready ?? null),
+        layersVisibleMs: globe ? samples.map(sample => sample?.layers ?? null) : undefined,
+    };
+}
+
 export async function prepare(page: Page, style: StyleSpecification | null = baseStyle) {
     await page.route('https://**/*', route => route.abort());
     await page.route(url => url.pathname === skiArchiveIndexUrl, route => route.fulfill({ json: [] }));
-    if (!hasIcons) {
-        // Keep the UI tests independent of the NAS in CI.
-        await page.route(iconPath, async route => {
-            await route.fulfill({ body: await fixtureIcon(), contentType: 'image/png' });
-        });
-    }
-    if (style) await page.route(styleUrl, route => {
+    await page.route(url => needsFixtureIcon(url.pathname), async route => {
+        await route.fulfill({ body: await fixtureIcon(), contentType: 'image/png' });
+    });
+    if (style) await page.route(styleUrlGlob, route => {
         expect(new URL(route.request().url()).searchParams.get('key')).toBe('browser-test-key');
         return route.fulfill({ json: style, headers: { 'access-control-allow-origin': '*' } });
     });

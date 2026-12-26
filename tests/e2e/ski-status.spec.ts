@@ -14,6 +14,7 @@ import runtimeIcons from '../../projects/ski-status/data/runtime-icons.json' wit
 import snowHistory from '../../projects/ski-status/data/snow-history.json' with { type: 'json' };
 import { SKI_TERRAIN_ROUTE, skiTerrainArchivePath, verifyRenderedSkiTerrain, verifySkiTerrainResponse } from '../../scripts/release-ski-terrain.ts';
 import { hasSkiAsset, readSkiAsset, skiAssetsRoot, skiTerrainAsset } from '../../scripts/ski-asset-files.ts';
+import { baseStyle, skiStylePath } from '../../scripts/ski-map-fixtures.ts';
 import { skiArchiveAssetUrl, skiArchiveIndexUrl, type SkiArchiveAsset } from '../../shared/skiArchive.ts';
 import { skiAssetUrl, skiRuntimeIconFile } from '../../shared/skiAssets.ts';
 import type { ResortReport } from '../../src/features/ski-status/conditions.ts';
@@ -22,7 +23,7 @@ import { readSkiMapCamera } from '../../src/features/ski-status/skiMapArea.ts';
 import { snowDepthTileEndpoint } from '../../src/features/ski-status/skiMapOverlays.ts';
 import { highwayShieldLayer, regionalRoadLayer, skiBrowseProjection } from '../../src/features/ski-status/skiMapStyle.ts';
 import { naipEndpoint, usgsTiles } from '../../src/features/ski-status/usgsImagery.ts';
-import { baseStyle, hasIcons, path, prepare, prepareBenchmark, skiStyleUrl, styleUrl } from './fixtures/ski-map.ts';
+import { path, prepare, prepareBenchmark, skiMapTimings, styleUrlGlob } from './fixtures/ski-map.ts';
 
 const hasTerrain = hasSkiAsset(skiTerrainAsset);
 const trailMapPeakLayer = 'ski-trail-map-peaks';
@@ -307,21 +308,50 @@ test('reports partial conditions and retains the last verified snapshot through 
 
 const skiMapModule = /\/SkiStatusMap(?:\.tsx|-[\w-]+\.js)(?:\?|$)/;
 
+test('retains startup timings for each page when a peer closes or stalls', { tag: '@ski-webkit' }, async ({ page, context }) => {
+    const closed = await context.newPage();
+    await closed.close();
+    const stalled = await context.newPage();
+    await stalled.goto('data:text/html,loading');
+    await stalled.evaluate(() => performance.mark('ski-map-canvas'));
+    await page.goto('data:text/html,ready');
+    const ready = await page.evaluate(() => {
+        performance.mark('ski-map-canvas');
+        const mark = performance.mark('ski-map-ready');
+        performance.mark('ski-map-layers');
+        return mark.startTime;
+    });
+    const timings = await skiMapTimings([stalled, closed, page], true);
+    expect(timings.canvasAttachedMs).toEqual([expect.any(Number), null, expect.any(Number)]);
+    expect(timings.readyMs).toEqual([null, null, ready]);
+    expect(timings.layersVisibleMs).toEqual([null, null, expect.any(Number)]);
+    expect(timings.navigationSpreadMs).toBeGreaterThanOrEqual(0);
+    expect((await skiMapTimings([closed], false)).navigationSpreadMs).toBeNull();
+});
+
 test('serves the startup benchmark fixtures on loopback without Playwright routing', { tag: '@ski-webkit' }, async ({ page, request }) => {
     await prepareBenchmark(page);
-    const stylePath = new URL(skiStyleUrl).pathname;
     const styles: Response[] = [];
     page.on('response', response => {
-        if (new URL(response.url()).pathname === stylePath) styles.push(response);
+        if (new URL(response.url()).pathname === skiStylePath) styles.push(response);
     });
-    const document = await page.goto(`${path}?status=all&view=map`);
+    const navigation = await page.goto(`${path}?status=all&view=map`);
     await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
     expect(styles).toHaveLength(1);
     const url = new URL(styles[0].url());
     expect(url.origin).toBe(new URL(page.url()).origin);
     expect(url.searchParams.get('key')).toBe('browser-test-key');
     expect(await styles[0].json()).toEqual(baseStyle);
-    expect(document?.headers()['content-security-policy']).toContain("connect-src 'self'");
+    expect(navigation?.headers()['content-security-policy']).toContain("connect-src 'self'");
+    // Exercise script isolation without sending a request to a real external host.
+    const blocked = await page.evaluate(() => new Promise<boolean>(resolve => {
+        const script = document.createElement('script');
+        script.onload = () => resolve(false);
+        script.onerror = () => resolve(true);
+        script.src = 'data:text/javascript,void(0)';
+        document.head.append(script);
+    }));
+    expect(blocked).toBe(true);
     expect(await page.evaluate(async path => (await fetch(path)).json(), skiArchiveIndexUrl)).toEqual([]);
     const width = await page.evaluate(async src => {
         const image = new Image();
@@ -330,7 +360,7 @@ test('serves the startup benchmark fixtures on loopback without Playwright routi
         return image.naturalWidth;
     }, passIconUrls.ikon);
     expect(width).toBeGreaterThan(0);
-    if (!hasIcons) expect(width).toBe(40);
+    if (!hasSkiAsset('runtime/pass-icons/ikon.png')) expect(width).toBe(40);
     // A request outside the benchmark page must not receive the test style.
     expect((await request.get(url.href)).headers()['content-type']).not.toContain('application/json');
     url.search = '';
@@ -4627,7 +4657,7 @@ test('centers the resort selected while the background style is being retried', 
     let release = () => {};
     const waiting = new Promise<void>(resolve => { release = resolve; });
     let requested = false;
-    await page.route(styleUrl, async route => {
+    await page.route(styleUrlGlob, async route => {
         requested = true;
         await waiting;
         await route.fulfill({ json: baseStyle, headers: { 'access-control-allow-origin': '*' } });
@@ -5107,7 +5137,10 @@ test('uses contrasting logo backings and explains missing operating reports on h
         const offset = (2 * image.width + Math.floor(image.width / 2)) * 4;
         return Array.from(image.data.slice(offset, offset + 4));
     }));
-    if (hasIcons) await expect.poll(backings).toEqual([[237, 245, 250, 255], [24, 41, 56, 255]]);
+    const logos: (keyof typeof runtimeIcons)[] = ['resort-icons/stowe.ico', 'resort-icons/alta.png'];
+    if (logos.every(file => hasSkiAsset(`runtime/${file}`))) {
+        await expect.poll(backings).toEqual([[237, 245, 250, 255], [24, 41, 56, 255]]);
+    }
 
     const center = resortPoint('stowe');
     const position = await renderer.evaluate((map, center) => map.project(center), center);
@@ -5217,7 +5250,7 @@ test('shows a mountain when a resort icon fails and restores the icons after a b
     await expect.poll(icons).toEqual({ mountain: true, available: true, missing: false, whaleback: true });
     expect(failedImage).toBe(true);
     unavailable = false;
-    await page.route(styleUrl, route => route.fulfill({ json: baseStyle, headers: { 'access-control-allow-origin': '*' } }));
+    await page.route(styleUrlGlob, route => route.fulfill({ json: baseStyle, headers: { 'access-control-allow-origin': '*' } }));
     await page.getByRole('button', { name: 'Retry background', exact: true }).click();
     await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
     await expect.poll(icons).toEqual({ mountain: true, available: true, missing: true, whaleback: true });
@@ -5239,7 +5272,7 @@ test('keeps a fallback dot if a pass image fails and restores the missing badge 
         .some(feature => feature.properties.areaId === 'whaleback'))).toBe(true);
 
     unavailable = false;
-    await page.route(styleUrl, route => route.fulfill({ json: baseStyle, headers: { 'access-control-allow-origin': '*' } }));
+    await page.route(styleUrlGlob, route => route.fulfill({ json: baseStyle, headers: { 'access-control-allow-origin': '*' } }));
     await page.getByRole('button', { name: 'Retry background', exact: true }).click();
     await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
     expect(await renderer.evaluate(map => map.getProjection())).toEqual(skiBrowseProjection);
@@ -5736,7 +5769,7 @@ test('keeps trail-map peaks on the fallback background and after a retry', async
         .some(feature => feature.properties.name === 'Jupiter Peak'), trailMapPeakLayer);
     await expect.poll(showsJupiter).toBe(true);
     expect(await renderer.evaluate(map => map.getGlyphs())).toBeNull();
-    await page.route(styleUrl, route => route.fulfill({ json: baseStyle, headers: { 'access-control-allow-origin': '*' } }));
+    await page.route(styleUrlGlob, route => route.fulfill({ json: baseStyle, headers: { 'access-control-allow-origin': '*' } }));
     await page.getByRole('button', { name: 'Retry background', exact: true }).click();
     await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
     await expect.poll(showsJupiter).toBe(true);
@@ -6168,7 +6201,7 @@ test('selects a directional parking approach and opens a driving marker with the
     // Driving controls must work while the basemap is still loading.
     let releaseStyle!: () => void;
     const pendingStyle = new Promise<void>(resolve => { releaseStyle = resolve; });
-    await page.route(styleUrl, async route => {
+    await page.route(styleUrlGlob, async route => {
         await pendingStyle;
         await route.fallback();
     }, { times: 1 });

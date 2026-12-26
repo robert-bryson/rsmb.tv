@@ -842,7 +842,10 @@ PLAYWRIGHT_WEBKIT=1 npm run test:e2e -- tests/e2e/ski-status.spec.ts --project=w
 
 ### Terrain fixture
 
-The browser tests use sample icons and a terrain fixture when the NAS is unavailable.
+The browser tests use the terrain fixture when the local archive is missing.
+Set `SKI_ASSETS_ROOT` to the local assets directory to test with real icons.
+The tests use a sample image for each missing pass or resort icon in the catalog.
+An unknown URL or an incorrect checksum still fails the request.
 The full archive check verifies the checksum and opens the Heavenly tooltips.
 With the full archive, the Sunlight test checks that only polygons receive a fill.
 The Whaleback test checks the zoom instruction for short routes.
@@ -948,10 +951,11 @@ The build validates and joins the static catalog once. The app still validates l
 The catalog chunk grew from 1.24 MB to 1.28 MB before compression. With gzip at level 6,
 it decreased from 276 kB to 272 kB.
 
-Run this check by itself. It builds the app in test mode and serves it on a temporary local port.
+Run this check by itself. It builds the app in Vite’s `trip-test` mode and serves it on a temporary local port.
+The build uses the real ski catalog and the tracked posts from CI. You can skip blog sync.
 Each repetition opens two cold pages of the same build per browser. The test enables touch,
 sets the device pixel ratio to 2, and checks that **Layers** opens. Only Chromium uses a 4× CPU slowdown.
-Set `SKI_ASSETS_ROOT` to use local icons. The test uses fixture icons if the files are missing.
+Use the [same icon files](#terrain-fixture) for each build you compare.
 
 ```bash
 npm run test:ski-map-performance -- --repeat-each=4
@@ -1042,7 +1046,9 @@ SKI_MAP_RUNNER_LOAD=1 SKI_MAP_WEBKIT_STRESS=1 npm run test:ski-map-performance -
 WebKit paused every request when the test installed a Playwright route. Even requests that
 did not match the route waited for the driver. In development, ten pages made more than
 2,000 requests. The MapLibre worker also waited for the driver to acknowledge its startup.
-The benchmark now serves the style, archive and fallback icons on the local test server.
+The local test server supplies the style, an empty archive index and any missing icons.
+Only benchmark pages send the `x-ski-map-benchmark: 1` header. The server restricts these
+pages to local resources. Other tests can still simulate network and style failures.
 A separate process handles the WebKit protocol. The app and the five-second limit stay the same.
 
 On December 26, 2026, the comparison used WebKit 27.2 on an M4 Pro. Each version ran twice
@@ -1072,10 +1078,17 @@ With a fresh Vite cache, the final three groups also passed. The slowest of 30 p
 3,175 ms. The runner load alone reproduced the problem without the six CPU workers.
 In one group per version, median readiness changed from 11,894 ms to 2,380 ms.
 
-Use `startedAt` in the test output to match a run to the system log in UTC. Check
-`navigationSpreadMs` for staggered starts and `maxRunnerDelayMs` for a busy test runner.
-Compare `domContentLoadedMs`, `canvasAttachedMs` and `readyMs` to locate the delay in each page.
-Run comparisons on a dedicated host or outside Game Mode. Keep failed runs in the results.
+Read the `ski-map-startup` attachment or the terminal output after each run.
+The test records available timings during cleanup, including after a failed interaction or timeout.
+Each position in the timing arrays refers to the same page. A `null` means the measurement
+was unavailable. Keep failed runs in the results. Do not count a missing time as zero.
+
+1. Check `status` and use `startedAt` to match the run to the system log in UTC.
+2. Check `navigationSpreadMs` for staggered starts and `maxRunnerDelayMs` for a busy test runner.
+3. Compare `domContentLoadedMs`, `canvasAttachedMs` and `readyMs` to locate a delay in each page.
+   For globe views, `layersVisibleMs` records when the test confirmed that **Layers** opened.
+
+Run comparisons on a dedicated host or outside Game Mode.
 
 On a Mac, use this command to list recent Game Mode changes without app names.
 An empty result does not establish the current state.
