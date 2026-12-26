@@ -517,8 +517,8 @@ test('keeps map controls within the phone viewport and gives the landscape map r
     await page.setViewportSize(sizes[0]);
     await prepare(page);
     await page.goto(`${path}?status=all&region=country%3AUS`);
+    await expectMapReady(page);
     const map = page.getByTestId('ski-status-map');
-    await expect(map).toHaveAttribute('data-map-state', 'ready');
     await page.getByRole('searchbox', { name: 'Search areas' }).focus();
     const nextControl = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
     await page.keyboard.press(nextControl);
@@ -2851,9 +2851,10 @@ test('keeps a resort camera photo visible around the crowded Jackson Hole base',
     const body = await sharp({ create: { width: 320, height: 180, channels: 3, background: '#abc' } }).jpeg().toBuffer();
     await page.route(image + '**', route => route.fulfill({ body, contentType: 'image/jpeg' }));
     await page.goto(path + '?area=jackson-hole-mountain-resort&mountain=3d&status=all');
+    // Allow the terrain project's startup time even when running in default Chromium.
+    await expect.poll(() => mapCamera(page)?.pitch, { timeout: 20_000 }).toBe(40);
     const pin = page.getByRole('button', { name: /^Mountain View .*Approximate area.*View snapshot/ });
     await expect(pin).toBeVisible({ timeout: 15000 });
-    await expect.poll(() => mapCamera(page)?.pitch).toBe(40);
     await pin.hover();
     const photo = page.locator('.ski-camera-preview img');
     await expect(photo).toBeVisible();
@@ -3186,19 +3187,24 @@ test('previews motion and tilts in place on the All resorts map without selectin
         return { now, setNow, restoreNow };
     }, mapModule);
     try {
-        await renderer.evaluate((map, time) => {
-            const midpoint = time.now();
-            const duration = 1200;
-            time.setNow(midpoint - duration / 2);
+        const zoom = { clock, duration: 1200 };
+        await renderer.evaluate((map, { clock, duration }) => {
+            const start = clock.now();
+            clock.setNow(start);
             map.easeTo({ zoom: 12.5, duration, easing: t => t });
-            time.setNow(midpoint);
-        }, clock);
+            clock.setNow(start + duration / 2);
+        }, zoom);
         await expect.poll(() => renderer.evaluate(map => ({
             zooming: map.isZooming(),
             zoom: map.getZoom(),
             tilting: map.getPitch() > 0 && map.getPitch() < 40,
             terrain: map.getTerrain()?.source,
         }))).toEqual({ zooming: true, zoom: 10.75, tilting: true, terrain: 'ski-surface-dem' });
+        await renderer.evaluate(async (map, { clock, duration }) => {
+            const end = map.once('moveend');
+            clock.setNow(clock.now() + duration / 2);
+            await end;
+        }, zoom);
     } finally {
         await clock.evaluate(time => time.restoreNow());
         await clock.dispose();

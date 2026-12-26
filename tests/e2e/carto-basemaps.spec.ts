@@ -86,6 +86,8 @@ for (const startup of ['normal', 'delayed module'] as const) {
     test.describe(`flight basemap rendering (${startup} startup)`, () => {
         // Keep software WebGL work bounded on CI while exercising the real renderer.
         test.use({ viewport: { width: 800, height: 600 }, reducedMotion: 'reduce' });
+        // Capturing a single software-rendered WebGL frame can take over five seconds.
+        const expectPixels = expect.configure({ timeout: 15_000 });
 
         for (const { initialStyle, initialLabel, initialColor, basemap, selectedColor } of [
             { initialStyle: 'positron', initialLabel: 'Light', initialColor: 'red', basemap: 'Voyager', selectedColor: 'green' },
@@ -124,7 +126,7 @@ for (const startup of ['normal', 'delayed module'] as const) {
                     const clip = await canvas.boundingBox();
                     if (!clip) throw new Error('The ready globe has no visible canvas');
                     const readPixels = () => page.screenshot({ clip }).then(basemapPixels);
-                    await expect.poll(async () => (await readPixels())[initialColor]).toBeGreaterThan(10_000);
+                    await expectPixels.poll(async () => (await readPixels())[initialColor]).toBeGreaterThan(10_000);
                     if (startup === 'delayed module') expect(moduleDelayed).toBe(true);
                     await page.getByRole('button', { name: 'Toggle layer options' }).click();
                     await page.getByRole('button', { name: `Basemap (${initialLabel})`, exact: true }).click();
@@ -140,7 +142,7 @@ for (const startup of ['normal', 'delayed module'] as const) {
                     await expect(page.getByText('Loading globe...', { exact: true })).toHaveCount(0);
                     await canvas.waitFor({ state: 'visible' });
                     // Each style has its own color. Wrong styles and blank globes must fail too.
-                    await expect.poll(async () => {
+                    await expectPixels.poll(async () => {
                         const pixels = await readPixels();
                         return {
                             oldTilesVisible: pixels[initialColor] >= 1_000,

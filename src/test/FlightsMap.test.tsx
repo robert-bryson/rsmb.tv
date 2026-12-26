@@ -458,6 +458,41 @@ describe('globe lifecycle', () => {
         expect(renderer.view).toEqual(fitted);
     });
 
+    it('keeps the reset URL clear when the globe pauses between animation frames', () => {
+        vi.useFakeTimers();
+        renderMap('?lat=40.695&lng=-120.36&alt=0.57');
+        act(() => renderer.props.onGlobeReady?.());
+        act(() => vi.advanceTimersByTime(0));
+        fireEvent.click(screen.getByRole('button', { name: 'Reset globe view to default position' }));
+        const location = screen.getByTestId('location');
+        expect(location).toBeEmptyDOMElement();
+
+        // A slow frame can outlast the debounce after the URL has already changed.
+        renderer.view = { lat: 40.2084, lng: -108.1304, altitude: 1.373 };
+        emitControl('change');
+        act(() => vi.advanceTimersByTime(300));
+        expect(location).toBeEmptyDOMElement();
+
+        emitControl('start');
+        renderer.view = { lat: 41, lng: -110, altitude: 1 };
+        emitControl('end');
+        expect(location).toHaveTextContent('lat=41&lng=-110&alt=1');
+    });
+
+    it('lets explicit globe rotation take over a pending reset', () => {
+        vi.useFakeTimers();
+        renderMap('?lat=10&lng=20&alt=1');
+        act(() => renderer.props.onGlobeReady?.());
+        act(() => vi.advanceTimersByTime(0));
+        fireEvent.click(screen.getByRole('button', { name: 'Reset globe view to default position' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Rotate globe' }));
+        renderer.view = { lat: 39.8283, lng: -97, altitude: 2 };
+        emitControl('change');
+        fireEvent.click(screen.getByRole('button', { name: 'Stop globe rotation' }));
+        act(() => vi.advanceTimersByTime(300));
+        expect(screen.getByTestId('location')).toHaveTextContent('lat=39.8283&lng=-97&alt=2');
+    });
+
     it('does not replace a route transition with an immediate URL camera echo', () => {
         vi.useFakeTimers();
         vi.mocked(window.matchMedia).mockReturnValue({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() } as unknown as MediaQueryList);

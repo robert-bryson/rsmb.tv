@@ -36,6 +36,19 @@ function config(root: string, extra: InlineConfig = {}): InlineConfig {
 }
 
 describe('hosted public asset output', () => {
+    it('compacts the two Flights startup files without changing their source data', async () => {
+        const root = fixture();
+        const files = ['flights.geojson', 'visitedAirports.geojson'];
+        const data = { type: 'FeatureCollection', features: [{ properties: { name: 'Los Angeles', lat: 33.94 } }] };
+        const source = JSON.stringify(data, null, 2);
+        for (const file of files) fs.writeFileSync(path.join(root, 'public/data/flights', file), source);
+        await build(config(root));
+        for (const file of files) {
+            expect(fs.readFileSync(path.join(root, 'dist/data/flights', file), 'utf8')).toBe(JSON.stringify(data));
+            expect(fs.readFileSync(path.join(root, 'public/data/flights', file), 'utf8')).toBe(source);
+        }
+    });
+
     it.each(['production', 'development'])('excludes local trip files from a %s build while preserving hosted assets', async mode => {
         const root = fixture();
         await build(config(root, { mode }));

@@ -38,6 +38,14 @@ export function publicAssetsPlugin(): Plugin {
                     return relative !== 'data/trips' && !relative.startsWith('data/trips/') && !generated.has(relative);
                 },
             });
+            // Both files load before the globe can show airports. Keep the tracked
+            // GeoJSON readable and omit indentation from the hosted copies.
+            for (const relative of ['data/flights/flights.geojson', 'data/flights/visitedAirports.geojson']) {
+                if (generated.has(relative) || !fs.existsSync(path.join(config.publicDir, relative))) continue;
+                const file = path.join(output, relative);
+                const data = JSON.parse(await fs.promises.readFile(file, 'utf8'));
+                await fs.promises.writeFile(file, JSON.stringify(data));
+            }
         },
     };
 }
