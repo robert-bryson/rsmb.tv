@@ -283,10 +283,10 @@ function sameSource(a: ResortReport['source'], b: ResortReport['source']) {
 type BulletinPeriod = 'morning' | 'afternoon';
 type Bulletin = ResortReport & { nordic?: { period?: BulletinPeriod } };
 
-function reportedPeriod(report: ResortReport): BulletinPeriod | undefined {
+function localPeriod(report: ResortReport, timestamp = report.reportedAt): BulletinPeriod | undefined {
     const zone = areaTimeZones.get(report.areaId);
-    if (!zone || !report.reportedAt) return;
-    const time = Date.parse(report.reportedAt);
+    if (!zone || !timestamp) return;
+    const time = Date.parse(timestamp);
     const clock = new Intl.DateTimeFormat('en-US', { timeZone: skiTimeZone(zone, time), hour: '2-digit', hourCycle: 'h23' });
     return Number(clock.format(time)) < 12 ? 'morning' : 'afternoon';
 }
@@ -296,8 +296,12 @@ export function laterNordicBulletin(previous: Bulletin, next: Bulletin,
     if (first === second || previous.areaId !== next.areaId || !nordicAreas.has(next.areaId) ||
         !previous.reportedOn || previous.reportedOn !== next.reportedOn || !sameSource(previous.source, next.source)) return;
     // A public snapshot can supply a clock even after the private journal expires.
-    const priorPeriod = first ?? reportedPeriod(previous);
-    const nextPeriod = second ?? reportedPeriod(next);
+    const priorPeriod = first ?? localPeriod(previous);
+    const nextPeriod = second ?? localPeriod(next);
+    // Fresh hosted runners have no private label. After local noon a morning
+    // report cannot prove that service resumed after an untimed withdrawal.
+    if (!priorPeriod && previous.status === 'unknown' && nextPeriod === 'morning' &&
+        isSkiingStatus(next.status) && localPeriod(next, next.retrievedAt) === 'afternoon') return previous;
     if (!priorPeriod || !nextPeriod || priorPeriod === nextPeriod) return;
     return priorPeriod === 'afternoon' ? previous : next;
 }

@@ -1140,6 +1140,8 @@ Automatic transitions count as scheduled. If one feed fails, the other keeps its
 The operating lift field can contain a count or a list of names. Count each listed lift once, including the conveyor.
 Reject duplicate names, unknown names and counts above seven.
 Check the operator's notes for a hold, closure or scheduled opening.
+Apply a general hold to all lifts. If a notice lists several lifts, apply the hold to each lift in that list.
+Read separate operating statements in the same sentence independently.
 If a note contradicts the operating list, withhold the lift count and mark skiing as unverified.
 Keep the dated snow measurements. A notice about a different chair does not cancel the listed service.
 Keep the trail count numeric. The report time applies to the summary. It cannot confirm when an individual lift ran.
@@ -1338,7 +1340,9 @@ Compare seven complete days before drawing conclusions about a new provider.
   On the same day, an afternoon update takes precedence over a delayed morning update.
   Reject a time that contradicts the label. Reject an afternoon update before local noon.
   The private journal stores the update period. The public report keeps the original date and any published time.
-  Without a label or time, the collector uses receipt order for updates on the same day.
+  The hourly GitHub runner loses the private label between runs. After local noon, a morning report cannot
+  restore service after a same-day withdrawal with no known time or label. An afternoon report can restore it.
+  Otherwise, use receipt order when a label or time is missing.
   A grooming update alone cannot confirm skiing. Only an explicit closure can confirm a season end.
   Keep the distances separate because the routes can overlap. The private audit and personal status command show the distances.
   The public v1 report includes the daily status. A date-only confirmation expires at local midnight.

@@ -372,11 +372,16 @@ function northOperatingLifts(text: string, notes: string) {
     // A warning for a different chair or a tubing schedule does not cancel this list.
     const restriction = /\b(?:(?:wind |weather |mechanical |on )hold|on standby|scheduled|closed|not (?:open|running|operating))\b/;
     const holdLabel = /[:–—-]\s*hold\b|\bhold\s*$/;
-    for (const clause of notes.toLowerCase().split(/[.!?;\n]|\b(?:while|but)\b/)) {
-        const all = /(?:^\s*|\ball (?:the )?)(?:lifts|chairs)\b/.test(clause);
-        const named = names.some(name => clause.includes(name));
-        if (/\bno (?:lifts|chairs) (?:are )?(?:running|operating|open)\b/.test(clause)) return;
-        if ((all || named) && (restriction.test(clause) || holdLabel.test(clause))) return;
+    for (const sentence of notes.toLowerCase().split(/[.!?;\n]|\b(?:while|but)\b/)) {
+        if (/\bno (?:lifts|chairs) (?:are )?(?:running|operating|open)\b/.test(sentence)) return;
+        let applies = false;
+        for (const clause of sentence.split(/,|\band\b/)) {
+            const all = /(?:^\s*|\ball )(?:the )?(?:lifts|chairs)\b/.test(clause);
+            applies ||= all || names.some(name => clause.includes(name));
+            if (applies && (restriction.test(clause) || holdLabel.test(clause))) return;
+            // A list can share a hold. An explicit operating status ends that list.
+            if (/\b(?:open|operating|running)\b/.test(clause)) applies = false;
+        }
     }
     return { open };
 }

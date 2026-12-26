@@ -97,11 +97,22 @@ describe('priority resort reports', () => {
         'Sunrise Quad is on wind hold.', 'All lifts are on wind hold.', 'No lifts operating today.',
         'Sunrise Quad scheduled to open at noon.', 'Sunrise Quad is closed.', 'Lifts are on standby.', 'Sunrise Quad: wind hold.',
         'Sunrise Quad: HOLD', 'All chairs on mechanical hold.', 'Sunrise Quad is not open.',
+        'The lifts are on wind hold.', 'The chairs are closed.',
+        'Sunrise Quad and Dreamer Quad are on wind hold.',
+        'Dreamer Quad is open, Sunrise Quad is on wind hold.',
     ])('withholds conflicting 49° North service while keeping snowfall for %s', notes => {
         const row = parse(bulletin('Sunrise Quad', notes));
         expect(row).toMatchObject({ status: 'unknown', snowfallCm: 5.08 });
         expect(row.lifts?.open).toBeUndefined();
         expect(skiDayStatus(row, Date.parse(now))).toBe('unknown');
+    });
+
+    it.each([
+        'Sunrise Quad is open and Dreamer Quad is on wind hold.',
+        'Sunrise Quad is open, Dreamer Quad is on wind hold.',
+        'Dreamer Quad is on wind hold and Sunrise Quad is open.',
+    ])('keeps an operating lift when the hold applies to another lift in %s', notes => {
+        expect(parse(bulletin('Sunrise Quad', notes))).toMatchObject({ status: 'limited', lifts: { open: 1 } });
     });
 
     it('separates unrelated notes from current operations and rejects impossible lift totals', () => {
