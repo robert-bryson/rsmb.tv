@@ -5,7 +5,7 @@ import { parseArgs } from 'node:util';
 import { isLinkOnlyReport } from '../../../shared/skiConditionsScope.ts';
 import { chamonixAreas, reportOrigin } from '../../../shared/skiReportOrigin.ts';
 import { coverageAreas, priorityIds } from './coverage-registry.ts';
-import { conditionsReportSources } from './conditions-report-sources.ts';
+import { conditionsReportSources, hostedOperatorSuspensions } from './conditions-report-sources.ts';
 import { availableCandidates } from './operator-candidates.ts';
 import { operatorSnowAreas } from './operator-snow-source.ts';
 import { providerFamily } from './provider-dependency.ts';
@@ -113,7 +113,9 @@ export function sourceInventory() {
         const eligible = partnerId && !isLinkOnlyReport(area) && !hosted.length;
         const count = reportUrl && shared.get(new URL(reportUrl).hostname)?.length;
         const candidate = availableCandidates.find(row => row.areaId === areaId);
-        const next = suspensions.has(areaId) ? 'keep suspended' : candidate && !candidate.original ? 'optional private trial'
+        const hostedSuspended = hostedOperatorSuspensions.get(areaId);
+        const next = suspensions.has(areaId) ? 'keep suspended' : hostedSuspended ? 'review hosted access'
+            : candidate && !candidate.original ? 'optional private trial'
             : candidate ? 'review private trial' : direct.has(areaId) ? 'measure reliability'
             : service !== 'downhill' ? 'check activity report'
             : !reportUrl ? 'find report' : count && count > 1 ? 'check shared site' : 'check operator';
@@ -121,7 +123,7 @@ export function sourceInventory() {
         const observations = personalFeeds.filter(feed => feed.areaId === areaId).map(feed => ({
             ...feed, zone: area.zone, personal: true, hosted: hostedFeeds.some(row => row.areaId === areaId && row.adapter === feed.adapter),
         }));
-        return { ...area, sources, observations, candidate, direct: direct.has(areaId), next, suspended: suspensions.get(areaId),
+        return { ...area, sources, observations, candidate, direct: direct.has(areaId), next, suspended: suspensions.get(areaId), hostedSuspended,
             missingEvidence: missingEvidence(areaId),
             evidence: requirements[service], partnerCandidate: eligible ? partnerId : undefined };
     });

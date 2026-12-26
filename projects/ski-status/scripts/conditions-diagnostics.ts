@@ -21,6 +21,7 @@ export function pollResult(result: PromiseSettledResult<unknown>): PollResult {
 type Channel = 'resort' | 'operator' | 'regional' | 'station' | 'snow' | 'terrain' | 'forecast' | 'summit';
 type Freshness = 'current' | 'stale' | 'undated' | 'missing' | 'inconclusive';
 export const nordicEvidence = z.object({
+    period: z.enum(['morning', 'afternoon']).optional(),
     openKm: z.number().nonnegative().optional(), openPercent: z.number().min(0).max(100).optional(),
     trackedKm: z.number().nonnegative(), skateKm: z.number().nonnegative(), groomedLast24h: z.boolean().optional(),
 });

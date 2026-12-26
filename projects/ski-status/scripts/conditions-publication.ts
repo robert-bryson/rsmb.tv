@@ -3,7 +3,7 @@ import { skiForecastMaxRefreshAgeMinutes } from '../../../shared/skiConditionsCa
 import { decisionFeedTime, decisionTime } from '../../../shared/skiReportOrigin.ts';
 import {
     catalogReport, conditionsFileDigest, conditionsManifestSchema, forecastSnapshotSchema, isCurrentForecast, isStationOnlyReport,
-    matchesOperatingStatus, mergeResortReports, mergeSnowStations, reportAgeHours, reportAgeLabel, reportSnapshotSchema, skiDayStatus,
+    laterNordicBulletin, matchesOperatingStatus, mergeResortReports, mergeSnowStations, reportAgeHours, reportAgeLabel, reportSnapshotSchema, skiDayStatus,
     withSnowStation, withdrawsService,
     type BaseForecast, type ResortReport,
 } from '../../../src/features/ski-status/conditions.ts';
@@ -432,7 +432,12 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
         const prior = directByArea.get(area.areaId);
         const cacheKey = name + '/' + area.areaId;
         const incoming = currentReportsByArea.get(area.areaId);
-        const { summary, row } = retainReport(prior, incoming, observedAt, kind, Boolean(parts && !parts.snow));
+        const data = nordic.get(area.areaId);
+        const cached = selection?.state.nordic[area.areaId];
+        const previousData = prior && cached?.reportedOn === prior.reportedOn && cached?.reportedAt === prior.reportedAt
+            ? cached?.data : undefined;
+        const delayed = prior && incoming && laterNordicBulletin(prior, incoming, previousData?.period, data?.period) === prior;
+        const { summary, row } = retainReport(prior, delayed ? prior : incoming, observedAt, kind, Boolean(parts && !parts.snow));
         if (row) {
             currentReportsByArea.set(area.areaId, row);
             if (observations) observations[cacheKey] = row;
@@ -478,11 +483,9 @@ export async function publishConditions<T extends PilotArea, F extends PilotArea
             if (row?.terrain) details.terrain = { ...outcome, ...terrainEvidence(row, observedAt) };
             else details.snow = { ...outcome, ...snowEvidence(area.areaId, row?.snowReportedAt ?? row?.reportedAt, row?.retrievedAt, observedAt) };
         } else if (operations) {
-            const data = nordic.get(area.areaId);
             const reportedOn = observation?.reportedOn;
             const reportedAt = observation?.reportedAt;
-            const cached = selection?.state.nordic[area.areaId];
-            const accepted = data && poll === 'accepted' && reportedOn && reportedOn === incoming?.reportedOn &&
+            const accepted = data && !delayed && poll === 'accepted' && reportedOn && reportedOn === incoming?.reportedOn &&
                 reportedAt === incoming.reportedAt && observation.status === incoming.status;
             if (accepted && selection) selection.state.nordic[area.areaId] = { reportedOn, reportedAt, data };
             details.resort = { ...outcome, ...resortEvidence(observation, prior, incoming, observedAt, cacheKey, selection?.state.disputedAt),

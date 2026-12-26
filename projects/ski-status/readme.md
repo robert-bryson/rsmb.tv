@@ -1082,9 +1082,9 @@ An unverified clock cannot establish freshness. A reopening plan cannot confirm 
 
 The December 9 implementation check returned 341 base forecasts, 16 summit forecasts, and 35 area records.
 Nine records met the ski-day rule at that check.
-The default release collector checks 31 resort summaries and 59 ski association reports.
-The summaries include 19 direct operator reports and 12 platform reports.
-It checks 43 Japanese areas in one request. The [source inventory](#daily-coverage) lists all 133 configured areas.
+The default release collector checks 30 resort summaries and 59 ski association reports.
+The summaries include 18 direct operator reports and 12 platform reports.
+It checks 43 Japanese areas in one request. The [source inventory](#daily-coverage) lists all 132 configured areas.
 Only a successful resort summary poll can pass the initial publication check.
 Eight more Dolomiti regions supply only named terrain.
 The Open Data Hub requests use the ski-status URL as their referrer. [Local check results](../../docs/reviews/2026-12-09-ski-status-live-data-improvement-plan.md#what-is-available) · [Open Data Hub request quotas](https://docs.opendatahub.com/use-data/authentication-and-access/quotas-and-tools/)
@@ -1096,6 +1096,11 @@ Big White supplies its alpine snow depth and dated open lift and trail counts. C
 Brundage returned HTTP 403. The collector skips that page on all installations, including those with an empty journal.
 The personal map uses the independent regional report. The default hosted collector has no Brundage operating source.
 Keep the link for manual checks. Review access before you enable the adapter again.
+
+[Garnet Hill](https://www.garnet-hill.com/outdoor-center/winter-sports/trail-conditions/) repeatedly returned HTTP 403 on GitHub.
+Each hosted run starts with a new request journal. The [hosted source list](scripts/conditions-report-sources.ts) suspends this page across runs.
+Keep the official link and the forecast. The personal collector uses its own access checks.
+Before you remove the suspension, confirm that the operator permits hosted collection and verify access from the hosted runner.
 
 Jay Peak reports a snow-depth range and named lifts.
 Its timestamp omits the year. The collector accepts it on a matching local ski day.
@@ -1132,6 +1137,17 @@ The collector checks the resort, local time, UTC offset, dated opening text and 
 The [separate lift report](https://skifernie.com/wp-content/themes/kallyas-child/reportData/liftReport.json) dates ten named lifts.
 Automatic transitions count as scheduled. If one feed fails, the other keeps its own clock. The inventory alone cannot confirm skiing or a resort total.
 [49° North](https://www.ski49n.com/mountain-info/expanded-conditions) publishes a dated report with separate snow and weather rows.
+The operating lift field can contain a count or a list of names. Count each listed lift once, including the conveyor.
+Reject duplicate names, unknown names and counts above seven.
+If “Closed today” replaces the operating list, record zero operating lifts. The field can include “POWER OUTAGE”.
+Keep the status unknown if the report still lists open trails.
+Check the operator's notes for a hold, closure or scheduled opening.
+Apply a general hold to all lifts. If a notice lists several lifts, apply the hold to each lift in that list.
+Read separate operating statements in the same sentence independently.
+If a note contradicts the operating list, withhold the lift count and mark skiing as unverified.
+Keep the dated snow measurements. A notice about a different chair does not cancel the listed service.
+Keep the trail count numeric. The report time applies to the summary. It cannot confirm when an individual lift ran.
+Check the [lift inventory](https://www.ski49n.com/mountain-info/trail-map-stats) before you change the accepted names.
 Confirm a closure only if the operator gives a full-day date range that includes the report day.
 Check the stated weekdays against the dates. Both the open chair count and the open trail count must be zero.
 Keep the status unknown for a conditional notice, a night-only closure or conflicting counts.
@@ -1239,15 +1255,16 @@ npm run ski:sources -- --output .cache/ski-sources.json
 | Service | Areas | Personal sources | Default hosted sources | No operating source |
 | --- | ---: | ---: | ---: | ---: |
 | Downhill | 534 | 439 | 131 | 95 |
-| Nordic | 52 | 2 | 2 | 50 |
+| Nordic | 52 | 2 | 1 | 50 |
 | Indoor and dry slopes | 4 | 0 | 0 | 4 |
 | Heli and cat departures | 5 | 0 | 0 | 5 |
 | Area access | 3 | 0 | 0 | 3 |
-| **Catalog** | **598** | **441** | **133** | **157** |
+| **Catalog** | **598** | **441** | **132** | **157** |
 
 These counts show configured areas. Use `catalog[].current` for confirmed statuses at a cutoff.
 Use `rows[].sources` to check the publisher, provider family, collection modes, sector and report clocks.
 Use `rows[].observations` for separate snow and terrain feeds. These feeds cannot confirm daily service.
+Check `hostedSuspended` for a restriction on hosted collection only. A `suspended` entry applies to all collectors.
 The `direct` flag identifies an operator website or its own feed.
 The inventory lists 20 operator areas and 12 areas that use Report Pal or Open Data Hub.
 The `trials` list contains private candidates. These areas receive no credit for the candidate in the configured totals.
@@ -1318,8 +1335,17 @@ Compare seven complete days before drawing conclusions about a new provider.
   Nordic service, access routes and untimed lift lists cannot establish downhill skiing.
 - [Montana Snowbowl](https://www.montanasnowbowl.com/trails-report/index.php) dates the lift and trail tables together.
   Require an explicitly open chair or T-bar and a downhill run. Hours alone indicate a schedule. Closed lifts do not prove a full-day closure.
-- For Great Glen and Garnet Hill, require a dated open trail measure and positive classic or skate distance.
-  Keep Great Glen's local update time when supplied. Compare source times before accepting a delayed bulletin or its distances.
+- For [Great Glen](https://greatglentrails.com/snow-report/) and Garnet Hill, require a dated open trail measure and positive classic or skate distance.
+  Great Glen can label a morning or afternoon update and use an ordinal date. Keep the date on the bulletin.
+  If the bulletin omits the year, accept it only when the month and day match the current local ski day.
+  Use a local update time only if the operator gives a clock time. A new download cannot renew yesterday's report.
+  Compare source times before accepting a delayed bulletin or its distances.
+  On the same day, an afternoon update takes precedence over a delayed morning update.
+  Reject a time that contradicts the label. Reject an afternoon update before local noon.
+  The private journal stores the update period. The public report keeps the original date and any published time.
+  The hourly GitHub runner loses the private label between runs. After local noon, a morning report cannot
+  restore service after a same-day withdrawal with no known time or label. An afternoon report can restore it.
+  Otherwise, use receipt order when a label or time is missing.
   A grooming update alone cannot confirm skiing. Only an explicit closure can confirm a season end.
   Keep the distances separate because the routes can overlap. The private audit and personal status command show the distances.
   The public v1 report includes the daily status. A date-only confirmation expires at local midnight.
@@ -1367,8 +1393,11 @@ The [Mountain West readers](scripts/mountain-associations.ts) cover another 29 a
 - [Colorado Ski Country](https://www.coloradoski.com/snow-report/) supplies 18 mapped areas in [one feed](https://snow.coloradoski.com/view/publicreport-feed).
   Match the member ID, name, open group and `resort.is_open`. The site uses these fields even when the legacy `resort_status` string says closed.
   Require a timestamp with an offset and positive lift and downhill trail counts. Omit a total if a trail category is incomplete.
+  If a category has no capacity value, accept only a blank open count for that category. Use the other verified categories.
 - [Ski Utah](https://www.skiutah.com/snowreport/) supplies 11 mapped areas. Check the dated resort card against the [print table](https://www.skiutah.com/snowreport/print).
   Match the service ID, name, base and 24-hour snowfall. Check the timestamp and snow values for closures and countdowns too.
+  A card with an opening date of TBA can omit the base depth if it shows only zero snowfall and all six print values are zero.
+  Keep the status unknown in this case.
   Require an open bulletin and positive lift and run counts to confirm skiing.
   Neither the print time nor the snow report time dates individual lifts. Keep Park City's separate Vail inventory.
 
@@ -1436,7 +1465,7 @@ The [request budget and measurements](../../docs/reviews/2026-12-15-ski-status-r
 | Mount Washington, Jay Peak and Montana Snowbowl | Six daily windows, including two midday checks | Wait for the next window |
 | Other downhill operator pages, Mt. Bachelor and state associations | Four daily windows | Wait for the next window |
 | Chamonix and 4 Vallées | 07:45, 09:15, 10:45, 12:45, 14:30 and 16:40 local time | Wait for the next window |
-| Great Glen and Garnet Hill | Three daily windows | Wait for the next window |
+| Great Glen and personal collection at Garnet Hill | Three daily windows | Wait for the next window |
 | Mountain News, if enabled | Three staggered local windows | Wait for the next window |
 | Vail in personal mode | Three daily windows | Wait for the next window |
 | OnTheSnow in personal mode | Three daily windows and at most one morning follow-up per regional page | Wait for the next window |
@@ -1629,7 +1658,8 @@ The local preview reads `.cache/ski-status/`. Use `VITE_SKI_CONDITIONS_LOCAL=0` 
 Use `npm run ski:status` before opening the personal map. The hosted collector excludes Red Lodge, OnTheSnow and Vail page data.
 When the hosted reader removes a personal bulletin, it discards the bulletin's status, counts and snow summary.
 It keeps independent terrain and SNOTEL readings with their own sources and times. Other eligible providers and forecasts remain available.
-A Loveland daily report needs a dated heading and consistent lift, trail and acreage counts. It cannot time individual lifts.
+The [Loveland report](https://skiloveland.com/snow-report/) needs a dated heading and consistent lift, trail and acreage counts.
+The comma before the year is optional. Use the local bulletin time for the daily report only.
 If all three open counts fall to zero, withdraw the previous skiing confirmation. Keep the status unknown until the operator confirms a closure.
 
 The collector processes reports before forecasts. It keeps a new hosted catalog in draft until both checks pass.

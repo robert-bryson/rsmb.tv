@@ -65,14 +65,15 @@ function coloradoReport(data: z.infer<typeof member>): Bulletin {
     const trails = { open: 0, total: 0 };
     let complete = true;
     for (const level of ['green', 'intermediate', 'black', 'expert']) {
-        const available = count.parse(snow['available_' + level + '_trails']);
+        const available = count.nullable().parse(snow['available_' + level + '_trails']);
         const open = snow['open_' + level + '_trails'];
         if (open === '') {
-            if (available) complete = false;
+            // An unreported category can have null capacity. It cannot establish a total.
+            if (available !== 0) complete = false;
             continue;
         }
         const value = count.parse(open);
-        if (value > available) throw new ProviderResponseError('inconsistent regional status');
+        if (available === null || value > available) throw new ProviderResponseError('inconsistent regional status');
         trails.open += value;
         trails.total += available;
     }
@@ -128,8 +129,8 @@ async function collectUtah() {
             const values = all(row, 'td').map(clean);
             if (values.length !== 6 || !values.every(value => /^\d{1,4}$/.test(value))) throw new ProviderResponseError('missing terrain data');
             const state = clean(one(card, '.resort-status .title'));
-            const countdown = /^(?:\d+ Days? until open for winter|TBA Opening day to be announced)$/.test(state);
-            const withdrawn = countdown || /^Closed\b/.test(state);
+            const tba = state === 'TBA Opening day to be announced';
+            const withdrawn = tba || /^\d+ Days? until open for winter$/.test(state) || /^Closed\b/.test(state);
             if (!withdrawn && !/^Open \d{1,2}:\d\d [AP]M - \d{1,2}:\d\d [AP]M$/.test(state)) {
                 throw new ProviderResponseError('inconsistent regional status');
             }
@@ -139,7 +140,9 @@ async function collectUtah() {
             const reportedAt = isoTime.parse(timestamp.replace(' ', 'T'));
             const facts = all(card, '.snowfall dl .snowfall-item').map(clean);
             const [base, snow, , runs, lifts] = values;
-            if (!facts.includes('base total ' + base + '”') || !facts.includes('24 hours ' + snow + '”')) {
+            // The TBA card can show only 24-hour snowfall. Accept it solely as a withdrawal.
+            const emptyTba = tba && facts.length === 1 && values.every(value => value === '0');
+            if (!facts.includes('24 hours ' + snow + '”') || (!emptyTba && !facts.includes('base total ' + base + '”'))) {
                 throw new ProviderResponseError('inconsistent regional status');
             }
             if (withdrawn) return withdrawal(reportedAt, Number(lifts), Number(runs));

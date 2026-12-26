@@ -41,16 +41,20 @@ function inches(value: string) {
 }
 
 export function localClock(value: string, timeZone: string, allowsMixedClock = false) {
-    const match = /^(\w+) (\d{1,2})(?:st|nd|rd|th)?, (\d{4}) (\d{1,2}):([0-5]\d) ([ap]m)$/i.exec(value);
+    const match = /^(\w+) (\d{1,2})(st|nd|rd|th)?, (\d{4}) (\d{1,2}):([0-5]\d) ([ap]m)$/i.exec(value);
     if (!match) return;
-    const month = months.findIndex(item => item.toLowerCase() === match[1].toLowerCase()) + 1;
-    const hour = Number(match[4]);
-    const afternoon = match[6].toLowerCase() === 'pm';
+    const [, monthName, day, suffix, year, hours, minutes, period] = match;
+    const month = months.findIndex(item => item.toLowerCase() === monthName.toLowerCase()) + 1;
+    const date = Number(day);
+    const ordinal = date >= 11 && date <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][date % 10] ?? 'th';
+    if (suffix && suffix.toLowerCase() !== ordinal) return;
+    const hour = Number(hours);
+    const afternoon = period.toLowerCase() === 'pm';
     const clock24 = hour === 0 || hour > 12;
     if (!month || (clock24 && (!allowsMixedClock || hour > 23 || afternoon !== (hour >= 12)))) return;
     const pad = (value: number) => String(value).padStart(2, '0');
     const hour24 = clock24 ? hour : hour % 12 + (afternoon ? 12 : 0);
-    return drivingLocalTime(`${match[3]}-${pad(month)}-${pad(Number(match[2]))}T${pad(hour24)}:${match[5]}`, timeZone);
+    return drivingLocalTime(`${year}-${pad(month)}-${pad(date)}T${pad(hour24)}:${minutes}`, timeZone);
 }
 
 function fraction(value: string) {
@@ -351,6 +355,40 @@ function northStatus(notes: string, day: string, lifts: { open: number }, trails
     return lifts.open || trails.open ? 'unknown' : 'temporarily-closed';
 }
 
+// The operator includes the conveyor. Accept only complete names so a
+// scheduled opening or a wind hold cannot be counted as service.
+const northLifts = new Set([
+    'northern spirit high speed quad', 'grubstake double', 'dreamer quad', 'silver lode double',
+    'sunrise quad', 'angel peak double', 'gold fever conveyor',
+]);
+
+function northOperatingLifts(text: string, notes: string) {
+    // A day closure can replace the entire operating list during a power outage.
+    // It withdraws lift service even if the trail count has not changed.
+    if (/^closed today(?: power outage)?[.!]?$/i.test(text)) return { open: 0 };
+    const names = /^\d{1,3}$/.test(text) ? [] : text.toLowerCase().split(',').map(name => name.trim());
+    const open = names.length || Number(text);
+    if (open > northLifts.size || names.some(name => !northLifts.has(name)) || new Set(names).size !== names.length) {
+        throw Error('Invalid 49° North lift count or list');
+    }
+    if (!open) return { open };
+    // A warning for a different chair or a tubing schedule does not cancel this list.
+    const restriction = /\b(?:(?:wind |weather |mechanical |on )hold|on standby|scheduled|closed|not (?:open|running|operating))\b/;
+    const holdLabel = /[:–—-]\s*hold\b|\bhold\s*$/;
+    for (const sentence of notes.toLowerCase().split(/[.!?;\n]|\b(?:while|but)\b/)) {
+        if (/\bno (?:lifts|chairs) (?:are )?(?:running|operating|open)\b/.test(sentence)) return;
+        let applies = false;
+        for (const clause of sentence.split(/,|\band\b/)) {
+            const all = /(?:^\s*|\ball )(?:the )?(?:lifts|chairs)\b/.test(clause);
+            applies ||= all || names.some(name => clause.includes(name));
+            if (applies && (restriction.test(clause) || holdLabel.test(clause))) return;
+            // A list can share a hold. An explicit operating status ends that list.
+            if (/\b(?:open|operating|running)\b/.test(clause)) applies = false;
+        }
+    }
+    return { open };
+}
+
 function fortyNineNorth(document: Document, timeZone: string): DatedObservation {
     const stats = only(selectAll(document, '.mountain-stats .stats-box'));
     if (!stats || !/49(?:°| Degrees)? North/i.test(document.title)) throw Error('Missing 49° North report');
@@ -359,15 +397,13 @@ function fortyNineNorth(document: Document, timeZone: string): DatedObservation 
     if (!reportedAt) throw Error('Invalid 49° North report time');
     const value = (root: Element, label: string) => clean(only(selectAll(root, '.box > h4')
         .filter(node => clean(node) === label))?.nextElementSibling);
-    const count = (label: string) => {
-        const text = value(stats, label);
-        if (!/^\d{1,3}$/.test(text)) throw Error('Invalid 49° North terrain count');
-        return { open: Number(text) };
-    };
-    const lifts = count('Chairs Operating');
-    const trails = count('No. Trails Open');
-    const notes = value(stats, 'Special Notes');
-    const status = northStatus(notes, localSkiDate(Date.parse(reportedAt), timeZone), lifts, trails);
+    const trailCount = value(stats, 'No. Trails Open');
+    if (!/^\d{1,3}$/.test(trailCount)) throw Error('Invalid 49° North trail count');
+    const trails = { open: Number(trailCount) };
+    const notes = selectAll(stats, '.box > h4').filter(node => clean(node) === 'Special Notes')
+        .map(node => clean(node.nextElementSibling)).join('\n');
+    const lifts = northOperatingLifts(value(stats, 'Chairs Operating'), notes);
+    const status = lifts ? northStatus(notes, localSkiDate(Date.parse(reportedAt), timeZone), lifts, trails) : 'unknown';
     const snowByLocation = ['Base', 'Summit'].flatMap(location => {
         const row = only(selectAll(stats, '.row').filter(section =>
             clean(section.querySelector('.box > h3')) === location && value(section, '24 Hours')));
@@ -384,7 +420,8 @@ function fortyNineNorth(document: Document, timeZone: string): DatedObservation 
 // The snow report dates the available terrain. The operator explicitly excludes
 // short weather and mechanical interruptions from its separate lift page.
 function loveland(document: Document, timeZone: string): DatedObservation {
-    const clock = /^(\d{1,2}:\d\d [AP]M) REPORT [–—-] (\w+ \d{1,2}, \d{4})$/i.exec(clean(only(selectAll(document, 'table.report-8am h2'))));
+    const heading = clean(only(selectAll(document, 'table.report-8am h2')));
+    const clock = /^(\d{1,2}:\d\d [AP]M) REPORT [–—-] (\w+ \d{1,2}),? (\d{4})$/i.exec(heading);
     const report = only(selectAll(document, 'table.report-full'));
     if (!clock || !report || !/Loveland Ski Area/i.test(document.title)) throw Error('Missing Loveland bulletin');
     function counts(kind: 'lifts' | 'trails' | 'acres') {
@@ -400,7 +437,7 @@ function loveland(document: Document, timeZone: string): DatedObservation {
     if ([lifts, trails, acres].some(row => !row.total || Boolean(row.open) !== Boolean(lifts.open))) {
         throw Error('Inconsistent Loveland counts');
     }
-    return { reportedAt: localClock(`${clock[2]} ${clock[1]}`, timeZone),
+    return { reportedAt: localClock(`${clock[2]}, ${clock[3]} ${clock[1]}`, timeZone),
         observation: { lifts, trails, acres, status: winterStatus(lifts, trails) } };
 }
 
@@ -448,16 +485,26 @@ export function fourVallees(document: Document, zone: string, sector: string, pa
 function greatGlen(document: Document, timeZone: string, retrievedAt: string): DatedObservation {
     const title = only(selectAll(document, 'h1').filter(node => clean(node) === 'SNOW REPORT'));
     const header = title?.parentElement?.nextElementSibling;
-    const text = header && only(selectAll(header, 'p').map(clean).filter(line => /^\w+ \d{1,2}, \d{4}/.test(line)));
-    const date = text && /^(\w+ \d{1,2}, \d{4})(?: \((\d{1,2})(?::([0-5]\d))? ([ap]m)\))?$/i.exec(text);
+    const update = /^(?:(Morning|Afternoon) Update: )?(\w+ \d{1,2}(?:st|nd|rd|th)?)(?:, (\d{4}))?( \(.*\))?$/i;
+    const date = header && only(selectAll(header, 'p').map(node => update.exec(clean(node))).filter(match => match !== null));
+    if (!date) throw Error('Missing Great Glen report date');
+    const [, label, day, year, suffix] = date;
+    const time = suffix && /^ \((\d{1,2})(?::([0-5]\d))? ([ap]m)\)$/i.exec(suffix);
+    if (suffix && !time) throw Error('Invalid Great Glen report time');
+    const clock = time && `${time[1]}:${time[2] ?? '00'} ${time[3]}`;
+    const today = localSkiDate(Date.parse(retrievedAt), timeZone);
+    const stamp = localClock(`${day}, ${year ?? today.slice(0, 4)} ${clock ?? '12:00 pm'}`, timeZone);
+    const period = label ? label.toLowerCase() === 'morning' ? 'morning' : 'afternoon' : undefined;
+    const clockPeriod = time ? time[3].toLowerCase() === 'am' ? 'morning' : 'afternoon' : undefined;
+    if (!stamp || (!year && localSkiDate(Date.parse(stamp), timeZone) !== today) || (period && clockPeriod && period !== clockPeriod)
+        || ((clock || period === 'afternoon') && Date.parse(stamp) > Date.parse(retrievedAt))) {
+        throw Error('Invalid Great Glen report time');
+    }
     const block = only(selectAll(document, 'h3').filter(el => clean(el) === 'TRAILS STATUS'))?.closest('table');
-    if (!date || !block) throw Error('Missing Great Glen report date or table');
-    const clock = date[2] && `${date[2]}:${date[3] ?? '00'} ${date[4]}`;
-    const stamp = localClock(`${date[1]} ${clock || '12:00 pm'}`, timeZone);
-    if (!stamp || (clock && Date.parse(stamp) > Date.parse(retrievedAt))) throw Error('Invalid Great Glen report time');
+    if (!block) throw Error('Missing Great Glen trail table');
     const values = selectAll(block, 'td').map(clean);
     const value = (pattern: RegExp) => only(values.flatMap(row => pattern.exec(row)?.[1] ?? []));
-    const openPercent = Number(value(/^Total Open (\d+)%$/));
+    const openPercent = Number(value(/^Total Open:? (\d+)%$/));
     const trackedKm = Number(value(/^Tracked (\d+(?:\.\d+)?) km$/i));
     const skateKm = Number(value(/^Skate (\d+(?:\.\d+)?) km$/i));
     const grooming = value(/^Grooming \(24 hrs\) (Yes|No)$/i);
@@ -466,7 +513,7 @@ function greatGlen(document: Document, timeZone: string, retrievedAt: string): D
     }
     return {
         reportedOn: localSkiDate(Date.parse(stamp), timeZone), reportedAt: clock ? stamp : undefined,
-        nordic: { openPercent, trackedKm, skateKm, groomedLast24h: grooming.toLowerCase() === 'yes' },
+        nordic: { period: period ?? clockPeriod, openPercent, trackedKm, skateKm, groomedLast24h: grooming.toLowerCase() === 'yes' },
         observation: { status: openPercent && (trackedKm || skateKm) ? 'limited' : 'unknown' },
     };
 }

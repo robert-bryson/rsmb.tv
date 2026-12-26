@@ -58,7 +58,7 @@ const alpine = (state = 'ouvert') => ['Installations', 'Pistes'].map((panel, i) 
 describe('operator evidence', () => {
     it('isolates resort platforms, operator websites, associations and independent collection modes', () => {
         const inventory = sourceInventory();
-        expect(inventory.origins).toEqual({ operator: 20, hostedOperator: 19, platforms: 12 });
+        expect(inventory.origins).toEqual({ operator: 20, hostedOperator: 18, platforms: 12 });
         for (const row of conditionsReportSources('local').areas.filter(row => row.provider.kind === 'resort')) {
             const platform = ['Report Pal', 'Open Data Hub'].includes(row.provider.name);
             expect(reportOrigin(row.areaId, row.provider.name).kind).toBe(platform ? 'platform' : 'operator');
