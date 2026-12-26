@@ -866,6 +866,33 @@ cp "$work/terrain.pmtiles" tests/fixtures/ski-status/terrain.pmtiles
 )
 ```
 
+### Mobile map startup
+
+The map shows the globe through zoom 7.5. It changes smoothly to Mercator by zoom 8.5.
+Resort links open at zoom 9. At this scale, MapLibre can skip the globe depth pass on the first frame.
+The mountain view and tilted previews keep their fixed Mercator projection.
+
+Run the timing check separately from other tests. Each repetition opens two 390 × 844 pages in one Chromium browser.
+The pages have separate caches and share the graphics process. The test applies a 4× CPU slowdown.
+It reports milliseconds from navigation until the basemap and ski area source are ready.
+Each page has a five-second budget. The local background fixture excludes live provider latency.
+
+```bash
+SKI_MAP_PERFORMANCE=1 npm run test:e2e -- tests/e2e/ski-map-performance.spec.ts --project=chromium --workers=1 --repeat-each=6 --trace=off
+```
+
+On December 26, 2026, a local comparison used Chromium 161 on an Apple M4 Pro.
+It opened The Summit at Snoqualmie six times in pairs with the same Vite server and local terrain archive.
+
+| Time from navigation | Default globe transition | Earlier transition |
+| --- | ---: | ---: |
+| Median | 5,058 ms | 2,824 ms |
+| Slowest | 5,954 ms | 3,239 ms |
+| Pages over five seconds | 6 of 12 | 0 of 12 |
+
+A second check alternated the projections for eight pages each.
+The median time to the first frame with a queryable selected resort marker fell from 2,731 ms to 2,040 ms.
+
 ### Lighthouse
 
 The November 20, 2026 checks used Lighthouse 13.6.0. The previews used `vite build --mode test` and the live CARTO basemap. The checks used the default mobile settings and the desktop preset.

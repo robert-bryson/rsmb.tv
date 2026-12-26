@@ -35,7 +35,7 @@ import { addAreaLayers, addPassBadges, addResortImages, areaFeatures, filterPass
     pointLayer, resortIconLayer, selectionSource, sourceId } from './skiMapLayers';
 import { imagerySource, naipDetailSource, reliefMinZoom, reliefSource, revealSkiMapOverlay, snowDepthMaxZoom, snowDepthMinZoom, snowDepthSource, surfaceSource, syncSkiMapOverlays,
     watchImagery, type SkiMapOverlaySource } from './skiMapOverlays';
-import { addHighwayShieldImages, regionalRoadLayer, skiGlobeStyle, stateBoundaryLayer } from './skiMapStyle';
+import { addHighwayShieldImages, regionalRoadLayer, skiBrowseProjection, skiGlobeStyle, stateBoundaryLayer } from './skiMapStyle';
 import { isPeakLayer, peakLabel, peakHits, peakSource, syncPeakLayers } from './skiPeakLayers';
 import { MountainCameraPreview } from './SkiCameraPins';
 import { SkiMapPreview } from './SkiMapPreview';
@@ -418,8 +418,10 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
         }
         // Use the same projection for the draped tiles and projected landmarks,
         // including at intermediate zooms where the globe still distorts the map.
-        const projection = mountainMode || tilted ? 'mercator' : 'globe';
-        if (map.getProjection().type !== projection) map.setProjection({ type: projection });
+        const fixedMercator = Boolean(mountainMode || tilted);
+        if ((map.getProjection().type === 'mercator') !== fixedMercator) {
+            map.setProjection(fixedMercator ? { type: 'mercator' } : skiBrowseProjection);
+        }
         // Constrain keyboard and touch pitch as well as cameras from shared links.
         const overhead = !wants3d && Boolean(mountainMode || localArea);
         if ((map.getMaxPitch() === 0) !== overhead) map.setMaxPitch(overhead ? 0 : null);

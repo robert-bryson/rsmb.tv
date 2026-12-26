@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { expect, test, type JSHandle, type Locator, type Page, type Response } from '@playwright/test';
-import type { GeoJSONSource, Map as MapLibreMap, MapGeoJSONFeature, MapSourceDataEvent, StyleSpecification } from 'maplibre-gl';
+import type { GeoJSONSource, Map as MapLibreMap, MapGeoJSONFeature, MapSourceDataEvent } from 'maplibre-gl';
 import sharp from 'sharp';
 import packageMetadata from '../../package.json' with { type: 'json' };
 import areas from '../../projects/ski-status/data/areas.json' with { type: 'json' };
@@ -20,41 +20,18 @@ import type { ResortReport } from '../../src/features/ski-status/conditions.ts';
 import { passIconUrls } from '../../src/features/ski-status/passIcons.ts';
 import { readSkiMapCamera } from '../../src/features/ski-status/skiMapArea.ts';
 import { snowDepthTileEndpoint } from '../../src/features/ski-status/skiMapOverlays.ts';
-import { highwayShieldLayer, regionalRoadLayer } from '../../src/features/ski-status/skiMapStyle.ts';
+import { highwayShieldLayer, regionalRoadLayer, skiBrowseProjection } from '../../src/features/ski-status/skiMapStyle.ts';
 import { naipEndpoint, usgsTiles } from '../../src/features/ski-status/usgsImagery.ts';
+import { baseStyle, hasIcons, path, prepare, styleUrl } from './fixtures/ski-map.ts';
 
-const path = '/projects/ski-status/map';
-const styleUrl = 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json*';
 const hasTerrain = hasSkiAsset(skiTerrainAsset);
-const hasIcons = hasSkiAsset('runtime/pass-icons/ikon.png');
 const trailMapPeakLayer = 'ski-trail-map-peaks';
 const nearbyPeakLayer = 'ski-nearby-peaks';
-let fixtureIcon: Promise<Buffer> | undefined;
-const baseStyle: StyleSpecification = {
-    version: 8, sources: {}, layers: [{ id: 'background', type: 'background', paint: { 'background-color': '#171b24' } }],
-};
 
 type ReviewWindow = Window & {
     skiStatusMap?: MapLibreMap;
     resortIconRequestStates?: Set<string>;
 };
-
-async function prepare(page: Page, style: StyleSpecification | null = baseStyle) {
-    await page.route('https://**/*', route => route.abort());
-    await page.route(url => url.pathname === skiArchiveIndexUrl, route => route.fulfill({ json: [] }));
-    if (!hasIcons) {
-        // Keep the UI tests independent of the NAS in CI.
-        await page.route(/\/data\/ski-status\/assets\/runtime\/(?:resort-icons|pass-icons)\//, async route => {
-            fixtureIcon ??= sharp({ create: { width: 40, height: 40, channels: 4, background: '#88aacc' } }).png().toBuffer();
-            await route.fulfill({ body: await fixtureIcon, contentType: 'image/png' });
-        });
-    }
-    if (style) await page.route(styleUrl, route => {
-        expect(new URL(route.request().url()).searchParams.get('key')).toBe('browser-test-key');
-        return route.fulfill({ json: style, headers: { 'access-control-allow-origin': '*' } });
-    });
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-}
 
 async function serveReports(page: Page, generatedAt: string, reports: ResortReport[], overview?: ResortReport[]) {
     const headers = { 'access-control-allow-origin': '*' };
@@ -1654,12 +1631,32 @@ test('ages a verified report without resetting the camera when local-date result
     await renderer.dispose();
 });
 
+test('draws a flat resort map and restores the globe when zooming out on a phone', { tag: '@ski-webkit' }, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await prepare(page);
+    const renderer = await captureMap(page);
+    const center = resortPoint('the-summit-at-snoqualmie');
+    // At zero pitch and bearing, points on a parallel have the same screen Y in Mercator.
+    const curvature = (zoom: number) => renderer.evaluate(async (map, { center, zoom }) => {
+        map.jumpTo({ center, zoom, pitch: 0, bearing: 0 });
+        await map.once('render');
+        const east = map.project([center[0] + 2, center[1]]);
+        return Math.abs(east.y - map.project(center).y);
+    }, { center, zoom });
+    expect(await curvature(9)).toBeCloseTo(0, 3);
+    await expect.poll(() => renderer.evaluate(map => map.queryRenderedFeatures({ layers: ['ski-area-points'] })
+        .some(feature => feature.properties.areaId === 'the-summit-at-snoqualmie'))).toBe(true);
+    expect(await curvature(6)).toBeGreaterThan(1);
+    expect(await curvature(9)).toBeCloseTo(0, 3);
+    await renderer.dispose();
+});
+
 test('opens on the phone globe with grouped status markers and a usable resort panel', async ({ page, browserName }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await prepare(page);
     await page.clock.setFixedTime(new Date('2026-11-20T18:00:00Z'));
     const renderer = await captureMap(page, { today: true });
-    expect(await renderer.evaluate(map => map.getProjection().type)).toBe('globe');
+    expect(await renderer.evaluate(map => map.getProjection())).toEqual(skiBrowseProjection);
     await expect(page.getByText('5 reporting skiing today', { exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: /reporting skiing, .* current reports among/ }).first()).toBeVisible();
     await expect(page.getByText(`6 of ${locations.locations.length} areas have current operating reports`)).toBeVisible();
@@ -3122,8 +3119,8 @@ test('frames Heavenly overhead, renders the terrain surface in 3D and returns to
     await page.getByRole('button', { name: 'Previous view' }).click();
     await expect.poll(() => mapCamera(page)).toEqual(original);
     await expect(labels).toHaveCount(0);
-    expect(await renderer.evaluate(map => [map.getTerrain(), map.getProjection().type, Boolean(map.getLayer('ski-mountain-elevation'))]))
-        .toEqual([null, 'globe', false]);
+    expect(await renderer.evaluate(map => [map.getTerrain(), map.getProjection(), Boolean(map.getLayer('ski-mountain-elevation'))]))
+        .toEqual([null, skiBrowseProjection, false]);
     await renderer.dispose();
 });
 
@@ -4503,7 +4500,7 @@ test('fits changes made in the phone table after the real map viewport returns',
 test('centers the resort selected while the background style is being retried', async ({ page }) => {
     await prepare(page, null);
     const renderer = await captureMap(page, { state: 'degraded' });
-    expect(await renderer.evaluate(map => map.getProjection().type)).toBe('globe');
+    expect(await renderer.evaluate(map => map.getProjection())).toEqual(skiBrowseProjection);
     await addLocationFilter(page, 'Washington');
     let release = () => {};
     const waiting = new Promise<void>(resolve => { release = resolve; });
@@ -4538,7 +4535,8 @@ async function findWhaleback(page: Page, renderer: Awaited<ReturnType<typeof cap
     await search.fill('whaleback');
     await search.press('Enter');
     await expect.poll(() => renderer.evaluate(map => {
-        if (!map.loaded() || map.isMoving()) return false;
+        // A marker accepts clicks once its source is ready, even while terrain tiles load.
+        if (map.isMoving() || !map.isSourceLoaded('ski-areas')) return false;
         return map.queryRenderedFeatures({ layers: ['ski-area-points'] })
             .some(feature => feature.properties.areaId === 'whaleback');
     })).toBe(true);
@@ -5112,7 +5110,7 @@ test('keeps a fallback dot if a pass image fails and restores the missing badge 
     await page.route(styleUrl, route => route.fulfill({ json: baseStyle, headers: { 'access-control-allow-origin': '*' } }));
     await page.getByRole('button', { name: 'Retry background', exact: true }).click();
     await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
-    expect(await renderer.evaluate(map => map.getProjection().type)).toBe('globe');
+    expect(await renderer.evaluate(map => map.getProjection())).toEqual(skiBrowseProjection);
     await expect.poll(anotherPassBadge).toBe(true);
     await expect.poll(() => renderer.evaluate(map => map.hasImage('ski-status-pass-badge-indy'))).toBe(true);
     await renderer.dispose();
@@ -5145,7 +5143,10 @@ test('opens a full-width comparison and preserves the map, sort, filters, and se
     await page.goBack();
     await expect(map).toBeHidden();
     await selectView(page, 'Map');
-    await expect.poll(() => renderer.evaluate(map => ({ center: map.getCenter().toArray(), zoom: map.getZoom() }))).toEqual(camera);
+    // Restoring the camera can wrap longitude through Mercator and change its last few bits.
+    await expect.poll(() => renderer.evaluate(map => ({ center: map.getCenter().toArray(), zoom: map.getZoom() }))).toEqual({
+        center: [expect.closeTo(camera.center[0], 10), camera.center[1]], zoom: camera.zoom,
+    });
     await selectView(page, 'Compare');
     await resort(page, 'Alta Ski Area').getByRole('button', { name: 'Close details' }).click();
     await expect.poll(async () => (await comparison(page).boundingBox())?.width ?? 0).toBe(1440);
