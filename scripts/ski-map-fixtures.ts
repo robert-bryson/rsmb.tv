@@ -25,6 +25,7 @@ export function fixtureIcon() {
 }
 
 export const benchmarkHeader = 'x-ski-map-benchmark';
+const jsonHeaders = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
 // Vite injects inline code and opens a local WebSocket. MapLibre uses a blob worker.
 const benchmarkPolicy = [
     "default-src 'self'", "script-src 'self' 'unsafe-inline'", "style-src 'self' 'unsafe-inline'",
@@ -43,11 +44,11 @@ export const serveSkiMapBenchmark: Connect.NextHandleFunction = (request, respon
             response.writeHead(403).end();
             return;
         }
-        response.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(baseStyle));
+        response.writeHead(200, jsonHeaders).end(JSON.stringify(baseStyle));
     } else if (path === skiArchiveIndexUrl) {
-        response.writeHead(200, { 'Content-Type': 'application/json' }).end('[]');
+        response.writeHead(200, jsonHeaders).end('[]');
     } else if (needsFixtureIcon(path)) {
-        void fixtureIcon().then(body => response.writeHead(200, { 'Content-Type': 'image/png' }).end(body)).catch(next);
+        void fixtureIcon().then(body => response.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'no-store' }).end(body)).catch(next);
     } else {
         // Keep the page offline without pausing its requests in Playwright.
         response.setHeader('Content-Security-Policy', benchmarkPolicy);

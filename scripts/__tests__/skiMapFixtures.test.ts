@@ -9,7 +9,8 @@ import icons from '../../projects/ski-status/data/runtime-icons.json' with { typ
 import { skiArchiveIndexUrl } from '../../shared/skiArchive.ts';
 import { skiAssetUrl, skiRuntimeIconFile } from '../../shared/skiAssets.ts';
 import { passIconUrls } from '../../src/features/ski-status/passIcons.ts';
-import { benchmarkHeader, serveSkiMapBenchmark, skiStylePath } from '../ski-map-fixtures.ts';
+import { skiTerrainAsset } from '../ski-asset-files.ts';
+import { baseStyle, benchmarkHeader, serveSkiMapBenchmark, skiStylePath } from '../ski-map-fixtures.ts';
 
 const headers = { [benchmarkHeader]: '1' };
 const server = createServer((request, response) => {
@@ -45,10 +46,25 @@ describe('ski map benchmark server', () => {
             const response = await fetch(origin + path, { headers });
             expect(response.status).toBe(200);
             expect(response.headers.get('content-type')).toBe('image/png');
+            expect(response.headers.get('cache-control')).toBe('no-store');
         }
-        for (const path of [passIconUrls.ikon, resort.replace(icons[file], '0'.repeat(64)), resort + '/extra']) {
+        for (const path of [passIconUrls.ikon, resort.replace(icons[file], '0'.repeat(64)), resort + '/extra', skiAssetUrl(skiTerrainAsset)]) {
             expect((await fetch(origin + path, { headers })).status).toBe(404);
         }
+    });
+
+    it('keeps fixture data out of the browser cache and checks the test key', async () => {
+        const style = origin + skiStylePath + '?key=browser-test-key';
+        const response = await fetch(style, { headers });
+        expect(response.headers.get('cache-control')).toBe('no-store');
+        expect(await response.json()).toEqual(baseStyle);
+        expect((await fetch(style, { headers, method: 'HEAD' })).status).toBe(200);
+        expect((await fetch(origin + skiStylePath, { headers })).status).toBe(403);
+        const archive = await fetch(origin + skiArchiveIndexUrl, { headers });
+        expect(archive.headers.get('cache-control')).toBe('no-store');
+        expect(await archive.json()).toEqual([]);
+        const page = await fetch(origin, { headers });
+        expect(page.headers.get('content-security-policy')).toContain("connect-src 'self'");
     });
 
     it('leaves ordinary pages and writes alone, even on fixture paths', async () => {

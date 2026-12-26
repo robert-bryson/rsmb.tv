@@ -1003,11 +1003,13 @@ entered the page. Use it to separate page startup from the wait for the map data
 SKI_MAP_WEBKIT_STRESS=1 npm run test:ski-map-performance -- --project=webkit --repeat-each=4
 ```
 
-On a narrow screen, an overview below zoom 7 now starts one MapLibre worker.
-WebKit previously started three on the test Mac. The map keeps its initial pool when you
-zoom in. A direct resort visit or a wide screen still uses the default pool size.
-The app creates column controls only in Compare. Vite also serves the validated catalog
-in development. Each page skips five raw data imports and their validation.
+At widths below 64 rem, a map that starts below zoom 7 requests one MapLibre worker.
+WebKit previously started three on the test Mac. The map keeps its initial workers when you zoom in.
+Wider screens and initial zoom levels of 7 or more use the configured worker count.
+The app restores that setting after map construction, even if construction fails.
+
+The app creates column controls only in Compare. Your column settings persist when you return to Compare.
+Vite also serves the validated catalog in development. Each page skips five raw data imports and their validation.
 
 On December 26, 2026, a local comparison used WebKit 27.2 on an Apple M4 Pro.
 Groups of ten pages alternated between commit `6781f596` and the update. The launch order
@@ -1034,9 +1036,9 @@ with six CPU workers. Median readiness was 2,646 ms. The slowest page took 3,285
 
 #### Diagnose long WebKit stalls
 
-Run the checks one at a time. Set `SKI_MAP_RUNNER_LOAD=1` to make the test runner do a fixed
-amount of CPU work on each event loop turn during navigation and input. Leave it unset for
-the standard check. Both commands below start ten independent pages per repetition.
+Run the checks one at a time. Set `SKI_MAP_RUNNER_LOAD=1` to simulate a busy test runner.
+The runner does a fixed amount of CPU work on each event loop turn during navigation and input.
+Leave the variable unset for the standard check. Each command starts ten independent pages per repetition.
 
 ```bash
 SKI_MAP_RUNNER_LOAD=1 PLAYWRIGHT_WEBKIT=1 SKI_MAP_PERFORMANCE=1 npm run test:e2e -- tests/e2e/ski-map-performance.spec.ts --project=webkit --workers=1 --trace=off --repeat-each=2
@@ -1061,9 +1063,9 @@ pair. Both versions used the same app files. Times are medians from navigation.
 | Bundle | 5,152 ms | 1,625 ms | 15 of 20 | 0 of 20 | 10,338 ms | 3,075 ms |
 
 With six CPU workers and no extra work in the runner, all 30 development pages per
-version passed. Median readiness changed from 2,680 ms to 2,387 ms. In a separate trace
-with a busy runner, the median wait between downloading the worker script and receiving
-its first message fell from 7,797 ms to 161 ms after the driver moved to a separate process.
+version passed. Median readiness changed from 2,680 ms to 2,387 ms.
+A separate trace measured the time from the worker script download to the first worker message.
+With a busy runner, the median fell from 7,797 ms to 161 ms after the driver moved to a separate process.
 
 Check the host as well. The earlier 14–18 second stalls coincided with macOS Game Mode.
 It [gives a game priority for CPU and GPU resources](https://support.apple.com/en-la/105118).
@@ -1078,17 +1080,25 @@ With a fresh Vite cache, the final three groups also passed. The slowest of 30 p
 3,175 ms. The runner load alone reproduced the problem without the six CPU workers.
 In one group per version, median readiness changed from 11,894 ms to 2,380 ms.
 
-Read the `ski-map-startup` attachment or the terminal output after each run.
+#### Read the startup report
+
+Read the `ski-map-startup` JSON attachment or the terminal output after each run.
 The test records available timings during cleanup, including after a failed interaction or timeout.
-Each position in the timing arrays refers to the same page. A `null` means the measurement
-was unavailable. Keep failed runs in the results. Do not count a missing time as zero.
+Each timing array follows the same page order. The first entry is page 1.
+A missing measurement appears as `null`. Do not count it as zero.
 
-1. Check `status` and use `startedAt` to match the run to the system log in UTC.
-2. Check `navigationSpreadMs` for staggered starts and `maxRunnerDelayMs` for a busy test runner.
-3. Compare `domContentLoadedMs`, `canvasAttachedMs` and `readyMs` to locate a delay in each page.
-   For globe views, `layersVisibleMs` records when the test confirmed that **Layers** opened.
+| Field | What to check |
+| --- | --- |
+| `status`, `failures` | Check the run status first. After all page checks finish, each failure lists the page number and error. |
+| `startedAt` | Match the start time to the system log in UTC. |
+| `navigationSpreadMs` | Check the time between the first and last navigation starts. |
+| `maxRunnerDelayMs` | Check for a delay in the test runner. |
+| `domContentLoadedMs`, `canvasAttachedMs`, `readyMs` | Compare these times from navigation to locate a slow stage. Each map must be ready within 5,000 ms. |
+| `layersVisibleMs` | For a globe, check when the browser first measured the **Layers** dialog on the page. |
 
-Run comparisons on a dedicated host or outside Game Mode.
+The earlier **Layers** results above include the time for the test runner to confirm visibility.
+Keep those results separate from measurements in the browser.
+Run comparisons on a dedicated host or outside Game Mode. Keep failed runs in the results.
 
 On a Mac, use this command to list recent Game Mode changes without app names.
 An empty result does not establish the current state.
@@ -1446,10 +1456,22 @@ The bulletin was dated December 25. A new download cannot extend a report past l
 | [Skiwise](https://www.skiwise-app.com/trails/garnet-hill) and [OpenSnow](https://opensnow.com/location/garnethill/snow-report) | Skiwise had no operator grooming reports. OpenSnow linked to the same operator page for terrain status. |
 | [SnoCountry](https://snocountry.com/snow-report/new-york-cross-country/) | The public list omitted Garnet Hill. The [paid API](https://feeds.snocountry.net/) defines Nordic fields. Coverage for this area is unverified. |
 
-Before enabling a feed, confirm permission for hosted use and check a current sample against the operator report.
-Require the local report date, open trail count, total open distance and classic or skate distance to confirm skiing.
-Run **Sync Ski Status** with `dry_run=true` on GitHub. Check `run.byArea["garnet-hill-xc"].resort` in the diagnostics.
-Check that an old report and outdoor center hours cannot establish current skiing.
+The [hosted source list](scripts/conditions-report-sources.ts) excludes Garnet Hill, even in a dry run.
+A dry run prevents publication to AWS. It still contacts the configured providers.
+The [workflow](../../.github/workflows/sync-ski-status.yml) skips the collection job when `SKI_STATUS_SCHEDULER` is `lambda`.
+
+1. Confirm permission for hosted use of the source.
+2. Configure the permitted source on a test branch. Keep the suspension on `main` during the check.
+3. Run **Sync Ski Status** on the test branch with `dry_run=true`.
+4. Download the `ski-conditions-run` artifact. Open `ski-conditions-run.json`.
+5. Find `run.byArea["garnet-hill-xc"].resort`. Require `poll: "accepted"`, `retained: false` and `freshness: "current"`.
+6. Compare `reportedOn` with the local ski date. Check the trail count and distances against the operator bulletin.
+
+To confirm skiing, require positive values for `counts.trails.open` and `nordic.openKm`.
+At least one of `nordic.trackedKm` (classic) and `nordic.skateKm` (skate) must also be positive.
+A season closure requires an explicit statement and zeros for all four values.
+If a closure conflicts with any positive value, the status is `unknown`.
+Visitor hours and page edits cannot confirm skiing or renew an old bulletin.
 
 ### Report and forecast rules
 

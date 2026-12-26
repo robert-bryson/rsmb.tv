@@ -24,6 +24,16 @@ export async function prepareBenchmark(page: Pick<Page, 'addInitScript' | 'emula
     }, skiStyleUrl);
 }
 
+export type MapPageFailure = { page: number; error: string };
+
+// An early rejection must not start fixture teardown while a peer is still
+// navigating or clicking Layers. The test timeout still bounds the whole run.
+export async function checkMapPages(pages: Page[], check: (page: Page) => Promise<void>): Promise<MapPageFailure[]> {
+    const results = await Promise.allSettled(pages.map(check));
+    return results.flatMap((result, index) => result.status === 'rejected'
+        ? [{ page: index + 1, error: String(result.reason) }] : []);
+}
+
 function readPageTimings(page: Page) {
     return page.evaluate(() => {
         if (location.href === 'about:blank') return null;

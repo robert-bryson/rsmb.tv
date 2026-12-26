@@ -532,7 +532,12 @@ function garnetHill(document: Document): DatedObservation {
     const trails = Number(match(/^Trails Open (\d+)$/));
     if (!day || ![openKm, trackedKm, skateKm, trails].every(Number.isFinite)) throw Error('Missing Nordic report date or distance');
     const [month, date, year] = day.split('/');
-    const closed = clean(block.nextElementSibling?.querySelector('p')) === 'Ski trails are closed for the season.';
+    // Visitor hours can precede or follow the closure in the same report.
+    // Match a complete sentence, not a conditional such as "when ski trails are closed".
+    const notes = block.nextElementSibling;
+    const paragraphs = notes ? selectAll(notes, 'p') : [];
+    for (let p = notes; p?.matches('p'); p = p.nextElementSibling) paragraphs.push(p);
+    const closed = paragraphs.some(p => /(?:^|[.!?]\s+)ski trails are closed for the season(?:[.!?]|$)/i.test(clean(p)));
     const skiing = openKm && trails && (trackedKm || skateKm);
     return {
         reportedOn: `20${year}-${month.padStart(2, '0')}-${date.padStart(2, '0')}`,

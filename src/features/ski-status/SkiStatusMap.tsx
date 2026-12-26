@@ -22,6 +22,7 @@ import { markerFacts } from './markerFacts';
 import { fitMountainOutline, mountainCamera, mountainTargets, mountainWeight, zoomPitch, type MountainMode, type MountainTarget } from './mountainView';
 import type { FeatureRow } from '../../../shared/skiFeatureDirectory';
 import { mountainZoom } from './mountainZoom';
+import { createSkiMap } from './skiMapStartup';
 import { groupSkiAreas, regionZoom, splitInterval } from './skiGroupLayout';
 import { SkiAreaGroups } from './SkiAreaGroups';
 import type { AccessStatus } from './regionComparison';
@@ -61,21 +62,6 @@ const pointZoom = 9;
 const markerClickDelay = 300;
 const overviewCenter: [number, number] = [-100, 44];
 const providerStyle = () => cartoVectorStyleUrl('dark-matter');
-
-function createSkiMap(options: maplibre.MapOptions) {
-    // WebKit can start three copies of the worker for a phone-sized globe.
-    // MapLibre acquires the pool synchronously when it constructs the style.
-    const workers = maplibre.getWorkerCount();
-    if (workers <= 1 || (options.zoom ?? 0) >= regionZoom || window.matchMedia('(min-width: 64rem)').matches) {
-        return new maplibre.Map(options);
-    }
-    maplibre.setWorkerCount(1);
-    try {
-        return new maplibre.Map(options);
-    } finally {
-        maplibre.setWorkerCount(workers);
-    }
-}
 
 export interface SkiTerrainRequest {
     id: string;
@@ -121,6 +107,7 @@ interface Props {
     resortTerrain: boolean;
     peaks: boolean;
     visible: boolean;
+    wide: boolean;
     layersModified: boolean;
     searchedArea?: SkiMapArea;
     searchedAreaKey: string | null;
@@ -241,7 +228,7 @@ function closestArea(map: maplibre.Map, point: TooltipPoint, areas: ReadonlyMap<
 
 export default function SkiStatusMap({ areas, fitResults, searchResults, searchReportsPending, cameraAreas, cameraFitKey, selected, colors, units, passSelection, statuses, conditions, archive, terrain, snowDepth, resortTerrain, peaks,
     featureDock, hovered, onHover: setHovered, highlighted, nearby, onNearbyChange, planning, shortlist, tripDate, regionKey, coverage, coverageName, onCompareRegions,
-    visible, layersModified, searchedArea, searchedAreaKey, initializeArea, willDockDetails, terrainRequest, locationRequest, camera, navigationKey, restoreHistoryCamera,
+    visible, wide, layersModified, searchedArea, searchedAreaKey, initializeArea, willDockDetails, terrainRequest, locationRequest, camera, navigationKey, restoreHistoryCamera,
     driving = false, drivingData, drivingApproach, drivingRequest, mountainMode, imageryMode = 'terrain', photoOpacity = 1, terrainScale = 1, captureId, onMountainMode,
     cameraReader, mapRegion, onCameraChange, onSearchArea, onClearArea, onSelect, onShowTerrain, onLayerChange }: Props) {
     const container = useRef<HTMLDivElement>(null);
@@ -375,7 +362,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
     const updateDrivingMap = useEffectEvent((map: maplibre.Map) => {
         if (map.getLayer(pointLayer)) syncDrivingMap(map, drivingGeoJson);
     });
-    const current = useEffectEvent(() => ({ areasById, points, selection, selected, colors, visible, willDockDetails, mountainMode, terrainRequest }));
+    const current = useEffectEvent(() => ({ areasById, points, selection, selected, colors, visible, wide, willDockDetails, mountainMode, terrainRequest }));
     const initialCamera = useEffectEvent((element: HTMLElement) => {
         if (camera) return camera;
         if (searchedArea) return { center: searchedArea.center, zoom: searchedArea.zoom };
@@ -715,7 +702,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
                     pixelRatio: Math.min(window.devicePixelRatio, 1.5), fadeDuration: 0,
                     minZoom: skiMapMinZoom, maxZoom: skiMapMaxZoom,
                     attributionControl: false,
-                });
+                }, current().wide);
             } catch {
                 setRendererFailed(true);
                 return;

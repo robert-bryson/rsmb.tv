@@ -2,10 +2,10 @@
 import { SourceMap } from 'node:module';
 import { gzipSync } from 'node:zlib';
 import fs from 'node:fs';
-import { basename } from 'node:path';
-import { build, createLogger, createServer, type InlineConfig, type Rolldown } from 'vite';
+import { build, createLogger, createServer, normalizePath, type InlineConfig, type Rolldown } from 'vite';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { cameraFrameSources, cameraImageSources } from '../../shared/skiCameraSources';
+import { skiCatalogInputs } from '../../tests/fixtures/ski-status/catalog-inputs';
 
 async function checkedBuild(config: InlineConfig) {
     const warnings: unknown[] = [];
@@ -76,12 +76,13 @@ it('serves the validated catalog once without duplicating its payload in a devel
         const result = await server.transformRequest('/src/features/ski-status/catalogData.ts');
         if (!result) throw new Error('Missing ski catalog');
         expect(result.code.startsWith('export default JSON.parse(')).toBe(true);
-        expect(result.map?.mappings?.length ?? 0).toBe(0);
+        // A missing map lets Vite generate an inline map containing the entire catalog.
+        expect(result.map?.mappings).toBe('');
         // These inputs must restart the server when edited, just like the schema.
-        expect(server.config.configFileDependencies.map(file => basename(file))).toEqual(expect.arrayContaining([
-            'areas.json', 'locations.json', expect.stringMatching(/^passes-\d{4}-\d{2}\.json$/),
-            'resort-bases.json', 'resort-lodges.json', 'catalogSchema.ts',
-        ]));
+        const watched = server.config.configFileDependencies.map(normalizePath);
+        for (const input of [...skiCatalogInputs, /\/ski-status\/catalogSchema\.ts$/]) {
+            expect(watched).toContainEqual(expect.stringMatching(input));
+        }
     } finally {
         await server.close();
     }

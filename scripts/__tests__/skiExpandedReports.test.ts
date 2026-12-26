@@ -67,11 +67,12 @@ function glen(percent = 50, tracked = 7.5, skate = 10) {
         <td>Tracked ${tracked} km</td><td>Skate ${skate} km</td><td>Grooming (24 hrs) Yes</td></tr></table>`;
 }
 
-function hill(open = 0, trails = 0, note = '') {
+function hill(open = 0, trails = 0, ...notes: string[]) {
     const rows = ['Updated 12/16/26', `${open} KM Total KM Open`, `${open} KM Classic KM Open`,
         `KM Skating Open ${open}`, `Trails Open ${trails}`];
     return '<h1>Current Garnet Hill Ski Conditions</h1><div class="conditionswrap">' +
-        rows.map(row => '<p class="conditionstext">' + row + '</p>').join('') + '</div><div><p>' + note + '</p></div>';
+        rows.map(row => '<p class="conditionstext">' + row + '</p>').join('') + '</div>' +
+        (notes.length ? '<div>' + notes.map(note => '<p>' + note + '</p>').join('') + '</div>' : '');
 }
 
 describe('operator-specific downhill evidence', () => {
@@ -370,9 +371,30 @@ describe('Nordic evidence', () => {
 
     it('does not infer Garnet Hill skiing from the outdoor center hours or a page edit date', () => {
         const hours = 'The outdoor center is open from 9 am to 4 pm.';
-        const article = '<h1>Current Garnet Hill Ski Conditions</h1><time datetime="2026-12-16"></time><p>' + hours + '</p>';
-        expect(() => operator(garnet, article)).toThrow(/Missing Garnet Hill report/);
+        const article = '<time datetime="2026-12-16"></time>' + hill(5, 2, hours);
+        expect(() => operator(garnet, article.replace('Updated 12/16/26', ''))).toThrow(/Nordic report date/);
+        const old = operator(garnet, article.replace('Updated 12/16/26', 'Updated 12/15/26'));
+        expect(old.reportedOn).toBe('2026-12-15');
+        expect(skiDayStatus(old, Date.parse(retrievedAt))).toBe('unknown');
         expect(operator(garnet, hill(0, 0, hours)).status).toBe('unknown');
+        const conditional = 'Visit the outdoor center when ski trails are closed for the season.';
+        expect(operator(garnet, hill(5, 2, conditional)).status).toBe('limited');
+    });
+
+    it.each([
+        ['Ski trails are closed for the season. The outdoor center is open from 9 am to 4 pm.'],
+        ['The outdoor center is open.', 'Ski trails are closed for the season.'],
+        ['The outdoor center is open. Ski trails are closed for the season.'],
+    ])('honors a Garnet Hill closure alongside visitor hours: %s', (...notes) => {
+        expect(operator(garnet, hill(5, 2, ...notes)).status).toBe('unknown');
+        expect(operator(garnet, hill(0, 0, ...notes)).status).toBe('season-closed');
+    });
+
+    it('reads consecutive report paragraphs and stops at the next section', () => {
+        const report = hill(5, 2) + '<p>The outdoor center is open.</p>';
+        const closure = '<p>Ski trails are closed for the season.</p>';
+        expect(operator(garnet, report + closure).status).toBe('unknown');
+        expect(operator(garnet, report + '<h2>Last winter</h2>' + closure).status).toBe('limited');
     });
 
     it('does not renew a Garnet Hill bulletin when the collector reads it again after local midnight', () => {

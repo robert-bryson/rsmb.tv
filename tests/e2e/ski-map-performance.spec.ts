@@ -2,7 +2,7 @@ import { expect, test as base, type Page } from '@playwright/test';
 import { fork } from 'node:child_process';
 import { once } from 'node:events';
 import { monitorEventLoopDelay } from 'node:perf_hooks';
-import { path, prepareBenchmark, skiMapTimings } from './fixtures/ski-map.ts';
+import { checkMapPages, path, prepareBenchmark, skiMapTimings, type MapPageFailure } from './fixtures/ski-map.ts';
 
 const bundled = process.env.SKI_MAP_PERFORMANCE === 'bundle';
 const runnerLoad = process.env.SKI_MAP_RUNNER_LOAD === '1';
@@ -12,7 +12,8 @@ const viewport = { width: 390, height: 844 };
 
 // Playwright tears down test fixtures even when the test body times out.
 // Collect every available mark before closing the independent contexts.
-const test = base.extend<{ benchmark: { pages: Page[]; globe: boolean } }>({
+type Benchmark = { pages: Page[]; globe: boolean; failures: MapPageFailure[] };
+const test = base.extend<{ benchmark: Benchmark }>({
     benchmark: async ({ browser, browserName, baseURL }, provide, testInfo) => {
         const webkit = browserName === 'webkit';
         const mobile = bundled ? { isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : {};
@@ -23,7 +24,7 @@ const test = base.extend<{ benchmark: { pages: Page[]; globe: boolean } }>({
             const setup = await Promise.allSettled(Array.from({ length: count }, async (_, index) => {
                 const page = await browser.newPage({ baseURL, viewport, ...mobile });
                 pages[index] = page;
-                await instrument(page, !webkit);
+                await instrument(page, !webkit, globe);
             }));
             for (const result of setup) if (result.status === 'rejected') throw result.reason;
 
@@ -32,14 +33,15 @@ const test = base.extend<{ benchmark: { pages: Page[]; globe: boolean } }>({
             const runnerDelay = monitorEventLoopDelay({ resolution: 10 });
             runnerDelay.enable();
             const stopLoad = runnerLoad ? loadRunner() : undefined;
+            const benchmark: Benchmark = { pages, globe, failures: [] };
             try {
-                await provide({ pages, globe });
+                await provide(benchmark);
             } finally {
                 stopLoad?.();
                 runnerDelay.disable();
             }
             const report = {
-                startedAt, status: testInfo.status, browser: browser.version(), bundled, runnerLoad,
+                startedAt, status: testInfo.status, failures: benchmark.failures, browser: browser.version(), bundled, runnerLoad,
                 viewport, ...mobile, cpuSlowdown: webkit ? 1 : cpuSlowdown,
                 maxRunnerDelayMs: Math.round(runnerDelay.max / 1e6),
                 ...await skiMapTimings(pages, globe),
@@ -87,42 +89,49 @@ function loadRunner() {
     return () => clearImmediate(pending);
 }
 
-async function instrument(page: Page, throttle: boolean) {
+async function instrument(page: Page, throttle: boolean, globe: boolean) {
     await prepareBenchmark(page);
     if (throttle) {
         const session = await page.context().newCDPSession(page);
         await session.send('Emulation.setCPUThrottlingRate', { rate: cpuSlowdown });
     }
     // Timestamp the change in the page. Locator polling can miss an entire busy frame.
-    await page.addInitScript(() => {
+    await page.addInitScript(trackLayers => {
         let canvasAttached = false;
+        let ready = false;
         const observer = new MutationObserver(() => {
             const map = document.querySelector('[data-testid="ski-status-map"]');
             if (!canvasAttached && map?.querySelector('.maplibregl-canvas')) {
                 performance.mark('ski-map-canvas');
                 canvasAttached = true;
             }
-            if (map?.getAttribute('data-map-state') !== 'ready') return;
-            performance.mark('ski-map-ready');
-            observer.disconnect();
+            if (!ready && map?.getAttribute('data-map-state') === 'ready') {
+                performance.mark('ski-map-ready');
+                ready = true;
+                if (!trackLayers) observer.disconnect();
+            }
+            if (trackLayers && document.getElementById('ski-map-layers')?.getClientRects().length) {
+                performance.mark('ski-map-layers');
+                observer.disconnect();
+            }
         });
         observer.observe(document, { subtree: true, childList: true, attributeFilter: ['data-map-state'] });
-    });
+    }, globe);
 }
 
 test('mobile ski maps render within five seconds under contention', async ({ benchmark }) => {
     const { pages, globe } = benchmark;
-    const readyMs = await Promise.all(pages.map(async page => {
+    benchmark.failures = await checkMapPages(pages, async page => {
         await page.goto(`${path}?status=all&view=map${globe ? '' : '&area=the-summit-at-snoqualmie'}`);
         if (globe) {
             // A ready frame can still be followed by enough work to starve polling and input.
-            await expect.soft(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
+            await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
             await page.getByRole('button', { name: 'Layers', exact: true }).click();
             await expect(page.getByRole('dialog', { name: 'Map layers' })).toBeVisible();
-            await page.evaluate(() => { performance.mark('ski-map-layers'); });
+            expect(await page.evaluate(() => performance.getEntriesByName('ski-map-layers', 'mark').length)).toBe(1);
         }
         const mark = await page.waitForFunction(() => performance.getEntriesByName('ski-map-ready', 'mark')[0]);
-        return mark.evaluate(entry => entry.startTime);
-    }));
-    expect(Math.max(...readyMs)).toBeLessThanOrEqual(5000);
+        expect(await mark.evaluate(entry => entry.startTime)).toBeLessThanOrEqual(5000);
+    });
+    expect(benchmark.failures).toEqual([]);
 });

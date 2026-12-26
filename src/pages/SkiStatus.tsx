@@ -850,7 +850,7 @@ export default function SkiStatus() {
                 </div>}
                 <div className="min-h-0 flex-1">
                     {mapOpened && <ErrorBoundary fallback={<MapMessage failed />}><Suspense fallback={<MapMessage />}>
-                        <SkiStatusMap featureDock={featureDock} areas={mapAreas} fitResults={comparison?.areas ?? (shortlist && pinned.length ? pinned : catalogLookup ? scoped : matching)}
+                        <SkiStatusMap wide={wide} featureDock={featureDock} areas={mapAreas} fitResults={comparison?.areas ?? (shortlist && pinned.length ? pinned : catalogLookup ? scoped : matching)}
                             coverage={comparison?.coverage} coverageName={comparedProduct?.name} regionKey={comparisonKey}
                             onCompareRegions={comparing ? undefined : () => setView('regions')}
                             shortlist={shortlist && pinned.length > 0} tripDate={regions ? skiDate : tripDate}

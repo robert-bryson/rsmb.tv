@@ -23,7 +23,8 @@ import { readSkiMapCamera } from '../../src/features/ski-status/skiMapArea.ts';
 import { snowDepthTileEndpoint } from '../../src/features/ski-status/skiMapOverlays.ts';
 import { highwayShieldLayer, regionalRoadLayer, skiBrowseProjection } from '../../src/features/ski-status/skiMapStyle.ts';
 import { naipEndpoint, usgsTiles } from '../../src/features/ski-status/usgsImagery.ts';
-import { path, prepare, prepareBenchmark, skiMapTimings, styleUrlGlob } from './fixtures/ski-map.ts';
+import { skiCatalogInputs } from '../fixtures/ski-status/catalog-inputs.ts';
+import { checkMapPages, path, prepare, prepareBenchmark, skiMapTimings, styleUrlGlob } from './fixtures/ski-map.ts';
 
 const hasTerrain = hasSkiAsset(skiTerrainAsset);
 const trailMapPeakLayer = 'ski-trail-map-peaks';
@@ -329,6 +330,17 @@ test('retains startup timings for each page when a peer closes or stalls', { tag
     expect((await skiMapTimings([closed], false)).navigationSpreadMs).toBeNull();
 });
 
+test('finishes the other startup checks after a page fails', { tag: '@ski-webkit' }, async ({ page, context }) => {
+    const peer = await context.newPage();
+    const failures = await checkMapPages([page, peer], async current => {
+        if (current === page) throw new Error('Layers unavailable');
+        await current.goto('data:text/html,ready');
+        await current.evaluate(() => performance.mark('ski-map-layers'));
+    });
+    expect(failures).toEqual([{ page: 1, error: 'Error: Layers unavailable' }]);
+    expect((await skiMapTimings([page, peer], true)).layersVisibleMs).toEqual([null, expect.any(Number)]);
+});
+
 test('serves the startup benchmark fixtures on loopback without Playwright routing', { tag: '@ski-webkit' }, async ({ page, request }) => {
     await prepareBenchmark(page);
     const styles: Response[] = [];
@@ -384,7 +396,7 @@ test('starts the mobile renderer while the ski page is still downloading', { tag
         if (skiMapModule.test(request.url())) mapRequested = true;
         const { pathname, searchParams } = new URL(request.url());
         // The attribution control still needs links to the original downloads.
-        if (!searchParams.has('url') && /\/ski-status\/data\/(areas|locations|passes-[\d-]+|resort-bases|resort-lodges)\.json$/.test(pathname)) {
+        if (!searchParams.has('url') && skiCatalogInputs.some(input => input.test(pathname))) {
             rawCatalog.push(pathname);
         }
     });
@@ -400,22 +412,33 @@ test('starts the mobile renderer while the ski page is still downloading', { tag
     expect(rawCatalog).toEqual([]);
 });
 
-async function prepareMapWorkers(page: Page, width: number) {
+async function prepareMapWorkers(page: Page, width: number, query = '') {
     await page.setViewportSize({ width, height: 844 });
     await prepare(page);
-    await page.goto(`${path}?status=all&view=table`);
+    await page.goto(`${path}?status=all&view=table${query}`);
     await expect(comparison(page)).toBeVisible();
     // Exercise the same pool size even on runners that report fewer CPU cores.
     await page.evaluate(async modulePath => (await import(modulePath)).setWorkerCount(3), mapModule);
 }
 
-for (const { width, count } of [{ width: 390, count: 1 }, { width: 1280, count: 3 }]) {
-    test(`sizes the globe worker pool at ${width}px and preserves the default`, { tag: '@ski-webkit' }, async ({ page }) => {
-        await prepareMapWorkers(page, width);
+for (const { width, count, view, query, zoom } of [
+    { width: 390, count: 1, view: 'globe', query: '' },
+    { width: 1280, count: 3, view: 'globe', query: '' },
+    { width: 390, count: 3, view: 'resort', query: '&area=the-summit-at-snoqualmie&details=0', zoom: 9 },
+    { width: 390, count: 3, view: 'saved camera', query: '&camera=-120.1,39.1,7,0,0', zoom: 7 },
+]) {
+    test(`sizes the ${view} worker pool at ${width}px and preserves the default`, { tag: '@ski-webkit' }, async ({ page }) => {
+        await prepareMapWorkers(page, width, query);
+        await captureNextMap(page);
         const workers: string[] = [];
         page.on('worker', worker => workers.push(worker.url()));
         await selectView(page, 'Map');
         await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
+        if (zoom !== undefined) expect(await page.evaluate(() => (window as ReviewWindow).skiStatusMap!.getZoom())).toBeCloseTo(zoom);
+        if (count === 1) {
+            await page.evaluate(() => { (window as ReviewWindow).skiStatusMap!.jumpTo({ zoom: 9 }); });
+            await expect.poll(() => mapCamera(page)?.zoom).toBeCloseTo(9);
+        }
         expect(workers.filter(url => url.includes('maplibre-gl-worker'))).toHaveLength(count);
         expect(await page.evaluate(async modulePath => (await import(modulePath)).getWorkerCount(), mapModule)).toBe(3);
     });
