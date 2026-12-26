@@ -22,7 +22,7 @@ import { readSkiMapCamera } from '../../src/features/ski-status/skiMapArea.ts';
 import { snowDepthTileEndpoint } from '../../src/features/ski-status/skiMapOverlays.ts';
 import { highwayShieldLayer, regionalRoadLayer, skiBrowseProjection } from '../../src/features/ski-status/skiMapStyle.ts';
 import { naipEndpoint, usgsTiles } from '../../src/features/ski-status/usgsImagery.ts';
-import { baseStyle, hasIcons, path, prepare, styleUrl } from './fixtures/ski-map.ts';
+import { baseStyle, hasIcons, path, prepare, prepareBenchmark, skiStyleUrl, styleUrl } from './fixtures/ski-map.ts';
 
 const hasTerrain = hasSkiAsset(skiTerrainAsset);
 const trailMapPeakLayer = 'ski-trail-map-peaks';
@@ -306,6 +306,36 @@ test('reports partial conditions and retains the last verified snapshot through 
 });
 
 const skiMapModule = /\/SkiStatusMap(?:\.tsx|-[\w-]+\.js)(?:\?|$)/;
+
+test('serves the startup benchmark fixtures on loopback without Playwright routing', { tag: '@ski-webkit' }, async ({ page, request }) => {
+    await prepareBenchmark(page);
+    const stylePath = new URL(skiStyleUrl).pathname;
+    const styles: Response[] = [];
+    page.on('response', response => {
+        if (new URL(response.url()).pathname === stylePath) styles.push(response);
+    });
+    const document = await page.goto(`${path}?status=all&view=map`);
+    await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
+    expect(styles).toHaveLength(1);
+    const url = new URL(styles[0].url());
+    expect(url.origin).toBe(new URL(page.url()).origin);
+    expect(url.searchParams.get('key')).toBe('browser-test-key');
+    expect(await styles[0].json()).toEqual(baseStyle);
+    expect(document?.headers()['content-security-policy']).toContain("connect-src 'self'");
+    expect(await page.evaluate(async path => (await fetch(path)).json(), skiArchiveIndexUrl)).toEqual([]);
+    const width = await page.evaluate(async src => {
+        const image = new Image();
+        image.src = src;
+        await image.decode();
+        return image.naturalWidth;
+    }, passIconUrls.ikon);
+    expect(width).toBeGreaterThan(0);
+    if (!hasIcons) expect(width).toBe(40);
+    // A request outside the benchmark page must not receive the test style.
+    expect((await request.get(url.href)).headers()['content-type']).not.toContain('application/json');
+    url.search = '';
+    expect(await page.evaluate(async url => (await fetch(url)).status, url.href)).toBe(403);
+});
 
 test('starts the mobile renderer while the ski page is still downloading', { tag: '@ski-webkit' }, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });

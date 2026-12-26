@@ -2,6 +2,15 @@ import { defineConfig, mergeConfig, type Plugin } from 'vite';
 import siteConfig from '../vite.config.ts';
 import { skiAssetUrl } from '../shared/skiAssets.ts';
 import { hasSkiAsset, skiTerrainAsset } from './ski-asset-files.ts';
+import { serveSkiMapBenchmark } from './ski-map-fixtures.ts';
+
+const benchmarkFixtures: Plugin = {
+    name: 'playwright-ski-map-benchmark',
+    enforce: 'pre',
+    configureServer(server) {
+        server.middlewares.use(serveSkiMapBenchmark);
+    },
+};
 
 const terrainUrl = skiAssetUrl(skiTerrainAsset);
 const terrainFixture: Plugin = {
@@ -31,5 +40,5 @@ const omitDependencyMaps: Plugin = {
 };
 
 export default defineConfig(env => mergeConfig(siteConfig(env), {
-    plugins: [omitDependencyMaps, !hasSkiAsset(skiTerrainAsset) && terrainFixture],
+    plugins: [benchmarkFixtures, omitDependencyMaps, !hasSkiAsset(skiTerrainAsset) && terrainFixture],
 }));

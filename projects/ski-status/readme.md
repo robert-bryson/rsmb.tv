@@ -1028,6 +1028,64 @@ typical wait but do not establish the cause of the worst stalls.
 For the final check, Vite started with an empty cache. All 30 updated pages met the limit
 with six CPU workers. Median readiness was 2,646 ms. The slowest page took 3,285 ms.
 
+#### Diagnose long WebKit stalls
+
+Run the checks one at a time. Set `SKI_MAP_RUNNER_LOAD=1` to make the test runner do a fixed
+amount of CPU work on each event loop turn during navigation and input. Leave it unset for
+the standard check. Both commands below start ten independent pages per repetition.
+
+```bash
+SKI_MAP_RUNNER_LOAD=1 PLAYWRIGHT_WEBKIT=1 SKI_MAP_PERFORMANCE=1 npm run test:e2e -- tests/e2e/ski-map-performance.spec.ts --project=webkit --workers=1 --trace=off --repeat-each=2
+SKI_MAP_RUNNER_LOAD=1 SKI_MAP_WEBKIT_STRESS=1 npm run test:ski-map-performance -- --project=webkit --repeat-each=2
+```
+
+WebKit paused every request when the test installed a Playwright route. Even requests that
+did not match the route waited for the driver. In development, ten pages made more than
+2,000 requests. The MapLibre worker also waited for the driver to acknowledge its startup.
+The benchmark now serves the style, archive and fallback icons on the local test server.
+A separate process handles the WebKit protocol. The app and the five-second limit stay the same.
+
+On December 26, 2026, the comparison used WebKit 27.2 on an M4 Pro. Each version ran twice
+with six additional CPU workers and the runner load above. The order reversed for the second
+pair. Both versions used the same app files. Times are medians from navigation.
+
+| Check | Ready before | Ready after | Pages over 5 s before | Pages over 5 s after | Layers before | Layers after |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Development | 17,915 ms | 2,687 ms | 20 of 20 | 0 of 20 | 23,370 ms | 4,379 ms |
+| Bundle | 5,152 ms | 1,625 ms | 15 of 20 | 0 of 20 | 10,338 ms | 3,075 ms |
+
+With six CPU workers and no extra work in the runner, all 30 development pages per
+version passed. Median readiness changed from 2,680 ms to 2,387 ms. In a separate trace
+with a busy runner, the median wait between downloading the worker script and receiving
+its first message fell from 7,797 ms to 161 ms after the driver moved to a separate process.
+
+Check the host as well. The earlier 14–18 second stalls coincided with macOS Game Mode.
+It [gives a game priority for CPU and GPU resources](https://support.apple.com/en-la/105118).
+A separate ten-page check bypassed request interception and used no added CPU load.
+Median readiness in development was 17.06 s while Game Mode was active and 2.73 s after
+it ended. The same bundle took 11.15 s and 1.60 s. These are observations on one host.
+In a separate run with runner load and six CPU workers, the runner recorded a 1.72 s delay
+during a system load spike. All ten pages missed the limit in that group. The next 20 passed.
+All 30 passed on a repeat of that run. The slowest page took 2,827 ms.
+
+With a fresh Vite cache, the final three groups also passed. The slowest of 30 pages took
+3,175 ms. The runner load alone reproduced the problem without the six CPU workers.
+In one group per version, median readiness changed from 11,894 ms to 2,380 ms.
+
+Use `startedAt` in the test output to match a run to the system log in UTC. Check
+`navigationSpreadMs` for staggered starts and `maxRunnerDelayMs` for a busy test runner.
+Compare `domContentLoadedMs`, `canvasAttachedMs` and `readyMs` to locate the delay in each page.
+Run comparisons on a dedicated host or outside Game Mode. Keep failed runs in the results.
+
+On a Mac, use this command to list recent Game Mode changes without app names.
+An empty result does not establish the current state.
+
+```bash
+/usr/bin/log show --style compact --timezone UTC --last 20m --info \
+  --predicate 'process == "gamepolicyd" AND eventMessage BEGINSWITH[c] "Game mode"' |
+  awk '{t=tolower($0); if (match(t,/game mode (enabled|disabled|status is now on|status is now off)/)) print substr(t,1,19), substr(t,RSTART,RLENGTH)}'
+```
+
 ### Lighthouse
 
 The November 20, 2026 checks used Lighthouse 13.6.0. The previews used `vite build --mode test` and the live CARTO basemap. The checks used the default mobile settings and the desktop preset.

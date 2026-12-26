@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { build, preview } from 'vite';
 import { skiAssetsRoot } from './ski-asset-files.ts';
 import { serveSkiAssets } from './ski-assets-plugin.ts';
+import { serveSkiMapBenchmark } from './ski-map-fixtures.ts';
 
 const outDir = await mkdtemp(join(tmpdir(), 'ski-map-performance-'));
 process.env.VITE_CARTO_API_KEY = 'browser-test-key';
@@ -22,6 +23,7 @@ try {
         plugins: [{
             name: 'ski-map-performance-assets',
             configurePreviewServer(server) {
+                server.middlewares.use(serveSkiMapBenchmark);
                 server.middlewares.use(serveSkiAssets(skiAssetsRoot()));
             },
         }],
