@@ -243,6 +243,11 @@ See the [shared module guide](docs/shared-modules.md) before adding reusable dat
 `npm run test:e2e` starts Vite on `127.0.0.1:4174` with a fixed port.
 Set `PLAYWRIGHT_PORT` if another process uses that port.
 The runner must start its own server. An occupied port fails startup before tests run.
+Playwright stores optimized dependencies in `node_modules/.vite-playwright`.
+Vitest uses `node_modules/.vite-vitest`, including when a build test starts a development server.
+The site uses Vite's default cache. If you run multiple browser servers at once, give each a
+different `PLAYWRIGHT_PORT` and `PLAYWRIGHT_VITE_CACHE_DIR`. Only the Playwright server reads
+the cache override. Sharing a cache can cause HTTP 504 errors when a page loads a module on demand.
 Flight-data generation requires network access to download the public U.S. state boundaries.
 CI installs Chromium and WebKit before browser tests.
 Set `PLAYWRIGHT_WEBKIT=1` to include WebKit in the local fixture suite.

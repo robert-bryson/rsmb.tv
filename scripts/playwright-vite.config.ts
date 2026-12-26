@@ -40,5 +40,7 @@ const omitDependencyMaps: Plugin = {
 };
 
 export default defineConfig(env => mergeConfig(siteConfig(env), {
+    // Only this server may use the browser cache, even when Vitest inherits the override.
+    cacheDir: process.env.PLAYWRIGHT_VITE_CACHE_DIR?.trim() || 'node_modules/.vite-playwright',
     plugins: [benchmarkFixtures, omitDependencyMaps, !hasSkiAsset(skiTerrainAsset) && terrainFixture],
 }));

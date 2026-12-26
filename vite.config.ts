@@ -37,7 +37,8 @@ export default defineConfig(({ mode, command }) => {
   }
   return ({
   base: '/',
-  cacheDir: process.env.PLAYWRIGHT_VITE_CACHE_DIR,
+  // The build tests also start Vite in development mode with a smaller dependency set.
+  cacheDir: process.env.VITEST ? 'node_modules/.vite-vitest' : undefined,
   define: {
     __BUILD_DATE__: JSON.stringify(buildDate),
     __BUILD_VERSION__: JSON.stringify(packageMetadata.version),
