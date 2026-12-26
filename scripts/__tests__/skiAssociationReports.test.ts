@@ -221,19 +221,48 @@ describe('state ski association reports', () => {
         await expect(fixture(JSON.stringify({ open_resorts: [valid, valid], closed_resorts: [] })).read('aspen-highlands')).rejects.toThrow();
     });
 
-    it('matches a Utah bulletin to both snow measurements and the named print row before confirming daily skiing', async () => {
-        const run = (main: string, print: string) => {
-            const { read, fetch } = fixture(main);
-            fetch.mockResolvedValueOnce(new Response(main)).mockResolvedValueOnce(new Response(print));
-            return read('deer-valley-resort');
+    it('keeps verified Echo Mountain skiing without inferring totals for an unreported category', async () => {
+        const echo = co('720001', 'Echo Mountain');
+        const read = (open: string | number, available: number | null = null) => {
+            const snow_report = { ...echo.snow_report, open_expert_trails: open, available_expert_trails: available };
+            return fixture(JSON.stringify({ open_resorts: [{ ...echo, snow_report }], closed_resorts: [] })).read('echo-mountain');
         };
-        const row = await run(page(), table(5, 12));
+        const row = await read('');
+        expect(row).toMatchObject({ status: 'limited', lifts: { open: 3, total: 7 } });
+        expect(row.trails).toBeUndefined();
+        await expect(read(2)).rejects.toThrow();
+        await expect(read('', -1)).rejects.toThrow();
+    });
+
+    function utahReport(main: string, print: string, id = 'deer-valley-resort') {
+        const { read, fetch } = fixture(main);
+        fetch.mockResolvedValueOnce(new Response(main)).mockResolvedValueOnce(new Response(print));
+        return read(id);
+    }
+
+    it('accepts a missing base only for an empty Utah TBA bulletin and a matching all-zero row', async () => {
+        const tba = 'TBA Opening day to be announced';
+        const card = page().replace('1072139403', '1072139260').replace('Deer Valley Resort', 'Eagle Point')
+            .replace('Open 8:00 AM - 4:00 PM', tba).replace('24 hours 5”', '24 hours 0”')
+            .replace('<div class="snowfall-item">base total 29”</div>', '');
+        const row = table(0, 0).replace('Deer Valley Resort', 'Eagle Point').replace(/<td>\d+<\/td>/g, '<td>0</td>');
+        const read = (main: string, print = row) => utahReport(main, print, 'eagle-point');
+        expect(await read(card)).toMatchObject({ status: 'unknown', reportedAt: '2026-12-16T12:40:21+00:00',
+            trails: { open: 0 }, lifts: { open: 0 } });
+        await expect(read(card, row.replace('<td>0', '<td>1'))).rejects.toThrow();
+        await expect(read(card.replace('0”', '1”'))).rejects.toThrow();
+        await expect(read(card.replace('</dl>', '<div class="snowfall-item">base total 3”</div></dl>'))).rejects.toThrow();
+        await expect(read(card.replace(tba, 'Open 8:00 AM - 4:00 PM'))).rejects.toThrow();
+    });
+
+    it('matches a Utah bulletin to both snow measurements and the named print row before confirming daily skiing', async () => {
+        const row = await utahReport(page(), table(5, 12));
         expect(row).toMatchObject({ status: 'limited', lifts: { open: 12 }, trails: { open: 48 } });
         expect(liftService(row, now)).toBeUndefined();
-        expect((await run(page(), table(5, 0))).status).toBe('unknown');
-        await expect(run(page(), table(4, 12))).rejects.toThrow();
-        await expect(run(page('2026-12-16 12:40:21'), table(5, 12))).rejects.toThrow();
-        await expect(run(page(), table(5, 12).replace('Runs Open', 'Forecast'))).rejects.toThrow();
+        expect((await utahReport(page(), table(5, 0))).status).toBe('unknown');
+        await expect(utahReport(page(), table(4, 12))).rejects.toThrow();
+        await expect(utahReport(page('2026-12-16 12:40:21'), table(5, 12))).rejects.toThrow();
+        await expect(utahReport(page(), table(5, 12).replace('Runs Open', 'Forecast'))).rejects.toThrow();
     });
 
     it('keeps the denied Brundage page out of clean and previously initialized collectors', async () => {

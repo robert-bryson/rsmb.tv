@@ -97,11 +97,22 @@ describe('priority resort reports', () => {
         'Sunrise Quad is on wind hold.', 'All lifts are on wind hold.', 'No lifts operating today.',
         'Sunrise Quad scheduled to open at noon.', 'Sunrise Quad is closed.', 'Lifts are on standby.', 'Sunrise Quad: wind hold.',
         'Sunrise Quad: HOLD', 'All chairs on mechanical hold.', 'Sunrise Quad is not open.',
+        'The lifts are on wind hold.', 'The chairs are closed.',
+        'Sunrise Quad and Dreamer Quad are on wind hold.',
+        'Dreamer Quad is open, Sunrise Quad is on wind hold.',
     ])('withholds conflicting 49° North service while keeping snowfall for %s', notes => {
         const row = parse(bulletin('Sunrise Quad', notes));
         expect(row).toMatchObject({ status: 'unknown', snowfallCm: 5.08 });
         expect(row.lifts?.open).toBeUndefined();
         expect(skiDayStatus(row, Date.parse(now))).toBe('unknown');
+    });
+
+    it.each([
+        'Sunrise Quad is open and Dreamer Quad is on wind hold.',
+        'Sunrise Quad is open, Dreamer Quad is on wind hold.',
+        'Dreamer Quad is on wind hold and Sunrise Quad is open.',
+    ])('keeps an operating lift when the hold applies to another lift in %s', notes => {
+        expect(parse(bulletin('Sunrise Quad', notes))).toMatchObject({ status: 'limited', lifts: { open: 1 } });
     });
 
     it('separates unrelated notes from current operations and rejects impossible lift totals', () => {
@@ -114,6 +125,19 @@ describe('priority resort reports', () => {
         expect(parse(bulletin('1', 'All lifts are on hold.')).status).toBe('unknown');
         expect(parse(bulletin('7')).lifts?.open).toBe(7);
         expect(() => parse(bulletin('8'))).toThrow();
+    });
+
+    it('withdraws 49° North service when a power outage replaces the operating list despite positive trail counts', () => {
+        const open = parse(bulletin('Sunrise Quad'));
+        const closed = bulletin('Closed today POWER OUTAGE ', 'POWER OUTAGE PLEASE STAND BY')
+            .replace('>55<', '>68<').replace('7:33am', '8:06am');
+        const row = parse(closed);
+        expect(row).toMatchObject({ status: 'unknown', lifts: { open: 0 }, trails: { open: 68 }, snowfallCm: 5.08 });
+        expect(mergeResortReports(open, row, Date.parse(now))).toBe(row);
+        expect(skiDayStatus(row, Date.parse(now))).toBe('unknown');
+        for (const partial of ['Closed today for night skiing', 'Closed today if winds persist', 'Sunrise Quad, Closed today']) {
+            expect(() => parse(bulletin(partial))).toThrow();
+        }
     });
 
     it('withdraws stale 49° North service when the operator puts the listed chair on hold', () => {

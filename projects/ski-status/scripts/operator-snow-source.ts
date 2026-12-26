@@ -364,6 +364,9 @@ const northLifts = new Set([
 ]);
 
 function northOperatingLifts(text: string, notes: string) {
+    // A day closure can replace the entire operating list during a power outage.
+    // It withdraws lift service even if the trail count has not changed.
+    if (/^closed today(?: power outage)?[.!]?$/i.test(text)) return { open: 0 };
     const names = /^\d{1,3}$/.test(text) ? [] : text.toLowerCase().split(',').map(name => name.trim());
     const open = names.length || Number(text);
     if (open > northLifts.size || names.some(name => !northLifts.has(name)) || new Set(names).size !== names.length) {
@@ -373,11 +376,16 @@ function northOperatingLifts(text: string, notes: string) {
     // A warning for a different chair or a tubing schedule does not cancel this list.
     const restriction = /\b(?:(?:wind |weather |mechanical |on )hold|on standby|scheduled|closed|not (?:open|running|operating))\b/;
     const holdLabel = /[:–—-]\s*hold\b|\bhold\s*$/;
-    for (const clause of notes.toLowerCase().split(/[.!?;\n]|\b(?:while|but)\b/)) {
-        const all = /(?:^\s*|\ball (?:the )?)(?:lifts|chairs)\b/.test(clause);
-        const named = names.some(name => clause.includes(name));
-        if (/\bno (?:lifts|chairs) (?:are )?(?:running|operating|open)\b/.test(clause)) return;
-        if ((all || named) && (restriction.test(clause) || holdLabel.test(clause))) return;
+    for (const sentence of notes.toLowerCase().split(/[.!?;\n]|\b(?:while|but)\b/)) {
+        if (/\bno (?:lifts|chairs) (?:are )?(?:running|operating|open)\b/.test(sentence)) return;
+        let applies = false;
+        for (const clause of sentence.split(/,|\band\b/)) {
+            const all = /(?:^\s*|\ball )(?:the )?(?:lifts|chairs)\b/.test(clause);
+            applies ||= all || names.some(name => clause.includes(name));
+            if (applies && (restriction.test(clause) || holdLabel.test(clause))) return;
+            // A list can share a hold. An explicit operating status ends that list.
+            if (/\b(?:open|operating|running)\b/.test(clause)) applies = false;
+        }
     }
     return { open };
 }
@@ -479,17 +487,18 @@ export function fourVallees(document: Document, zone: string, sector: string, pa
 function greatGlen(document: Document, timeZone: string, retrievedAt: string): DatedObservation {
     const title = only(selectAll(document, 'h1').filter(node => clean(node) === 'SNOW REPORT'));
     const header = title?.parentElement?.nextElementSibling;
-    const update = /^(?:(Morning|Afternoon) Update: )?(\w+ \d{1,2}(?:st|nd|rd|th)?, \d{4})(.*)$/i;
+    const update = /^(?:(Morning|Afternoon) Update: )?(\w+ \d{1,2}(?:st|nd|rd|th)?)(?:, (\d{4}))?( \(.*\))?$/i;
     const date = header && only(selectAll(header, 'p').map(node => update.exec(clean(node))).filter(match => match !== null));
     if (!date) throw Error('Missing Great Glen report date');
-    const [, label, day, suffix] = date;
-    const time = /^ \((\d{1,2})(?::([0-5]\d))? ([ap]m)\)$/i.exec(suffix);
+    const [, label, day, year, suffix] = date;
+    const time = suffix && /^ \((\d{1,2})(?::([0-5]\d))? ([ap]m)\)$/i.exec(suffix);
     if (suffix && !time) throw Error('Invalid Great Glen report time');
     const clock = time && `${time[1]}:${time[2] ?? '00'} ${time[3]}`;
-    const stamp = localClock(`${day} ${clock ?? '12:00 pm'}`, timeZone);
+    const today = localSkiDate(Date.parse(retrievedAt), timeZone);
+    const stamp = localClock(`${day}, ${year ?? today.slice(0, 4)} ${clock ?? '12:00 pm'}`, timeZone);
     const period = label ? label.toLowerCase() === 'morning' ? 'morning' : 'afternoon' : undefined;
     const clockPeriod = time ? time[3].toLowerCase() === 'am' ? 'morning' : 'afternoon' : undefined;
-    if (!stamp || (period && clockPeriod && period !== clockPeriod)
+    if (!stamp || (!year && localSkiDate(Date.parse(stamp), timeZone) !== today) || (period && clockPeriod && period !== clockPeriod)
         || ((clock || period === 'afternoon') && Date.parse(stamp) > Date.parse(retrievedAt))) {
         throw Error('Invalid Great Glen report time');
     }
