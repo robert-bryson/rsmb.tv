@@ -385,9 +385,14 @@ describe('independent sources', () => {
         const parse = (body: string) => parseOperatorSnowReport(body, target, 'America/Denver', source.url, reportedAt);
         const row = parse(html);
         expect(row).toMatchObject({ status: 'limited', reportedAt: '2026-12-15T13:00:00.000Z', acres: { open: 179, total: 1800 } });
+        const withoutComma = html.replace('15, 2026', '15 2026');
+        expect(parse(withoutComma)).toEqual(row);
+        expect(() => parse(withoutComma.replace('15 2026', '15 2026 tomorrow'))).toThrow();
+        expect(() => parse(withoutComma.replace('15 2026', '16 2026'))).toThrow();
         expect(liftService(row, now)).toBeUndefined();
         expect(() => parse(html.replace('>5<', '>0<'))).toThrow();
         expect(() => parse(html.replace('>5<', '>11<'))).toThrow();
+        expect(() => parse(html.replace('of 94 trails', 'of 94 lifts'))).toThrow('Invalid Loveland count');
         expect(() => parse(html + html)).toThrow();
         const zero = html.replace('6:00 AM', '9:00 AM').replace(/>(5|13|179)</g, '>0<');
         const { store } = memoryStore();

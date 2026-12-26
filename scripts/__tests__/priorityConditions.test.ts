@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { conditionsReportSources } from '../../projects/ski-status/scripts/conditions-report-sources';
 import { fernieReport } from '../../projects/ski-status/scripts/fernie-source';
 import { operatorSnowAreas, parseOperatorSnowReport } from '../../projects/ski-status/scripts/operator-snow-source';
-import { liftService, skiDayStatus } from '../../src/features/ski-status/conditions';
+import { liftService, mergeResortReports, skiDayStatus } from '../../src/features/ski-status/conditions';
 
 const now = '2026-12-15T18:00:00Z';
 const fernie = {
@@ -21,6 +21,8 @@ const html = `<title>Mountain Conditions | 49 North</title><section class="mount
     <div class="box"><h4>Special Notes</h4><h5>We will be closed Monday through Thursday this week(12/14-12/17), reopening Friday.</h5></div>
     </div></section>`;
 const parse = (source: string) => parseOperatorSnowReport(source, north, 'America/Los_Angeles', 'https://www.ski49n.com/', now);
+const bulletin = (chairs: string, notes = 'New snow') => html.replace('Operating</h4><h3>0', 'Operating</h4><h3>' + chairs)
+    .replace('Trails Open</h4><h3>0', 'Trails Open</h4><h3>55').replace(/<h5>.*<\/h5>/, '<h5>' + notes + '</h5>');
 
 describe('priority resort reports', () => {
     it('includes the three primary summaries and leaves Norquay in the pilot', () => {
@@ -74,6 +76,55 @@ describe('priority resort reports', () => {
         expect(parse(notes('We will be closed (12/18-12/19).').replaceAll('>0<', '>1<')).status).toBe('limited');
     });
 
+    it('counts distinct lifts in the 49° North operating list without inventing individual dispatch times', () => {
+        const list = 'Northern Spirit High Speed Quad, Sunrise Quad, Dreamer Quad, Silver Lode Double, Gold Fever Conveyor';
+        const row = parse(bulletin(list));
+        expect(row).toMatchObject({ status: 'limited', lifts: { open: 5 }, trails: { open: 55 } });
+        expect(row.terrain).toBeUndefined();
+        expect(liftService(row, Date.parse(now))).toBeUndefined();
+        expect(parse(bulletin('Sunrise Quad')).lifts).toEqual({ open: 1 });
+        expect(parse(bulletin(list + ', Angel Peak Double, Grubstake Double')).lifts).toEqual({ open: 7 });
+        expect(parse(bulletin(list).replace('>55<', '>0<')).status).toBe('unknown');
+        expect(parse(bulletin(list).replace('New snow', 'We are closed (12/14-12/17).')).status).toBe('unknown');
+        for (const text of ['Sunrise Quad, sunrise quad', 'Sunrise Quad,', 'Sunrise Quad, Wind Hold',
+            'Sunrise Quad, Dreamer Quad scheduled', 'Unknown Quad', '0, Sunrise Quad']) {
+            expect(() => parse(bulletin(text))).toThrow();
+        }
+        expect(() => parse(bulletin(list).replace('>55<', '>Sunrise Quad<'))).toThrow();
+    });
+
+    it.each([
+        'Sunrise Quad is on wind hold.', 'All lifts are on wind hold.', 'No lifts operating today.',
+        'Sunrise Quad scheduled to open at noon.', 'Sunrise Quad is closed.', 'Lifts are on standby.', 'Sunrise Quad: wind hold.',
+        'Sunrise Quad: HOLD', 'All chairs on mechanical hold.', 'Sunrise Quad is not open.',
+    ])('withholds conflicting 49° North service while keeping snowfall for %s', notes => {
+        const row = parse(bulletin('Sunrise Quad', notes));
+        expect(row).toMatchObject({ status: 'unknown', snowfallCm: 5.08 });
+        expect(row.lifts?.open).toBeUndefined();
+        expect(skiDayStatus(row, Date.parse(now))).toBe('unknown');
+    });
+
+    it('separates unrelated notes from current operations and rejects impossible lift totals', () => {
+        expect(parse(bulletin('Sunrise Quad', 'Dreamer Quad is on wind hold.')).status).toBe('limited');
+        expect(parse(bulletin('Sunrise Quad', 'Tubing is scheduled to open at noon.')).status).toBe('limited');
+        expect(parse(bulletin('Sunrise Quad', 'Sunrise Quad is open while other lifts are closed.')).status).toBe('limited');
+        expect(parse(bulletin('Sunrise Quad', 'Please hold on to your poles on Sunrise Quad.')).status).toBe('limited');
+        const twoNotes = bulletin('Sunrise Quad').replace('</h5>', '</h5><h4>Special Notes</h4><h5>All lifts closed.</h5>');
+        expect(parse(twoNotes).status).toBe('unknown');
+        expect(parse(bulletin('1', 'All lifts are on hold.')).status).toBe('unknown');
+        expect(parse(bulletin('7')).lifts?.open).toBe(7);
+        expect(() => parse(bulletin('8'))).toThrow();
+    });
+
+    it('withdraws stale 49° North service when the operator puts the listed chair on hold', () => {
+        const open = parse(bulletin('Sunrise Quad'));
+        const held = parse(bulletin('Sunrise Quad', 'Sunrise Quad on wind hold.').replace('7:33am', '8:33am'));
+        const restored = parse(bulletin('Sunrise Quad').replace('7:33am', '9:33am'));
+        expect(mergeResortReports(open, held, Date.parse(now))).toBe(held);
+        expect(mergeResortReports(held, open, Date.parse(now))).toBe(held);
+        expect(mergeResortReports(held, restored, Date.parse(now))).toBe(restored);
+    });
+
     it('keeps dated operations when the 49° North snow table is blank', () => {
         expect(parse(html.replace('2"', '--').replace('reopening Friday', 'if high winds persist'))).toMatchObject({
             status: 'unknown', lifts: { open: 0 }, trails: { open: 0 }, reportedAt: '2026-12-15T15:33:00.000Z',
@@ -83,6 +134,12 @@ describe('priority resort reports', () => {
         expect(row.snowByLocation).toBeUndefined();
         expect(row.snowReportedOn).toBeUndefined();
         expect(row.snowfallCm).toBeUndefined();
+    });
+
+    it('requires one identified 49° North panel and a single valid report time', () => {
+        expect(() => parse(html + html)).toThrow(/Missing 49° North report/);
+        expect(() => parse(html.replace('49 North', 'Other resort'))).toThrow(/Missing 49° North report/);
+        expect(() => parse(html.replace('7:33am', '7:63am'))).toThrow(/report time/);
     });
 
     it('uses dated closure notes at 49° North through local midnight only', () => {
