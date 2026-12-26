@@ -368,6 +368,23 @@ describe('Nordic evidence', () => {
         expect(configured('release')).toBe(false);
     });
 
+    it('does not infer Garnet Hill skiing from the outdoor center hours or a page edit date', () => {
+        const hours = 'The outdoor center is open from 9 am to 4 pm.';
+        const article = '<h1>Current Garnet Hill Ski Conditions</h1><time datetime="2026-12-16"></time><p>' + hours + '</p>';
+        expect(() => operator(garnet, article)).toThrow(/Missing Garnet Hill report/);
+        expect(operator(garnet, hill(0, 0, hours)).status).toBe('unknown');
+    });
+
+    it('does not renew a Garnet Hill bulletin when the collector reads it again after local midnight', () => {
+        const page = hill(5, 2);
+        const before = '2026-12-17T04:59:59Z';
+        const midnight = '2026-12-17T05:00:00Z';
+        expect(skiDayStatus(operator(garnet, page, before), Date.parse(before))).toBe('limited');
+        const reread = operator(garnet, page, midnight);
+        expect(reread.reportedOn).toBe('2026-12-16');
+        expect(skiDayStatus(reread, Date.parse(midnight))).toBe('unknown');
+    });
+
     it('accepts a Great Glen month and day only when they match the local ski day', () => {
         const page = glen(0, 0, 0).replace('December 16, 2026', '<strong>December 26</strong>')
             .replace('Total Open ', 'Total Open: ').replace('(24 hrs) Yes', '(24 hrs) No');

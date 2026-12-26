@@ -1284,11 +1284,9 @@ Brundage returned HTTP 403. The collector skips that page on all installations, 
 The personal map uses the independent regional report. The default hosted collector has no Brundage operating source.
 Keep the link for manual checks. Review access before you enable the adapter again.
 
-[Garnet Hill](https://www.garnet-hill.com/outdoor-center/winter-sports/trail-conditions/) repeatedly returned HTTP 403 on GitHub.
-Each hosted run starts with a new request journal. The [hosted source list](scripts/conditions-report-sources.ts) suspends this page across runs.
-Keep the official link and the forecast. The personal collector uses its own access checks.
-Before you remove the suspension, confirm that the operator permits hosted collection.
-Then verify access from the hosted runner.
+Keep the [Garnet Hill trail report](https://www.garnet-hill.com/outdoor-center/winter-sports/trail-conditions/) and the forecast available.
+The personal collector uses its own access checks. The [hosted source list](scripts/conditions-report-sources.ts) suspends the page across runs.
+See the [Garnet Hill source review](#garnet-hill-hosted-reports) before you change this setting.
 
 Jay Peak reports a snow-depth range and named lifts.
 Its timestamp omits the year. The collector accepts it on a matching local ski day.
@@ -1362,6 +1360,25 @@ The collector accepts up to 4 MiB per JSON response and 256 KiB per XML response
 Open Data Hub and LTS supply the Dolomiti Superski resort counts and snow data. The collector can update named terrain during a failure of the resort report. The app uses gray markers when the resort report has no verified time or ski day. [Open Data Hub dataset](https://databrowser.opendatahub.com/dataset-overview/f15d894a-b77f-43cf-a802-e1590fc38068), [Pilot measurements](../../docs/reviews/2026-11-20-ski-status-first-release-work.md#conditions-pilot)
 
 On December 9, four Icecoast public feeds returned valid XML. Attitash and Killington carried parser timestamps. Killington’s open counts matched the resort report, but its total trail count was 164 versus the operator’s 155. The Mammoth feed was stale and the Silverton feed had no conditions. All four omitted base depth. Recheck timestamps, field scope, and reuse terms before adding a collector. [Feed documentation](https://icecoast.us/developers/feeds), [Icecoast terms](https://icecoast.us/terms-and-conditions), [Killington mountain report](https://killington.com/mountain-report)
+
+#### Garnet Hill hosted reports
+
+GitHub runners received HTTP 403 on [December 24](https://github.com/robert-bryson/rsmb.tv/actions/runs/51661362132)
+and [December 26, 2026](https://github.com/robert-bryson/rsmb.tv/actions/runs/51989561702).
+The logs do not identify the cause. On December 26 the personal collector received HTTP 200 with the usual request headers.
+The bulletin was dated December 25. A new download cannot extend a report past local midnight.
+
+| Source checked on December 26 | Result |
+| --- | --- |
+| [Operator JSON](https://www.garnet-hill.com/wp-json/wp/v2/pages/454) | The article has an edit time. It omits the trail count and the total, classic and skate distances. |
+| [SKI NY](https://www.iskiny.com/mountains/snow-reports/adirondacks-region/) and [Nordic Pulse](https://www.nordic-pulse.com/ski-areas/US/NY) | Neither directory listed Garnet Hill. |
+| [Skiwise](https://www.skiwise-app.com/trails/garnet-hill) and [OpenSnow](https://opensnow.com/location/garnethill/snow-report) | Skiwise had no operator grooming reports. OpenSnow linked to the same operator page for terrain status. |
+| [SnoCountry](https://snocountry.com/snow-report/new-york-cross-country/) | The public list omitted Garnet Hill. The [paid API](https://feeds.snocountry.net/) defines Nordic fields. Coverage for this area is unverified. |
+
+Before enabling a feed, confirm permission for hosted use and check a current sample against the operator report.
+Require the local report date, open trail count, total open distance and classic or skate distance to confirm skiing.
+Run **Sync Ski Status** with `dry_run=true` on GitHub. Check `run.byArea["garnet-hill-xc"].resort` in the diagnostics.
+Check that an old report and outdoor center hours cannot establish current skiing.
 
 ### Report and forecast rules
 
