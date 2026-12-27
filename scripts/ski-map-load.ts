@@ -3,7 +3,9 @@ import { once } from 'node:events';
 import { availableParallelism } from 'node:os';
 
 type LoadPlan = { normal: number; background: number };
-export type LoadSample = { startedAt: number; elapsedMs: number; cpuMs: number };
+type LoadGroup = { priority: keyof LoadPlan; workers: number };
+type LoadSample = { startedAt: number; elapsedMs: number; cpuMs: number; activeWorkers: number };
+export type LoadEvent = 'ready' | 'active' | LoadSample;
 
 export function parseWorkerCount(count = '0') {
     if (!/^\d+$/.test(count) || Number(count) > 32) throw new Error('SKI_MAP_CPU_WORKERS must be an integer from 0 to 32');
@@ -29,23 +31,64 @@ function launchGroup(priority: keyof LoadPlan, workers: number) {
         execPath: clamp ? '/usr/sbin/taskpolicy' : process.execPath,
         execArgv: clamp ? ['-c', 'background', process.execPath] : [],
     });
-    const exited = once(child, 'exit');
-    const ready = Promise.race([once(child, 'message'), exited]).then(([message]) => {
-        if (message !== 'ready') throw new Error(`Failed to prepare ${priority} CPU workers`);
-    });
     let sample: LoadSample | undefined;
-    child.on('message', message => {
-        if (typeof message === 'object' && message !== null && 'cpuMs' in message) sample = message as LoadSample;
+    let failure: Error | undefined;
+    let state: 'ready' | 'started' | 'stopped' = 'ready';
+    function cancel() {
+        if (child.connected) child.disconnect();
+    }
+    function fail(error: Error) {
+        failure ??= error;
+        cancel();
+    }
+
+    // A failed spawn has no PID or exit event. Keep the error listener
+    // through teardown, including a peer closing its channel after ready.
+    const exited = new Promise<void>(resolve => {
+        child.on('error', error => {
+            fail(error);
+            if (!child.pid) resolve();
+        });
+        child.once('exit', (code, signal) => {
+            if (code !== 0) failure ??= new Error(`exited with ${signal ?? code}`);
+            resolve();
+        });
     });
+    child.on('message', (message: LoadEvent) => {
+        if (typeof message === 'object') sample = message;
+    });
+    function send(command: number | 'stop') {
+        if (!child.connected) {
+            failure ??= new Error('disconnected');
+            return;
+        }
+        child.send(command, error => { if (error) fail(error); });
+    }
+
     return {
-        ready,
-        start: () => child.send('start'),
-        cancel: () => { if (child.connected) child.disconnect(); },
+        ready: Promise.race([once(child, 'message'), exited]).then(reply => {
+            if (reply?.[0] !== 'ready') throw failure ?? new Error(`Failed to prepare ${priority} CPU workers`);
+        }),
+        exited,
+        cancel,
+        async start(startedAt: number) {
+            if (state !== 'ready') return;
+            state = 'started';
+            // Resolve on actual work, an expired window, or a failed child.
+            const active = Promise.race([once(child, 'message'), exited]);
+            send(startedAt);
+            await active.catch(fail);
+        },
         async stop() {
-            if (child.connected) child.send('stop');
-            const [code] = await exited;
-            if (code !== 0 || !sample) throw new Error(`Missing CPU measurement for ${priority} workers`);
-            return { priority, workers, ...sample };
+            if (state === 'ready') fail(new Error('stopped before start'));
+            else if (state === 'started') send('stop');
+            state = 'stopped';
+            await exited;
+            if (!sample) failure ??= new Error('missing measurement');
+            else if (sample.activeWorkers !== workers || !(sample.cpuMs > 0 && sample.elapsedMs > 0)) {
+                failure ??= new Error('incomplete CPU load');
+            }
+            return { priority, workers, sample, failure };
         },
     };
 }
@@ -59,16 +102,25 @@ export async function prepareMapLoad(plan: LoadPlan) {
         await Promise.all(groups.map(group => group.ready));
     } catch (error) {
         for (const group of groups) group.cancel();
+        // A synchronous fork error can occur before Promise.all observes ready.
+        await Promise.allSettled(groups.flatMap(group => [group.ready, group.exited]));
         throw error;
     }
     return {
-        start: () => groups.forEach(group => group.start()),
+        async start(startedAt = Date.now()) {
+            // Let the background group report work before the normal group
+            // can starve it. Both groups still use the same deadline.
+            for (const group of groups.toReversed()) await group.start(startedAt);
+        },
         async stop() {
-            const results = await Promise.allSettled(groups.map(group => group.stop()));
-            return results.map(result => {
-                if (result.status === 'rejected') throw result.reason;
-                return result.value;
-            });
+            const results = await Promise.all(groups.map(group => group.stop()));
+            const cpuLoad: (LoadGroup & LoadSample)[] = [];
+            const cpuLoadErrors: string[] = [];
+            for (const { priority, workers, sample, failure } of results) {
+                if (sample) cpuLoad.push({ priority, workers, ...sample });
+                if (failure) cpuLoadErrors.push(`${priority} CPU workers (${workers}): ${failure.message}`);
+            }
+            return { cpuLoad, cpuLoadErrors };
         },
     };
 }

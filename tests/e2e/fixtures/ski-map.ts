@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 import type { StyleSpecification } from 'maplibre-gl';
 import { setTimeout as delay } from 'node:timers/promises';
-import { baseStyle, benchmarkHeader, fixtureIcon, needsFixtureIcon, skiStyleUrl } from '../../../scripts/ski-map-fixtures.ts';
+import { baseStyle, benchmarkHeader, fixtureIcon, needsFixtureIcon, receivedHeader, skiStyleUrl } from '../../../scripts/ski-map-fixtures.ts';
 import { skiArchiveIndexUrl } from '../../../shared/skiArchive.ts';
 
 export { benchmarkPath as path } from '../../../scripts/ski-map-fixtures.ts';
@@ -25,6 +25,15 @@ export async function prepareBenchmark(page: Pick<Page, 'addInitScript' | 'emula
 }
 
 export type MapPageFailure = { page: number; error: string };
+
+export async function navigateBenchmark(page: Page, url: string, start: number, record: (elapsedMs: number) => void) {
+    // A script can stall after WebKit receives the document. Save its header
+    // at commit, then keep the same load barrier before the input checks.
+    const response = await page.goto(url, { waitUntil: 'commit' });
+    const received = Number(response?.headers()[receivedHeader]);
+    if (Number.isSafeInteger(received) && received > 0) record(received - start);
+    await page.waitForLoadState('load');
+}
 
 // A late time origin can hide a long wait from the page's ready mark.
 // Keep the arrival check separate so it cannot skip the input checks.

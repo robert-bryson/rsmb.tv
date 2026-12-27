@@ -14,7 +14,7 @@ import runtimeIcons from '../../projects/ski-status/data/runtime-icons.json' wit
 import snowHistory from '../../projects/ski-status/data/snow-history.json' with { type: 'json' };
 import { SKI_TERRAIN_ROUTE, skiTerrainArchivePath, verifyRenderedSkiTerrain, verifySkiTerrainResponse } from '../../scripts/release-ski-terrain.ts';
 import { hasSkiAsset, readSkiAsset, skiAssetsRoot, skiTerrainAsset } from '../../scripts/ski-asset-files.ts';
-import { baseStyle, skiStylePath } from '../../scripts/ski-map-fixtures.ts';
+import { baseStyle, receivedHeader, skiStylePath } from '../../scripts/ski-map-fixtures.ts';
 import { skiArchiveAssetUrl, skiArchiveIndexUrl, type SkiArchiveAsset } from '../../shared/skiArchive.ts';
 import { skiAssetUrl, skiRuntimeIconFile } from '../../shared/skiAssets.ts';
 import type { ResortReport } from '../../src/features/ski-status/conditions.ts';
@@ -24,7 +24,7 @@ import { snowDepthTileEndpoint } from '../../src/features/ski-status/skiMapOverl
 import { highwayShieldLayer, regionalRoadLayer, skiBrowseProjection } from '../../src/features/ski-status/skiMapStyle.ts';
 import { naipEndpoint, usgsTiles } from '../../src/features/ski-status/usgsImagery.ts';
 import { skiCatalogInputs } from '../fixtures/ski-status/catalog-inputs.ts';
-import { checkDocumentArrivals, checkMapPages, path, prepare, prepareBenchmark, skiMapTimings, styleUrlGlob } from './fixtures/ski-map.ts';
+import { checkDocumentArrivals, checkMapPages, navigateBenchmark, path, prepare, prepareBenchmark, skiMapTimings, styleUrlGlob } from './fixtures/ski-map.ts';
 
 const hasTerrain = hasSkiAsset(skiTerrainAsset);
 const trailMapPeakLayer = 'ski-trail-map-peaks';
@@ -379,6 +379,33 @@ test('finishes the other startup checks after a page fails', { tag: '@ski-webkit
     expect((await skiMapTimings([page, peer], true, startedAt)).layersVisibleMs).toEqual([null, expect.any(Number)]);
 });
 
+test('records document arrival while a startup script is stalled', { tag: '@ski-webkit' }, async ({ page }) => {
+    let release!: () => void;
+    const pending = new Promise<void>(resolve => { release = resolve; });
+    const received = Date.now();
+    await page.route('**/startup.html', route => route.fulfill({
+        contentType: 'text/html', headers: { [receivedHeader]: String(received) },
+        body: '<script src="/pending.js"></script>',
+    }));
+    await page.route('**/pending.js', async route => {
+        await pending;
+        await route.fulfill({ contentType: 'text/javascript', body: 'document.title = "loaded";' });
+    });
+    const arrivals: number[] = [];
+    let loaded = false;
+    const navigation = navigateBenchmark(page, '/startup.html', received - 12_000, ms => arrivals.push(ms))
+        .then(() => { loaded = true; });
+    try {
+        await expect.poll(() => arrivals).toEqual([12_000]);
+        expect(loaded).toBe(false);
+        expect(checkDocumentArrivals([0, 5000, ...arrivals, null, -1], 5000).map(failure => failure.page)).toEqual([3, 4, 5]);
+    } finally {
+        release();
+        await navigation;
+    }
+    expect(await page.title()).toBe('loaded');
+});
+
 test('serves the startup benchmark fixtures on loopback without Playwright routing', { tag: '@ski-webkit' }, async ({ page, request }) => {
     await prepareBenchmark(page);
     const styles: Response[] = [];
@@ -387,12 +414,9 @@ test('serves the startup benchmark fixtures on loopback without Playwright routi
     });
     const startedAt = Date.now();
     const navigation = await page.goto(`${path}?status=all&view=map`);
-    const received = Number(navigation?.headers()['x-ski-map-received']);
+    const received = Number(navigation?.headers()[receivedHeader]);
     expect(received).toBeGreaterThanOrEqual(startedAt);
     expect(received).toBeLessThanOrEqual(Date.now());
-    // Recreate a stall before timeOrigin without sleeping or changing the page clock.
-    const delayed = received - (startedAt - 12_000);
-    expect(checkDocumentArrivals([0, 5000, delayed, null, -1], 5000).map(failure => failure.page)).toEqual([3, 4, 5]);
     await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
     const timings = await skiMapTimings([page], true, startedAt);
     const navigationTiming = await page.evaluate(() => {
