@@ -99,7 +99,12 @@ export function readPassRules(inputs: readonly unknown[], areas: readonly SkiAre
 }
 
 const files = import.meta.glob('../../../projects/ski-status/data/pass-rules/*.json', { eager: true, import: 'default' });
-export const passProducts = readPassRules(Object.values(files), skiAreas);
+let products: ReadonlyMap<string, PassProduct> | undefined;
+
+// A pass family filter uses catalog membership. Only individual products need the rules.
+export function getPassProducts() {
+    return products ??= readPassRules(Object.values(files), skiAreas);
+}
 
 export { localSkiDate };
 

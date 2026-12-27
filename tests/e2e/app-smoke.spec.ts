@@ -1,5 +1,30 @@
 import { expect, test } from '@playwright/test';
 
+test('keeps the home page usable when recent posts fail to download', async ({ page }) => {
+    let release!: () => void;
+    const pending = new Promise<void>(resolve => { release = resolve; });
+    const module = /\/LatestPosts(?:\.tsx|-[\w-]+\.js)(?:\?|$)/;
+    await page.route(module, async route => {
+        await pending;
+        await route.abort();
+    });
+    const requested = page.waitForRequest(module);
+    await page.goto('/');
+    await requested;
+    const projects = page.getByRole('link', { name: 'All projects →' });
+    try {
+        await expect(projects).toBeVisible();
+        await expect(page.locator('main [data-search-pending]')).toHaveCount(1);
+    } finally {
+        release();
+    }
+    await expect(page.getByRole('link', { name: 'All posts →' })).toHaveAttribute('href', '/posts');
+    await expect(page.locator('main [data-search-pending]')).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: /Hi, I'm Robby/i })).toBeVisible();
+    await projects.click();
+    await expect(page).toHaveURL(/\/projects$/);
+});
+
 test('home page renders the main content shell', async ({ page }) => {
     await page.goto('/');
 

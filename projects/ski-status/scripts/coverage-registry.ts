@@ -2,7 +2,7 @@ import { skiTimeZone } from '../../../shared/skiTimeZone.ts';
 import { isSpecialtySkiing, skiAreas, type Skiing } from '../../../src/features/ski-status/catalog.ts';
 import { isSkiingStatus, type ResortStatus } from '../../../src/features/ski-status/conditions.ts';
 import { localSkiDate } from '../../../src/features/ski-status/localSkiDate.ts';
-import { includesSeasonMonth, seasonCalendar, typicalSkiSeason } from '../../../src/features/ski-status/seasons.ts';
+import { includesSeasonMonth, getSeasonCalendar, typicalSkiSeason } from '../../../src/features/ski-status/seasons.ts';
 import type { NordicEvidence } from './conditions-diagnostics.ts';
 import { conditionsReportSources } from './conditions-report-sources.ts';
 import { dependencyReport } from './provider-dependency.ts';
@@ -52,7 +52,7 @@ const local = operatingSources(conditionsReportSources('local'));
 const hosted = operatingSources(conditionsReportSources('hosted', undefined, {}));
 // A calendar window defines the denominator only. It never establishes daily status.
 function seasonWindows(id: string) {
-    const calendar = seasonCalendar.byArea.get(id);
+    const calendar = getSeasonCalendar().byArea.get(id);
     if (!calendar) return [];
     const { actual, planned } = calendar;
     const seasons = new Set([...actual, ...planned].map(item => item.season));

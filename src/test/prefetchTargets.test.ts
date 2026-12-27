@@ -1,8 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resolvePrefetchTarget, prefetchRollout } from '../navigation/prefetchTargets';
 
-vi.mock('../content/posts', () => ({ getPostBySlug: (slug: string) => slug === 'known' ? { slug, format: 'trip' }
-    : slug === 'incomplete' ? { slug, development: { contentAvailable: false } } : undefined }));
+vi.mock('virtual:post-routes', () => ({ routes: [
+    { slug: 'known', format: 'trip' },
+    { slug: 'incomplete', development: { contentAvailable: false } },
+    { slug: 'draft', development: { published: false, contentAvailable: true } },
+] }));
 const origin = 'https://www.rsmb.tv/projects';
 beforeEach(() => vi.stubEnv('VITE_INTENT_PREFETCH', undefined));
 afterEach(() => vi.unstubAllEnvs());
@@ -28,9 +31,16 @@ describe('prefetch targets', () => {
 
     it('skips external, same-page, unknown, unpublished, and malformed destinations', () => {
         for (const href of ['https://example.com/about', 'mailto:x@example.com', '/projects?sort=1', '#projects', '/missing',
-            '/blog/unknown', '/trips/incomplete', '/blog/%', 'https://user:password@www.rsmb.tv/about']) {
+            '/blog/unknown', '/draft', '/blog/draft', '/trips/draft', '/trips/incomplete', '/blog/%', 'https://user:password@www.rsmb.tv/about']) {
             expect(resolvePrefetchTarget(href, origin), href).toBeNull();
         }
+    });
+
+    it('does not fetch the current article through an alternate collection or encoded slug', () => {
+        const current = 'https://www.rsmb.tv/trips/known';
+        expect(resolvePrefetchTarget('/blog/known', current)).toBeNull();
+        expect(resolvePrefetchTarget('/trips/%6Bnown', current)).toBeNull();
+        expect(resolvePrefetchTarget('/known', 'https://www.rsmb.tv/blog/%6Bnown')).toBeNull();
     });
 
     it('resolves relative URLs and respects router basenames and canonical HTML aliases', () => {

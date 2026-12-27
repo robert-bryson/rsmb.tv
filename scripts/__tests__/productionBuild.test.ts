@@ -2,9 +2,10 @@
 import { SourceMap } from 'node:module';
 import { gzipSync } from 'node:zlib';
 import fs from 'node:fs';
-import { build, createLogger, createServer, type InlineConfig, type Rolldown } from 'vite';
+import { build, createLogger, createServer, normalizePath, type InlineConfig, type Rolldown } from 'vite';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { cameraFrameSources, cameraImageSources } from '../../shared/skiCameraSources';
+import { skiCatalogInputs } from '../../tests/fixtures/ski-status/catalog-inputs';
 
 async function checkedBuild(config: InlineConfig) {
     const warnings: unknown[] = [];
@@ -60,6 +61,29 @@ it('maps generated utilities to the Tailwind and site stylesheets in development
         expect(sources).toContainEqual(expect.stringMatching(/src[/\\]index\.css$/));
     } finally {
         warn.mockRestore();
+        await server.close();
+    }
+});
+
+it('serves the validated catalog once without duplicating its payload in a development source map', async () => {
+    const server = await createServer({
+        mode: 'development',
+        logLevel: 'silent',
+        server: { middlewareMode: true, hmr: false, ws: false, watch: null },
+        optimizeDeps: { noDiscovery: true, include: [] },
+    });
+    try {
+        const result = await server.transformRequest('/src/features/ski-status/catalogData.ts');
+        if (!result) throw new Error('Missing ski catalog');
+        expect(result.code.startsWith('export default JSON.parse(')).toBe(true);
+        // A missing map lets Vite generate an inline map containing the entire catalog.
+        expect(result.map?.mappings).toBe('');
+        // These inputs must restart the server when edited, just like the schema.
+        const watched = server.config.configFileDependencies.map(normalizePath);
+        for (const input of [...skiCatalogInputs, /\/ski-status\/catalogSchema\.ts$/]) {
+            expect(watched).toContainEqual(expect.stringMatching(input));
+        }
+    } finally {
         await server.close();
     }
 });
@@ -133,6 +157,17 @@ describe('production bundle', () => {
         const original = fs.readFileSync('projects/ski-status/data/resort-places/sun-peaks-resort.json', 'utf8');
         expect(Buffer.from(asset.source).toString('utf8')).toBe(original);
         expect(chunks.some(chunk => chunk.code.includes(asset.fileName))).toBe(true);
+    });
+
+    it('keeps recent posts off the ski map startup path without delaying the home hero', () => {
+        const startup = ['index', 'prefetchDestination', 'SkiStatus', 'SkiStatusMap'].flatMap(entry => staticModules(chunks, entry));
+        expect(staticModules(chunks, 'index')).toContainEqual(expect.stringContaining('/pages/Home.tsx'));
+        const latest = staticModules(chunks, 'LatestPosts');
+        for (const dependency of ['/pages/LatestPosts.tsx', '/content/posts.ts', 'virtual:trip-content', 'virtual:post-content']) {
+            const id = expect.stringContaining(dependency);
+            expect(startup).not.toContainEqual(id);
+            expect(latest).toContainEqual(id);
+        }
     });
 
     it('loads the compiled catalog with ski-status and defers snow history until it is needed', () => {

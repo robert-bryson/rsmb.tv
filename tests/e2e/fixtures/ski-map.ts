@@ -1,28 +1,112 @@
 import { expect, type Page } from '@playwright/test';
 import type { StyleSpecification } from 'maplibre-gl';
-import sharp from 'sharp';
-import { hasSkiAsset } from '../../../scripts/ski-asset-files.ts';
+import { setTimeout as delay } from 'node:timers/promises';
+import { baseStyle, benchmarkHeader, fixtureIcon, needsFixtureIcon, skiStyleUrl } from '../../../scripts/ski-map-fixtures.ts';
 import { skiArchiveIndexUrl } from '../../../shared/skiArchive.ts';
 
-export const path = '/projects/ski-status/map';
-export const styleUrl = 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json*';
-export const hasIcons = hasSkiAsset('runtime/pass-icons/ikon.png');
-let fixtureIcon: Promise<Buffer> | undefined;
-export const baseStyle: StyleSpecification = {
-    version: 8, sources: {}, layers: [{ id: 'background', type: 'background', paint: { 'background-color': '#171b24' } }],
-};
+export { benchmarkPath as path } from '../../../scripts/ski-map-fixtures.ts';
+export const styleUrlGlob = skiStyleUrl + '*';
+
+// WebKit pauses every request when any Playwright route is installed. Under
+// contention, even unrelated module imports wait for the Node driver. Keep
+// native fetch and the original request options, changing only the style host.
+export async function prepareBenchmark(page: Pick<Page, 'addInitScript' | 'emulateMedia' | 'setExtraHTTPHeaders'>) {
+    await page.setExtraHTTPHeaders({ [benchmarkHeader]: '1' });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.addInitScript(style => {
+        const fetch = window.fetch.bind(window);
+        window.fetch = (input, init) => {
+            const url = new URL(input instanceof Request ? input.url : input, location.href);
+            if (url.origin + url.pathname !== style) return fetch(input, init);
+            const local = url.pathname + url.search;
+            return fetch(input instanceof Request ? new Request(local, input) : local, init);
+        };
+    }, skiStyleUrl);
+}
+
+export type MapPageFailure = { page: number; error: string };
+
+// A late time origin can hide a long wait from the page's ready mark.
+// Keep the arrival check separate so it cannot skip the input checks.
+export function checkDocumentArrivals(arrivals: (number | null)[], limit: number): MapPageFailure[] {
+    return arrivals.flatMap((ms, index) => {
+        if (ms === null) return [{ page: index + 1, error: 'Missing document arrival time' }];
+        if (ms >= 0 && ms <= limit) return [];
+        return [{ page: index + 1, error: `Document arrival outside 0–${limit} ms: ${ms}` }];
+    });
+}
+
+// An early rejection must not start fixture teardown while a peer is still
+// navigating or clicking Layers. The test timeout still bounds the whole run.
+export async function checkMapPages(pages: Page[], check: (page: Page, index: number) => Promise<void>): Promise<MapPageFailure[]> {
+    const results = await Promise.allSettled(pages.map(check));
+    return results.flatMap((result, index) => result.status === 'rejected'
+        ? [{ page: index + 1, error: String(result.reason) }] : []);
+}
+
+function readPageTimings(page: Page) {
+    return page.evaluate(() => {
+        if (location.href === 'about:blank') return null;
+        const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+        const mark = (name: string) => performance.getEntriesByName(name, 'mark')[0]?.startTime;
+        const mounted = mark('ski-map-mounted');
+        // Vite imports a URL wrapper with the same pathname before the map mounts.
+        // Read the worker transfer at teardown without intercepting any requests.
+        const resources = performance.getEntriesByType('resource') as PerformanceResourceTiming[];
+        const worker = resources.find(entry => {
+            if (mounted === undefined || entry.startTime < mounted || !entry.name.includes('/maplibre-gl-worker')) return false;
+            const url = new URL(entry.name);
+            return /\/maplibre-gl-worker(?:-[\w-]+)?\.m?js$/.test(url.pathname) && !url.searchParams.has('url');
+        });
+        return {
+            start: performance.timeOrigin,
+            requestStart: navigation?.requestStart,
+            responseStart: navigation?.responseStart,
+            responseEnd: navigation?.responseEnd || null,
+            interactive: navigation?.domInteractive || null,
+            dom: navigation?.domContentLoadedEventEnd || null,
+            mounted,
+            workerScriptEnd: worker?.responseEnd || null,
+            canvas: mark('ski-map-canvas'),
+            ready: mark('ski-map-ready'),
+            layers: mark('ski-map-layers'),
+        };
+    }).catch(() => null);
+}
+
+// Read the marks during teardown. Bound the wait for an unresponsive renderer
+// so it cannot prevent the other pages' measurements from reaching the report.
+export async function skiMapTimings(pages: Page[], globe: boolean, startedAt: number) {
+    const deadline = delay(5_000, null, { ref: false });
+    const samples = await Promise.all(pages.map(page => Promise.race([readPageTimings(page), deadline])));
+    const starts = samples.flatMap(sample => sample ? [sample.start] : []);
+    return {
+        // All pages can wait together before navigation. The spread alone misses that wait.
+        navigationDelayMs: samples.map(sample => sample ? Math.round(sample.start - startedAt) : null),
+        navigationSpreadMs: starts.length ? Math.max(...starts) - Math.min(...starts) : null,
+        // WebKit can stall on either side of timeOrigin. Add before rounding.
+        firstRequestMs: samples.map(sample => sample?.requestStart == null ? null
+            : Math.round(sample.start - startedAt + sample.requestStart)),
+        requestStartMs: samples.map(sample => sample?.requestStart ?? null),
+        responseStartMs: samples.map(sample => sample?.responseStart ?? null),
+        responseEndMs: samples.map(sample => sample?.responseEnd ?? null),
+        domInteractiveMs: samples.map(sample => sample?.interactive ?? null),
+        domContentLoadedMs: samples.map(sample => sample?.dom ?? null),
+        mapMountedMs: samples.map(sample => sample?.mounted ?? null),
+        canvasAttachedMs: samples.map(sample => sample?.canvas ?? null),
+        workerScriptEndMs: samples.map(sample => sample?.workerScriptEnd ?? null),
+        readyMs: samples.map(sample => sample?.ready ?? null),
+        layersVisibleMs: globe ? samples.map(sample => sample?.layers ?? null) : undefined,
+    };
+}
 
 export async function prepare(page: Page, style: StyleSpecification | null = baseStyle) {
     await page.route('https://**/*', route => route.abort());
     await page.route(url => url.pathname === skiArchiveIndexUrl, route => route.fulfill({ json: [] }));
-    if (!hasIcons) {
-        // Keep the UI tests independent of the NAS in CI.
-        await page.route(/\/data\/ski-status\/assets\/runtime\/(?:resort-icons|pass-icons)\//, async route => {
-            fixtureIcon ??= sharp({ create: { width: 40, height: 40, channels: 4, background: '#88aacc' } }).png().toBuffer();
-            await route.fulfill({ body: await fixtureIcon, contentType: 'image/png' });
-        });
-    }
-    if (style) await page.route(styleUrl, route => {
+    await page.route(url => needsFixtureIcon(url.pathname), async route => {
+        await route.fulfill({ body: await fixtureIcon(), contentType: 'image/png' });
+    });
+    if (style) await page.route(styleUrlGlob, route => {
         expect(new URL(route.request().url()).searchParams.get('key')).toBe('browser-test-key');
         return route.fulfill({ json: style, headers: { 'access-control-allow-origin': '*' } });
     });

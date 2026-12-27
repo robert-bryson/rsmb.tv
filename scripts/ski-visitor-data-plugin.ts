@@ -44,7 +44,12 @@ export function skiVisitorDataPlugin(): Plugin {
                 return JSON.parse(await readFile(file, 'utf8'));
             }));
             const records = readResortAccess(files, areas);
-            if (id === resolvedId) return `export default ${JSON.stringify([...records])};`;
+            if (id === resolvedId) {
+                const code = `export default ${JSON.stringify([...records])};`;
+                // The directory is generated on one line. Vite's fallback source
+                // map would send the same records again when a resort opens.
+                return building ? code : { code, map: { mappings: '' } };
+            }
             const features = await skiFeatureDirectory(data, areas, records, file => this.addWatchFile(file));
             const source = JSON.stringify(features);
             // Vite serves watched modules directly in development. Publish the index as

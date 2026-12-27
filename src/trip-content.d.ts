@@ -4,6 +4,10 @@ declare module 'virtual:trip-content' {
     export const issues: Record<string, string>;
 }
 
+declare module 'virtual:post-routes' {
+    export const routes: import('./content/postMetadata').PostRoute[];
+}
+
 declare module 'virtual:post-content' {
     export const metadata: import('./content/posts').BlogPostMeta[];
     export const mdxLoaders: Record<string, () => Promise<{ default: import('react').ComponentType<import('./content/posts').MdxComponentProps> }>>;

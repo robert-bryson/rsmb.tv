@@ -61,6 +61,8 @@ An older finding can be corrected by a later change.
 
 | Date | Report |
 | --- | --- |
+| 2026-12-26 | [Ski map startup measurements](reviews/2026-12-26-ski-status-startup-measurements.md) |
+| 2026-12-26 | [Ski-status map startup and Garnet Hill reports](reviews/2026-12-26-ski-status-startup-review.md) |
 | 2026-12-24 | [Ski-status conditions, search and parking evidence](reviews/2026-12-24-ski-status-collector-and-parking.md) |
 | 2026-12-24 | [Ski-status parking and map review](reviews/2026-12-24-ski-status-parking-review.md) |
 | 2026-12-23 | [Short links and ski-status implementation review](reviews/2026-12-23-implementation-review.md) |

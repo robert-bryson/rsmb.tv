@@ -130,7 +130,8 @@ The [December 15 baseline](../../docs/reviews/2026-12-15-ski-status-catalog-rele
   The hosted collector covers 132 of the target 450 areas.
   If all 307 partner candidates qualify, hosted coverage can reach 439 areas. Find sources for at least 11 more areas.
   Prioritize direct operator reports. Mountain News and OnTheSnow have the same upstream dependency.
-- [ ] Review [Garnet Hill access](readme.md#release-sources-and-the-local-pilot) before you enable hosted requests again. Keep the official link available.
+- [ ] Obtain permission for hosted use of a Garnet Hill source.
+  Complete the [hosted dry run on a test branch](readme.md#garnet-hill-hosted-reports) before you enable the source on `main`.
 - [ ] Verify the operating evidence for the 95 remaining downhill areas, 50 Nordic areas and 12 other services. Keep access and departure checks separate.
 - [ ] Compare current reports with the 85% midday goal for in-season downhill areas. Record how many season windows are unknown.
 - [ ] Check the four Aspen Snowmass operator feeds for reliable lift times. Check weekday closures and Nordic-only openings before adding a match.

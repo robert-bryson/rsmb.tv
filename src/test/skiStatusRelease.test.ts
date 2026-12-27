@@ -4,11 +4,11 @@ import { filterSkiAreas, formatSkiStat, sortSkiAreas, visibleSkiColumns } from '
 import { locationLicense, skiAreas, type SkiArea } from '../features/ski-status/catalog';
 import { reportAgeHours, reportStatus, reportStatusText, type Conditions, type ResortReport } from '../features/ski-status/conditions';
 import { markerAppearance, markerLegend } from '../features/ski-status/mapAppearance';
-import { evaluatePass, localSkiDate, passProducts, readPassRules, readSkiDate } from '../features/ski-status/passRules';
+import { evaluatePass, localSkiDate, getPassProducts, readPassRules, readSkiDate } from '../features/ski-status/passRules';
 import { skiAreaCsv } from '../features/ski-status/skiCsv';
 
 const area = (id: string) => skiAreas.find(candidate => candidate.id === id)!;
-const product = (id: string) => passProducts.get(id)!;
+const product = (id: string) => getPassProducts().get(id)!;
 const now = Date.parse('2026-12-26T06:59:00Z');
 
 describe('ski-status pass products', () => {

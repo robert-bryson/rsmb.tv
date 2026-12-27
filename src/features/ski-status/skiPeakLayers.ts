@@ -7,6 +7,8 @@ import { drawImage, resortNameLayer } from './skiMapLayers';
 import { regionalRoadLayer } from './skiMapStyle';
 
 export const peakSource = 'ski-resort-peaks';
+// Prepare the source one zoom level before the first peak symbols appear.
+export const peakLoadZoom = 7;
 const trailMapPeakLayer = 'ski-trail-map-peaks';
 const nearbyPeakLayer = 'ski-nearby-peaks';
 const peakLayers = [trailMapPeakLayer, nearbyPeakLayer];
@@ -84,6 +86,7 @@ export function syncPeakLayers(map: MapLibreMap, enabled: boolean) {
         return;
     }
     if (!map.getSource(peakSource)) {
+        if (map.getZoom() < peakLoadZoom) return;
         map.addSource(peakSource, { type: 'geojson', data: peakPoints });
         addPeakLayer(map, { id: trailMapPeakLayer, type: 'symbol', source: peakSource },
             { labelZoom: 10, color: '#f2e2bd', iconSize: 1, textSize: 13 }, map.getLayer(resortNameLayer) ? resortNameLayer : undefined);

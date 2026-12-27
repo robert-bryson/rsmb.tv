@@ -652,10 +652,10 @@ describe('camera map layout', () => {
         const project = () => ({ x: 132, y: 132, covered: false });
         const map = { project } as unknown as MapLibreMap;
         const occupied = { left: 80, top: 80, right: 184, bottom: 184 };
-        const [marker] = layoutCameraPins(map, project, [pin], 264, 264, [occupied]);
+        const [marker] = layoutCameraPins([pin], map, project, 264, 264, [occupied]);
         expect(marker.anchor).toMatchObject({ x: 132, y: 132 });
         expect(Math.max(Math.abs(marker.x - 132), Math.abs(marker.y - 132))).toBeGreaterThanOrEqual(74);
-        expect(layoutCameraPins(map, project, [pin], 264, 264, [{ left: 0, top: 0, right: 264, bottom: 264 }])).toEqual([]);
+        expect(layoutCameraPins([pin], map, project, 264, 264, [{ left: 0, top: 0, right: 264, bottom: 264 }])).toEqual([]);
     });
 
     it('keeps the two Tognola panorama groups clickable at the same screen position', () => {
@@ -666,7 +666,7 @@ describe('camera map layout', () => {
         const project = ([lon, lat]: [number, number]) => ({
             x: 310 + (lon - 11.7775) * 30000, y: 240 - (lat - 46.2418) * 40000, covered: false,
         });
-        const markers = layoutCameraPins({ project } as unknown as MapLibreMap, project, pins, 620, 480,
+        const markers = layoutCameraPins(pins, { project } as unknown as MapLibreMap, project, 620, 480,
             [{ left: 290, top: 220, right: 330, bottom: 260 }]);
         expect(markers).toHaveLength(pins.length);
         for (const [i, a] of markers.entries()) for (const b of markers.slice(i + 1)) {
@@ -681,7 +681,7 @@ describe('camera map layout', () => {
         const project = ([x, y]: [number, number]) => ({ x: 110 + 500 * x, y: 100 - 250 * y, covered: x < 0 });
         const map = { project } as unknown as MapLibreMap;
         const pins = [pin(0, 90, 0), pin(1, 270, 0), pin(2, 0, -0.1), pin(3, 0, 1)];
-        const markers = layoutCameraPins(map, project, pins, 250, 200, []);
+        const markers = layoutCameraPins(pins, map, project, 250, 200, []);
         expect(markers).toHaveLength(2);
         expect(markers[0].angle).toBeCloseTo(90);
         expect(markers[1].angle).toBeCloseTo(-90);

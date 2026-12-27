@@ -7,7 +7,7 @@ import {
     areaForecast, mergeResortReports, reportSnapshotSchema, reportStatus, reportStatusText, skiDayStatus, terrainStatusText,
     type BaseForecast, type ResortReport,
 } from '../features/ski-status/conditions';
-import { includesSeasonMonth, readSeasonCalendar, readSeasonMonth, seasonCalendar, skiSeasonOutlook, upcomingSeasonPlan } from '../features/ski-status/seasons';
+import { includesSeasonMonth, readSeasonCalendar, readSeasonMonth, getSeasonCalendar, skiSeasonOutlook, upcomingSeasonPlan } from '../features/ski-status/seasons';
 import { skiAreaCsv } from '../features/ski-status/skiCsv';
 
 const area = (id: string) => skiAreas.find(candidate => candidate.id === id)!;
@@ -15,24 +15,24 @@ const now = Date.parse('2026-11-20T18:00:00Z');
 
 describe('ski season dates', () => {
     it('uses recent completed seasons and keeps archived dates available', () => {
-        const alta = seasonCalendar.byArea.get('alta')!;
+        const alta = getSeasonCalendar().byArea.get('alta')!;
         expect(alta.typical).toMatchObject({ opening: 'Nov 25', closing: 'Apr 23', lengthDays: 149, evidence: { count: 5, latest: '2025/26' } });
         expect(alta.actual.find(row => row.season === '2024/25')?.openingTerrain).toMatchObject({ lifts: 2, baseCm: 58.42 });
-        const historyOnly = seasonCalendar.byArea.get('mount-snow')!;
+        const historyOnly = getSeasonCalendar().byArea.get('mount-snow')!;
         expect(historyOnly.typical).toBeUndefined();
         expect(historyOnly.actual[0]).toMatchObject({ opensOn: '2018-10-27', closesOn: '2019-04-14' });
     });
 
     it('uses the correctly scoped operator dates and keeps opening-day limits visible', () => {
-        const blueMountain = seasonCalendar.byArea.get('blue-mountain-resort-on')!;
+        const blueMountain = getSeasonCalendar().byArea.get('blue-mountain-resort-on')!;
         expect(blueMountain.typical).toMatchObject({ opening: 'Dec 9', closing: 'Apr 18', evidence: { count: 5 } });
         expect(blueMountain.planned[0].opensOn).toBe('2026-12-10');
         expect(blueMountain.actual.find(row => row.season === '2024/25')?.note).toContain('13 days');
-        expect(seasonCalendar.byArea.get('blue-mountain-resort')).toBeUndefined();
-        const louise = seasonCalendar.byArea.get('lake-louise')!;
+        expect(getSeasonCalendar().byArea.get('blue-mountain-resort')).toBeUndefined();
+        const louise = getSeasonCalendar().byArea.get('lake-louise')!;
         expect(louise.typical).toMatchObject({ opening: 'Nov 4', closing: 'May 4', evidence: { count: 3 } });
         expect(louise.actual[0]).toMatchObject({ opensOn: '2026-11-01', openingTerrain: { lifts: 1, trails: 1 } });
-        const sunshine = seasonCalendar.byArea.get('banff-sunshine')!;
+        const sunshine = getSeasonCalendar().byArea.get('banff-sunshine')!;
         expect(sunshine.typical).toMatchObject({ opening: 'Nov 8', closing: 'May 19', evidence: { count: 3 } });
     });
 

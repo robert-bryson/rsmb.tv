@@ -1,6 +1,6 @@
-import { canonicalPathname } from '../utils/siteMetadata';
+import { articlePath, canonicalPathname } from '../utils/siteMetadata';
 import { shortLinkTarget } from '../utils/shortLinks';
-import { getPostBySlug } from '../content/posts';
+import { findPostRoute } from '../content/postRoutes';
 import siteAliases from '../content/siteAliases.json';
 import { pageLoaders, type PageLoaderKey } from './pageLoaders';
 import { temperatureDataView } from '../features/temperatures/temperatureDataView';
@@ -27,8 +27,13 @@ export function prefetchRollout(value: string | undefined = import.meta.env.VITE
     return value === 'pages' ? 'pages' : 'off';
 }
 
+function articleSlug(path: string) {
+    const match = /^\/(?:blog|trips)\/([^/]+)$/.exec(path);
+    return match && decodeURIComponent(match[1]);
+}
+
 export function resolvePrefetchTarget(href: string, currentHref: string, base = import.meta.env.BASE_URL,
-    findPost = getPostBySlug): PrefetchTarget | null {
+    findPost = findPostRoute): PrefetchTarget | null {
     try {
         const current = new URL(currentHref);
         const url = new URL(href, current);
@@ -38,12 +43,14 @@ export function resolvePrefetchTarget(href: string, currentHref: string, base = 
         const localPath = (pathname: string) => canonicalPathname(`/${pathname.slice(root.length)}`);
         const canonical = (path: string) => aliases[path] ?? shortLinkTarget(path, findPost) ?? path;
         const path = canonical(localPath(url.pathname));
-        if (path === canonical(localPath(current.pathname))) return null;
-        const article = /^\/(?:blog|trips)\/([^/]+)$/.exec(path);
-        if (article) {
-            const post = findPost(decodeURIComponent(article[1]));
-            if (!post || post.development?.contentAvailable === false) return null;
-            return { key: `/${post.format === 'trip' ? 'trips' : 'blog'}/${post.slug}`, page: 'article', slug: post.slug, search: url.search };
+        const currentPath = canonical(localPath(current.pathname));
+        if (path === currentPath) return null;
+        const slug = articleSlug(path);
+        if (slug) {
+            if (slug === articleSlug(currentPath)) return null;
+            const post = findPost(slug);
+            if (!post || post.development?.published === false || post.development?.contentAvailable === false) return null;
+            return { key: articlePath(post), page: 'article', slug, search: url.search };
         }
         if (!Object.hasOwn(pageLoaders, path)) return null;
         const map = maps[path];

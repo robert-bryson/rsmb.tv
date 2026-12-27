@@ -1,6 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { captureAnalyticsException, initializeUmamiAnalytics, sanitizeAnalyticsPayload, trackAnalyticsEvent } from '../utils/analytics'
 
+vi.mock('virtual:post-routes', () => ({ routes: [
+    { slug: 'essay', title: 'An essay' },
+    { slug: 'coast', title: 'Coast', format: 'trip' },
+    { slug: 'draft', title: 'Private draft', development: { published: false, contentAvailable: true } },
+] }))
+
 describe('initializeUmamiAnalytics', () => {
     afterEach(() => {
         document.getElementById('umami-analytics')?.dispatchEvent(new Event('error'))
@@ -109,6 +115,15 @@ describe('initializeUmamiAnalytics', () => {
     it('groups a short map URL with its destination while stripping filters', () => {
         expect(sanitizeAnalyticsPayload('event', { url: '/flights/?airport=SEA#view' }))
             .toMatchObject({ url: '/projects/flights/map' })
+    })
+
+    it.each([
+        ['/essay?token=secret', '/blog/essay', 'An essay'],
+        ['/coast#camera', '/trips/coast', 'Coast'],
+        ['/draft', '/404', 'Not Found | rsmb.tv'],
+        ['/blog/draft', '/404', 'Not Found | rsmb.tv'],
+    ])('only reports public article paths and titles for %s', (path, url, title) => {
+        expect(sanitizeAnalyticsPayload('event', { url: path, title: 'Untrusted' })).toMatchObject({ url, title })
     })
 
     it('accepts the pins map feature without recording its selected geography', () => {

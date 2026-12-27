@@ -2,6 +2,11 @@ import type { MetadataImage } from '../utils/pageMetadata';
 
 export type BlogPostFormat = 'post' | 'trip';
 
+/** Short links, navigation and analytics do not need article bodies or trip data. */
+export type PostRoute = Pick<BlogPostMeta, 'slug' | 'title' | 'format'> & {
+    development?: Pick<DevelopmentPostMeta, 'published' | 'contentAvailable'>;
+};
+
 export interface PostCountry {
     code: string;
     regions: string[];

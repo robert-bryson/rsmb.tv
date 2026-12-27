@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { flushSync } from 'react-dom';
 import { administrativeBounds, type GeographicBounds } from '../../../shared/geography/administrativeBounds';
 import type { DrivingApproach } from '../../../shared/skiDrivingCatalog';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
@@ -22,6 +23,7 @@ import { markerFacts } from './markerFacts';
 import { fitMountainOutline, mountainCamera, mountainTargets, mountainWeight, zoomPitch, type MountainMode, type MountainTarget } from './mountainView';
 import type { FeatureRow } from '../../../shared/skiFeatureDirectory';
 import { mountainZoom } from './mountainZoom';
+import { createSkiMap } from './skiMapStartup';
 import { groupSkiAreas, regionZoom, splitInterval } from './skiGroupLayout';
 import { SkiAreaGroups } from './SkiAreaGroups';
 import type { AccessStatus } from './regionComparison';
@@ -31,13 +33,12 @@ import { competingHits, nearbySkiArea, overviewSource, namedTerrainHit, resortFo
 import { mountainZoomTransition, resortDetailMinZoom, resortPreviewMinZoom, resortTerrainGroups, resortTerrainMinZoom, type TerrainConvention } from './resortTerrainData';
 import { matchesSkiLocation, skiRegionName } from './skiGeography';
 import { captureSkiMapArea, encodeSkiMapArea, encodeSkiMapCamera, readSkiMapArea, skiMapAreaContains, skiMapMaxZoom, skiMapMinZoom, type SkiMapArea } from './skiMapArea';
-import { addAreaLayers, addPassBadges, addResortImages, areaFeatures, filterPassBadges, loadPassImages, loadResortImages, markerLayers,
-    pointLayer, resortIconLayer, selectionSource, sourceId, visibleResortIcons } from './skiMapLayers';
+import { addAreaLayers, addPassBadges, addResortImages, areaFeatures, ensureStatusImages, filterPassBadges, loadPassImages, loadResortImages, markerLayers,
+    pointLayer, resortIconLayer, selectionSource, sourceId, syncAreaSelection, visibleResortIcons } from './skiMapLayers';
 import { imagerySource, naipDetailSource, reliefMinZoom, reliefSource, revealSkiMapOverlay, snowDepthMaxZoom, snowDepthMinZoom, snowDepthSource, surfaceSource, syncSkiMapOverlays,
     watchImagery, type SkiMapOverlaySource } from './skiMapOverlays';
 import { addHighwayShieldImages, regionalRoadLayer, skiBrowseProjection, skiGlobeStyle, stateBoundaryLayer } from './skiMapStyle';
-import { isPeakLayer, peakLabel, peakHits, peakSource, syncPeakLayers } from './skiPeakLayers';
-import { MountainCameraPreview } from './SkiCameraPins';
+import { isPeakLayer, peakLabel, peakHits, peakLoadZoom, peakSource, syncPeakLayers } from './skiPeakLayers';
 import { SkiMapPreview } from './SkiMapPreview';
 import { SkiAreaPopup } from './SkiAreaPopup';
 import { SkiIcon, SkiIconButton } from './SkiIcon';
@@ -106,6 +107,7 @@ interface Props {
     resortTerrain: boolean;
     peaks: boolean;
     visible: boolean;
+    wide: boolean;
     layersModified: boolean;
     searchedArea?: SkiMapArea;
     searchedAreaKey: string | null;
@@ -226,7 +228,7 @@ function closestArea(map: maplibre.Map, point: TooltipPoint, areas: ReadonlyMap<
 
 export default function SkiStatusMap({ areas, fitResults, searchResults, searchReportsPending, cameraAreas, cameraFitKey, selected, colors, units, passSelection, statuses, conditions, archive, terrain, snowDepth, resortTerrain, peaks,
     featureDock, hovered, onHover: setHovered, highlighted, nearby, onNearbyChange, planning, shortlist, tripDate, regionKey, coverage, coverageName, onCompareRegions,
-    visible, layersModified, searchedArea, searchedAreaKey, initializeArea, willDockDetails, terrainRequest, locationRequest, camera, navigationKey, restoreHistoryCamera,
+    visible, wide, layersModified, searchedArea, searchedAreaKey, initializeArea, willDockDetails, terrainRequest, locationRequest, camera, navigationKey, restoreHistoryCamera,
     driving = false, drivingData, drivingApproach, drivingRequest, mountainMode, imageryMode = 'terrain', photoOpacity = 1, terrainScale = 1, captureId, onMountainMode,
     cameraReader, mapRegion, onCameraChange, onSearchArea, onClearArea, onSelect, onShowTerrain, onLayerChange }: Props) {
     const container = useRef<HTMLDivElement>(null);
@@ -360,7 +362,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
     const updateDrivingMap = useEffectEvent((map: maplibre.Map) => {
         if (map.getLayer(pointLayer)) syncDrivingMap(map, drivingGeoJson);
     });
-    const current = useEffectEvent(() => ({ areasById, points, selection, selected, colors, visible, willDockDetails, mountainMode, terrainRequest }));
+    const current = useEffectEvent(() => ({ areasById, points, selection, selected, colors, visible, wide, willDockDetails, mountainMode, terrainRequest }));
     const initialCamera = useEffectEvent((element: HTMLElement) => {
         if (camera) return camera;
         if (searchedArea) return { center: searchedArea.center, zoom: searchedArea.zoom };
@@ -463,6 +465,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
     // The other zoom-dependent controls can wait for the camera to settle.
     const trackPreviewZoom = useEffectEvent((map: maplibre.Map) => {
         const zoom = map.getZoom();
+        if (zoom >= peakLoadZoom && peaks && !mountain && !map.getSource(peakSource)) syncPeaks(map);
         const weight = mountainWeight(zoom, detailZoom.current);
         map.getContainer().parentElement?.style.setProperty('--ski-mountain-weight', String(weight));
         // Only update the GeoJSON when crossing the midpoint, never on every wheel tick.
@@ -694,13 +697,13 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
             if (!container.current) return;
             let instance: maplibre.Map;
             try {
-                instance = new maplibre.Map({
+                instance = createSkiMap({
                     container: container.current, style: providerStyle(), transformStyle: skiGlobeStyle,
                     ...initialCamera(container.current),
                     pixelRatio: Math.min(window.devicePixelRatio, 1.5), fadeDuration: 0,
                     minZoom: skiMapMinZoom, maxZoom: skiMapMaxZoom,
                     attributionControl: false,
-                });
+                }, current().wide);
             } catch {
                 setRendererFailed(true);
                 return;
@@ -749,6 +752,13 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
                 setBasemap(state);
                 if (state !== 'ready') setReady(false);
             });
+            const revealResorts = () => {
+                if (!instance.getSource(sourceId) || !instance.isSourceLoaded(sourceId)) return;
+                instance.off('render', revealResorts);
+                // Remove the notice in the first frame with loaded resort data.
+                // A queued React update can wait behind several WebGL readbacks.
+                flushSync(() => setReady(true));
+            };
             instance.on('style.load', () => {
                 clearHover();
                 const data = current();
@@ -756,7 +766,9 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
                 passLayers.current = false;
                 resortImages.current = undefined;
                 addHighwayShieldImages(instance);
+                ensureStatusImages(instance, data.colors);
                 if (!instance.getSource(sourceId)) addAreaLayers(instance, data.points, data.selection);
+                instance.on('render', revealResorts);
                 syncPeaks(instance);
                 syncPassBadges(instance);
                 syncResortIcons(instance);
@@ -797,7 +809,6 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
             });
             instance.on('sourcedata', event => {
                 const source = event.sourceId;
-                if (source === sourceId && event.isSourceLoaded) setReady(true);
                 if (source === surfaceSource && event.sourceDataType === 'metadata') setSurfaceUnavailable(false);
                 if (event.sourceDataType === 'metadata' && source === instance.getLayer(regionalRoadLayer)?.source) syncPeaks(instance);
                 if (source === reliefSource || source === snowDepthSource) {
@@ -819,10 +830,15 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
             instance.on('webglcontextrestored', () => setRendererFailed(false));
             instance.on('error', event => {
                 const failedSource = 'sourceId' in event ? event.sourceId : undefined;
-                if (failedSource === sourceId || failedSource === selectionSource) setMarkersFailed(true);
+                if (failedSource === sourceId || failedSource === selectionSource) {
+                    // MapLibre also counts a failed source as finished.
+                    instance.off('render', revealResorts);
+                    setMarkersFailed(true);
+                    return;
+                }
                 // The viewport check handles individual missing tiles. Other
                 // tiles for the same image can still be visible.
-                else if (failedSource === imagerySource && !('tile' in event)) reportImagery('failed');
+                if (failedSource === imagerySource && !('tile' in event)) reportImagery('failed');
                 else if (failedSource === reliefSource) setTerrainUnavailable(true);
                 else if (failedSource === surfaceSource) setSurfaceUnavailable(true);
                 else if (failedSource === snowDepthSource) setSnowDepthUnavailable(true);
@@ -906,11 +922,16 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
     }, [attempt, cameraReader, clearSearchTarget, mapRegion, setHovered]);
 
     useEffect(() => {
-        mapRef.current?.getSource<maplibre.GeoJSONSource>(sourceId)?.setData(points);
-    }, [points]);
+        const map = mapRef.current;
+        const source = map?.getSource<maplibre.GeoJSONSource>(sourceId);
+        if (!map || !source) return;
+        ensureStatusImages(map, colors);
+        source.setData(points);
+    }, [points, colors]);
 
     useEffect(() => {
-        mapRef.current?.getSource<maplibre.GeoJSONSource>(selectionSource)?.setData(selection);
+        const map = mapRef.current;
+        if (map) syncAreaSelection(map, selection);
     }, [selection]);
 
     useEffect(() => {
@@ -1362,7 +1383,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
                 ? <DrivingCameraPreview camera={roadPreview.camera} now={drivingData?.now ?? 0} units={units} />
                 : <p>{roadPreview.label} · {mapDrivingLabel(roadPreview)}</p>)}
             {preview.kind === 'camera' && showCameras && cameras && cameras.opened === undefined &&
-                <MountainCameraPreview index={preview.index} cameras={cameras} units={units} />}
+                <cameras.Preview index={preview.index} cameras={cameras} units={units} />}
             {preview.kind === 'label' && <p>{preview.label}</p>}
         </SkiMapPreview>}
         <div className="ski-map-notices">

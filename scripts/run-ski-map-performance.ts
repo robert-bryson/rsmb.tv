@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { build, preview } from 'vite';
 import { skiAssetsRoot } from './ski-asset-files.ts';
 import { serveSkiAssets } from './ski-assets-plugin.ts';
+import { serveSkiMapBenchmark } from './ski-map-fixtures.ts';
 
 const outDir = await mkdtemp(join(tmpdir(), 'ski-map-performance-'));
 process.env.VITE_CARTO_API_KEY = 'browser-test-key';
@@ -14,14 +15,16 @@ delete process.env.CARTO_API_KEY;
 
 let server;
 try {
-    // Use production chunks with local data. Never publish or copy the NAS archive.
-    await build({ mode: 'test', logLevel: 'warn', build: { outDir, copyPublicDir: false } });
+    // Use CI's tracked posts so a clean checkout produces the same app shell.
+    // Keep the real ski catalog and serve local assets without copying the NAS.
+    await build({ mode: 'trip-test', logLevel: 'warn', build: { outDir, emptyOutDir: false, copyPublicDir: false } });
     server = await preview({
         configFile: false, build: { outDir }, publicDir: false,
         preview: { host: '127.0.0.1', port: 0 },
         plugins: [{
             name: 'ski-map-performance-assets',
             configurePreviewServer(server) {
+                server.middlewares.use(serveSkiMapBenchmark);
                 server.middlewares.use(serveSkiAssets(skiAssetsRoot()));
             },
         }],

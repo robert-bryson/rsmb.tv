@@ -1,17 +1,15 @@
+import { lazy, Suspense } from 'react';
+import { ErrorBoundary } from '../components/ErrorBoundary';
 import { IntentLink } from '../components/IntentLink';
 import { ProjectPreview } from '../components/ProjectPreview';
-import { TripThumbnail } from '../features/trips/components/TripThumbnail';
 import { homeProjects, HOME_PROJECT_IMAGE_SIZES } from '../content/projects';
-import { getAllPosts } from '../content/posts';
-import { getTripSummary } from '../features/trips/tripSummaries';
 import { usePageMetadata } from '../hooks/usePageMetadata';
 import { staticPageMetadata } from '../utils/pageMetadata';
-import { formatDate } from '../utils/formatDate';
 import { trackAnalyticsEvent } from '../utils/analytics';
 
-export function Home() {
-  const recentPosts = getAllPosts().slice(0, 3);
+const LatestPosts = lazy(() => import('./LatestPosts'));
 
+export function Home() {
   usePageMetadata(staticPageMetadata('/'));
 
   return (
@@ -81,50 +79,15 @@ export function Home() {
         </ul>
       </section>
 
-      {recentPosts.length > 0 && (
-        <section>
-          <div className="flex items-baseline justify-between mb-4">
-            <h2 className="text-sm font-medium text-zinc-400 uppercase tracking-wide">
-              Latest
-            </h2>
-            <IntentLink to="/posts" className="text-sm text-zinc-400 hover:text-violet-400">
-              All posts →
-            </IntentLink>
-          </div>
-          <ul className="divide-y divide-zinc-800/70">
-            {recentPosts.map((post) => {
-              const isTrip = post.format === 'trip';
-              const manifest = isTrip ? getTripSummary(post.tripId) : undefined;
-              const hero = manifest?.hero;
-
-              return (
-                <li key={post.slug} className="py-5 first:pt-0 last:pb-0">
-                  <IntentLink prefetchMode="destination" to={`/${isTrip ? 'trips' : 'blog'}/${post.slug}`} className="group flex items-start gap-5">
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-400">
-                        <time dateTime={post.date}>{formatDate(post.date)}</time>
-                        <span className="text-xs uppercase">{isTrip ? 'Trip report' : 'Writing'}</span>
-                      </div>
-                      <h3 className="mt-1 text-lg font-medium leading-snug text-zinc-100 group-hover:text-violet-400">
-                        {post.title}
-                      </h3>
-                      <p className="mt-1 text-sm leading-relaxed text-zinc-400">{post.description}</p>
-                    </div>
-                    {hero && (
-                      <TripThumbnail
-                        photo={hero}
-                        sizes="(min-width: 640px) 128px, 96px"
-                        className="aspect-[4/3] w-24 sm:w-32 shrink-0 rounded-md border border-zinc-800 object-cover"
-                      />
-                    )}
-                  </IntentLink>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
-
+      <ErrorBoundary fallback={
+        <p className="text-sm text-zinc-400">
+          Recent posts could not load. <IntentLink to="/posts" className="hover:text-violet-400">All posts →</IntentLink>
+        </p>
+      }>
+        <Suspense fallback={<span hidden data-search-pending />}>
+          <LatestPosts />
+        </Suspense>
+      </ErrorBoundary>
     </div>
   );
 }

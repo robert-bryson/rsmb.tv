@@ -11,7 +11,7 @@ import { canonicalPathname } from '../src/utils/siteMetadata.ts';
 import { projectLinks, shortPathPattern } from '../src/utils/shortLinks.ts';
 import { validateShortLinks } from './project-redirects.ts';
 import { readPostRegistry } from './post-registry.ts';
-import type { BlogPostMeta } from '../src/content/postMetadata.ts';
+import type { BlogPostMeta, PostRoute } from '../src/content/postMetadata.ts';
 
 // Mirror the host's exact project redirects without sending preview sessions to production.
 const redirectProject: Connect.NextHandleFunction = (request, response, next) => {
@@ -25,19 +25,30 @@ const redirectProject: Connect.NextHandleFunction = (request, response, next) =>
 /** Generate a small card registry, with full manifests behind async imports. */
 export function tripContentPlugin(): Plugin {
     let config: ResolvedConfig;
-    const moduleId = 'virtual:trip-content';
+    const modules = new Set(['virtual:trip-content', 'virtual:post-content', 'virtual:post-routes']);
     return {
         name: 'trip-content',
         configResolved(value) { config = value; },
-        resolveId(id) { if (id === moduleId || id === 'virtual:post-content') return `\0${id}`; },
+        resolveId(id) { if (modules.has(id)) return `\0${id}`; },
         load(id) {
-            if (id !== `\0${moduleId}` && id !== '\0virtual:post-content') return;
+            if (!id.startsWith('\0') || !modules.has(id.slice(1))) return;
             const contentDir = config.mode === 'trip-test' ? 'tests/fixtures/trip-content' : 'src/content';
             const postsPath = path.join(config.root, contentDir, 'posts.json');
             const production = config.command === 'build' && config.mode !== 'development';
             const posts = readPostRegistry(postsPath, production);
-            if (id === '\0virtual:post-content') validateShortLinks(posts, config.publicDir);
+            if (id !== '\0virtual:trip-content') validateShortLinks(posts, config.publicDir);
             if (fs.existsSync(postsPath)) this.addWatchFile(postsPath);
+            if (id === '\0virtual:post-routes') {
+                const routes = posts.map(({ slug, title, format, development }) => {
+                    const route: PostRoute = { slug, title, format };
+                    if (!production && development) {
+                        const { published, contentAvailable } = development;
+                        route.development = { published, contentAvailable };
+                    }
+                    return route;
+                });
+                return `export const routes = ${JSON.stringify(routes)};`;
+            }
             if (id === '\0virtual:post-content') {
                 const metadata = posts.map(post => {
                     if (!production) return post;
@@ -159,7 +170,10 @@ export function tripContentPlugin(): Plugin {
         },
         handleHotUpdate({ file, server }) {
             if (file.includes('/content/trips/') || file.endsWith('/content/posts.json')) {
-                for (const id of [moduleId, 'virtual:post-content']) { const module = server.moduleGraph.getModuleById(`\0${id}`); if (module) server.moduleGraph.invalidateModule(module); }
+                for (const id of modules) {
+                    const module = server.moduleGraph.getModuleById(`\0${id}`);
+                    if (module) server.moduleGraph.invalidateModule(module);
+                }
                 server.ws.send({ type: 'full-reload' });
             }
         },

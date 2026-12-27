@@ -32,6 +32,20 @@ The wrapper preserves router state, refs, event handlers, keyboard activation, a
 Downloads, document reloads, external destinations, and new-tab links do not start preparation.
 Filter links, fragments, and imported article HTML keep their existing behavior.
 
+## Article links
+
+Use `articlePath` to build the canonical path for a post or trip.
+Short links and full paths share the same prefetch key.
+Skip the current article, drafts and posts with missing content.
+This rule also applies to direct links under `/blog/` and `/trips/`.
+
+The production module `virtual:post-routes` contains only the slug, title and format of each public article.
+Development builds also include publication and content availability flags.
+Use this list for link resolution and analytics. Load the full registry only when a page needs it.
+
+The home page loads recent posts separately. Search waits for the section before it selects a match.
+If the section fails, the page keeps its projects and a link to **All posts**.
+
 ## Resource limits
 
 | Limit | Value |

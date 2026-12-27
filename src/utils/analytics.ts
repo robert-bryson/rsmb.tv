@@ -1,8 +1,8 @@
 import sitePages from '../content/sitePages.json' with { type: 'json' }
 import siteAliases from '../content/siteAliases.json' with { type: 'json' }
-import { metadata as postMetadata } from 'virtual:post-content'
+import { findPostRoute, postRoutes } from '../content/postRoutes'
 import { projects } from '../content/projects'
-import { canonicalPathname } from './siteMetadata'
+import { articlePath, canonicalPathname } from './siteMetadata'
 import { shortLinkTarget } from './shortLinks'
 
 const UMAMI_SCRIPT_ID = 'umami-analytics'
@@ -71,9 +71,9 @@ const pendingErrors: Array<{ error: Error; pathname: string }> = []
 const reportedErrors = new WeakMap<object, { pathname: string; time: number }>()
 const pageTitles = new Map<string, string>(Object.entries(sitePages).map(([path, page]) => [path, page.title]))
 for (const [alias, canonical] of Object.entries(siteAliases)) pageTitles.set(alias, pageTitles.get(canonical) ?? 'rsmb.tv')
-for (const post of postMetadata) {
+for (const post of postRoutes) {
   if (post.development?.published === false) continue
-  pageTitles.set(`/${post.format === 'trip' ? 'trips' : 'blog'}/${post.slug}`, post.title)
+  pageTitles.set(articlePath(post), post.title)
 }
 
 function trackingAllowed(hostname = window.location.hostname) {
@@ -90,7 +90,7 @@ function cleanUrl(value: unknown, referrer = false): string {
     if (!['http:', 'https:'].includes(url.protocol)) return ''
     if (url.hostname !== UMAMI_HOSTNAME) return referrer ? url.origin : '/404'
     const path = canonicalPathname(url.pathname)
-    const target = shortLinkTarget(path, slug => postMetadata.find(post => post.slug === slug)) ?? path
+    const target = shortLinkTarget(path, findPostRoute) ?? path
     return pageTitles.has(target) ? target : '/404'
   } catch { return '' }
 }

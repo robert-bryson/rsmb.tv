@@ -14,6 +14,7 @@ import runtimeIcons from '../../projects/ski-status/data/runtime-icons.json' wit
 import snowHistory from '../../projects/ski-status/data/snow-history.json' with { type: 'json' };
 import { SKI_TERRAIN_ROUTE, skiTerrainArchivePath, verifyRenderedSkiTerrain, verifySkiTerrainResponse } from '../../scripts/release-ski-terrain.ts';
 import { hasSkiAsset, readSkiAsset, skiAssetsRoot, skiTerrainAsset } from '../../scripts/ski-asset-files.ts';
+import { baseStyle, skiStylePath } from '../../scripts/ski-map-fixtures.ts';
 import { skiArchiveAssetUrl, skiArchiveIndexUrl, type SkiArchiveAsset } from '../../shared/skiArchive.ts';
 import { skiAssetUrl, skiRuntimeIconFile } from '../../shared/skiAssets.ts';
 import type { ResortReport } from '../../src/features/ski-status/conditions.ts';
@@ -22,7 +23,8 @@ import { readSkiMapCamera } from '../../src/features/ski-status/skiMapArea.ts';
 import { snowDepthTileEndpoint } from '../../src/features/ski-status/skiMapOverlays.ts';
 import { highwayShieldLayer, regionalRoadLayer, skiBrowseProjection } from '../../src/features/ski-status/skiMapStyle.ts';
 import { naipEndpoint, usgsTiles } from '../../src/features/ski-status/usgsImagery.ts';
-import { baseStyle, hasIcons, path, prepare, styleUrl } from './fixtures/ski-map.ts';
+import { skiCatalogInputs } from '../fixtures/ski-status/catalog-inputs.ts';
+import { checkDocumentArrivals, checkMapPages, path, prepare, prepareBenchmark, skiMapTimings, styleUrlGlob } from './fixtures/ski-map.ts';
 
 const hasTerrain = hasSkiAsset(skiTerrainAsset);
 const trailMapPeakLayer = 'ski-trail-map-peaks';
@@ -30,6 +32,7 @@ const nearbyPeakLayer = 'ski-nearby-peaks';
 
 type ReviewWindow = Window & {
     skiStatusMap?: MapLibreMap;
+    firstResortFrame?: { state?: string; loading: boolean };
     resortIconRequests?: { url: string; state: string }[];
 };
 
@@ -55,31 +58,45 @@ async function serveReports(page: Page, generatedAt: string, reports: ResortRepo
 
 const mapModule = '/src/maps/maplibre.ts';
 
-async function captureNextMap(page: Page) {
+async function captureNextMap(page: Page, watchArea?: string) {
     // Capture the renderer by its public method. Restore the method after one call.
-    await page.evaluate(async modulePath => {
+    await page.evaluate(async ({ modulePath, watchArea }) => {
         const { Map } = await import(modulePath) as typeof import('maplibre-gl');
         const original = Map.prototype.addSource;
         Map.prototype.addSource = function (id, source) {
             if (id === 'ski-areas') {
                 Map.prototype.addSource = original;
                 (window as ReviewWindow).skiStatusMap = this;
+                if (watchArea) {
+                    const capture = () => {
+                        if (!this.isSourceLoaded(id) || !this.getLayer('ski-area-points')) return;
+                        const points = this.queryRenderedFeatures({ layers: ['ski-area-points'] });
+                        if (!points.some(point => point.properties.areaId === watchArea)) return;
+                        this.off('render', capture);
+                        queueMicrotask(() => {
+                            (window as ReviewWindow).firstResortFrame = {
+                                state: this.getContainer().dataset.mapState,
+                                loading: document.body.textContent.includes('Loading map…'),
+                            };
+                        });
+                    };
+                    this.on('render', capture);
+                }
             }
             return original.call(this, id, source);
         };
-    }, mapModule);
+    }, { modulePath: mapModule, watchArea });
 }
 
 function expectMapReady(page: Page) {
     return expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready', { timeout: 15_000 });
 }
 
-async function captureMap(page: Page, { today = false, state = 'ready' }: { today?: boolean; state?: 'ready' | 'degraded' } = {}) {
+async function captureMap(page: Page, { state = 'ready' }: { state?: 'ready' | 'degraded' } = {}) {
     await page.goto('/projects');
     await captureNextMap(page);
     await page.getByRole('link', { name: 'Open map: ski-status', exact: true }).click();
     await expect(page.getByRole('button', { name: 'All resorts', pressed: true })).toBeVisible();
-    if (today) await page.getByRole('button', { name: 'Ski today', exact: true }).click();
     await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', state, { timeout: 10_000 });
     const renderer = await page.evaluateHandle(() => (window as ReviewWindow).skiStatusMap!);
     await expect.poll(() => renderer.evaluate(map => map.loaded() && !map.isMoving())).toBe(true);
@@ -307,6 +324,121 @@ test('reports partial conditions and retains the last verified snapshot through 
 
 const skiMapModule = /\/SkiStatusMap(?:\.tsx|-[\w-]+\.js)(?:\?|$)/;
 
+test('retains startup timings for each page when a peer closes or stalls', { tag: '@ski-webkit' }, async ({ page, context }) => {
+    const closed = await context.newPage();
+    await closed.close();
+    const stalled = await context.newPage();
+    const startedAt = Date.now();
+    await stalled.goto('data:text/html,loading');
+    await stalled.evaluate(() => {
+        // A committed document still has a zero responseEnd while the body is streaming.
+        const [navigation] = performance.getEntriesByType('navigation');
+        Object.defineProperty(navigation, 'responseEnd', { value: 0 });
+        Object.defineProperty(navigation, 'requestStart', { value: 0 });
+        performance.mark('ski-map-canvas');
+    });
+    await page.route('**/ski-worker-fixture/**', route => route.fulfill({ contentType: 'text/html', body: 'ready' }));
+    await page.goto('/ski-worker-fixture/index.html');
+    const { ready, workerEnd } = await page.evaluate(async () => {
+        await fetch('maplibre-gl-worker.mjs?worker&url').then(response => response.text());
+        performance.mark('ski-map-mounted');
+        performance.mark('ski-map-canvas');
+        await fetch('maplibre-gl-worker-notes.txt').then(response => response.text());
+        const worker = new URL('maplibre-gl-worker.mjs?worker_file&type=module', location.href);
+        await fetch(worker).then(response => response.text());
+        const [entry] = performance.getEntriesByName(worker.href, 'resource') as PerformanceResourceTiming[];
+        const mark = performance.mark('ski-map-ready');
+        performance.mark('ski-map-layers');
+        return { ready: mark.startTime, workerEnd: entry.responseEnd };
+    });
+    const timings = await skiMapTimings([stalled, closed, page], true, startedAt);
+    expect(timings.navigationDelayMs).toEqual([expect.any(Number), null, expect.any(Number)]);
+    expect(timings.firstRequestMs).toEqual([timings.navigationDelayMs[0], null, expect.any(Number)]);
+    expect(timings.responseStartMs[1]).toBeNull();
+    expect(timings.responseEndMs[0]).toBeNull();
+    expect(timings.domInteractiveMs[1]).toBeNull();
+    expect(timings.canvasAttachedMs).toEqual([expect.any(Number), null, expect.any(Number)]);
+    expect(timings.mapMountedMs).toEqual([null, null, expect.any(Number)]);
+    expect(workerEnd).toBeGreaterThan(0);
+    expect(timings.workerScriptEndMs).toEqual([null, null, workerEnd]);
+    expect(timings.readyMs).toEqual([null, null, ready]);
+    expect(timings.layersVisibleMs).toEqual([null, null, expect.any(Number)]);
+    expect(timings.navigationSpreadMs).toBeGreaterThanOrEqual(0);
+    expect((await skiMapTimings([closed], false, startedAt)).navigationSpreadMs).toBeNull();
+});
+
+test('finishes the other startup checks after a page fails', { tag: '@ski-webkit' }, async ({ page, context }) => {
+    const peer = await context.newPage();
+    const startedAt = Date.now();
+    const failures = await checkMapPages([page, peer], async current => {
+        if (current === page) throw new Error('Layers unavailable');
+        await current.goto('data:text/html,ready');
+        await current.evaluate(() => performance.mark('ski-map-layers'));
+    });
+    expect(failures).toEqual([{ page: 1, error: 'Error: Layers unavailable' }]);
+    expect((await skiMapTimings([page, peer], true, startedAt)).layersVisibleMs).toEqual([null, expect.any(Number)]);
+});
+
+test('serves the startup benchmark fixtures on loopback without Playwright routing', { tag: '@ski-webkit' }, async ({ page, request }) => {
+    await prepareBenchmark(page);
+    const styles: Response[] = [];
+    page.on('response', response => {
+        if (new URL(response.url()).pathname === skiStylePath) styles.push(response);
+    });
+    const startedAt = Date.now();
+    const navigation = await page.goto(`${path}?status=all&view=map`);
+    const received = Number(navigation?.headers()['x-ski-map-received']);
+    expect(received).toBeGreaterThanOrEqual(startedAt);
+    expect(received).toBeLessThanOrEqual(Date.now());
+    // Recreate a stall before timeOrigin without sleeping or changing the page clock.
+    const delayed = received - (startedAt - 12_000);
+    expect(checkDocumentArrivals([0, 5000, delayed, null, -1], 5000).map(failure => failure.page)).toEqual([3, 4, 5]);
+    await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
+    const timings = await skiMapTimings([page], true, startedAt);
+    const navigationTiming = await page.evaluate(() => {
+        const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+        return { origin: performance.timeOrigin, request: entry.requestStart, first: entry.responseStart,
+            last: entry.responseEnd, interactive: entry.domInteractive, loaded: entry.domContentLoadedEventEnd };
+    });
+    expect(timings).toMatchObject({
+        navigationDelayMs: [Math.round(navigationTiming.origin - startedAt)],
+        firstRequestMs: [Math.round(navigationTiming.origin - startedAt + navigationTiming.request)],
+        requestStartMs: [navigationTiming.request],
+        responseStartMs: [navigationTiming.first],
+        responseEndMs: [navigationTiming.last],
+        domInteractiveMs: [navigationTiming.interactive],
+        domContentLoadedMs: [navigationTiming.loaded],
+    });
+    expect(styles).toHaveLength(1);
+    const url = new URL(styles[0].url());
+    expect(url.origin).toBe(new URL(page.url()).origin);
+    expect(url.searchParams.get('key')).toBe('browser-test-key');
+    expect(await styles[0].json()).toEqual(baseStyle);
+    expect(navigation?.headers()['content-security-policy']).toContain("connect-src 'self'");
+    // Exercise script isolation without sending a request to a real external host.
+    const blocked = await page.evaluate(() => new Promise<boolean>(resolve => {
+        const script = document.createElement('script');
+        script.onload = () => resolve(false);
+        script.onerror = () => resolve(true);
+        script.src = 'data:text/javascript,void(0)';
+        document.head.append(script);
+    }));
+    expect(blocked).toBe(true);
+    expect(await page.evaluate(async path => (await fetch(path)).json(), skiArchiveIndexUrl)).toEqual([]);
+    const width = await page.evaluate(async src => {
+        const image = new Image();
+        image.src = src;
+        await image.decode();
+        return image.naturalWidth;
+    }, passIconUrls.ikon);
+    expect(width).toBeGreaterThan(0);
+    if (!hasSkiAsset('runtime/pass-icons/ikon.png')) expect(width).toBe(40);
+    // A request outside the benchmark page must not receive the test style.
+    expect((await request.get(url.href)).headers()['content-type']).not.toContain('application/json');
+    url.search = '';
+    expect(await page.evaluate(async url => (await fetch(url)).status, url.href)).toBe(403);
+});
+
 test('starts the mobile renderer while the ski page is still downloading', { tag: '@ski-webkit' }, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await prepare(page);
@@ -314,6 +446,8 @@ test('starts the mobile renderer while the ski page is still downloading', { tag
     const pending = new Promise<void>(resolve => { releasePage = resolve; });
     let pageRequested = false;
     let mapRequested = false;
+    const rawCatalog: string[] = [];
+    const cameraModules: string[] = [];
     await page.route(/\/SkiStatus(?:\.tsx|-[\w-]+\.js)(?:\?|$)/, async route => {
         pageRequested = true;
         await pending;
@@ -321,6 +455,14 @@ test('starts the mobile renderer while the ski page is still downloading', { tag
     });
     page.on('request', request => {
         if (skiMapModule.test(request.url())) mapRequested = true;
+        const { pathname, searchParams } = new URL(request.url());
+        if (/\/(?:SkiCameraPins|SkiCameraViewer|skiCameraSources)(?:\.tsx?|-[\w-]+\.js)$/.test(pathname)) {
+            cameraModules.push(pathname);
+        }
+        // The attribution control still needs links to the original downloads.
+        if (!searchParams.has('url') && skiCatalogInputs.some(input => input.test(pathname))) {
+            rawCatalog.push(pathname);
+        }
     });
     try {
         await page.goto(`${path}?status=all&view=map`, { waitUntil: 'commit' });
@@ -331,6 +473,70 @@ test('starts the mobile renderer while the ski page is still downloading', { tag
     }
     await expect(page.locator('[data-route-path]')).toHaveAttribute('data-route-path', path);
     await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
+    expect(rawCatalog).toEqual([]);
+    expect(cameraModules).toEqual([]);
+});
+
+test('dismisses the loading notice on the first usable resort frame', { tag: '@ski-webkit' }, async ({ page }) => {
+    const resort = 'the-summit-at-snoqualmie';
+    await page.setViewportSize({ width: 390, height: 844 });
+    await prepareBenchmark(page);
+    await page.goto(`${path}?status=all&view=table&area=${resort}&details=0`);
+    await expect(comparison(page)).toBeVisible();
+    await captureNextMap(page, resort);
+    await selectView(page, 'Map');
+    await expectMapReady(page);
+    const frame = await page.waitForFunction(() => (window as ReviewWindow).firstResortFrame);
+    expect(await frame.jsonValue()).toEqual({ state: 'ready', loading: false });
+});
+
+async function prepareMapWorkers(page: Page, width: number, query = '') {
+    await page.setViewportSize({ width, height: 844 });
+    await prepare(page);
+    await page.goto(`${path}?status=all&view=table${query}`);
+    await expect(comparison(page)).toBeVisible();
+    // Exercise the same pool size even on runners that report fewer CPU cores.
+    await page.evaluate(async modulePath => (await import(modulePath)).setWorkerCount(3), mapModule);
+}
+
+for (const { width, count, view, query, zoom } of [
+    { width: 390, count: 1, view: 'globe', query: '' },
+    { width: 1280, count: 3, view: 'globe', query: '' },
+    { width: 390, count: 3, view: 'resort', query: '&area=the-summit-at-snoqualmie&details=0', zoom: 9 },
+    { width: 390, count: 3, view: 'saved camera', query: '&camera=-120.1,39.1,7,0,0', zoom: 7 },
+]) {
+    test(`sizes the ${view} worker pool at ${width}px and preserves the default`, { tag: '@ski-webkit' }, async ({ page }) => {
+        await prepareMapWorkers(page, width, query);
+        await captureNextMap(page);
+        const workers: string[] = [];
+        page.on('worker', worker => workers.push(worker.url()));
+        await selectView(page, 'Map');
+        await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
+        if (zoom !== undefined) expect(await page.evaluate(() => (window as ReviewWindow).skiStatusMap!.getZoom())).toBeCloseTo(zoom);
+        if (count === 1) {
+            const hasPeaks = () => page.evaluate(() => Boolean((window as ReviewWindow).skiStatusMap!.getSource('ski-resort-peaks')));
+            expect(await hasPeaks()).toBe(false);
+            await page.evaluate(() => { (window as ReviewWindow).skiStatusMap!.jumpTo({ zoom: 9 }); });
+            await expect.poll(() => mapCamera(page)?.zoom).toBeCloseTo(9);
+            await expect.poll(hasPeaks).toBe(true);
+        }
+        expect(workers.filter(url => url.includes('maplibre-gl-worker'))).toHaveLength(count);
+        expect(await page.evaluate(async modulePath => (await import(modulePath)).getWorkerCount(), mapModule)).toBe(3);
+    });
+}
+
+test('restores the worker default when the phone cannot create a WebGL context', { tag: '@ski-webkit' }, async ({ page }) => {
+    await prepareMapWorkers(page, 390);
+    await page.evaluate(() => {
+        HTMLCanvasElement.prototype.getContext = new Proxy(HTMLCanvasElement.prototype.getContext, {
+            apply(target, canvas, args) {
+                return args[0].includes('webgl') ? null : Reflect.apply(target, canvas, args);
+            },
+        });
+    });
+    await selectView(page, 'Map');
+    await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'error');
+    expect(await page.evaluate(async modulePath => (await import(modulePath)).getWorkerCount(), mapModule)).toBe(3);
 });
 
 test('keeps mobile results usable if the parallel map import fails', { tag: '@ski-webkit' }, async ({ page }) => {
@@ -357,6 +563,7 @@ test('defers hidden results, place files and visitor data on a phone and preserv
     await expect(page.getByTestId('ski-status-map')).toBeAttached();
     expect(placeRequests).toBe(0);
     expect(visitorRequests).toBe(0);
+    await expect(page.locator('#ski-columns')).toHaveCount(0);
     const rows = page.locator('#ski-results-pane .ski-result');
     await expect(rows).toHaveCount(0);
 
@@ -1704,7 +1911,11 @@ test('opens on the phone globe with grouped status markers and a usable resort p
     await page.setViewportSize({ width: 390, height: 844 });
     await prepare(page);
     await page.clock.setFixedTime(new Date('2026-11-20T18:00:00Z'));
-    const renderer = await captureMap(page, { today: true });
+    const renderer = await captureMap(page);
+    const statusIcons = () => renderer.evaluate(map => map.listImages().filter(id => id.startsWith('ski-status-mark-')));
+    expect(await statusIcons()).toEqual([]);
+    await page.getByRole('button', { name: 'Ski today', exact: true }).click();
+    await expect.poll(statusIcons).toContain('ski-status-mark-limited');
     expect(await renderer.evaluate(map => map.getProjection())).toEqual(skiBrowseProjection);
     await expect(page.getByText('5 reporting skiing today', { exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: /reporting skiing, .* current reports among/ }).first()).toBeVisible();
@@ -2389,6 +2600,22 @@ test('finds a mapped camera from the mountain menu while the layer is hidden and
     await expect(page.getByRole('button', { name: /Jupiter.*upper terminal/ })).toBeVisible();
     await expect.poll(() => mapCamera(page)?.zoom).toBeGreaterThanOrEqual(14.5);
     expect(mapCamera(page)).toMatchObject({ pitch: previous.pitch, bearing: previous.bearing });
+});
+
+test('keeps the mountain usable when the camera module fails to load', async ({ page }) => {
+    await prepare(page);
+    let requested = false;
+    await page.route(/\/SkiCameraPins(?:\.tsx|-[\w-]+\.js)(?:\?|$)/, route => {
+        requested = true;
+        return route.abort();
+    });
+    await page.goto(path + '?area=mt-hood-meadows&mountain=2d&details=0');
+    await expectMapReady(page);
+    await expect(page.getByRole('button', { name: 'Refit mountain' })).toBeEnabled();
+    expect(requested).toBe(true);
+    const menu = page.getByLabel('Go to a mountain feature');
+    await expect(menu).toBeVisible();
+    await expect(menu.locator('optgroup[label="Cameras"]')).toHaveCount(0);
 });
 
 test('opens an approximate mapped camera without an arrow or an exact mount marker', async ({ page }) => {
@@ -4554,7 +4781,7 @@ test('centers the resort selected while the background style is being retried', 
     let release = () => {};
     const waiting = new Promise<void>(resolve => { release = resolve; });
     let requested = false;
-    await page.route(styleUrl, async route => {
+    await page.route(styleUrlGlob, async route => {
         requested = true;
         await waiting;
         await route.fulfill({ json: baseStyle, headers: { 'access-control-allow-origin': '*' } });
@@ -5034,7 +5261,10 @@ test('uses contrasting logo backings and explains missing operating reports on h
         const offset = (2 * image.width + Math.floor(image.width / 2)) * 4;
         return Array.from(image.data.slice(offset, offset + 4));
     }));
-    if (hasIcons) await expect.poll(backings).toEqual([[237, 245, 250, 255], [24, 41, 56, 255]]);
+    const logos: (keyof typeof runtimeIcons)[] = ['resort-icons/stowe.ico', 'resort-icons/alta.png'];
+    if (logos.every(file => hasSkiAsset(`runtime/${file}`))) {
+        await expect.poll(backings).toEqual([[237, 245, 250, 255], [24, 41, 56, 255]]);
+    }
 
     const center = resortPoint('stowe');
     const position = await renderer.evaluate((map, center) => map.project(center), center);
@@ -5061,6 +5291,7 @@ test('keeps pass badge anchors behind the globe counts and highlights a selected
             image instanceof HTMLImageElement && image.naturalWidth >= 32 && new URL(image.src).origin === location.origin))).toBe(true);
     });
     await expect.poll(() => renderer.evaluate(map => map.hasImage('ski-status-pass-badge-ikon-plus'))).toBe(true);
+    expect(await renderer.evaluate(map => map.getLayoutProperty('ski-status-selected-pass-badge', 'visibility'))).toBe('none');
     const badgeIds = () => renderer.evaluate(map => map.queryRenderedFeatures({ layers: ['ski-status-pass-badges'] })
         .map(feature => feature.properties.areaId));
     await renderer.evaluate(map => { map.jumpTo({ center: [-100, 44], zoom: 1.5 }); });
@@ -5094,6 +5325,9 @@ test('keeps pass badge anchors behind the globe counts and highlights a selected
 test('keeps globe icons compact and grows them at fractional zooms', async ({ page }) => {
     await prepare(page);
     const renderer = await captureMap(page);
+    const selectionVisible = () => renderer.evaluate(map => map.getStyle().layers.some(layer =>
+        'source' in layer && layer.source === 'ski-area-selection' && layer.layout?.visibility !== 'none'));
+    expect(await selectionVisible()).toBe(false);
     const id = 'bosques-de-monterreal';
     const center = resortPoint(id);
     await renderer.evaluate((map, center) => { map.jumpTo({ center, zoom: 1.5 }); }, center);
@@ -5112,6 +5346,7 @@ test('keeps globe icons compact and grows them at fractional zooms', async ({ pa
     await expect(resort(page, 'Bosques de Monterreal')).toBeVisible();
     await expect.poll(() => renderer.evaluate(map => map.queryRenderedFeatures({ layers: ['ski-area-selected-icon'] })
         .map(feature => feature.properties.areaId))).toContain(id);
+    expect(await selectionVisible()).toBe(true);
     expect(await renderer.evaluate(map => map.getZoom())).toBe(1.5);
     await zoomTo(4.25);
     await expect.poll(scale).toBeCloseTo(0.6625, 3);
@@ -5120,6 +5355,8 @@ test('keeps globe icons compact and grows them at fractional zooms', async ({ pa
     await expect.poll(() => hits(6)).toContain(id);
     await zoomTo(9);
     await expect.poll(() => hits(10)).toContain(id);
+    await page.getByRole('button', { name: 'Close details' }).click();
+    await expect.poll(selectionVisible).toBe(false);
     await renderer.dispose();
 });
 
@@ -5144,7 +5381,7 @@ test('shows a mountain when a resort icon fails and restores the icons after a b
     await expect.poll(icons).toEqual({ mountain: true, available: true, missing: false, whaleback: true });
     expect(failedImage).toBe(true);
     unavailable = false;
-    await page.route(styleUrl, route => route.fulfill({ json: baseStyle, headers: { 'access-control-allow-origin': '*' } }));
+    await page.route(styleUrlGlob, route => route.fulfill({ json: baseStyle, headers: { 'access-control-allow-origin': '*' } }));
     await page.getByRole('button', { name: 'Retry background', exact: true }).click();
     await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
     await expect.poll(icons).toEqual({ mountain: true, available: true, missing: true, whaleback: true });
@@ -5166,7 +5403,7 @@ test('keeps a fallback dot if a pass image fails and restores the missing badge 
         .some(feature => feature.properties.areaId === 'whaleback'))).toBe(true);
 
     unavailable = false;
-    await page.route(styleUrl, route => route.fulfill({ json: baseStyle, headers: { 'access-control-allow-origin': '*' } }));
+    await page.route(styleUrlGlob, route => route.fulfill({ json: baseStyle, headers: { 'access-control-allow-origin': '*' } }));
     await page.getByRole('button', { name: 'Retry background', exact: true }).click();
     await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
     expect(await renderer.evaluate(map => map.getProjection())).toEqual(skiBrowseProjection);
@@ -5663,7 +5900,7 @@ test('keeps trail-map peaks on the fallback background and after a retry', async
         .some(feature => feature.properties.name === 'Jupiter Peak'), trailMapPeakLayer);
     await expect.poll(showsJupiter).toBe(true);
     expect(await renderer.evaluate(map => map.getGlyphs())).toBeNull();
-    await page.route(styleUrl, route => route.fulfill({ json: baseStyle, headers: { 'access-control-allow-origin': '*' } }));
+    await page.route(styleUrlGlob, route => route.fulfill({ json: baseStyle, headers: { 'access-control-allow-origin': '*' } }));
     await page.getByRole('button', { name: 'Retry background', exact: true }).click();
     await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
     await expect.poll(showsJupiter).toBe(true);
@@ -6095,7 +6332,7 @@ test('selects a directional parking approach and opens a driving marker with the
     // Driving controls must work while the basemap is still loading.
     let releaseStyle!: () => void;
     const pendingStyle = new Promise<void>(resolve => { releaseStyle = resolve; });
-    await page.route(styleUrl, async route => {
+    await page.route(styleUrlGlob, async route => {
         await pendingStyle;
         await route.fallback();
     }, { times: 1 });

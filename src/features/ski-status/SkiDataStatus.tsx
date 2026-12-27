@@ -8,7 +8,7 @@ import { drivingCameras, drivingReports, roadReportState } from './drivingView';
 import { skiResortIcon } from './resortDetailsData';
 import { skiSnowHistory } from './snowHistory';
 import { resortTerrainGroups } from './resortTerrainData';
-import { seasonCalendar } from './seasons';
+import { getSeasonCalendar } from './seasons';
 import type { SkiConditions } from './useSkiConditions';
 import { useSkiDriving } from './useSkiDriving';
 
@@ -47,7 +47,7 @@ const catalogCoverage = countCoverage(skiAreas, [
     { label: 'Local time zones', hasRecord: area => area.location.timeZone !== undefined },
     { label: 'Pass listings', hasRecord: area => area.passes.length > 0 },
     { label: 'Dated season records', hasRecord: area => {
-        const seasons = seasonCalendar.byArea.get(area.id);
+        const seasons = getSeasonCalendar().byArea.get(area.id);
         return Boolean(seasons && (seasons.actual.length || seasons.planned.length));
     } },
     { label: 'Snow history', hasRecord: area => skiSnowHistory.has(area.id) },

@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { formatArea, formatElevation, skiingFilterOptions, type SkiUnits } from './browse';
 import { passFamilySchema, passNames, passSeason, type SkiArea } from './catalog';
-import { accessLabels, matchesPassProduct, passProducts, passTerms, readSkiDate, type PassProduct } from './passRules';
+import { accessLabels, getPassProducts, matchesPassProduct, passTerms, readSkiDate, type PassProduct } from './passRules';
 import { comparisonPlaces, type AccessStatus, type ProductCoverage, type RegionComparison, type RegionPlan } from './regionComparison';
 import { indyHomeAreas } from './skiFilters';
 import { SkiIcon } from './SkiIcon';
@@ -14,7 +14,7 @@ const exceptions: Record<Exclude<AccessStatus, 'included'>, string> = {
 };
 const exceptionOrder = Object.keys(exceptions) as (keyof typeof exceptions)[];
 const products = passFamilySchema.options.map(family => ({
-    family, options: [...passProducts.values()].filter(product => product.family === family),
+    family, options: [...getPassProducts().values()].filter(product => product.family === family),
 }));
 
 interface Props {

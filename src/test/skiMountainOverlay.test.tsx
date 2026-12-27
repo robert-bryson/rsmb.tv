@@ -1,4 +1,4 @@
-import { act, render } from '@testing-library/react';
+import { act, render, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SkiMountainCompass, SkiMountainLabels } from '../features/ski-status/SkiMountainLabels';
 import { SkiMountainMotion } from '../features/ski-status/SkiMountainMotion';
@@ -7,9 +7,12 @@ import * as motion from '../features/ski-status/mountainMotion';
 import type { MountainLift, MountainRun } from '../features/ski-status/mountainNetwork';
 import { mountainView } from '../features/ski-status/mountainView';
 import { mountainColors } from '../features/ski-status/resortTerrainData';
+import { useMountainCameras } from '../features/ski-status/useMountainCameras';
+import { view as resortView } from './helpers/skiMountains';
 import type { Map as MapLibreMap } from '../maps/maplibre';
 
 vi.mock('../maps/maplibre', () => ({ addProtocol: vi.fn() }));
+vi.mock('../features/ski-status/SkiCameraPins', () => ({ SkiCameraPins: () => null, MountainCameraPreview: () => null }));
 
 const chair: MountainLift = {
     name: 'Top', kind: 'chair_lift', seats: 4, low: 1200, high: 1400,
@@ -46,6 +49,27 @@ describe('mountain overlays', () => {
     afterEach(() => {
         vi.unstubAllGlobals();
         vi.restoreAllMocks();
+    });
+
+    it('keeps the layout listeners when a camera opens and clears the player on exit', async () => {
+        const area = skiAreas.find(item => item.id === 'fernie-alpine-resort')!;
+        const view = resortView(area.id);
+        const hook = renderHook((focused: boolean) => useMountainCameras(focused ? area : undefined, view),
+            { initialProps: true });
+        await waitFor(() => expect(hook.result.current?.pins.length).toBeGreaterThan(0));
+        const { map, mapRef } = renderer();
+        const labels = () => <SkiMountainLabels mapRef={mapRef} view={view} units="metric" network peaks cameras={hook.result.current} />;
+        const overlay = render(labels());
+        expect(map.on).toHaveBeenCalled();
+        act(() => hook.result.current!.open(0));
+        expect(hook.result.current?.opened).toBe(0);
+        overlay.rerender(labels());
+        expect(map.off).not.toHaveBeenCalled();
+        hook.rerender(false);
+        expect(hook.result.current).toBeUndefined();
+        hook.rerender(true);
+        expect(hook.result.current?.pins.length).toBeGreaterThan(0);
+        expect(hook.result.current?.opened).toBeUndefined();
     });
 
     it('checks label space again when status notices resize without a camera move', () => {

@@ -21,6 +21,7 @@ afterEach(() => {
     vi.unstubAllGlobals();
     localStorage.removeItem('ski-status-excluded-locations');
     localStorage.removeItem('ski-status-units');
+    localStorage.removeItem('ski-status-columns');
 });
 
 function CurrentSearch() {
@@ -126,6 +127,25 @@ it('opens the full catalog on the phone map and keeps Ski today one tap away', a
     expect(screen.getByRole('region', { name: 'Ski area list' })).toBeVisible();
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Ski today' })); });
     expect(screen.getByRole('button', { name: 'Ski today', pressed: true })).toBeVisible();
+});
+
+it('mounts column settings only in Compare and keeps preferences when the dialog unmounts', async () => {
+    render(<MemoryRouter initialEntries={['/projects/ski-status/map?q=whaleback&sort=acres:desc']}>
+        <SkiStatus /><CurrentSearch />
+    </MemoryRouter>);
+    const columns = () => document.querySelector<HTMLDialogElement>('#ski-columns');
+    expect(columns()).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Compare' }));
+    const dialog = columns()!;
+    Object.defineProperty(dialog, 'showModal', { value: () => { dialog.open = true; } });
+    fireEvent.click(screen.getByRole('button', { name: 'Columns' }));
+    fireEvent.click(within(dialog).getByRole('checkbox', { name: 'Show Skiable area column' }));
+    expect(screen.getByLabelText('URL search')).not.toHaveTextContent('sort=');
+    dialog.open = false;
+    fireEvent.click(screen.getByRole('button', { name: 'Map' }));
+    expect(columns()).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Compare' }));
+    expect(within(columns()!).getByLabelText('Show Skiable area column')).not.toBeChecked();
 });
 
 it('commits a searched area and applies the same matches in Compare', async () => {

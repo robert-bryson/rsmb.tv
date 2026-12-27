@@ -842,7 +842,10 @@ PLAYWRIGHT_WEBKIT=1 npm run test:e2e -- tests/e2e/ski-status.spec.ts --project=w
 
 ### Terrain fixture
 
-The browser tests use sample icons and a terrain fixture when the NAS is unavailable.
+The browser tests use the terrain fixture when the local archive is missing.
+Set `SKI_ASSETS_ROOT` to the local assets directory to test with real icons.
+The tests use a sample image for each missing pass or resort icon in the catalog.
+An unknown URL or an incorrect checksum still fails the request.
 The full archive check verifies the checksum and opens the Heavenly tooltips.
 With the full archive, the Sunlight test checks that only polygons receive a fill.
 The Whaleback test checks the zoom instruction for short routes.
@@ -871,122 +874,156 @@ cp "$work/terrain.pmtiles" tests/fixtures/ski-status/terrain.pmtiles
 
 ### Mobile map startup
 
-The map shows the globe through zoom 7.5. It changes smoothly to Mercator by zoom 8.5.
-Resort links open at zoom 9. At this scale, MapLibre can skip the globe depth pass on the first frame.
-The mountain view and tilted previews keep their fixed Mercator projection.
+Run one check at a time. Use the [same local assets](#terrain-fixture) for each comparison.
+Each test opens independent pages with a cold browser cache and a 390 × 844 viewport.
+Each map must reach `ready` within 5,000 ms of its own navigation start.
+The map needs a working basemap and a rendered frame with the resort source loaded.
+The test also opens **Layers** on each globe to check that the page accepts input.
 
-Run each timing check separately. Each page has a 390 × 844 viewport and a cold browser cache.
-The test measures time from navigation until the basemap and ski area source are ready.
-Each page has a five-second budget. A local background fixture excludes live provider latency.
-The Playwright server omits JavaScript source maps for dependencies. This keeps debugging data
-out of each MapLibre worker download. Application source maps remain available.
+The test server supplies a local background, an empty archive index and any missing icons.
+Only benchmark pages send the `x-ski-map-benchmark: 1` header.
+The server restricts those pages to local resources.
+The Playwright server turns off React Fast Refresh and omits inline source maps.
+It minifies third-party dependencies in its own cache.
+Use the normal development server to debug with source maps. The production build keeps its hidden maps.
 
 #### Chromium resort view
 
-Each repetition opens two pages in one Chromium browser. The pages share the graphics process.
-The test applies a 4× CPU slowdown.
+Each run opens two resort pages. They share a graphics process. Chromium simulates a CPU slowdown of 4×.
 
 ```bash
 SKI_MAP_PERFORMANCE=1 npm run test:e2e -- tests/e2e/ski-map-performance.spec.ts --project=chromium --workers=1 --repeat-each=6 --trace=off
 ```
 
-On December 26, 2026, a local comparison used Chromium 161 on an Apple M4 Pro.
-It opened The Summit at Snoqualmie six times in pairs with the same Vite server and local terrain archive.
+#### Diagnose a slow Chromium resort link
 
-| Time from navigation | Default globe transition | Earlier transition |
-| --- | ---: | ---: |
-| Median | 5,058 ms | 2,824 ms |
-| Slowest | 5,954 ms | 3,239 ms |
-| Pages over five seconds | 6 of 12 | 0 of 12 |
+Compare the first two pages with the next two on the same server.
+Vite can reuse modules that it processed for the first pair.
+Subtract `canvasAttachedMs` from `readyMs` to measure the remaining wait.
+For a long wait, check a Chromium trace for `GLES2::ReadPixels` on the main thread.
+This operation copies pixels from the graphics buffer.
 
-A second check alternated the projections for eight pages each.
-The median time to the first frame with a queryable selected resort marker fell from 2,731 ms to 2,040 ms.
+The map shows the globe through zoom 7.5. It changes to Mercator by zoom 8.5.
+Resort links open at zoom 9. MapLibre can skip the globe depth pass on the first frame. The mountain view and tilted previews use Mercator.
 
 #### WebKit globe view
 
-Each repetition opens ten pages at the same time in one WebKit browser.
-The test records the ready state inside each page. It also runs the normal five-second
-Playwright check and opens **Layers**. This detects delays in polling and user input after the first frame.
+Each run opens ten globe pages together in one browser.
+A separate process handles WebKit messages.
+Keep request interception off for these pages. Playwright routes can delay every module request and worker startup.
 
 ```bash
 PLAYWRIGHT_WEBKIT=1 SKI_MAP_PERFORMANCE=1 npm run test:e2e -- tests/e2e/ski-map-performance.spec.ts --project=webkit --workers=1 --repeat-each=3 --trace=off
 ```
 
-On December 26, 2026, a local comparison used WebKit 27.2 on an Apple M4 Pro.
-Each run used the same local icons and terrain archive. The initial phone view requested
-3 resort logos instead of 598. The globe no longer loads the visitor directory for a closed parking card.
-Directions and the official parking link remain available if that directory fails to load.
-
-| Measure across three groups of ten pages | Before | After |
-| --- | ---: | ---: |
-| Median time to ready | 4,710 ms | 3,033 ms |
-| Slowest time to ready | 5,552 ms | 3,346 ms |
-| Pages ready after five seconds | 9 of 30 | 0 of 30 |
-| Playwright readiness timeouts | 22 of 30 | 0 of 30 |
-| Median time from navigation to confirmation that Layers opened | 8,448 ms | 3,549 ms |
-
-A second run of the updated map had no timeouts in 30 pages. Its median time to ready
-was 2,024 ms. Local CPU load affects these results.
-
-To measure the app change separately, a local check alternated two Vite builds in test mode.
-Each build used three groups of ten cold WebKit pages and the same background fixture.
-Both builds met the five-second limit. Median time to ready changed from 1.28 s to 1.32 s.
-The main improvement was the first interaction. Median time from navigation until the
-**Layers** panel appeared in the page fell from 2.78 s to 1.68 s.
-In a separate single-page check, WebKit recorded 639 resources before the change and 43 after it.
-Decoded resource size fell from 10.22 MB to 6.09 MB, measured 2.3 s after map readiness.
-
 #### Bundled mobile globe
 
-The logo requests ran after the map was ready. Removing most of them helped the first interaction.
-The browser still waited for the ski page and its catalog before it requested MapLibre.
-Map navigation now starts both downloads together. React could also keep a loading screen
-visible after a download finished. The ski page and renderer now display as soon as each is ready.
-The page must mount before navigation can move keyboard focus. Link prefetch and direct visits
-to Compare still skip the renderer.
-The build validates and joins the static catalog once. The app still validates live reports.
-The catalog chunk grew from 1.24 MB to 1.28 MB before compression. With gzip at level 6,
-it decreased from 276 kB to 272 kB.
-
-Run this check by itself. It builds the app in test mode and serves it on a temporary local port.
-Each repetition opens two cold pages of the same build per browser. The test enables touch,
-sets the device pixel ratio to 2, and checks that **Layers** opens. Only Chromium uses a 4× CPU slowdown.
-Set `SKI_ASSETS_ROOT` to use local icons. The test uses fixture icons if the files are missing.
+This command builds the app in Vite's `trip-test` mode.
+It uses the real ski catalog and the tracked test posts. You can skip blog sync.
+Each browser opens two pages per run with touch enabled and a device pixel ratio of 2.
+Only Chromium uses the CPU slowdown.
 
 ```bash
 npm run test:ski-map-performance -- --repeat-each=4
 ```
 
-On December 26, 2026, a separate comparison used Chromium 161 and WebKit 27.2 on an Apple M4 Pro.
-Each of eight pairs opened one page of commit `2c3d2b6a` and one updated page at the same time.
-The launch order alternated. The table shows median times from navigation with local assets.
+#### Ten-page WebKit follow-up
 
-| Milestone | Chromium before | Chromium after | WebKit before | WebKit after |
-| --- | ---: | ---: | ---: | ---: |
-| MapLibre request | 471 ms | 103 ms | 191 ms | 51 ms |
-| Canvas attached | 856 ms | 536 ms | 371 ms | 225 ms |
-| Map ready | 2,574 ms | 1,486 ms | 553 ms | 374 ms |
-| First queryable resort marker (six separate pairs) | 1,765 ms | 899 ms | 537 ms | 388 ms |
+Use this command to open ten pages of the bundle at once.
 
-The updated map was ready first in all eight pairs in each browser.
-All pages met the five-second budget. The marker check queried the rendered layer after each
-frame for a point visible at the current zoom. It does not measure pixels on a phone screen.
+```bash
+SKI_MAP_WEBKIT_STRESS=1 npm run test:ski-map-performance -- --project=webkit --repeat-each=4
+```
 
-Ten simultaneous WebKit pages can still exceed the budget. Six groups opened five pages of
-each build together to share the same host load. The updated median was lower in all six groups.
-Across those groups, the median fell from 2.56 s to 1.78 s. Five of 30 pages per build exceeded
-five seconds, all in the busiest group.
+Below 64 rem, a map that starts below zoom 7 requests one MapLibre worker.
+Other maps use the configured worker count. The app restores that setting after map construction, even if construction fails.
+The map keeps its initial workers when you zoom in.
 
-A separate check alternated three groups of ten pages per build. Host load varied sharply.
-Group medians for the updated build ranged from 2.33 s to 14.65 s. The overall median fell from
-15.18 s to 12.75 s. Both builds exceeded five seconds on 20 of 30 pages. These stress tests
-measure competition for one computer's resources. Use the paired runs for a direct comparison.
+#### Check for work before the first globe frame
 
-The optional ten-page WebKit test on the Vite development server also missed its budget under
-load. All 30 updated pages took more than five seconds (median 15.08 s). A separate check ran
-five pages of each revision together for three rounds. The median fell from 16.11 s to 12.91 s.
-Each revision missed the budget on all 15 pages. The two-page bundled command above passed
-four repetitions per browser. The slowest of its 16 pages took 3.37 s.
+- Open the phone globe without a resort selection. The map should skip camera providers and the viewer.
+- Open a mountain. Check that its controls still work if the camera module fails to load.
+- Zoom in on the globe. Peak layers load at zoom 7. The first symbols appear at zoom 8.
+- Select a resort. Check the selected icon and the pass badge after the badge images load.
+- Close the details. All selection layers must disappear. The other resorts must stay visible.
+
+#### Diagnose long WebKit stalls
+
+Run the standard check first. Keep failed runs in the results.
+For a second check, set `SKI_MAP_RUNNER_LOAD=1`.
+The runner adds a fixed amount of CPU work on each event loop turn during navigation and input.
+The page count and the five-second limit stay the same.
+
+```bash
+SKI_MAP_RUNNER_LOAD=1 PLAYWRIGHT_WEBKIT=1 SKI_MAP_PERFORMANCE=1 npm run test:e2e -- tests/e2e/ski-map-performance.spec.ts --project=webkit --workers=1 --trace=off --repeat-each=2
+SKI_MAP_RUNNER_LOAD=1 SKI_MAP_WEBKIT_STRESS=1 npm run test:ski-map-performance -- --project=webkit --repeat-each=2
+```
+
+#### Reproduce a wait before the first request
+
+Use a local test server and one Playwright worker. These commands can make the host busy.
+The first command shares CPU time with background tasks. The second reproduces the original load.
+
+```bash
+SKI_MAP_CPU_WORKERS=16 SKI_MAP_RUNNER_LOAD=1 PLAYWRIGHT_WEBKIT=1 SKI_MAP_PERFORMANCE=1 npm run test:e2e -- tests/e2e/ski-map-performance.spec.ts --project=webkit --workers=1 --trace=off
+SKI_MAP_CPU_POLICY=saturate SKI_MAP_CPU_WORKERS=16 SKI_MAP_RUNNER_LOAD=1 PLAYWRIGHT_WEBKIT=1 SKI_MAP_PERFORMANCE=1 npm run test:e2e -- tests/e2e/ski-map-performance.spec.ts --project=webkit --workers=1 --trace=off
+```
+
+`SKI_MAP_CPU_WORKERS` accepts 0 to 32 extra threads. The default is 0.
+The threads start work at navigation and stop at test cleanup or after 12.5 seconds, whichever comes first.
+For the bundle, use the same load variables with the ten-page command above.
+
+- `shared` is the default. It leaves capacity for background work on one logical CPU.
+  It counts the busy runner as one worker. Extra threads run at background priority.
+  On a 12-CPU Mac with runner load, 10 of 16 threads run at normal priority and six at background priority.
+- `saturate` runs all extra threads at normal priority. During Game Mode this can prevent WebKit from running.
+  A long delay before the document request can consume the entire load interval.
+
+The priority change applies only to the test's load processes. It does not reserve a CPU or change Game Mode.
+Check the measured CPU time. Equal thread counts can produce different loads.
+
+Compare runs on an idle host. Note other workloads and changes to Game Mode.
+The [startup measurements](../../docs/reviews/2026-12-26-ski-status-startup-measurements.md) include failures before and after canvas creation.
+The measurements do not isolate the effect of Game Mode.
+
+On a Mac, use this command to list recent Game Mode changes without app names.
+An empty result does not establish the current state.
+
+```bash
+/usr/bin/log show --style compact --timezone UTC --last 20m --info \
+  --predicate 'process == "gamepolicyd" AND eventMessage BEGINSWITH[c] "Game mode"' |
+  awk '{t=tolower($0); if (match(t,/game mode (enabled|disabled|status is now on|status is now off)/)) print substr(t,1,19), substr(t,RSTART,RLENGTH)}'
+```
+
+#### Read the startup report
+
+Open the `ski-map-startup` JSON attachment or read the terminal output.
+The test collects available timings during cleanup, even after an interaction fails.
+Each array uses page order. The first item is page 1.
+A missing measurement appears as `null`. Do not count it as zero or as a pass.
+For example, `responseEndMs` stays `null` until the last byte arrives.
+
+| Field | What to check |
+| --- | --- |
+| `status`, `failures` | Check the run status first. Completed checks identify the page and error for each failure. |
+| `startedAt`, `maxRunnerDelayMs` | Match the UTC start time to the host log. Check for a delay in the runner. |
+| `cpuLoad` | For each group, compare priority, worker count, start time in Unix milliseconds, elapsed time and CPU time. Divide `cpuMs` by `elapsedMs` for the average number of CPUs used. |
+| `navigationDelayMs` | Compare the runner start with each browser's time origin. Use this only if both clocks agree. |
+| `navigationSpreadMs` | Check the gap between the first and last navigation starts. All pages can start late together. |
+| `firstRequestMs` | Measure from the runner start to the browser's document request. This includes the wait before the browser starts its navigation clock. |
+| `serverReceivedMs` | Measure from the runner start to receipt of the document request by the local server. A missing time or a time outside 0 to 5,000 ms fails the check. |
+| `requestStartMs`, `responseStartMs`, `responseEndMs` | Compare the document request and its first and last bytes with the server log. |
+| `domInteractiveMs`, `domContentLoadedMs` | Check when parsing finished and when the event handlers finished. Module downloads and script execution can delay the event. |
+| `mapMountedMs`, `canvasAttachedMs` | Check when the map element appeared and when the renderer attached the canvas. |
+| `workerScriptEndMs` | Check the first MapLibre worker download after mount. The worker must still process the resort tiles. |
+| `readyMs` | Check each page against the 5,000 ms limit. A median can hide a slow page. |
+| `layersVisibleMs` | Check when the browser first measured the **Layers** dialog on the globe. |
+
+Keep the runner, browser and server clocks in sync.
+The document arrival and map readiness checks have separate 5,000 ms limits.
+The page timings from `requestStartMs` through `layersVisibleMs` use the same navigation start for each page.
+Subtract two times from the same page to measure an interval.
+The browser can finish the worker download before it reports the canvas.
 
 ### Lighthouse
 
@@ -1244,11 +1281,9 @@ Brundage returned HTTP 403. The collector skips that page on all installations, 
 The personal map uses the independent regional report. The default hosted collector has no Brundage operating source.
 Keep the link for manual checks. Review access before you enable the adapter again.
 
-[Garnet Hill](https://www.garnet-hill.com/outdoor-center/winter-sports/trail-conditions/) repeatedly returned HTTP 403 on GitHub.
-Each hosted run starts with a new request journal. The [hosted source list](scripts/conditions-report-sources.ts) suspends this page across runs.
-Keep the official link and the forecast. The personal collector uses its own access checks.
-Before you remove the suspension, confirm that the operator permits hosted collection.
-Then verify access from the hosted runner.
+Keep the [Garnet Hill trail report](https://www.garnet-hill.com/outdoor-center/winter-sports/trail-conditions/) and the forecast available.
+The personal collector uses its own access checks. The [hosted source list](scripts/conditions-report-sources.ts) suspends the page across runs.
+See the [Garnet Hill source review](#garnet-hill-hosted-reports) before you change this setting.
 
 Jay Peak reports a snow-depth range and named lifts.
 Its timestamp omits the year. The collector accepts it on a matching local ski day.
@@ -1322,6 +1357,37 @@ The collector accepts up to 4 MiB per JSON response and 256 KiB per XML response
 Open Data Hub and LTS supply the Dolomiti Superski resort counts and snow data. The collector can update named terrain during a failure of the resort report. The app uses gray markers when the resort report has no verified time or ski day. [Open Data Hub dataset](https://databrowser.opendatahub.com/dataset-overview/f15d894a-b77f-43cf-a802-e1590fc38068), [Pilot measurements](../../docs/reviews/2026-11-20-ski-status-first-release-work.md#conditions-pilot)
 
 On December 9, four Icecoast public feeds returned valid XML. Attitash and Killington carried parser timestamps. Killington’s open counts matched the resort report, but its total trail count was 164 versus the operator’s 155. The Mammoth feed was stale and the Silverton feed had no conditions. All four omitted base depth. Recheck timestamps, field scope, and reuse terms before adding a collector. [Feed documentation](https://icecoast.us/developers/feeds), [Icecoast terms](https://icecoast.us/terms-and-conditions), [Killington mountain report](https://killington.com/mountain-report)
+
+#### Garnet Hill hosted reports
+
+GitHub runners received HTTP 403 on [December 24](https://github.com/robert-bryson/rsmb.tv/actions/runs/51661362132)
+and [December 26, 2026](https://github.com/robert-bryson/rsmb.tv/actions/runs/51989561702).
+The logs do not identify the cause. On December 26 the personal collector received HTTP 200 with the usual request headers.
+The bulletin was dated December 25. A new download cannot extend a report past local midnight.
+
+| Source checked on December 26 | Result |
+| --- | --- |
+| [Operator JSON](https://www.garnet-hill.com/wp-json/wp/v2/pages/454) | The article has an edit time. It omits the trail count and the total, classic and skate distances. |
+| [SKI NY](https://www.iskiny.com/mountains/snow-reports/adirondacks-region/) and [Nordic Pulse](https://www.nordic-pulse.com/ski-areas/US/NY) | Neither directory listed Garnet Hill. |
+| [Skiwise](https://www.skiwise-app.com/trails/garnet-hill) and [OpenSnow](https://opensnow.com/location/garnethill/snow-report) | Skiwise had no operator grooming reports. OpenSnow linked to the same operator page for terrain status. |
+| [SnoCountry](https://snocountry.com/snow-report/new-york-cross-country/) | The public list omitted Garnet Hill. The [paid API](https://feeds.snocountry.net/) defines Nordic fields. Coverage for this area is unverified. |
+
+The [hosted source list](scripts/conditions-report-sources.ts) excludes Garnet Hill, even in a dry run.
+A dry run prevents publication to AWS. It still contacts the configured providers.
+The [workflow](../../.github/workflows/sync-ski-status.yml) skips the collection job when `SKI_STATUS_SCHEDULER` is `lambda`.
+
+1. Confirm permission for hosted use of the source.
+2. Configure the permitted source on a test branch. Keep the suspension on `main` during the check.
+3. Run **Sync Ski Status** on the test branch with `dry_run=true`.
+4. Download the `ski-conditions-run` artifact. Open `ski-conditions-run.json`.
+5. Find `run.byArea["garnet-hill-xc"].resort`. Require `poll: "accepted"`, `retained: false` and `freshness: "current"`.
+6. Compare `reportedOn` with the local ski date. Check the trail count and distances against the operator bulletin.
+
+To confirm skiing, require positive values for `counts.trails.open` and `nordic.openKm`.
+At least one of `nordic.trackedKm` (classic) and `nordic.skateKm` (skate) must also be positive.
+A season closure requires an explicit statement and zeros for all four values.
+If a closure conflicts with any positive value, the status is `unknown`.
+Visitor hours and page edits cannot confirm skiing or renew an old bulletin.
 
 ### Report and forecast rules
 

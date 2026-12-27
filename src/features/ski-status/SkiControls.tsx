@@ -2,7 +2,7 @@ import { useLayoutEffect, useState, type ReactNode, type RefObject } from 'react
 import { passFilterKeys, passFilterOptions, skiingFilterOptions, type SkiUnits } from './browse';
 import type { SkiArea } from './catalog';
 import { statusFilterLabels } from './conditions';
-import { passProducts, readSkiDate } from './passRules';
+import { getPassProducts, readSkiDate } from './passRules';
 import { indyHomeAreas, toggleSkiPassFilter, writeSkiPassProduct, type SkiFilters } from './skiFilters';
 import { SkiLocationFilter, type ChangeLocationFilter } from './SkiLocationFilter';
 import { seasonMonths } from './seasons';
@@ -60,7 +60,7 @@ export function SkiFilterDialog({ dialog, open, filters, locationCandidates, can
     }, [dialog, open]);
 
     const { locations, passes, product, skiDate, homeArea, skiing, night, seasonMonth, status } = filters;
-    const products = [...passProducts.values()].filter(option => !passes.length || passes.includes(option.family));
+    const products = open ? [...getPassProducts().values()].filter(option => !passes.length || passes.includes(option.family)) : [];
     const productFamilyHint = product && passes.length > 1 && `Product rules apply to ${passFilterOptions[product.family]}.`;
 
     return <SkiDialog dialog={dialog} id="ski-filters" title="Filters" className="ski-filter-dialog" onClose={onClose} footer={<>

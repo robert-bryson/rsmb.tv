@@ -1,17 +1,22 @@
 import { pageLoaders } from './pageLoaders';
-import { getPostBySlug } from '../content/posts';
 import type { PrefetchTarget } from './prefetchTargets';
 import { settlePreparation } from './moduleLoader';
 
+async function prepareArticle(slug: string) {
+    const { getPostBySlug } = await import('../content/posts');
+    const post = getPostBySlug(slug);
+    if (!post) return;
+    const tasks: Promise<unknown>[] = [post.loadComponent()];
+    const { tripId } = post;
+    if (post.format === 'trip' && tripId) {
+        tasks.push(import('../features/trips/tripManifests').then(m => m.loadTripManifest(tripId)));
+    }
+    await settlePreparation(tasks);
+}
+
 export async function prepareDestination(target: PrefetchTarget, destination: boolean, heavy: boolean) {
     const tasks: Promise<unknown>[] = [pageLoaders[target.page]()];
-    if (destination && target.slug) {
-        const post = getPostBySlug(target.slug);
-        if (post) {
-            tasks.push(post.loadComponent());
-            if (post.format === 'trip' && post.tripId) tasks.push(import('../features/trips/tripManifests').then(m => m.loadTripManifest(post.tripId!)));
-        }
-    }
+    if (destination && target.slug) tasks.push(prepareArticle(target.slug));
     if (heavy) {
         switch (target.map) {
             case 'flights': tasks.push(import('../features/flights/loadFlightsMap').then(m => settlePreparation([m.loadFlightsMap(), m.warmFlightData()]))); break;

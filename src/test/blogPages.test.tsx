@@ -555,11 +555,11 @@ describe('BlogPost tag navigation', () => {
 });
 
 describe('Home page writing hierarchy', () => {
-    it('shows the latest writing and trips after selected projects without flooding the front page', () => {
+    it('shows the latest writing and trips after selected projects without flooding the front page', async () => {
         renderWithRouter(<Home />);
 
         expect(screen.getByRole('heading', { level: 2, name: 'Selected projects' })).toBeInTheDocument();
-        expect(screen.getByRole('heading', { level: 2, name: 'Latest' })).toBeInTheDocument();
+        expect(await screen.findByRole('heading', { level: 2, name: 'Latest' })).toBeInTheDocument();
         expect(screen.getByRole('link', { name: /All posts/i })).toHaveAttribute('href', '/posts');
         expect(screen.getByRole('link', { name: /Mapping Boring Data/i })).toBeInTheDocument();
         expect(screen.getByRole('link', { name: /Coastal Loop/i })).toHaveAttribute('href', '/trips/coastal-loop');
