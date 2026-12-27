@@ -8,6 +8,7 @@ import { trackAnalyticsEvent } from '../../utils/analytics';
 
 interface LayoutProps {
   children: ReactNode;
+  scrollRestoration?: ReactNode;
 }
 
 const navLinks = [
@@ -24,7 +25,7 @@ function getNavLinkClassName(isActive: boolean) {
   return `hover:text-violet-400 ${isActive ? 'text-violet-400' : 'text-zinc-400'}`;
 }
 
-export function Layout({ children }: LayoutProps) {
+export function Layout({ children, scrollRestoration }: LayoutProps) {
   const location = useLocation();
   const isFullScreenPage = location.pathname.endsWith('/map');
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
@@ -96,16 +97,11 @@ export function Layout({ children }: LayoutProps) {
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   };
 
-  // Full screen mode for map pages
-  if (isFullScreenPage) {
-    return (
-      <div className="h-dvh w-screen overflow-hidden bg-[#000011]">
-        {children}
-      </div>
-    );
-  }
-
-  return (
+  const page = isFullScreenPage ? (
+    <div className="h-dvh w-screen overflow-hidden bg-[#000011]">
+      {children}
+    </div>
+  ) : (
     <div data-header-visible={isHeaderVisible} className="site-layout min-h-screen bg-[#0a0a0a] text-zinc-100 flex flex-col">
       {/* Skip to content — visible on focus for keyboard users */}
       <a
@@ -152,7 +148,7 @@ export function Layout({ children }: LayoutProps) {
       {/* Main content */}
       <main id="main-content" tabIndex={-1} className="site-content flex-1 w-full">
         <div data-page-content className="site-content-inner max-w-3xl mx-auto px-6 py-12 w-full">
-          <ScrollCorrectionContext value={accountForCorrection}>{children}</ScrollCorrectionContext>
+          {children}
         </div>
       </main>
 
@@ -193,5 +189,14 @@ export function Layout({ children }: LayoutProps) {
         </div>
       </footer>
     </div>
+  );
+
+  // Save the old scroll position before React removes the keyed route.
+  // Once the old page is gone, the browser can clamp scrollY to zero.
+  return (
+    <ScrollCorrectionContext value={accountForCorrection}>
+      {scrollRestoration}
+      {page}
+    </ScrollCorrectionContext>
   );
 }
