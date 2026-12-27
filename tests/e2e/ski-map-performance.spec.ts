@@ -45,12 +45,15 @@ const test = base.extend<{ benchmark: Benchmark }>({
             console.log('Starting mobile ski map navigation', startedAt);
             const runnerDelay = monitorEventLoopDelay({ resolution: 10 });
             runnerDelay.enable();
-            const stopLoad = runnerLoad ? loadRunner() : undefined;
             const benchmark: Benchmark = { pages, globe, start, serverReceivedMs: pages.map(() => null), failures: [] };
+            let stopLoad;
+            let loadStartupMs;
             let loadResult;
             try {
-                // Start navigation immediately, even if a load process is starved.
-                void load.start(start);
+                // Include the wait for CPU work in the document arrival budget.
+                await load.start(start);
+                loadStartupMs = Date.now() - start;
+                if (runnerLoad) stopLoad = loadRunner();
                 await provide(benchmark);
             } finally {
                 stopLoad?.();
@@ -66,7 +69,7 @@ const test = base.extend<{ benchmark: Benchmark }>({
                 failures, browser: browser.version(), bundled, runnerLoad,
                 viewport, ...mobile, cpuSlowdown: webkit ? 1 : cpuSlowdown,
                 maxRunnerDelayMs: Math.round(runnerDelay.max / 1e6),
-                cpuLoad, cpuLoadErrors, serverReceivedMs: benchmark.serverReceivedMs,
+                loadStartupMs, cpuLoad, cpuLoadErrors, serverReceivedMs: benchmark.serverReceivedMs,
                 ...await skiMapTimings(pages, globe, start),
             };
             console.log('Mobile ski map startup', report);
