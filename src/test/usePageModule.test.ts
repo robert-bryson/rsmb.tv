@@ -1,8 +1,21 @@
 import { act, renderHook } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { usePageModule } from '../hooks/usePageModule';
+import { moduleLoader } from '../navigation/moduleLoader';
 
 type Props = { load?: () => Promise<string> };
+
+it('renders the prepared map on the first commit and hides it when the route changes', async () => {
+    const load = moduleLoader(async () => 'renderer');
+    await load();
+    const { result, rerender } = renderHook(({ active }) => usePageModule(active ? load : undefined),
+        { initialProps: { active: true } });
+    expect(result.current).toBe('renderer');
+    rerender({ active: false });
+    expect(result.current).toBeUndefined();
+    rerender({ active: true });
+    expect(result.current).toBe('renderer');
+});
 
 it('only starts the requested import and hides its result when the route changes', async () => {
     const load = vi.fn(async () => 'ski page');

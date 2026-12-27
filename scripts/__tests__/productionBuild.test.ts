@@ -170,11 +170,14 @@ describe('production bundle', () => {
         }
     });
 
-    it('preloads only the catalog on direct ski visits and queues MapLibre first in the renderer', () => {
+    it('starts the ski page and shared data on direct visits without preloading the renderer', () => {
+        const page = chunks.find(chunk => chunk.name === 'SkiStatus');
+        const browse = chunks.find(chunk => chunk.moduleIds.some(id => id.endsWith('/ski-status/browse.ts')));
         const catalog = chunks.find(chunk => chunk.name === 'ski-catalog');
         const library = chunks.find(chunk => chunk.moduleIds.some(id => id.endsWith('/src/maps/maplibre.ts')));
         const renderer = chunks.find(chunk => chunk.name === 'SkiStatusMap');
-        if (!catalog || !library || !renderer) throw new Error('Missing ski map assets');
+        if (!page || !browse || !catalog || !library || !renderer) throw new Error('Missing ski map assets');
+        const files = new Set([page.fileName, catalog.fileName, browse.fileName]);
         expect(renderer.imports[0]).toBe(library.fileName);
         expect(staticModules(chunks, 'SkiStatus')).not.toContainEqual(expect.stringMatching(/\/src\/maps\/maplibre\.ts$/));
         const pages = new Set(['projects/ski-status/map.html', 'projects/ski-status/map/index.html']);
@@ -182,12 +185,11 @@ describe('production bundle', () => {
             if (asset.type !== 'asset' || !asset.fileName.endsWith('.html')) continue;
             const links = String(asset.source).match(/<link [^>]*rel="modulepreload"[^>]*>/g) ?? [];
             expect(links.some(link => link.includes(library.fileName) || link.includes(renderer.fileName)), asset.fileName).toBe(false);
-            const ski = links.filter(link => link.includes(`href="/${catalog.fileName}"`));
-            if (pages.delete(asset.fileName)) {
-                expect(ski, asset.fileName).toHaveLength(1);
-                expect(ski[0]).toContain('crossorigin');
-            } else {
-                expect(ski, asset.fileName).toEqual([]);
+            const direct = pages.delete(asset.fileName);
+            for (const file of files) {
+                const matches = links.filter(link => link.includes(`href="/${file}"`));
+                expect(matches, `${asset.fileName} → ${file}`).toHaveLength(direct ? 1 : 0);
+                if (direct) expect(matches[0]).toContain('crossorigin');
             }
         }
         expect(pages.size).toBe(0);

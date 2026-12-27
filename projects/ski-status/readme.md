@@ -957,9 +957,11 @@ Below 64 rem, a map that starts below zoom 7 requests one MapLibre worker.
 Other maps use the configured worker count. The app restores that setting after map construction, even if construction fails.
 The map keeps its initial workers when you zoom in.
 
-Direct visits to Map and Compare preload the compiled resort catalog.
+Direct visits to Map and Compare preload the ski page, its shared browsing code and the compiled resort catalog.
 Only Map starts the renderer on entry. Keep MapLibre first in the renderer imports.
 Vite uses that order for the production preload list.
+If the renderer is ready when React renders the route, mount the map in that first commit.
+If the renderer is still loading, show the page and its filters while the download finishes.
 The map starts after React completes setup. It can create a canvas before the next animation frame.
 The first frame with loaded resort data still determines readiness.
 
@@ -1019,6 +1021,7 @@ The [startup measurements](../../docs/reviews/2026-12-26-ski-status-startup-meas
 The [document arrival review](../../docs/reviews/2026-12-27-ski-status-document-arrival.md) compares both load policies.
 The [Game Mode follow-up](../../docs/reviews/2026-12-27-ski-map-game-mode.md) separates document arrival, script downloads and rendering.
 The [MapLibre comparison](../../docs/reviews/2026-12-27-ski-map-optimization.md) includes both builds and incomplete pages.
+The [mount and canvas review](../../docs/reviews/2026-12-27-ski-map-mount.md) compares two builds under the same load in each run.
 These tests do not isolate the effect of Game Mode.
 
 On a Mac, use this command to list recent Game Mode changes without app names.
@@ -1059,7 +1062,9 @@ For a valid group, divide `cpuMs` by `elapsedMs` to estimate the average number 
 | `serverReceivedMs` | Measure from the runner start to receipt of the document request by the local server. A missing time or a time outside 0 to 5,000 ms fails the check. |
 | `requestStartMs`, `responseStartMs`, `responseEndMs` | Compare the document request and its first and last bytes with the server log. |
 | `domInteractiveMs`, `domContentLoadedMs` | Check when parsing finished and when the event handlers finished. Module downloads and script execution can delay the event. |
+| `pageScriptEndMs`, `rendererScriptEndMs` | Compare the end of the ski page download with the end of the map component download. |
 | `catalogScriptEndMs`, `mapLibreScriptEndMs` | Check when the browser received the last byte of the ski catalog and the MapLibre library. The browser can still have code to run. |
+| `routeMountedMs` | Check when the route appeared in the document. Subtract this time from `mapMountedMs` to measure the wait for the map element. |
 | `mapMountedMs`, `canvasAttachedMs` | Check when the map element appeared and when the renderer attached the canvas. |
 | `workerScriptEndMs` | Check the first MapLibre worker download after mount. The worker must still process the resort tiles. |
 | `readyMs` | Check each page against the 5,000 ms limit. A median can hide a slow page. |

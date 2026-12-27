@@ -23,14 +23,19 @@ export function skiCatalogPlugin(): Plugin {
         generateBundle: {
             order: 'post',
             handler(_options, bundle) {
-                // The map and Compare use the same catalog. Leave the renderer
-                // to navigation so Compare does not pay for MapLibre.
-                const catalog = Object.values(bundle).find(item => item.type === 'chunk' && item.name === 'ski-catalog');
-                if (!catalog) return;
-                const hint = `<link rel="modulepreload" crossorigin href="/${catalog.fileName}">`;
+                // Start the page and its shared data before the renderer fills
+                // the request queue. Compare needs these files too.
+                const entry = Object.values(bundle).find(item => item.type === 'chunk' && item.name === 'SkiStatus');
+                if (entry?.type !== 'chunk') return;
+                const files = [entry.fileName, ...entry.imports.filter(file => {
+                    const chunk = bundle[file];
+                    return chunk?.type === 'chunk' && (chunk.name === 'ski-catalog' ||
+                        chunk.moduleIds.some(id => id.endsWith('/ski-status/browse.ts')));
+                })];
+                const hints = files.map(file => `<link rel="modulepreload" crossorigin href="/${file}">`).join('\n');
                 for (const name of ['projects/ski-status/map.html', 'projects/ski-status/map/index.html']) {
                     const page = bundle[name];
-                    if (page?.type === 'asset') page.source = String(page.source).replace('</head>', `${hint}\n</head>`);
+                    if (page?.type === 'asset') page.source = String(page.source).replace('</head>', `${hints}\n</head>`);
                 }
             },
         },

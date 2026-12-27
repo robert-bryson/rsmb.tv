@@ -139,10 +139,15 @@ async function instrument(page: Page, throttle: boolean, globe: boolean) {
     await page.addInitScript(trackLayers => {
         // The development module graph can fill the default buffer before the worker starts.
         performance.setResourceTimingBufferSize(512);
+        let routeMounted = false;
         let mounted = false;
         let canvasAttached = false;
         let ready = false;
         const observer = new MutationObserver(() => {
+            if (!routeMounted && document.querySelector('[data-route-path]')) {
+                performance.mark('ski-route-mounted');
+                routeMounted = true;
+            }
             const map = document.querySelector('[data-testid="ski-status-map"]');
             if (!mounted && map) {
                 performance.mark('ski-map-mounted');

@@ -339,7 +339,7 @@ test('retains startup timings for each page when a peer closes or stalls', { tag
     });
     await page.route('**/ski-worker-fixture/**', route => route.fulfill({ contentType: 'text/html', body: 'ready' }));
     await page.goto('/ski-worker-fixture/index.html');
-    const { ready, workerEnd, catalogEnd, libraryEnd } = await page.evaluate(async () => {
+    const { ready, workerEnd, catalogEnd, libraryEnd, pageEnd, rendererEnd, route } = await page.evaluate(async () => {
         async function download(name: string) {
             const resource = new URL(name, location.href);
             await fetch(resource).then(response => response.text());
@@ -349,13 +349,17 @@ test('retains startup timings for each page when a peer closes or stalls', { tag
         await fetch('maplibre-gl-worker.mjs?worker&url').then(response => response.text());
         const catalogEnd = await download('ski-catalog-a_b-c.js');
         const libraryEnd = await download('maplibre-gl-1_a-b.js');
+        await download('SkiStatus-abc.css');
+        const rendererEnd = await download('SkiStatusMap-a_b-c.js');
+        const pageEnd = await download('SkiStatus-a-b_c.js');
+        const route = performance.mark('ski-route-mounted').startTime;
         performance.mark('ski-map-mounted');
         performance.mark('ski-map-canvas');
         await fetch('maplibre-gl-worker-notes.txt').then(response => response.text());
         const workerEnd = await download('maplibre-gl-worker.mjs?worker_file&type=module');
         const mark = performance.mark('ski-map-ready');
         performance.mark('ski-map-layers');
-        return { ready: mark.startTime, workerEnd, catalogEnd, libraryEnd };
+        return { ready: mark.startTime, workerEnd, catalogEnd, libraryEnd, pageEnd, rendererEnd, route };
     });
     const timings = await skiMapTimings([stalled, closed, page], true, startedAt);
     expect(timings.navigationDelayMs).toEqual([expect.any(Number), null, expect.any(Number)]);
@@ -367,6 +371,9 @@ test('retains startup timings for each page when a peer closes or stalls', { tag
     expect(timings.mapMountedMs).toEqual([null, null, expect.any(Number)]);
     expect(timings.catalogScriptEndMs).toEqual([null, null, catalogEnd]);
     expect(timings.mapLibreScriptEndMs).toEqual([null, null, libraryEnd]);
+    expect(timings.pageScriptEndMs).toEqual([null, null, pageEnd]);
+    expect(timings.rendererScriptEndMs).toEqual([null, null, rendererEnd]);
+    expect(timings.routeMountedMs).toEqual([null, null, route]);
     expect(workerEnd).toBeGreaterThan(0);
     expect(timings.workerScriptEndMs).toEqual([null, null, workerEnd]);
     expect(timings.readyMs).toEqual([null, null, ready]);
@@ -520,12 +527,25 @@ test('starts the mobile renderer while the ski page is still downloading', { tag
     try {
         await page.goto(`${path}?status=all&view=map`, { waitUntil: 'commit' });
         await expect.poll(() => ({ pageRequested, mapRequested })).toEqual({ pageRequested: true, mapRequested: true });
+        // Wait for the real in-flight import before releasing the page. A
+        // prepared renderer should mount in the same commit as the route.
+        await page.evaluate(async modulePath => {
+            const { loadSkiStatusMap } = await import(modulePath);
+            await loadSkiStatusMap();
+            const observer = new MutationObserver(() => {
+                if (!document.querySelector('[data-route-path]')) return;
+                observer.disconnect();
+                if (document.querySelector('[data-testid="ski-status-map"]')) performance.mark('ski-map-first-commit');
+            });
+            observer.observe(document.body, { childList: true, subtree: true });
+        }, '/src/navigation/pageLoaders.ts');
         await expect(page.locator('[data-route-path]')).toHaveCount(0);
     } finally {
         releasePage();
     }
     await expect(page.locator('[data-route-path]')).toHaveAttribute('data-route-path', path);
     await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
+    expect(await page.evaluate(() => performance.getEntriesByName('ski-map-first-commit', 'mark').length)).toBe(1);
     expect(rawCatalog).toEqual([]);
     expect(cameraModules).toEqual([]);
 });
@@ -537,8 +557,24 @@ test('dismisses the loading notice on the first usable resort frame', { tag: '@s
     await page.goto(`${path}?status=all&view=table&area=${resort}&details=0`);
     await expect(comparison(page)).toBeVisible();
     await captureNextMap(page, resort);
+    // Count even short-lived canvases. Strict Mode can remove a map before
+    // its first source finishes loading and leave the observer on a dead map.
+    const canvasCount = await page.evaluateHandle(() => {
+        const canvases = new Set<Element>();
+        const observer = new MutationObserver(() => {
+            const canvas = document.querySelector('[data-testid="ski-status-map"] .maplibregl-canvas');
+            if (canvas) canvases.add(canvas);
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+        return () => {
+            observer.disconnect();
+            return canvases.size;
+        };
+    });
     await selectView(page, 'Map');
     await expectMapReady(page);
+    expect(await canvasCount.evaluate(count => count())).toBe(1);
+    await canvasCount.dispose();
     const frame = await page.waitForFunction(() => (window as ReviewWindow).firstResortFrame);
     expect(await frame.jsonValue()).toEqual({ state: 'ready', loading: false });
 });

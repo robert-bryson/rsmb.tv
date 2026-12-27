@@ -20,7 +20,9 @@ it('shares module promises across preparation and navigation, and retries an app
     expect(load).toHaveBeenCalledTimes(1);
     const retry = moduleLoader(vi.fn().mockRejectedValueOnce(new Error('network')).mockResolvedValue('ok'));
     await expect(retry()).rejects.toThrow('network');
+    expect(retry.peek()).toBeUndefined();
     await expect(retry()).resolves.toBe('ok');
+    expect(retry.peek()).toBe('ok');
 });
 
 it('clears a synchronously thrown or non-Error loader failure', async () => {

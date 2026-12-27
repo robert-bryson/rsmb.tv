@@ -1,15 +1,20 @@
 /** Share preparation with navigation, without retaining a rejected application promise. */
-export function moduleLoader<T>(load: () => Promise<T>): () => Promise<T> {
+export function moduleLoader<T>(load: () => Promise<T>) {
     let pending: Promise<T> | undefined;
-    return () => {
+    let ready: T | undefined;
+    function request() {
         if (!pending) {
             pending = Promise.resolve().then(load);
-            void pending.catch(() => {
+            void pending.then(value => {
+                ready = value;
+            }, () => {
                 pending = undefined;
             });
         }
         return pending;
-    };
+    }
+    request.peek = () => ready;
+    return request;
 }
 
 /** Await every started branch, including when a sibling fails early. */

@@ -217,8 +217,9 @@ See the [map views plan](../../docs/reviews/2026-12-18-ski-status-map-views.md#b
 
 ## Research
 
-- [ ] Reduce the [remaining WebKit delays in Game Mode](../../docs/reviews/2026-12-27-ski-map-optimization.md).
-  Measure the wait from the MapLibre download to mount and from canvas attachment to the first usable frame.
+- [ ] Reduce the [remaining WebKit delays in Game Mode](../../docs/reviews/2026-12-27-ski-map-mount.md).
+  Separate the wait for the route from the wait for the map element.
+  Measure worker startup and the first usable frame after canvas attachment.
   Keep all ten pages, 16 threads and the busy runner.
   Check document arrival and map readiness against their existing five-second limits.
 - [ ] Find operator policies for uphill travel. Record a source for each area.
