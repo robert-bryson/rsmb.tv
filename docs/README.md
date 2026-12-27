@@ -61,6 +61,7 @@ An older finding can be corrected by a later change.
 
 | Date | Report |
 | --- | --- |
+| 2026-12-27 | [Ski map benchmark coverage and CPU worker startup](reviews/2026-12-27-ski-map-benchmark-coverage.md) |
 | 2026-12-27 | [WebKit delay before the first ski map request](reviews/2026-12-27-ski-status-document-arrival.md) |
 | 2026-12-26 | [Ski map startup measurements](reviews/2026-12-26-ski-status-startup-measurements.md) |
 | 2026-12-26 | [Ski-status map startup and Garnet Hill reports](reviews/2026-12-26-ski-status-startup-review.md) |

@@ -42,6 +42,44 @@ describe('ski map CPU contention', () => {
         expect(cpuLoadErrors).toHaveLength(cpuLoad[0].activeWorkers ? 0 : 1);
     });
 
+    it('returns the same measurement if two cleanup paths stop the load', async () => {
+        const load = await prepareMapLoad({ normal: 1, background: 0 });
+        await load.start();
+        const child = fork.mock.results[0].value as ChildProcess;
+        const send = vi.spyOn(child, 'send');
+        const [first, second] = await Promise.all([load.stop(), load.stop()]);
+        expect(send).toHaveBeenCalledTimes(1);
+        expect(first.cpuLoadErrors).toEqual([]);
+        expect(second).toEqual(first);
+    });
+
+    it('lets background threads do work before normal threads can starve them', async () => {
+        const load = await prepareMapLoad({ normal: 1, background: 1 });
+        const [normal, background] = fork.mock.results.map(result => result.value as ChildProcess);
+        const active = vi.fn();
+        background.once('message', active);
+        const send = vi.spyOn(normal, 'send');
+        const start = Date.now();
+        await load.start(start);
+        const { cpuLoadErrors } = await load.stop();
+        expect(cpuLoadErrors).toEqual([]);
+        expect(active.mock.calls[0][0]).toBe('active');
+        expect(active).toHaveBeenCalledBefore(send);
+        expect(send.mock.calls[0][0]).toBe(start);
+    });
+
+    it('cancels the waiting group on an early stop without starting it later', async () => {
+        const load = await prepareMapLoad({ normal: 1, background: 1 });
+        const normal = fork.mock.results[0].value as ChildProcess;
+        const send = vi.spyOn(normal, 'send');
+        const starting = load.start();
+        const { cpuLoadErrors } = await load.stop();
+        await starting;
+        expect(send).not.toHaveBeenCalled();
+        expect(normal.connected).toBe(false);
+        expect(cpuLoadErrors).toContainEqual(expect.stringContaining('normal CPU workers (1): stopped before start'));
+    });
+
     it('measures both groups after each thread has done work', async () => {
         const load = await prepareMapLoad({ normal: 1, background: 1 });
         const start = Date.now();
@@ -81,6 +119,19 @@ describe('ski map CPU contention', () => {
         expect(events).toEqual(['ready', { startedAt: expect.any(Number), cpuMs: 0, elapsedMs: 0, activeWorkers: 0 }]);
     });
 
+    it.each(['ready', 'active'])('cancels the group on disconnect at %s without sending a sample', async phase => {
+        const channel = new EventEmitter();
+        const events: LoadEvent[] = [];
+        const commands = on(channel, 'message', { close: ['disconnect'] });
+        await runLoadGroup(1, commands, event => {
+            events.push(event);
+            if (event === phase) channel.emit('disconnect');
+            else if (event === 'ready') channel.emit('message', Date.now());
+        });
+        expect(events).toEqual(phase === 'ready' ? ['ready'] : ['ready', 'active']);
+        expect(channel.listenerCount('message')).toBe(0);
+    });
+
     it('cancels workers when the start command is malformed', async () => {
         const channel = new EventEmitter();
         const run = runLoadGroup(1, on(channel, 'message'), () => channel.emit('message', 'stop'));
@@ -111,6 +162,37 @@ describe('ski map CPU contention', () => {
             execPath: '/missing/ski-map-test-node', execArgv: [],
         }));
         await expect(prepareMapLoad({ normal: 1, background: 0 })).rejects.toMatchObject({ code: 'ENOENT' });
+    });
+
+    it('reports a nonzero exit before the group signals readiness', async () => {
+        fork.mockImplementationOnce(file => original.fork(file, [], { execArgv: ['--eval', 'process.exit(7)'] }));
+        await expect(prepareMapLoad({ normal: 1, background: 0 })).rejects.toThrow('exited with 7');
+    });
+
+    it('preserves the signal when an active group terminates unexpectedly', async () => {
+        const load = await prepareMapLoad({ normal: 1, background: 0 });
+        await load.start();
+        const child = fork.mock.results[0].value as ChildProcess;
+        const exited = once(child, 'exit');
+        child.kill('SIGTERM');
+        await exited;
+        expect(await load.stop()).toEqual({
+            cpuLoad: [], cpuLoadErrors: [expect.stringContaining('exited with SIGTERM')],
+        });
+    });
+
+    it('reports a send error if the channel closes between the connection check and the write', async () => {
+        const load = await prepareMapLoad({ normal: 1, background: 0 });
+        const child = fork.mock.results[0].value as ChildProcess;
+        const send = child.send.bind(child);
+        vi.spyOn(child, 'send').mockImplementationOnce((...args) => {
+            child.disconnect();
+            return send(...args);
+        });
+        await load.start();
+        expect(await load.stop()).toEqual({
+            cpuLoad: [], cpuLoadErrors: [expect.stringMatching(/channel closed/i)],
+        });
     });
 
     it('reports a disconnected group and retains the surviving sample', async () => {

@@ -21,7 +21,11 @@ export function needsFixtureIcon(path: string) {
 }
 
 export function fixtureIcon() {
-    return icon ??= sharp({ create: { width: 40, height: 40, channels: 4, background: '#88aacc' } }).png().toBuffer();
+    return icon ??= sharp({ create: { width: 40, height: 40, channels: 4, background: '#88aacc' } })
+        .png().toBuffer().catch(error => {
+            icon = undefined;
+            throw error;
+        });
 }
 
 export const benchmarkHeader = 'x-ski-map-benchmark';
@@ -40,12 +44,14 @@ const benchmarkPolicy = [
 export const serveSkiMapBenchmark: Connect.NextHandleFunction = (request, response, next) => {
     if (request.headers[benchmarkHeader] !== '1') return next();
     if (request.method !== 'GET' && request.method !== 'HEAD') return next();
-    const [path, query] = (request.url ?? '').split('?', 2);
+    const url = request.url ?? '';
+    const [path] = url.split('?', 1);
     // Stamp the document before Vite runs. A delayed Playwright response
     // callback does not tell us when the browser actually reached the server.
     if (path === benchmarkPath) response.setHeader(receivedHeader, String(Date.now()));
     if (path === skiStylePath) {
-        if (new URLSearchParams(query).get('key') !== 'browser-test-key') {
+        const keys = new URLSearchParams(url.slice(path.length)).getAll('key');
+        if (keys.length !== 1 || keys[0] !== 'browser-test-key') {
             response.writeHead(403).end();
             return;
         }

@@ -33,6 +33,7 @@ function launchGroup(priority: keyof LoadPlan, workers: number) {
     });
     let sample: LoadSample | undefined;
     let failure: Error | undefined;
+    let state: 'ready' | 'started' | 'stopped' = 'ready';
     function cancel() {
         if (child.connected) child.disconnect();
     }
@@ -71,13 +72,17 @@ function launchGroup(priority: keyof LoadPlan, workers: number) {
         exited,
         cancel,
         async start(startedAt: number) {
+            if (state !== 'ready') return;
+            state = 'started';
             // Resolve on actual work, an expired window, or a failed child.
             const active = Promise.race([once(child, 'message'), exited]);
             send(startedAt);
             await active.catch(fail);
         },
         async stop() {
-            send('stop');
+            if (state === 'ready') fail(new Error('stopped before start'));
+            else if (state === 'started') send('stop');
+            state = 'stopped';
             await exited;
             if (!sample) failure ??= new Error('missing measurement');
             else if (sample.activeWorkers !== workers || !(sample.cpuMs > 0 && sample.elapsedMs > 0)) {
@@ -102,7 +107,11 @@ export async function prepareMapLoad(plan: LoadPlan) {
         throw error;
     }
     return {
-        start: (startedAt = Date.now()) => Promise.all(groups.map(group => group.start(startedAt))),
+        async start(startedAt = Date.now()) {
+            // Let the background group report work before the normal group
+            // can starve it. Both groups still use the same deadline.
+            for (const group of groups.toReversed()) await group.start(startedAt);
+        },
         async stop() {
             const results = await Promise.all(groups.map(group => group.stop()));
             const cpuLoad: (LoadGroup & LoadSample)[] = [];

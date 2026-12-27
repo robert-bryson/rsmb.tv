@@ -4,6 +4,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import sharp from 'sharp';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import icons from '../../projects/ski-status/data/runtime-icons.json' with { type: 'json' };
 import { skiArchiveIndexUrl } from '../../shared/skiArchive.ts';
@@ -39,6 +40,22 @@ afterAll(async () => {
 });
 
 describe('ski map benchmark server', () => {
+    it('retries a failed icon render and shares the successful retry', async () => {
+        // Start with a cold cache even when other tests have requested icons.
+        vi.resetModules();
+        const { fixtureIcon } = await import('../ski-map-fixtures.ts');
+        const render = vi.spyOn(sharp.prototype, 'toBuffer').mockRejectedValueOnce(new Error('Render failed'));
+        try {
+            await expect(fixtureIcon()).rejects.toThrow('Render failed');
+            const [first, second] = await Promise.all([fixtureIcon(), fixtureIcon()]);
+            expect(first).toBe(second);
+            expect(await sharp(first).metadata()).toMatchObject({ format: 'png', width: 40, height: 40 });
+            expect(render).toHaveBeenCalledTimes(2);
+        } finally {
+            render.mockRestore();
+        }
+    });
+
     it('timestamps only the benchmark document when it reaches the server', async () => {
         const url = origin + benchmarkPath + '?status=all&view=map';
         const before = Date.now();
@@ -76,6 +93,14 @@ describe('ski map benchmark server', () => {
         expect(await archive.json()).toEqual([]);
         const page = await fetch(origin, { headers });
         expect(page.headers.get('content-security-policy')).toContain("connect-src 'self'");
+    });
+
+    it('requires one complete test key even if the query contains another question mark', async () => {
+        const style = origin + skiStylePath + '?key=browser-test-key';
+        for (const suffix of ['?extra', '&key=other', '&key=browser-test-key']) {
+            expect((await fetch(style + suffix, { headers })).status).toBe(403);
+        }
+        expect((await fetch(style + '&label=where?', { headers })).status).toBe(200);
     });
 
     it('leaves ordinary pages and writes alone, even on fixture paths', async () => {

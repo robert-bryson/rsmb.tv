@@ -783,6 +783,18 @@ The [collector tests](vitest.collectors.config.ts) use local fixtures. They do n
 Each of the three files must reach 80% coverage for statements, branches, functions and lines.
 See `coverage/ski-collectors/coverage-summary.json` for the results by file.
 
+Check the benchmark scripts after changes to the map fixtures or CPU load.
+
+```bash
+npm run test:ski-map-coverage
+```
+
+The [benchmark tests](vitest.benchmarks.config.ts) start a local HTTP server and short-lived CPU workers.
+They check interrupted runs, invalid messages and failed requests without opening a browser.
+Each of the three scripts must reach 80% branch coverage.
+Read `coverage/ski-map-benchmarks/coverage-summary.json` for the results by file.
+Use the [mobile map startup tests](#mobile-map-startup) to measure the browsers.
+
 Run the project tests with V8 coverage. Use the same test filters and source paths for each comparison.
 
 ```bash
@@ -978,6 +990,10 @@ SKI_MAP_CPU_POLICY=saturate SKI_MAP_CPU_WORKERS=16 SKI_MAP_RUNNER_LOAD=1 PLAYWRI
 
 `SKI_MAP_CPU_WORKERS` accepts 0 to 32 extra threads. The default is 0.
 Each priority group runs in a separate process.
+The runner starts the background group first. It waits for each thread in that group to do work
+before it starts the normal group. This prevents the normal group from blocking the first calculations.
+The runner waits for the load to start before it sends the navigation commands.
+This wait counts toward the five-second limit for the first request.
 All groups share a 12.5-second limit from the runner start.
 A group that starts late has less time to run.
 The runner stops the load early if the test ends first.
@@ -1024,6 +1040,7 @@ For a valid group, divide `cpuMs` by `elapsedMs` to estimate the average number 
 | --- | --- |
 | `status`, `failures` | Check the run status first. Completed checks identify the page and error for each failure. |
 | `startedAt`, `maxRunnerDelayMs` | Match the UTC start time to the host log. Check for a delay in the runner. |
+| `loadStartupMs` | Check how long the runner waited for CPU work before navigation. This time is part of `serverReceivedMs`. |
 | `cpuLoad` | Compare `activeWorkers` with `workers` for each priority group. The group start time uses Unix milliseconds. |
 | `cpuLoadErrors` | Identify a disconnected group, a missing measurement or an incomplete load. An empty array means no group reported an error. |
 | `navigationDelayMs` | Compare the runner start with each browser's time origin. Use this only if both clocks agree. |
