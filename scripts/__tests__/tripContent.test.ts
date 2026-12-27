@@ -121,6 +121,20 @@ describe('trip publication contracts', () => {
         }
     });
 
+    it('only exposes routing fields and public titles in the startup registry', () => {
+        const coast = { slug: 'coast', title: 'Coast', format: 'trip', tripId: 'coast', tags: ['forest'],
+            development: { published: true, contentAvailable: true, documentUrl: 'private-source' } };
+        const draft = { slug: 'draft', title: 'Draft', development: { published: false, contentAvailable: false } };
+        const posts = [coast, draft];
+        const route = { slug: 'coast', title: 'Coast', format: 'trip' };
+        const published = loadPostRegistry(posts, 'build', [], 'virtual:post-routes');
+        expect(published).toBe(`export const routes = ${JSON.stringify([route])};`);
+        const local = loadPostRegistry(posts, 'serve', [], 'virtual:post-routes');
+        expect(local).toBe(`export const routes = ${JSON.stringify([
+            { ...route, development: { published: true, contentAvailable: true } }, draft,
+        ])};`);
+    });
+
     it('preserves imported post images in the browser registry', () => {
         const image = { src: 'https://example.com/coast.jpg', alt: 'Coast', width: 1600, height: 900 };
         const output = loadPostRegistry([{ slug: 'illustrated', image }], 'build', [], 'virtual:post-content', { bodies: ['illustrated'] });
@@ -212,7 +226,7 @@ describe('trip publication contracts', () => {
     });
 
     it.each(['production', 'trip-test'].flatMap(mode =>
-        ['virtual:post-content', 'virtual:trip-content'].map(moduleId => ({ mode, moduleId })),
+        ['virtual:post-content', 'virtual:post-routes', 'virtual:trip-content'].map(moduleId => ({ mode, moduleId })),
     ))('rejects a $mode build of $moduleId without the post registry', ({ mode, moduleId }) => {
         const root = fs.mkdtempSync(path.join(os.tmpdir(), 'trip-registry-missing-test-'));
         temporaryRoots.push(root);

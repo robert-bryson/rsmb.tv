@@ -125,15 +125,24 @@ for (const width of [390, 1280]) for (const density of [1, 2]) {
 test('prefetch starts after sustained hover, reuses the route chunk, and preserves the current page', async ({ page }) => {
     const requests: string[] = [];
     page.on('request', request => { if (/\/About-[^/]+\.js$/.test(request.url())) requests.push(request.url()); });
+    await page.clock.install();
     await page.goto('/'); await ready(page);
     const link = page.locator('header').getByRole('link', { name: 'About', exact: true });
-    await page.mouse.move(1, 850);
+    const heading = page.getByRole('heading', { name: "Hi, I'm Robby" });
+    await heading.hover();
     expect(requests).toHaveLength(0);
-    await link.hover(); await page.mouse.move(1, 850); await page.waitForTimeout(180);
+    // A single pointer command can take longer than the 150 ms intent delay.
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 60_000));
+    await link.hover();
+    await page.clock.runFor(100);
+    await heading.hover();
+    await page.clock.runFor(180);
     expect(requests).toHaveLength(0);
     await link.hover();
+    await page.clock.runFor(150);
+    await page.clock.resume();
     await expect.poll(() => requests.length).toBe(1);
-    await expect(page.getByRole('heading', { name: "Hi, I'm Robby" })).toBeVisible();
+    await expect(heading).toBeVisible();
     await expect(page).toHaveURL(/\/$/);
     await link.click();
     await expect(page.getByRole('heading', { name: 'About', exact: true })).toBeVisible();

@@ -1,6 +1,6 @@
 import { canonicalPathname } from '../utils/siteMetadata';
 import { shortLinkTarget } from '../utils/shortLinks';
-import { getPostBySlug } from '../content/posts';
+import { findPostRoute } from '../content/postRoutes';
 import siteAliases from '../content/siteAliases.json';
 import { pageLoaders, type PageLoaderKey } from './pageLoaders';
 import { temperatureDataView } from '../features/temperatures/temperatureDataView';
@@ -28,7 +28,7 @@ export function prefetchRollout(value: string | undefined = import.meta.env.VITE
 }
 
 export function resolvePrefetchTarget(href: string, currentHref: string, base = import.meta.env.BASE_URL,
-    findPost = getPostBySlug): PrefetchTarget | null {
+    findPost = findPostRoute): PrefetchTarget | null {
     try {
         const current = new URL(currentHref);
         const url = new URL(href, current);

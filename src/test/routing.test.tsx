@@ -7,10 +7,17 @@ import { ScrollToTop } from '../components/ScrollToTop';
 vi.mock('../pages/Home', () => ({ Home: () => <h1>Home page</h1> }));
 vi.mock('../pages/About', () => ({ About: () => <h1>About page</h1> }));
 vi.mock('../pages/Parc', () => ({ default: () => <h1>Parc page</h1> }));
+vi.mock('../pages/BlogPost', () => ({ BlogPost: ({ collection }: { collection: string }) => <h1>{collection}</h1> }));
+vi.mock('virtual:post-routes', () => ({ routes: [
+    { slug: 'coast', title: 'Coast', format: 'trip' },
+    { slug: 'essay', title: 'Essay' },
+] }));
 
 describe('generated HTML routes', () => {
     it.each([
         ['/index.html', '/', 'Home page'],
+        ['/coast', '/trips/coast', 'trips'],
+        ['/essay', '/blog/essay', 'blog'],
         ['/about.html', '/about', 'About page'],
         ['/about/', '/about', 'About page'],
         ['/projects/parc.html/', '/projects/parc', 'Parc page'],

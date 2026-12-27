@@ -41,6 +41,10 @@ function readPageTimings(page: Page) {
         const mark = (name: string) => performance.getEntriesByName(name, 'mark')[0]?.startTime;
         return {
             start: performance.timeOrigin,
+            requestStart: navigation?.requestStart,
+            responseStart: navigation?.responseStart,
+            responseEnd: navigation?.responseEnd,
+            interactive: navigation?.domInteractive || null,
             dom: navigation?.domContentLoadedEventEnd || null,
             canvas: mark('ski-map-canvas'),
             ready: mark('ski-map-ready'),
@@ -51,12 +55,18 @@ function readPageTimings(page: Page) {
 
 // Read the marks during teardown. Bound the wait for an unresponsive renderer
 // so it cannot prevent the other pages' measurements from reaching the report.
-export async function skiMapTimings(pages: Page[], globe: boolean) {
+export async function skiMapTimings(pages: Page[], globe: boolean, startedAt: number) {
     const deadline = delay(5_000, null, { ref: false });
     const samples = await Promise.all(pages.map(page => Promise.race([readPageTimings(page), deadline])));
     const starts = samples.flatMap(sample => sample ? [sample.start] : []);
     return {
+        // All pages can wait together before navigation. The spread alone misses that wait.
+        navigationDelayMs: samples.map(sample => sample ? Math.round(sample.start - startedAt) : null),
         navigationSpreadMs: starts.length ? Math.max(...starts) - Math.min(...starts) : null,
+        requestStartMs: samples.map(sample => sample?.requestStart ?? null),
+        responseStartMs: samples.map(sample => sample?.responseStart ?? null),
+        responseEndMs: samples.map(sample => sample?.responseEnd ?? null),
+        domInteractiveMs: samples.map(sample => sample?.interactive ?? null),
         domContentLoadedMs: samples.map(sample => sample?.dom ?? null),
         canvasAttachedMs: samples.map(sample => sample?.canvas ?? null),
         readyMs: samples.map(sample => sample?.ready ?? null),

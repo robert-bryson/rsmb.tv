@@ -159,6 +159,17 @@ describe('production bundle', () => {
         expect(chunks.some(chunk => chunk.code.includes(asset.fileName))).toBe(true);
     });
 
+    it('keeps recent posts off the ski map startup path without delaying the home hero', () => {
+        const startup = ['index', 'prefetchDestination', 'SkiStatus', 'SkiStatusMap'].flatMap(entry => staticModules(chunks, entry));
+        expect(staticModules(chunks, 'index')).toContainEqual(expect.stringContaining('/pages/Home.tsx'));
+        const latest = staticModules(chunks, 'LatestPosts');
+        for (const dependency of ['/pages/LatestPosts.tsx', '/content/posts.ts', 'virtual:trip-content', 'virtual:post-content']) {
+            const id = expect.stringContaining(dependency);
+            expect(startup).not.toContainEqual(id);
+            expect(latest).toContainEqual(id);
+        }
+    });
+
     it('loads the compiled catalog with ski-status and defers snow history until it is needed', () => {
         const catalog = expect.stringMatching(/\/ski-status\/catalogData\.ts$/);
         const rawAreas = expect.stringMatching(/\/ski-status\/data\/areas\.json$/);

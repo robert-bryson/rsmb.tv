@@ -44,6 +44,9 @@ export default defineConfig(env => mergeConfig(siteConfig(env), {
     cacheDir: process.env.PLAYWRIGHT_VITE_CACHE_DIR?.trim() || 'node_modules/.vite-playwright',
     // Browser tests open fresh pages and never apply React Fast Refresh updates.
     server: { hmr: false },
+    // Each cold context downloads its own copy of React and the router.
+    // Compact the dependency cache while keeping app modules in development mode.
+    optimizeDeps: { rolldownOptions: { output: { minify: true } } },
     dev: { sourcemap: { css: false } },
     plugins: [benchmarkFixtures, omitScriptMaps, !hasSkiAsset(skiTerrainAsset) && terrainFixture],
 }));

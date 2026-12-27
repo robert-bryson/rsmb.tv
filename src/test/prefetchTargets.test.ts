@@ -1,8 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resolvePrefetchTarget, prefetchRollout } from '../navigation/prefetchTargets';
 
-vi.mock('../content/posts', () => ({ getPostBySlug: (slug: string) => slug === 'known' ? { slug, format: 'trip' }
-    : slug === 'incomplete' ? { slug, development: { contentAvailable: false } } : undefined }));
+vi.mock('virtual:post-routes', () => ({ routes: [
+    { slug: 'known', format: 'trip' },
+    { slug: 'incomplete', development: { contentAvailable: false } },
+    { slug: 'draft', development: { published: false } },
+] }));
 const origin = 'https://www.rsmb.tv/projects';
 beforeEach(() => vi.stubEnv('VITE_INTENT_PREFETCH', undefined));
 afterEach(() => vi.unstubAllEnvs());
@@ -28,7 +31,7 @@ describe('prefetch targets', () => {
 
     it('skips external, same-page, unknown, unpublished, and malformed destinations', () => {
         for (const href of ['https://example.com/about', 'mailto:x@example.com', '/projects?sort=1', '#projects', '/missing',
-            '/blog/unknown', '/trips/incomplete', '/blog/%', 'https://user:password@www.rsmb.tv/about']) {
+            '/blog/unknown', '/draft', '/trips/incomplete', '/blog/%', 'https://user:password@www.rsmb.tv/about']) {
             expect(resolvePrefetchTarget(href, origin), href).toBeNull();
         }
     });

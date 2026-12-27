@@ -12,7 +12,7 @@ import { MapPerformance } from './components/MapPerformance';
 import siteAliases from './content/siteAliases.json';
 import { canonicalPathname } from './utils/siteMetadata';
 import { shortLinkTarget } from './utils/shortLinks';
-import { getPostBySlug } from './content/posts';
+import { findPostRoute } from './content/postRoutes';
 import { Home } from './pages/Home';
 
 const About = lazy(pageLoaders['/about']);
@@ -88,7 +88,7 @@ function AppRoutes() {
   const skiMap = useMatch(siteAliases['/projects/ski-status']);
   const SkiStatus = usePageModule(skiMap ? loadSkiStatusRoute : undefined)?.default;
   const cleanPath = canonicalPathname(location.pathname);
-  const pathname = shortLinkTarget(cleanPath, getPostBySlug) ?? cleanPath;
+  const pathname = shortLinkTarget(cleanPath, findPostRoute) ?? cleanPath;
   if (pathname.startsWith('https://')) {
     return <ExternalRedirect href={pathname + location.search + location.hash} />;
   }

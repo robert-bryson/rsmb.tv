@@ -38,6 +38,14 @@ it('serves Playwright pages and workers without Fast Refresh or inline source ma
 describe('Vite dependency caches', () => {
     afterEach(() => vi.unstubAllEnvs());
 
+    it('minifies third-party dependencies only on the Playwright server', async () => {
+        const server = (configFile: string) => resolveConfig({ configFile, logLevel: 'silent' }, 'serve');
+        const browser = await server('scripts/playwright-vite.config.ts');
+        const site = await server('vite.config.ts');
+        expect(browser.optimizeDeps.rolldownOptions?.output?.minify).toBe(true);
+        expect(site.optimizeDeps.rolldownOptions?.output?.minify).toBeFalsy();
+    });
+
     it('uses the cache override only for the Playwright server', async () => {
         // The build tests start Vite in both modes. Replacing the browser's
         // optimized dependencies breaks the next lazy import, such as hls.js.

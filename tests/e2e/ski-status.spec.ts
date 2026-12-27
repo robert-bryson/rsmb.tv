@@ -328,6 +328,7 @@ test('retains startup timings for each page when a peer closes or stalls', { tag
     const closed = await context.newPage();
     await closed.close();
     const stalled = await context.newPage();
+    const startedAt = Date.now();
     await stalled.goto('data:text/html,loading');
     await stalled.evaluate(() => performance.mark('ski-map-canvas'));
     await page.goto('data:text/html,ready');
@@ -337,23 +338,27 @@ test('retains startup timings for each page when a peer closes or stalls', { tag
         performance.mark('ski-map-layers');
         return mark.startTime;
     });
-    const timings = await skiMapTimings([stalled, closed, page], true);
+    const timings = await skiMapTimings([stalled, closed, page], true, startedAt);
+    expect(timings.navigationDelayMs).toEqual([expect.any(Number), null, expect.any(Number)]);
+    expect(timings.responseStartMs[1]).toBeNull();
+    expect(timings.domInteractiveMs[1]).toBeNull();
     expect(timings.canvasAttachedMs).toEqual([expect.any(Number), null, expect.any(Number)]);
     expect(timings.readyMs).toEqual([null, null, ready]);
     expect(timings.layersVisibleMs).toEqual([null, null, expect.any(Number)]);
     expect(timings.navigationSpreadMs).toBeGreaterThanOrEqual(0);
-    expect((await skiMapTimings([closed], false)).navigationSpreadMs).toBeNull();
+    expect((await skiMapTimings([closed], false, startedAt)).navigationSpreadMs).toBeNull();
 });
 
 test('finishes the other startup checks after a page fails', { tag: '@ski-webkit' }, async ({ page, context }) => {
     const peer = await context.newPage();
+    const startedAt = Date.now();
     const failures = await checkMapPages([page, peer], async current => {
         if (current === page) throw new Error('Layers unavailable');
         await current.goto('data:text/html,ready');
         await current.evaluate(() => performance.mark('ski-map-layers'));
     });
     expect(failures).toEqual([{ page: 1, error: 'Error: Layers unavailable' }]);
-    expect((await skiMapTimings([page, peer], true)).layersVisibleMs).toEqual([null, expect.any(Number)]);
+    expect((await skiMapTimings([page, peer], true, startedAt)).layersVisibleMs).toEqual([null, expect.any(Number)]);
 });
 
 test('serves the startup benchmark fixtures on loopback without Playwright routing', { tag: '@ski-webkit' }, async ({ page, request }) => {
@@ -362,8 +367,23 @@ test('serves the startup benchmark fixtures on loopback without Playwright routi
     page.on('response', response => {
         if (new URL(response.url()).pathname === skiStylePath) styles.push(response);
     });
+    const startedAt = Date.now();
     const navigation = await page.goto(`${path}?status=all&view=map`);
     await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
+    const timings = await skiMapTimings([page], true, startedAt);
+    const navigationTiming = await page.evaluate(() => {
+        const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+        return { origin: performance.timeOrigin, request: entry.requestStart, first: entry.responseStart,
+            last: entry.responseEnd, interactive: entry.domInteractive, loaded: entry.domContentLoadedEventEnd };
+    });
+    expect(timings).toMatchObject({
+        navigationDelayMs: [Math.round(navigationTiming.origin - startedAt)],
+        requestStartMs: [navigationTiming.request],
+        responseStartMs: [navigationTiming.first],
+        responseEndMs: [navigationTiming.last],
+        domInteractiveMs: [navigationTiming.interactive],
+        domContentLoadedMs: [navigationTiming.loaded],
+    });
     expect(styles).toHaveLength(1);
     const url = new URL(styles[0].url());
     expect(url.origin).toBe(new URL(page.url()).origin);

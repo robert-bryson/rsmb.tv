@@ -28,7 +28,8 @@ const test = base.extend<{ benchmark: Benchmark }>({
             }));
             for (const result of setup) if (result.status === 'rejected') throw result.reason;
 
-            const startedAt = new Date().toISOString();
+            const start = Date.now();
+            const startedAt = new Date(start).toISOString();
             console.log('Starting mobile ski map navigation', startedAt);
             const runnerDelay = monitorEventLoopDelay({ resolution: 10 });
             runnerDelay.enable();
@@ -44,7 +45,7 @@ const test = base.extend<{ benchmark: Benchmark }>({
                 startedAt, status: testInfo.status, failures: benchmark.failures, browser: browser.version(), bundled, runnerLoad,
                 viewport, ...mobile, cpuSlowdown: webkit ? 1 : cpuSlowdown,
                 maxRunnerDelayMs: Math.round(runnerDelay.max / 1e6),
-                ...await skiMapTimings(pages, globe),
+                ...await skiMapTimings(pages, globe, start),
             };
             console.log('Mobile ski map startup', report);
             await testInfo.attach('ski-map-startup', { body: JSON.stringify(report), contentType: 'application/json' });

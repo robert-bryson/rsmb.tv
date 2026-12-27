@@ -1160,6 +1160,79 @@ With the same 16 CPU workers and runner load, all ten development pages and all 
 Median readiness was 2,218 ms in development and 2,284 ms in the bundle. The slowest pages took 2,565 ms and 2,291 ms.
 This check had no simultaneous baseline. It does not establish a speedup or rule out further stalls.
 
+#### Locate a long wait before the first frame
+
+On December 26, 2026, the ten-page WebKit test reproduced a long delay at commit `3eb8e2ce`.
+Game Mode was active. The runner was busy and 16 CPU workers started at navigation.
+Vite received the first document request 129 ms after the runner started and finished it in 5 ms.
+It finished a module request at 3,086 ms and received no more requests until 11,937 ms.
+Median `DOMContentLoaded` was 12,087 ms. All ten maps missed the limit. The next run of the
+same build had a median of 534 ms to `DOMContentLoaded` and all ten passed.
+
+Also check for a delay **before** navigation. In a separate baseline run, the median wait
+from the runner start to the browser time origin was 13,016 ms. The ten start times were
+only 4 ms apart. The longest runner delay was 135 ms. The app cannot run during that wait.
+The timing data alone cannot identify which process the operating system held up.
+
+The app now uses a small list of article routes for short links, prefetch and analytics.
+The home page shows the introduction and selected projects immediately. It loads the
+recent articles, trip summaries and thumbnails separately. An earlier trial deferred
+the whole home page. That delayed the heading by about 300 ms and added three script
+requests to the bundled map. The final version avoids both costs.
+
+For the Playwright server only, Vite also minifies the dependencies in its browser cache.
+It still serves the app in development mode. The production build does not use this setting.
+
+The table compares WebKit 27.2 on an M4 Pro during Game Mode. Each test opened five cold
+pages of each version together, then reversed the order. Four groups gave 20 pages per version.
+Sixteen CPU workers ran from the start of each group until exit or 12.5 seconds.
+The trace did not open **Layers**. Times are medians in milliseconds from navigation.
+The resource totals are median decoded bytes before `DOMContentLoaded`. They exclude the HTML.
+
+| Test | Bytes before | Bytes after | DOMContentLoaded before | DOMContentLoaded after | Pages over 5 s before / after |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Development, app change only | 1,763,742 | 1,735,166 | 3,210 | 3,208 | 5 / 5 |
+| Development, app and dependency changes | 1,763,742 | 981,018 | 2,215 | 2,161 | 5 / 5 |
+| Bundle | 496,594 | 488,167 | 351 | 467 | 0 / 0 |
+
+The last column counts late `DOMContentLoaded` events. Compare versions within a row.
+Host load changed between tests. In the last development group, WebKit waited
+12,025–12,550 ms from navigation to the document request. The baseline server finished
+each HTML response in 1–2 ms. Median `DOMContentLoaded` was 13,859 ms before and 13,905 ms
+after. From the end of the HTML response to that event, the median fell from 1,557 to
+1,361 ms. Smaller downloads cannot prevent a wait before the request.
+
+The development trace with both changes stopped after `DOMContentLoaded`. The other two
+traces continued to map readiness. In development, 15 of 20 pages per version missed
+the five-second limit. Median readiness was 17,590 ms before and 17,862 ms after.
+In the bundle, 10 of 20 pages per version missed the limit. The medians were 5,064 and
+5,541 ms. These results show fewer bytes at startup and no consistent gain in readiness.
+
+The standard test ran each version separately with ten pages, the runner load,
+the same 16 CPU workers and the **Layers** check. The development run tested the
+update first. The bundle run tested the baseline first. Each cell shows a median in ms.
+
+| Build | Wait before navigation | DOMContentLoaded | Ready |
+| --- | ---: | ---: | ---: |
+| Development before | 12,804 | 3,144 | No marks |
+| Development after | 13,196 | 1,798 | 13,458 |
+| Bundle before | 12,900 | 516 | 6,786 |
+| Bundle after | 12,809 | 396 | 6,422 |
+
+All 40 pages missed the limit or had no readiness mark. The separate tests showed
+shorter document times on the update. The paired tests did not show the same gain.
+Keep the host load and the time before navigation in view when you compare runs.
+
+After macOS reported that Game Mode was off, a paired development trace repeated
+the same 16-worker load with the final settings. All 40 pages met the limit.
+Across 20 pages per version, median `DOMContentLoaded` fell from 552 to 489 ms and
+median readiness fell from 2,514 to 2,413 ms. Other host activity also changed.
+The comparison cannot isolate the effect of Game Mode.
+
+Without the extra CPU workers, the updated version passed the standard Chromium and
+WebKit checks in both builds. Two more ten-page WebKit groups passed in the bundle.
+Median readiness in those groups was 1,538 ms. The slowest page took 1,727 ms.
+
 #### Read the startup report
 
 Read the `ski-map-startup` JSON attachment or the terminal output after each run.
@@ -1171,10 +1244,16 @@ A missing measurement appears as `null`. Do not count it as zero.
 | --- | --- |
 | `status`, `failures` | Check the run status first. After all page checks finish, each failure lists the page number and error. |
 | `startedAt` | Match the start time to the system log in UTC. |
+| `navigationDelayMs` | Compare the runner start with each browser's time origin. This includes dispatch and scheduling delays. Use this field only if both clocks agree. |
 | `navigationSpreadMs` | Check the time between the first and last navigation starts. |
 | `maxRunnerDelayMs` | Check for a delay in the test runner. |
-| `domContentLoadedMs`, `canvasAttachedMs`, `readyMs` | Compare these times from navigation to locate a slow stage. Each map must be ready within 5,000 ms. |
+| `requestStartMs`, `responseStartMs`, `responseEndMs` | Check when the browser sent the document request and received the first and last bytes. Compare these times with the server log. |
+| `domInteractiveMs`, `domContentLoadedMs` | Check when the parser finished and when the browser finished the event handlers. A long gap can include module downloads and script execution. |
+| `canvasAttachedMs`, `readyMs` | Check when the canvas appeared and the map became ready. Each map must be ready within 5,000 ms of navigation. |
 | `layersVisibleMs` | For a globe, check when the browser first measured the **Layers** dialog on the page. |
+
+The page timings from `requestStartMs` through `layersVisibleMs` use the start of that page's navigation.
+Do not add them together. A small `navigationSpreadMs` can hide a long wait if all pages start late.
 
 The earlier **Layers** results above include the time for the test runner to confirm visibility.
 Keep those results separate from measurements in the browser.
