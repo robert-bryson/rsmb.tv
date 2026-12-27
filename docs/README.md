@@ -61,6 +61,7 @@ An older finding can be corrected by a later change.
 
 | Date | Report |
 | --- | --- |
+| 2026-12-27 | [WebKit delay before the first ski map request](reviews/2026-12-27-ski-status-document-arrival.md) |
 | 2026-12-26 | [Ski map startup measurements](reviews/2026-12-26-ski-status-startup-measurements.md) |
 | 2026-12-26 | [Ski-status map startup and Garnet Hill reports](reviews/2026-12-26-ski-status-startup-review.md) |
 | 2026-12-24 | [Ski-status conditions, search and parking evidence](reviews/2026-12-24-ski-status-collector-and-parking.md) |

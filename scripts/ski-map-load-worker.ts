@@ -1,50 +1,73 @@
 import { on, once } from 'node:events';
 import { constants, setPriority } from 'node:os';
 import { parentPort, Worker } from 'node:worker_threads';
-import { parseWorkerCount, type LoadSample } from './ski-map-load.ts';
+import { parseWorkerCount, type LoadEvent } from './ski-map-load.ts';
 
-// Match the original 12.5 s stress run. Bound each thread independently
-// in case the process that coordinates the threads cannot run on time.
 const durationMs = 12_500;
 
-if (parentPort) {
+// All groups share the runner's budget. Convert it to a local monotonic
+// deadline and never grant extra time if the wall clock moves backwards.
+export function remainingLoadMs(runnerStart: number, now: number) {
+    return Math.min(durationMs, Math.max(0, runnerStart + durationMs - now));
+}
+
+export async function runLoadGroup(count: number, commands: AsyncIterator<unknown[]>, send: (event: LoadEvent) => void) {
+    const threads: Worker[] = [];
+    let timer;
+    try {
+        for (let i = 0; i < count; i++) threads.push(new Worker(new URL(import.meta.url)));
+        await Promise.all(threads.map(thread => once(thread, 'message')));
+        send('ready');
+        const runnerStart = (await commands.next()).value?.[0];
+        if (!Number.isSafeInteger(runnerStart)) throw new Error('Expected CPU load start time');
+        const startedAt = Date.now();
+        const start = performance.now();
+        const remaining = remainingLoadMs(runnerStart, startedAt);
+        const usage = process.cpuUsage();
+        let activeWorkers = 0;
+        let measured = false;
+        function measure() {
+            measured = true;
+            const { user, system } = process.cpuUsage(usage);
+            const elapsedMs = remaining ? performance.now() - start : 0;
+            const cpuMs = remaining ? (user + system) / 1000 : 0;
+            send({ startedAt, elapsedMs, cpuMs, activeWorkers });
+        }
+        for (const thread of threads) {
+            thread.once('message', () => {
+                if (++activeWorkers === count && !measured) send('active');
+            });
+            thread.postMessage(start + remaining);
+        }
+        timer = setTimeout(measure, remaining);
+        if ((await commands.next()).value?.[0] !== 'stop') throw new Error('Expected CPU load stop');
+        if (!measured) measure();
+    } finally {
+        clearTimeout(timer);
+        await Promise.all(threads.map(thread => thread.terminate()));
+    }
+}
+
+if (import.meta.main && parentPort) {
     parentPort.postMessage('ready');
     const [deadline] = await once(parentPort, 'message');
     let value = 1;
+    let active = false;
     while (performance.now() < deadline) {
         for (let i = 1; i <= 100_000; i++) value = Math.sqrt(i + value);
+        if (!active) parentPort.postMessage('active');
+        active = true;
     }
-    parentPort.postMessage(value);
-} else {
+    if (!Number.isFinite(value)) throw new Error('Invalid CPU calculation');
+} else if (import.meta.main) {
     const priority = process.argv[2];
     const count = parseWorkerCount(process.argv[3]);
     if (!process.connected || !process.send || !count) throw new Error('Invalid CPU worker group');
     if (priority === 'background' && process.platform !== 'darwin') setPriority(constants.priority.PRIORITY_LOW);
     const abort = () => process.exit(0);
     process.once('disconnect', abort);
-    const threads = Array.from({ length: count }, () => new Worker(new URL(import.meta.url)));
-    await Promise.all(threads.map(thread => once(thread, 'message')));
-    // Queue messages before signalling readiness. A fast failure
-    // can put the start and stop messages in the same IPC read.
-    const commands = on(process, 'message');
-    process.send('ready');
-    if ((await commands.next()).value?.[0] !== 'start') throw new Error('Expected CPU load start');
-    const startedAt = Date.now();
-    const start = performance.now();
-    const usage = process.cpuUsage();
-    for (const thread of threads) thread.postMessage(start + durationMs);
-
-    let sample: LoadSample | undefined;
-    function measure() {
-        const { user, system } = process.cpuUsage(usage);
-        sample = { startedAt, elapsedMs: Math.round(performance.now() - start), cpuMs: Math.round((user + system) / 1000) };
-    }
-    const timer = setTimeout(measure, durationMs);
-    if ((await commands.next()).value?.[0] !== 'stop') throw new Error('Expected CPU load stop');
-    clearTimeout(timer);
-    if (!sample) measure();
-    await Promise.all(threads.map(thread => thread.terminate()));
-    process.send(sample);
+    // Queue both commands before signalling readiness. They can arrive together.
+    await runLoadGroup(count, on(process, 'message'), event => process.send?.(event));
     process.off('disconnect', abort);
     process.disconnect?.();
 }
