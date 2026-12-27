@@ -10,7 +10,7 @@ import { skiArchiveIndexUrl } from '../../shared/skiArchive.ts';
 import { skiAssetUrl, skiRuntimeIconFile } from '../../shared/skiAssets.ts';
 import { passIconUrls } from '../../src/features/ski-status/passIcons.ts';
 import { skiTerrainAsset } from '../ski-asset-files.ts';
-import { baseStyle, benchmarkHeader, serveSkiMapBenchmark, skiStylePath } from '../ski-map-fixtures.ts';
+import { baseStyle, benchmarkHeader, benchmarkPath, receivedHeader, serveSkiMapBenchmark, skiStylePath } from '../ski-map-fixtures.ts';
 
 const headers = { [benchmarkHeader]: '1' };
 const server = createServer((request, response) => {
@@ -40,14 +40,14 @@ afterAll(async () => {
 
 describe('ski map benchmark server', () => {
     it('timestamps only the benchmark document when it reaches the server', async () => {
-        const url = origin + '/projects/ski-status/map?status=all&view=map';
+        const url = origin + benchmarkPath + '?status=all&view=map';
         const before = Date.now();
         const response = await fetch(url, { headers });
-        const received = Number(response.headers.get('x-ski-map-received'));
+        const received = Number(response.headers.get(receivedHeader));
         expect(received).toBeGreaterThanOrEqual(before);
         expect(received).toBeLessThanOrEqual(Date.now());
-        expect((await fetch(url)).headers.has('x-ski-map-received')).toBe(false);
-        expect((await fetch(origin + '/module.js', { headers })).headers.has('x-ski-map-received')).toBe(false);
+        expect((await fetch(url)).headers.has(receivedHeader)).toBe(false);
+        expect((await fetch(origin + '/module.js', { headers })).headers.has(receivedHeader)).toBe(false);
     });
 
     it('substitutes only missing, registered icons in a partial asset directory', async () => {

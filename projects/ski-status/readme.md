@@ -875,8 +875,14 @@ cp "$work/terrain.pmtiles" tests/fixtures/ski-status/terrain.pmtiles
 ### Mobile map startup
 
 Run one check at a time. Use the [same local assets](#terrain-fixture) for each comparison.
-Each test opens independent pages with a cold browser cache and a 390 × 844 viewport.
-Each map must reach `ready` within 5,000 ms of its own navigation start.
+The test runner opens independent pages with a cold browser cache and a 390 × 844 viewport.
+Chromium and WebKit have two separate checks.
+
+1. The local server must receive each document request within 5,000 ms of the runner start.
+2. Each map must reach `ready` within 5,000 ms of its own navigation start.
+
+The browser can wait before it starts the navigation clock.
+The test records the server time from the document headers before it waits for scripts and images.
 The map needs a working basemap and a rendered frame with the resort source loaded.
 The test also opens **Layers** on each globe to check that the page accepts input.
 
@@ -962,29 +968,34 @@ SKI_MAP_RUNNER_LOAD=1 SKI_MAP_WEBKIT_STRESS=1 npm run test:ski-map-performance -
 #### Reproduce a wait before the first request
 
 Use a local test server and one Playwright worker. These commands can make the host busy.
-The first command shares CPU time with background tasks. The second reproduces the original load.
+The first command shares CPU time with background tasks.
+The second command runs all load threads at normal priority.
 
 ```bash
-SKI_MAP_CPU_WORKERS=16 SKI_MAP_RUNNER_LOAD=1 PLAYWRIGHT_WEBKIT=1 SKI_MAP_PERFORMANCE=1 npm run test:e2e -- tests/e2e/ski-map-performance.spec.ts --project=webkit --workers=1 --trace=off
+SKI_MAP_CPU_POLICY=shared SKI_MAP_CPU_WORKERS=16 SKI_MAP_RUNNER_LOAD=1 PLAYWRIGHT_WEBKIT=1 SKI_MAP_PERFORMANCE=1 npm run test:e2e -- tests/e2e/ski-map-performance.spec.ts --project=webkit --workers=1 --trace=off
 SKI_MAP_CPU_POLICY=saturate SKI_MAP_CPU_WORKERS=16 SKI_MAP_RUNNER_LOAD=1 PLAYWRIGHT_WEBKIT=1 SKI_MAP_PERFORMANCE=1 npm run test:e2e -- tests/e2e/ski-map-performance.spec.ts --project=webkit --workers=1 --trace=off
 ```
 
 `SKI_MAP_CPU_WORKERS` accepts 0 to 32 extra threads. The default is 0.
-The threads start work at navigation and stop at test cleanup or after 12.5 seconds, whichever comes first.
-For the bundle, use the same load variables with the ten-page command above.
+Each priority group runs in a separate process.
+All groups share a 12.5-second limit from the runner start.
+A group that starts late has less time to run.
+The runner stops the load early if the test ends first.
+For the bundle, use the same variables with the [ten-page command](#ten-page-webkit-follow-up).
 
-- `shared` is the default. It leaves capacity for background work on one logical CPU.
-  It counts the busy runner as one worker. Extra threads run at background priority.
-  On a 12-CPU Mac with runner load, 10 of 16 threads run at normal priority and six at background priority.
+- `shared` is the default. It limits normal-priority work to one fewer thread than the number of available logical CPUs.
+  The limit includes the busy runner. Extra threads run at background priority.
+  On a 12-core Mac with runner load, 10 of 16 threads run at normal priority. Six run at background priority.
 - `saturate` runs all extra threads at normal priority. During Game Mode this can prevent WebKit from running.
   A long delay before the document request can consume the entire load interval.
 
 The priority change applies only to the test's load processes. It does not reserve a CPU or change Game Mode.
 Check the measured CPU time. Equal thread counts can produce different loads.
 
-Compare runs on an idle host. Note other workloads and changes to Game Mode.
+Start each comparison with an idle host. Record other workloads and changes to Game Mode.
 The [startup measurements](../../docs/reviews/2026-12-26-ski-status-startup-measurements.md) include failures before and after canvas creation.
-The measurements do not isolate the effect of Game Mode.
+The [document arrival review](../../docs/reviews/2026-12-27-ski-status-document-arrival.md) compares both load policies.
+These tests do not isolate the effect of Game Mode.
 
 On a Mac, use this command to list recent Game Mode changes without app names.
 An empty result does not establish the current state.
@@ -999,15 +1010,22 @@ An empty result does not establish the current state.
 
 Open the `ski-map-startup` JSON attachment or read the terminal output.
 The test collects available timings during cleanup, even after an interaction fails.
-Each array uses page order. The first item is page 1.
+Each timing array uses page order. The first item is page 1.
 A missing measurement appears as `null`. Do not count it as zero or as a pass.
 For example, `responseEndMs` stays `null` until the last byte arrives.
+
+Check `cpuLoadErrors` before you compare results.
+An error invalidates the load comparison. The report keeps the available page timings and group measurements.
+Each group must report positive CPU time and elapsed time.
+Each thread must complete at least one block of calculations.
+For a valid group, divide `cpuMs` by `elapsedMs` to estimate the average number of CPUs it used.
 
 | Field | What to check |
 | --- | --- |
 | `status`, `failures` | Check the run status first. Completed checks identify the page and error for each failure. |
 | `startedAt`, `maxRunnerDelayMs` | Match the UTC start time to the host log. Check for a delay in the runner. |
-| `cpuLoad` | For each group, compare priority, worker count, start time in Unix milliseconds, elapsed time and CPU time. Divide `cpuMs` by `elapsedMs` for the average number of CPUs used. |
+| `cpuLoad` | Compare `activeWorkers` with `workers` for each priority group. The group start time uses Unix milliseconds. |
+| `cpuLoadErrors` | Identify a disconnected group, a missing measurement or an incomplete load. An empty array means no group reported an error. |
 | `navigationDelayMs` | Compare the runner start with each browser's time origin. Use this only if both clocks agree. |
 | `navigationSpreadMs` | Check the gap between the first and last navigation starts. All pages can start late together. |
 | `firstRequestMs` | Measure from the runner start to the browser's document request. This includes the wait before the browser starts its navigation clock. |
@@ -1020,7 +1038,6 @@ For example, `responseEndMs` stays `null` until the last byte arrives.
 | `layersVisibleMs` | Check when the browser first measured the **Layers** dialog on the globe. |
 
 Keep the runner, browser and server clocks in sync.
-The document arrival and map readiness checks have separate 5,000 ms limits.
 The page timings from `requestStartMs` through `layersVisibleMs` use the same navigation start for each page.
 Subtract two times from the same page to measure an interval.
 The browser can finish the worker download before it reports the canvas.
