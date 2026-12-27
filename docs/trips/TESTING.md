@@ -311,6 +311,8 @@ Reduced-motion checks verify an immediate compact state and readable enlarged te
 They verify continuous handoffs, the end of the story, visible navigation, navigation resizing, links, reduced motion, and print layout.
 Subsection links must clear both headers after upward jumps and reloads.
 Fragment links must keep their target position after earlier titles change height.
+An upward jump must keep the site header visible if the page then moves down to align the target.
+Check that the next downward scroll by the reader hides the header.
 Pointer, wheel, touch, and keyboard input must stop pending fragment corrections.
 A browser check interrupts a fragment jump between its first scroll and its next measurement.
 The production reading suite also checks chapter grouping, sticky placement, and subsection clearance on an actual trip route.

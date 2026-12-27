@@ -1,6 +1,7 @@
 import { IntentLink } from '../IntentLink';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
+import { ScrollCorrectionContext } from '../../navigation/ScrollCorrectionContext';
 import { ProjectsNavigation } from './ProjectsNavigation';
 import { SiteSearch } from './SiteSearch';
 import { trackAnalyticsEvent } from '../../utils/analytics';
@@ -30,6 +31,11 @@ export function Layout({ children }: LayoutProps) {
   const [isScrollTopVisible, setIsScrollTopVisible] = useState(false);
   const previousScrollY = useRef(0);
   const headerRef = useRef<HTMLElement>(null);
+
+  const accountForCorrection = useCallback((delta: number) => {
+    // Preserve any reader scroll that the next animation frame has yet to see.
+    previousScrollY.current += delta;
+  }, []);
 
   useEffect(() => {
     const header = headerRef.current;
@@ -146,7 +152,7 @@ export function Layout({ children }: LayoutProps) {
       {/* Main content */}
       <main id="main-content" tabIndex={-1} className="site-content flex-1 w-full">
         <div data-page-content className="site-content-inner max-w-3xl mx-auto px-6 py-12 w-full">
-          {children}
+          <ScrollCorrectionContext value={accountForCorrection}>{children}</ScrollCorrectionContext>
         </div>
       </main>
 
