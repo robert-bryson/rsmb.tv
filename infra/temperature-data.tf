@@ -17,6 +17,14 @@ resource "aws_s3_bucket" "temperature_data" {
   tags   = local.common_tags
 }
 
+resource "aws_s3_object" "temperature_data_robots" {
+  bucket        = aws_s3_bucket.temperature_data.id
+  key           = "robots.txt"
+  content       = file("${path.module}/robots-data.txt")
+  content_type  = "text/plain; charset=utf-8"
+  cache_control = "public, max-age=300"
+}
+
 resource "aws_s3_bucket_public_access_block" "temperature_data" {
   bucket = aws_s3_bucket.temperature_data.id
 
