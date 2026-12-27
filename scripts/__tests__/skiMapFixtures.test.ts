@@ -39,6 +39,17 @@ afterAll(async () => {
 });
 
 describe('ski map benchmark server', () => {
+    it('timestamps only the benchmark document when it reaches the server', async () => {
+        const url = origin + '/projects/ski-status/map?status=all&view=map';
+        const before = Date.now();
+        const response = await fetch(url, { headers });
+        const received = Number(response.headers.get('x-ski-map-received'));
+        expect(received).toBeGreaterThanOrEqual(before);
+        expect(received).toBeLessThanOrEqual(Date.now());
+        expect((await fetch(url)).headers.has('x-ski-map-received')).toBe(false);
+        expect((await fetch(origin + '/module.js', { headers })).headers.has('x-ski-map-received')).toBe(false);
+    });
+
     it('substitutes only missing, registered icons in a partial asset directory', async () => {
         const file = 'resort-icons/alta.png';
         const resort = skiAssetUrl(skiRuntimeIconFile(file, icons[file]));

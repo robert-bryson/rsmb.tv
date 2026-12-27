@@ -7,9 +7,71 @@ The limit is 5,000 ms from each page's navigation start to map readiness.
 The earlier **Layers** results include the time for the runner to confirm visibility.
 Keep those results separate from the later measurements in the browser.
 
-## Final local checks
+## Delay before the first document request
 
-The final checks ran from 01:33 to 01:35 UTC on December 27.
+The December 27 UTC follow-up used WebKit 27.2 on a 12-core M4 Pro.
+Game Mode was active during the first comparison. The same wait occurred with
+ten small HTML pages on loopback, with no Vite server, map code or network routes.
+
+In one trace the driver wrote all ten navigation commands within 8 ms.
+WebKit first replied at 5,530 ms. The driver event loop had a maximum gap of 35 ms.
+The WebKit process was runnable at priority 4. Its CPU time did not advance
+between 801 and 4,409 ms. The load workers ran at priority 31.
+Warming the connection did not prevent the wait.
+
+The load generator could occupy every CPU with work that took priority over WebKit.
+The new shared policy gives some load threads background priority.
+The number of threads, calculation and 12.5-second cap stay the same.
+The policy changes the competition for CPU time. It cannot control other applications.
+See [Apple's Game Mode guide](https://support.apple.com/en-la/105118) and
+the [reproduction commands](../../projects/ski-status/readme.md#reproduce-a-wait-before-the-first-request).
+
+### Game Mode active
+
+Each row shows ten cold pages. The load began at the runner start.
+The first two rows use the local server's arrival time. The development rows use
+the browser's time origin plus its document request start, relative to the runner.
+The development test also kept the runner busy and checked **Layers**.
+The CPU column divides total load process CPU time by elapsed time. It excludes the runner.
+
+| Page | Normal / background threads | Average CPUs used | Median first request (ms) | Slowest (ms) | Requests over 5 s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| HTML | 16 / 0 | 11.56 | 13,091 | 13,103 | 10 |
+| HTML | 11 / 5 | 10.70 | 794 | 879 | 0 |
+| Development | 16 / 0 | 10.75 | 12,889 | 12,890 | 10 |
+| Development | 10 / 6 | 10.00 | 898 | 926 | 0 |
+
+These comparisons used an external load generator. The integrated shared load
+then put all ten requests at the development server in 1,131–1,510 ms.
+The median server arrival was 1,406 ms. The browser reported 1,405 ms.
+
+**All three development groups missed the map readiness limit on every page.**
+With the external generator, median readiness from navigation went from
+10,887 to 21,431 ms. From the runner start, it went from 23,714 to 22,079 ms.
+An earlier request left more of the load interval during page startup.
+The integrated run had a median of 10,896 ms from navigation to readiness.
+The first request improved. These runs do not establish a consistent gain in rendering speed.
+
+### Game Mode off
+
+The integrated load ran ten pages per group. The table shows median server arrival
+in milliseconds. The second pair reversed the order. All 80 maps met the readiness limit.
+
+| Build | All 16 at normal priority | 10 normal and 6 background |
+| --- | ---: | ---: |
+| Development, first pair | 115 | 101 |
+| Development, reverse order | 114.5 | 86 |
+| Bundle | 99 | 103 |
+| Development, final pair | 74 | 90 |
+
+A separate control lowered only the test browser's scheduling priority.
+Median server arrival fell from 2,367 to 1,000 ms with shared load.
+Median readiness from navigation rose from 2,025 to 4,062 ms.
+This control reproduced part of the wait. It did not reproduce the full Game Mode delay.
+
+## Earlier local checks
+
+These checks ran from 01:33 to 01:35 UTC on December 27.
 Each WebKit group opened ten pages. Each Chromium group opened two pages with a 4× CPU slowdown.
 
 | Browser and view | Build | Pages within limit | Slowest page |

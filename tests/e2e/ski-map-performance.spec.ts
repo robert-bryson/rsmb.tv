@@ -2,17 +2,26 @@ import { expect, test as base, type Page } from '@playwright/test';
 import { fork } from 'node:child_process';
 import { once } from 'node:events';
 import { monitorEventLoopDelay } from 'node:perf_hooks';
-import { checkMapPages, path, prepareBenchmark, skiMapTimings, type MapPageFailure } from './fixtures/ski-map.ts';
+import { receivedHeader } from '../../scripts/ski-map-fixtures.ts';
+import { planMapLoad, prepareMapLoad } from '../../scripts/ski-map-load.ts';
+import { checkDocumentArrivals, checkMapPages, path, prepareBenchmark, skiMapTimings, type MapPageFailure } from './fixtures/ski-map.ts';
 
 const bundled = process.env.SKI_MAP_PERFORMANCE === 'bundle';
 const runnerLoad = process.env.SKI_MAP_RUNNER_LOAD === '1';
+const budgetMs = 5000;
 
 const cpuSlowdown = 4;
 const viewport = { width: 390, height: 844 };
 
 // Playwright tears down test fixtures even when the test body times out.
 // Collect every available mark before closing the independent contexts.
-type Benchmark = { pages: Page[]; globe: boolean; failures: MapPageFailure[] };
+type Benchmark = {
+    pages: Page[];
+    globe: boolean;
+    start: number;
+    serverReceivedMs: (number | null)[];
+    failures: MapPageFailure[];
+};
 const test = base.extend<{ benchmark: Benchmark }>({
     benchmark: async ({ browser, browserName, baseURL }, provide, testInfo) => {
         const webkit = browserName === 'webkit';
@@ -28,23 +37,29 @@ const test = base.extend<{ benchmark: Benchmark }>({
             }));
             for (const result of setup) if (result.status === 'rejected') throw result.reason;
 
+            const plan = planMapLoad(process.env.SKI_MAP_CPU_WORKERS, process.env.SKI_MAP_CPU_POLICY, runnerLoad);
+            const load = await prepareMapLoad(plan);
             const start = Date.now();
             const startedAt = new Date(start).toISOString();
             console.log('Starting mobile ski map navigation', startedAt);
             const runnerDelay = monitorEventLoopDelay({ resolution: 10 });
             runnerDelay.enable();
             const stopLoad = runnerLoad ? loadRunner() : undefined;
-            const benchmark: Benchmark = { pages, globe, failures: [] };
+            const benchmark: Benchmark = { pages, globe, start, serverReceivedMs: pages.map(() => null), failures: [] };
+            let cpuLoad;
             try {
+                load.start();
                 await provide(benchmark);
             } finally {
                 stopLoad?.();
                 runnerDelay.disable();
+                cpuLoad = await load.stop();
             }
             const report = {
                 startedAt, status: testInfo.status, failures: benchmark.failures, browser: browser.version(), bundled, runnerLoad,
                 viewport, ...mobile, cpuSlowdown: webkit ? 1 : cpuSlowdown,
                 maxRunnerDelayMs: Math.round(runnerDelay.max / 1e6),
+                cpuLoad, serverReceivedMs: benchmark.serverReceivedMs,
                 ...await skiMapTimings(pages, globe, start),
             };
             console.log('Mobile ski map startup', report);
@@ -129,8 +144,10 @@ async function instrument(page: Page, throttle: boolean, globe: boolean) {
 
 test('mobile ski maps render within five seconds under contention', async ({ benchmark }) => {
     const { pages, globe } = benchmark;
-    benchmark.failures = await checkMapPages(pages, async page => {
-        await page.goto(`${path}?status=all&view=map${globe ? '' : '&area=the-summit-at-snoqualmie'}`);
+    benchmark.failures = await checkMapPages(pages, async (page, index) => {
+        const response = await page.goto(`${path}?status=all&view=map${globe ? '' : '&area=the-summit-at-snoqualmie'}`);
+        const received = Number(response?.headers()[receivedHeader]);
+        if (Number.isFinite(received)) benchmark.serverReceivedMs[index] = received - benchmark.start;
         if (globe) {
             // A ready frame can still be followed by enough work to starve polling and input.
             await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
@@ -139,7 +156,8 @@ test('mobile ski maps render within five seconds under contention', async ({ ben
             expect(await page.evaluate(() => performance.getEntriesByName('ski-map-layers', 'mark').length)).toBe(1);
         }
         const mark = await page.waitForFunction(() => performance.getEntriesByName('ski-map-ready', 'mark')[0]);
-        expect(await mark.evaluate(entry => entry.startTime)).toBeLessThanOrEqual(5000);
+        expect(await mark.evaluate(entry => entry.startTime)).toBeLessThanOrEqual(budgetMs);
     });
+    benchmark.failures.push(...checkDocumentArrivals(benchmark.serverReceivedMs, budgetMs));
     expect(benchmark.failures).toEqual([]);
 });

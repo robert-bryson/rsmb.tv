@@ -24,7 +24,7 @@ import { snowDepthTileEndpoint } from '../../src/features/ski-status/skiMapOverl
 import { highwayShieldLayer, regionalRoadLayer, skiBrowseProjection } from '../../src/features/ski-status/skiMapStyle.ts';
 import { naipEndpoint, usgsTiles } from '../../src/features/ski-status/usgsImagery.ts';
 import { skiCatalogInputs } from '../fixtures/ski-status/catalog-inputs.ts';
-import { checkMapPages, path, prepare, prepareBenchmark, skiMapTimings, styleUrlGlob } from './fixtures/ski-map.ts';
+import { checkDocumentArrivals, checkMapPages, path, prepare, prepareBenchmark, skiMapTimings, styleUrlGlob } from './fixtures/ski-map.ts';
 
 const hasTerrain = hasSkiAsset(skiTerrainAsset);
 const trailMapPeakLayer = 'ski-trail-map-peaks';
@@ -334,6 +334,7 @@ test('retains startup timings for each page when a peer closes or stalls', { tag
         // A committed document still has a zero responseEnd while the body is streaming.
         const [navigation] = performance.getEntriesByType('navigation');
         Object.defineProperty(navigation, 'responseEnd', { value: 0 });
+        Object.defineProperty(navigation, 'requestStart', { value: 0 });
         performance.mark('ski-map-canvas');
     });
     await page.route('**/ski-worker-fixture/**', route => route.fulfill({ contentType: 'text/html', body: 'ready' }));
@@ -352,6 +353,7 @@ test('retains startup timings for each page when a peer closes or stalls', { tag
     });
     const timings = await skiMapTimings([stalled, closed, page], true, startedAt);
     expect(timings.navigationDelayMs).toEqual([expect.any(Number), null, expect.any(Number)]);
+    expect(timings.firstRequestMs).toEqual([timings.navigationDelayMs[0], null, expect.any(Number)]);
     expect(timings.responseStartMs[1]).toBeNull();
     expect(timings.responseEndMs[0]).toBeNull();
     expect(timings.domInteractiveMs[1]).toBeNull();
@@ -385,6 +387,12 @@ test('serves the startup benchmark fixtures on loopback without Playwright routi
     });
     const startedAt = Date.now();
     const navigation = await page.goto(`${path}?status=all&view=map`);
+    const received = Number(navigation?.headers()['x-ski-map-received']);
+    expect(received).toBeGreaterThanOrEqual(startedAt);
+    expect(received).toBeLessThanOrEqual(Date.now());
+    // Recreate a stall before timeOrigin without sleeping or changing the page clock.
+    const delayed = received - (startedAt - 12_000);
+    expect(checkDocumentArrivals([0, 5000, delayed, null, -1], 5000).map(failure => failure.page)).toEqual([3, 4, 5]);
     await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
     const timings = await skiMapTimings([page], true, startedAt);
     const navigationTiming = await page.evaluate(() => {
@@ -394,6 +402,7 @@ test('serves the startup benchmark fixtures on loopback without Playwright routi
     });
     expect(timings).toMatchObject({
         navigationDelayMs: [Math.round(navigationTiming.origin - startedAt)],
+        firstRequestMs: [Math.round(navigationTiming.origin - startedAt + navigationTiming.request)],
         requestStartMs: [navigationTiming.request],
         responseStartMs: [navigationTiming.first],
         responseEndMs: [navigationTiming.last],

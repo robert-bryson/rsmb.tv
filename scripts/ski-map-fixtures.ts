@@ -25,6 +25,8 @@ export function fixtureIcon() {
 }
 
 export const benchmarkHeader = 'x-ski-map-benchmark';
+export const benchmarkPath = '/projects/ski-status/map';
+export const receivedHeader = 'x-ski-map-received';
 const jsonHeaders = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
 // Vite injects inline code and opens a local WebSocket. MapLibre uses a blob worker.
 const benchmarkPolicy = [
@@ -39,6 +41,9 @@ export const serveSkiMapBenchmark: Connect.NextHandleFunction = (request, respon
     if (request.headers[benchmarkHeader] !== '1') return next();
     if (request.method !== 'GET' && request.method !== 'HEAD') return next();
     const [path, query] = (request.url ?? '').split('?', 2);
+    // Stamp the document before Vite runs. A delayed Playwright response
+    // callback does not tell us when the browser actually reached the server.
+    if (path === benchmarkPath) response.setHeader(receivedHeader, String(Date.now()));
     if (path === skiStylePath) {
         if (new URLSearchParams(query).get('key') !== 'browser-test-key') {
             response.writeHead(403).end();

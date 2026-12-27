@@ -959,6 +959,29 @@ SKI_MAP_RUNNER_LOAD=1 PLAYWRIGHT_WEBKIT=1 SKI_MAP_PERFORMANCE=1 npm run test:e2e
 SKI_MAP_RUNNER_LOAD=1 SKI_MAP_WEBKIT_STRESS=1 npm run test:ski-map-performance -- --project=webkit --repeat-each=2
 ```
 
+#### Reproduce a wait before the first request
+
+Use a local test server and one Playwright worker. These commands can make the host busy.
+The first command shares CPU time with background tasks. The second reproduces the original load.
+
+```bash
+SKI_MAP_CPU_WORKERS=16 SKI_MAP_RUNNER_LOAD=1 PLAYWRIGHT_WEBKIT=1 SKI_MAP_PERFORMANCE=1 npm run test:e2e -- tests/e2e/ski-map-performance.spec.ts --project=webkit --workers=1 --trace=off
+SKI_MAP_CPU_POLICY=saturate SKI_MAP_CPU_WORKERS=16 SKI_MAP_RUNNER_LOAD=1 PLAYWRIGHT_WEBKIT=1 SKI_MAP_PERFORMANCE=1 npm run test:e2e -- tests/e2e/ski-map-performance.spec.ts --project=webkit --workers=1 --trace=off
+```
+
+`SKI_MAP_CPU_WORKERS` accepts 0 to 32 extra threads. The default is 0.
+The threads start work at navigation and stop at test cleanup or after 12.5 seconds, whichever comes first.
+For the bundle, use the same load variables with the ten-page command above.
+
+- `shared` is the default. It leaves capacity for background work on one logical CPU.
+  It counts the busy runner as one worker. Extra threads run at background priority.
+  On a 12-CPU Mac with runner load, 10 of 16 threads run at normal priority and six at background priority.
+- `saturate` runs all extra threads at normal priority. During Game Mode this can prevent WebKit from running.
+  A long delay before the document request can consume the entire load interval.
+
+The priority change applies only to the test's load processes. It does not reserve a CPU or change Game Mode.
+Check the measured CPU time. Equal thread counts can produce different loads.
+
 Compare runs on an idle host. Note other workloads and changes to Game Mode.
 The [startup measurements](../../docs/reviews/2026-12-26-ski-status-startup-measurements.md) include failures before and after canvas creation.
 The measurements do not isolate the effect of Game Mode.
@@ -984,8 +1007,11 @@ For example, `responseEndMs` stays `null` until the last byte arrives.
 | --- | --- |
 | `status`, `failures` | Check the run status first. Completed checks identify the page and error for each failure. |
 | `startedAt`, `maxRunnerDelayMs` | Match the UTC start time to the host log. Check for a delay in the runner. |
+| `cpuLoad` | For each group, compare priority, worker count, start time in Unix milliseconds, elapsed time and CPU time. Divide `cpuMs` by `elapsedMs` for the average number of CPUs used. |
 | `navigationDelayMs` | Compare the runner start with each browser's time origin. Use this only if both clocks agree. |
 | `navigationSpreadMs` | Check the gap between the first and last navigation starts. All pages can start late together. |
+| `firstRequestMs` | Measure from the runner start to the browser's document request. This includes the wait before the browser starts its navigation clock. |
+| `serverReceivedMs` | Measure from the runner start to receipt of the document request by the local server. A missing time or a time outside 0 to 5,000 ms fails the check. |
 | `requestStartMs`, `responseStartMs`, `responseEndMs` | Compare the document request and its first and last bytes with the server log. |
 | `domInteractiveMs`, `domContentLoadedMs` | Check when parsing finished and when the event handlers finished. Module downloads and script execution can delay the event. |
 | `mapMountedMs`, `canvasAttachedMs` | Check when the map element appeared and when the renderer attached the canvas. |
@@ -993,6 +1019,8 @@ For example, `responseEndMs` stays `null` until the last byte arrives.
 | `readyMs` | Check each page against the 5,000 ms limit. A median can hide a slow page. |
 | `layersVisibleMs` | Check when the browser first measured the **Layers** dialog on the globe. |
 
+Keep the runner, browser and server clocks in sync.
+The document arrival and map readiness checks have separate 5,000 ms limits.
 The page timings from `requestStartMs` through `layersVisibleMs` use the same navigation start for each page.
 Subtract two times from the same page to measure an interval.
 The browser can finish the worker download before it reports the canvas.

@@ -4,7 +4,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { baseStyle, benchmarkHeader, fixtureIcon, needsFixtureIcon, skiStyleUrl } from '../../../scripts/ski-map-fixtures.ts';
 import { skiArchiveIndexUrl } from '../../../shared/skiArchive.ts';
 
-export const path = '/projects/ski-status/map';
+export { benchmarkPath as path } from '../../../scripts/ski-map-fixtures.ts';
 export const styleUrlGlob = skiStyleUrl + '*';
 
 // WebKit pauses every request when any Playwright route is installed. Under
@@ -26,9 +26,19 @@ export async function prepareBenchmark(page: Pick<Page, 'addInitScript' | 'emula
 
 export type MapPageFailure = { page: number; error: string };
 
+// A late time origin can hide a long wait from the page's ready mark.
+// Keep the arrival check separate so it cannot skip the input checks.
+export function checkDocumentArrivals(arrivals: (number | null)[], limit: number): MapPageFailure[] {
+    return arrivals.flatMap((ms, index) => {
+        if (ms === null) return [{ page: index + 1, error: 'Missing document arrival time' }];
+        if (ms >= 0 && ms <= limit) return [];
+        return [{ page: index + 1, error: `Document arrival outside 0–${limit} ms: ${ms}` }];
+    });
+}
+
 // An early rejection must not start fixture teardown while a peer is still
 // navigating or clicking Layers. The test timeout still bounds the whole run.
-export async function checkMapPages(pages: Page[], check: (page: Page) => Promise<void>): Promise<MapPageFailure[]> {
+export async function checkMapPages(pages: Page[], check: (page: Page, index: number) => Promise<void>): Promise<MapPageFailure[]> {
     const results = await Promise.allSettled(pages.map(check));
     return results.flatMap((result, index) => result.status === 'rejected'
         ? [{ page: index + 1, error: String(result.reason) }] : []);
@@ -74,6 +84,9 @@ export async function skiMapTimings(pages: Page[], globe: boolean, startedAt: nu
         // All pages can wait together before navigation. The spread alone misses that wait.
         navigationDelayMs: samples.map(sample => sample ? Math.round(sample.start - startedAt) : null),
         navigationSpreadMs: starts.length ? Math.max(...starts) - Math.min(...starts) : null,
+        // WebKit can stall on either side of timeOrigin. Add before rounding.
+        firstRequestMs: samples.map(sample => sample?.requestStart == null ? null
+            : Math.round(sample.start - startedAt + sample.requestStart)),
         requestStartMs: samples.map(sample => sample?.requestStart ?? null),
         responseStartMs: samples.map(sample => sample?.responseStart ?? null),
         responseEndMs: samples.map(sample => sample?.responseEnd ?? null),
