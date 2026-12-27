@@ -1,7 +1,7 @@
 import { matchesPassFilter, passFilterKeys, readPassFilters, readSkiingFilter, sortSkiAreas, type PassFilter } from './browse';
 import { skiAreas } from './catalog';
 import { readStatusFilter, type StatusFilter } from './conditions';
-import { passProducts, readSkiDate } from './passRules';
+import { getPassProducts, readSkiDate } from './passRules';
 import { readSeasonMonth } from './seasons';
 import { skiLocationOptions, type SkiLocationFilters } from './skiGeography';
 
@@ -51,6 +51,11 @@ export function writeSkiLocations(params: URLSearchParams, mode: keyof SkiLocati
     if (mode === 'exclude' && !places.length) params.set(key, '');
 }
 
+function selectedProduct(params: URLSearchParams) {
+    const id = params.get('product');
+    return id ? getPassProducts().get(id) : undefined;
+}
+
 function clearSkiPassProduct(params: URLSearchParams) {
     for (const key of ['product', 'skiDate', 'homeArea']) params.delete(key);
 }
@@ -60,20 +65,20 @@ function writeSkiPasses(params: URLSearchParams, passes: readonly PassFilter[]) 
     for (const pass of passFilterKeys) {
         if (passes.includes(pass)) params.append('pass', pass);
     }
-    const product = passProducts.get(params.get('product') ?? '');
+    const product = selectedProduct(params);
     if (!product || !passes.includes(product.family)) clearSkiPassProduct(params);
 }
 
 export function toggleSkiPassFilter(params: URLSearchParams, pass: PassFilter) {
-    const product = passProducts.get(params.get('product') ?? '');
+    const product = selectedProduct(params);
     const passes = readPassFilters(params, product?.family);
     writeSkiPasses(params, passes.includes(pass) ? passes.filter(value => value !== pass) : [...passes, pass]);
 }
 
 export function writeSkiPassProduct(params: URLSearchParams, value: string) {
-    const previous = passProducts.get(params.get('product') ?? '');
+    const previous = selectedProduct(params);
     const passes = readPassFilters(params, previous?.family);
-    const product = passProducts.get(value);
+    const product = getPassProducts().get(value);
     if (product) {
         params.set('product', product.id);
         if (!product.requiresHomeArea) params.delete('homeArea');
@@ -103,7 +108,7 @@ export function writeTripDate(params: URLSearchParams, date?: string, weekend = 
 }
 
 export function readSkiFilters(params: URLSearchParams, savedExclusions?: unknown) {
-    const product = passProducts.get(params.get('product') ?? '');
+    const product = selectedProduct(params);
     const tripDate = readSkiDate(params.get('tripDate'));
     const statusParam = params.get('status');
     const status: SkiStatusFilter = statusParam === 'today' ? 'today' : readStatusFilter(statusParam) ?? 'all';

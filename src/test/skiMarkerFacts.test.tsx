@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { skiAreas } from '../features/ski-status/catalog';
 import type { BaseForecast } from '../features/ski-status/conditions';
 import { markerFacts } from '../features/ski-status/markerFacts';
-import { passProducts } from '../features/ski-status/passRules';
+import { getPassProducts } from '../features/ski-status/passRules';
 import { SkiAreaPopup } from '../features/ski-status/SkiAreaPopup';
 
 const now = Date.parse('2026-12-26T06:59:00Z');
@@ -24,7 +24,7 @@ describe('resort marker explanations', () => {
     });
 
     it('explains local midnight, date exceptions and the active regional pass without a competing pass badge', () => {
-        const pass = passProducts.get('ikon-base')!;
+        const pass = getPassProducts().get('ikon-base')!;
         const product = { pass, now };
         const today = markerFacts(area, 'pass', 'metric', conditions, { product });
         expect(today.productAccess).toContain('2026-12-25 · Included access');
@@ -40,7 +40,7 @@ describe('resort marker explanations', () => {
     it('explains the matching pass in a union when the selected product has no coverage at the resort', () => {
         const heavenly = skiAreas.find(area => area.id === 'heavenly')!;
         const facts = markerFacts(heavenly, 'pass', 'imperial', conditions, {
-            passes: ['epic'], product: { pass: passProducts.get('ikon-base')!, now, date: '2027-01-09' },
+            passes: ['epic'], product: { pass: getPassProducts().get('ikon-base')!, now, date: '2027-01-09' },
         });
         expect(facts.pass?.family).toBe('epic');
         expect(facts.productAccess).toBeUndefined();
@@ -48,7 +48,7 @@ describe('resort marker explanations', () => {
 
     it('shows the other included pass next to a product blackout at a shared resort', () => {
         const facts = markerFacts(area, 'pass', 'metric', conditions, {
-            passes: ['mountain-collective'], product: { pass: passProducts.get('ikon-base')!, now, date: '2026-12-26' },
+            passes: ['mountain-collective'], product: { pass: getPassProducts().get('ikon-base')!, now, date: '2026-12-26' },
         });
         expect(facts.pass?.family).toBe('mountain-collective');
         const { getByRole } = render(<SkiAreaPopup area={area} now={now} facts={facts} status="unknown" />);

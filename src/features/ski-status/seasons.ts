@@ -152,10 +152,14 @@ export function readSeasonCalendar(input: unknown, areas: readonly { id: string 
     return { checkedOn, sources, byArea };
 }
 
-export const seasonCalendar = readSeasonCalendar(seasonData, skiAreas);
+let seasonCalendar: ReturnType<typeof readSeasonCalendar> | undefined;
+
+export function getSeasonCalendar() {
+    return seasonCalendar ??= readSeasonCalendar(seasonData, skiAreas);
+}
 
 export function seasonViewDate(area: SkiArea, now?: number) {
-    return now === undefined ? seasonCalendar.checkedOn : localSkiDate(now, area.location.timeZone ?? 'UTC');
+    return now === undefined ? getSeasonCalendar().checkedOn : localSkiDate(now, area.location.timeZone ?? 'UTC');
 }
 
 export function upcomingSeasonPlan(entry: AreaSeasons | undefined, date: string, season?: string, reportedOpening?: string) {
@@ -193,7 +197,7 @@ function publishedSeasonWindow(area: SkiArea): SeasonWindow | undefined {
     };
 }
 
-export function typicalSkiSeason(area: SkiArea, calendar = seasonCalendar) {
+export function typicalSkiSeason(area: SkiArea, calendar = getSeasonCalendar()) {
     const typical = calendar.byArea.get(area.id)?.typical;
     if (typical) {
         const { evidence } = typical;
@@ -218,7 +222,7 @@ function datedBoundary(date: string, basis: SeasonBoundary['basis'], source: str
     return { month: Number(date.slice(5, 7)), label: monthDay.format(Date.parse(`${date}T00:00:00Z`)), date, basis, source };
 }
 
-export function skiSeasonSchedule(area: SkiArea, date: string, conditions?: Conditions, calendar = seasonCalendar) {
+export function skiSeasonSchedule(area: SkiArea, date: string, conditions?: Conditions, calendar = getSeasonCalendar()) {
     const entry = calendar.byArea.get(area.id);
     const actual = entry?.actual ?? [];
     const typical = typicalSkiSeason(area, calendar);
@@ -235,7 +239,7 @@ export function skiSeasonSchedule(area: SkiArea, date: string, conditions?: Cond
     return { season, typical, recorded, scheduled, reportedOpen, historical: lastRecorded !== undefined };
 }
 
-export function skiSeasonOutlook(area: SkiArea, date: string, conditions?: Conditions, calendar = seasonCalendar) {
+export function skiSeasonOutlook(area: SkiArea, date: string, conditions?: Conditions, calendar = getSeasonCalendar()) {
     const { season, typical, recorded, scheduled, reportedOpen, historical } = skiSeasonSchedule(area, date, conditions, calendar);
     function boundary(edge: 'opening' | 'closing'): SeasonBoundary | undefined {
         const opening = edge === 'opening';

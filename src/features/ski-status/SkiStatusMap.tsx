@@ -33,7 +33,7 @@ import { competingHits, nearbySkiArea, overviewSource, namedTerrainHit, resortFo
 import { mountainZoomTransition, resortDetailMinZoom, resortPreviewMinZoom, resortTerrainGroups, resortTerrainMinZoom, type TerrainConvention } from './resortTerrainData';
 import { matchesSkiLocation, skiRegionName } from './skiGeography';
 import { captureSkiMapArea, encodeSkiMapArea, encodeSkiMapCamera, readSkiMapArea, skiMapAreaContains, skiMapMaxZoom, skiMapMinZoom, type SkiMapArea } from './skiMapArea';
-import { addAreaLayers, addPassBadges, addResortImages, areaFeatures, filterPassBadges, loadPassImages, loadResortImages, markerLayers,
+import { addAreaLayers, addPassBadges, addResortImages, areaFeatures, ensureStatusImages, filterPassBadges, loadPassImages, loadResortImages, markerLayers,
     pointLayer, resortIconLayer, selectionSource, sourceId, visibleResortIcons } from './skiMapLayers';
 import { imagerySource, naipDetailSource, reliefMinZoom, reliefSource, revealSkiMapOverlay, snowDepthMaxZoom, snowDepthMinZoom, snowDepthSource, surfaceSource, syncSkiMapOverlays,
     watchImagery, type SkiMapOverlaySource } from './skiMapOverlays';
@@ -766,6 +766,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
                 passLayers.current = false;
                 resortImages.current = undefined;
                 addHighwayShieldImages(instance);
+                ensureStatusImages(instance, data.colors);
                 if (!instance.getSource(sourceId)) addAreaLayers(instance, data.points, data.selection);
                 instance.on('render', revealResorts);
                 syncPeaks(instance);
@@ -921,8 +922,12 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
     }, [attempt, cameraReader, clearSearchTarget, mapRegion, setHovered]);
 
     useEffect(() => {
-        mapRef.current?.getSource<maplibre.GeoJSONSource>(sourceId)?.setData(points);
-    }, [points]);
+        const map = mapRef.current;
+        const source = map?.getSource<maplibre.GeoJSONSource>(sourceId);
+        if (!map || !source) return;
+        ensureStatusImages(map, colors);
+        source.setData(points);
+    }, [points, colors]);
 
     useEffect(() => {
         mapRef.current?.getSource<maplibre.GeoJSONSource>(selectionSource)?.setData(selection);

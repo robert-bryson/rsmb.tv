@@ -25,6 +25,7 @@ const selectedPassBadgeLayer = 'ski-status-selected-pass-badge';
 const passImagePrefix = 'ski-status-pass-badge-';
 const selectedPassImagePrefix = 'ski-status-selected-pass-badge-';
 const statusImagePrefix = 'ski-status-mark-';
+const hasStatusIcon: ExpressionSpecification = ['!=', ['get', 'statusIcon'], ''];
 const resortImagePrefix = 'ski-resort-image-';
 const mountainImage = 'ski-area-mountain';
 const resortImageSize = 20;
@@ -230,9 +231,13 @@ export function addResortImages(map: MapLibreMap, images: Awaited<ReturnType<typ
     for (const layer of [resortIconLayer, selectedResortIconLayer]) map.setLayoutProperty(layer, 'icon-image', icon);
 }
 
-function addStatusImages(map: MapLibreMap) {
+// Drawing glyphs and reading back each canvas can block the first globe frame.
+export function ensureStatusImages(map: MapLibreMap, mode: MarkerMode) {
+    if (mode !== 'operatingStatus') return;
     for (const [status, { glyph, color }] of Object.entries(statusMarkers)) {
-        drawImage(map, statusImagePrefix + status, 20, context => {
+        const id = statusImagePrefix + status;
+        if (map.hasImage(id)) continue;
+        drawImage(map, id, 20, context => {
             context.beginPath();
             context.arc(10, 10, status === 'unknown' ? 6 : 9, 0, Math.PI * 2);
             context.fillStyle = markerBackground;
@@ -285,9 +290,8 @@ export function addAreaLayers(map: MapLibreMap, data: FeatureCollection<Point>, 
             },
         });
     }
-    addStatusImages(map);
     map.addLayer({
-        id: statusLayer, type: 'symbol', source: sourceId,
+        id: statusLayer, type: 'symbol', source: sourceId, filter: hasStatusIcon,
         paint: { 'icon-opacity': markerOpacity() },
         layout: {
             'icon-image': ['image', ['get', 'statusIcon']], 'icon-size': resortIconScale,
@@ -303,7 +307,7 @@ export function addAreaLayers(map: MapLibreMap, data: FeatureCollection<Point>, 
         },
     });
     map.addLayer({
-        id: selectedStatusLayer, type: 'symbol', source: selectionSource,
+        id: selectedStatusLayer, type: 'symbol', source: selectionSource, filter: hasStatusIcon,
         layout: {
             'icon-image': ['image', ['get', 'statusIcon']], 'icon-size': selectedIconScale,
             'icon-allow-overlap': true, 'icon-rotation-alignment': 'viewport',

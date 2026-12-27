@@ -881,8 +881,8 @@ The mountain view and tilted previews keep their fixed Mercator projection.
 Run each timing check separately. Each page has a 390 × 844 viewport and a cold browser cache.
 The test measures time from navigation until the basemap and ski area source are ready.
 Each page has a five-second budget. A local background fixture excludes live provider latency.
-The Playwright server excludes source maps from each MapLibre worker download.
-Use the normal Vite development server to debug application code with source maps.
+The Playwright server skips React Fast Refresh and omits inline source maps for scripts and styles.
+Use the normal development server to debug with source maps. The production build keeps its hidden maps.
 
 #### Chromium resort view
 
@@ -1110,6 +1110,55 @@ All 30 passed on a repeat of that run. The slowest page took 2,827 ms.
 With a fresh Vite cache, the final three groups also passed. The slowest of 30 pages took
 3,175 ms. The runner load alone reproduced the problem without the six CPU workers.
 In one group per version, median readiness changed from 11,894 ms to 2,380 ms.
+
+#### Check WebKit under heavy load
+
+The phone globe can open before the skier needs the pass rules, season calendar or resort links.
+The app validates those inputs on first use and keeps the results. A link with active filters
+still applies them on entry. The map skips the saved sort until Results or a comparison needs it.
+It draws the operating status icons only when the map uses them.
+
+On the Playwright server, the median size of decoded resources fell from 10.14 MB to 7.32 MB per page.
+This includes the page scripts and the MapLibre worker.
+
+On December 26, 2026, a comparison used WebKit 27.2 on an M4 Pro and commit `3e910da3` as the baseline.
+Both versions excluded the separate change to the loading notice in `50d068e7`.
+The table shows median times from navigation in milliseconds. The limit stayed at 5,000 ms.
+
+| Test | Pages per version | Canvas before | Canvas after | Ready before | Ready after | Late before | Late after |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Game Mode, development | 10 | 9,660 | 8,793 | 16,453 | 13,764 | 10 | 10 |
+| Game Mode, bundle | 10 | 4,148 | 4,512 | 9,297 | 9,216 | 10 | 10 |
+| 16 CPU workers, development | 20 | 2,942 | 2,670 | 3,838 | 3,420 | 0 | 0 |
+| 16 CPU workers, bundle | 20 | 1,417 | 1,594 | 2,099 | 2,264 | 0 | 0 |
+
+In two initial development runs during Game Mode, all 20 baseline pages failed before the canvas appeared.
+The longest delay in the runner was 40 ms. A separate trace measured when the maps became ready.
+It opened five cold pages of each version together and reversed the order for the second group.
+The trace did not open **Layers**. The Game Mode rows show those trace results. Other workloads varied.
+
+The CPU check used the normal ten-page test, including **Layers**, with `SKI_MAP_RUNNER_LOAD=1`.
+Sixteen additional CPU workers started at navigation. Each run stopped them at exit or after 12.5 seconds.
+The order was baseline, update, update, baseline. Game Mode changed during this check.
+
+The repeat below reversed the order. Game Mode was active throughout. Each column shows the median
+time to readiness for ten cold pages in milliseconds. The last two columns count all pages over budget
+or without a readiness measurement.
+
+| 16 CPU workers | Update 1 | Baseline 1 | Baseline 2 | Update 2 | Baseline misses | Update misses |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Bundle | 10,440 | 9,562 | 9,300 | 2,426 | 20 of 20 | 10 of 20 |
+| Development | 25,240 | 13,418 | 14,443 | 3,358 | 20 of 20 | 10 of 20 |
+
+In the first updated development group, one page had no readiness measurement. The median uses the other nine.
+The median time to `DOMContentLoaded` alone was 14,198 ms across all ten. The longest runner delay was 216 ms.
+The same build passed all ten pages in the last group. Host load can dominate these results.
+Development startup improved in the paired trace. The bundle showed no consistent gain.
+
+The final check included the loading notice change in `50d068e7`. Game Mode was active at both navigation starts.
+With the same 16 CPU workers and runner load, all ten development pages and all ten bundled pages passed.
+Median readiness was 2,218 ms in development and 2,284 ms in the bundle. The slowest pages took 2,565 ms and 2,291 ms.
+This check had no simultaneous baseline. It does not establish a speedup or rule out further stalls.
 
 #### Read the startup report
 

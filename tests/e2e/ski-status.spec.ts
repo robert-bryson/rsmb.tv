@@ -92,12 +92,11 @@ function expectMapReady(page: Page) {
     return expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready', { timeout: 15_000 });
 }
 
-async function captureMap(page: Page, { today = false, state = 'ready' }: { today?: boolean; state?: 'ready' | 'degraded' } = {}) {
+async function captureMap(page: Page, { state = 'ready' }: { state?: 'ready' | 'degraded' } = {}) {
     await page.goto('/projects');
     await captureNextMap(page);
     await page.getByRole('link', { name: 'Open map: ski-status', exact: true }).click();
     await expect(page.getByRole('button', { name: 'All resorts', pressed: true })).toBeVisible();
-    if (today) await page.getByRole('button', { name: 'Ski today', exact: true }).click();
     await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', state, { timeout: 10_000 });
     const renderer = await page.evaluateHandle(() => (window as ReviewWindow).skiStatusMap!);
     await expect.poll(() => renderer.evaluate(map => map.loaded() && !map.isMoving())).toBe(true);
@@ -1859,7 +1858,11 @@ test('opens on the phone globe with grouped status markers and a usable resort p
     await page.setViewportSize({ width: 390, height: 844 });
     await prepare(page);
     await page.clock.setFixedTime(new Date('2026-11-20T18:00:00Z'));
-    const renderer = await captureMap(page, { today: true });
+    const renderer = await captureMap(page);
+    const statusIcons = () => renderer.evaluate(map => map.listImages().filter(id => id.startsWith('ski-status-mark-')));
+    expect(await statusIcons()).toEqual([]);
+    await page.getByRole('button', { name: 'Ski today', exact: true }).click();
+    await expect.poll(statusIcons).toContain('ski-status-mark-limited');
     expect(await renderer.evaluate(map => map.getProjection())).toEqual(skiBrowseProjection);
     await expect(page.getByText('5 reporting skiing today', { exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: /reporting skiing, .* current reports among/ }).first()).toBeVisible();

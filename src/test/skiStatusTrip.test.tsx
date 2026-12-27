@@ -4,7 +4,7 @@ import catalog from 'virtual:ski-driving-data';
 import { sortSkiAreas, type BrowseConditions } from '../features/ski-status/browse';
 import { skiAreas } from '../features/ski-status/catalog';
 import type { BaseForecast } from '../features/ski-status/conditions';
-import { passProducts } from '../features/ski-status/passRules';
+import { getPassProducts } from '../features/ski-status/passRules';
 import { SkiAreaList } from '../features/ski-status/SkiAreaList';
 import { SkiAreaTable } from '../features/ski-status/SkiAreaTable';
 import SkiShortlist from '../features/ski-status/SkiShortlist';
@@ -82,7 +82,7 @@ it.each([
     ['indy-base', 'cannon-mountain', 'Check partner reservation requirements'],
     ['epic-pass', 'lech-am-arlberg', 'Use days consecutively'],
 ])('shows the %s restrictions for %s in the shortlist', (product, id, term) => {
-    const passSelection = { product: { pass: passProducts.get(product)!, date: tripDate, now } };
+    const passSelection = { product: { pass: getPassProducts().get(product)!, date: tripDate, now } };
     render(<SkiShortlist {...shortlist} areas={[resort(id)]} date={tripDate} passSelection={passSelection} />);
     expect(screen.getByText(term)).toBeVisible();
 });

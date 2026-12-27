@@ -1,12 +1,39 @@
 // @vitest-environment node
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
-import { resolveConfig } from 'vite';
+import { createServer, resolveConfig } from 'vite';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 async function cacheDir(configFile: string, mode = 'development') {
     const config = await resolveConfig({ configFile, mode, logLevel: 'silent' }, 'serve');
     return resolve(config.cacheDir);
 }
+
+it('serves Playwright pages and workers without Fast Refresh or inline source maps', async ({ onTestFinished }) => {
+    const cache = await mkdtemp(resolve(tmpdir(), 'playwright-vite-test-'));
+    onTestFinished(() => rm(cache, { recursive: true, force: true }));
+    const server = await createServer({
+        configFile: 'scripts/playwright-vite.config.ts',
+        cacheDir: cache,
+        logLevel: 'silent',
+        server: { middlewareMode: true, ws: false, watch: null },
+        optimizeDeps: { noDiscovery: true, include: [] },
+    });
+    try {
+        const html = await server.transformIndexHtml('/', '<html><head></head><body></body></html>');
+        expect(html).not.toContain('/@react-refresh');
+        for (const path of ['/src/pages/SkiStatus.tsx', '/src/index.css', '/node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs']) {
+            const result = await server.transformRequest(path);
+            expect(result?.code.length, path).toBeGreaterThan(0);
+            expect(result?.code, path).not.toContain('sourceMappingURL=data:');
+            // Vite appends a fallback map to JS unless mappings is explicitly empty.
+            if (!path.endsWith('.css')) expect(result?.map?.mappings === '', path).toBe(true);
+        }
+    } finally {
+        await server.close();
+    }
+});
 
 describe('Vite dependency caches', () => {
     afterEach(() => vi.unstubAllEnvs());

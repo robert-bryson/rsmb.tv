@@ -1,6 +1,6 @@
 import { filterSkiAreas, passFilterFamily, readSkiingFilter } from './browse';
 import { skiAreas, type SkiArea } from './catalog';
-import { evaluatePass, passProducts, type PassProduct } from './passRules';
+import { evaluatePass, getPassProducts, type PassProduct } from './passRules';
 import { typicalSkiSeason } from './seasons';
 import { indyHomeAreas, skiLocationGroups, type SkiFilters } from './skiFilters';
 import { matchesSkiLocation, type SkiPlace } from './skiGeography';
@@ -38,6 +38,7 @@ export function readRegionPlan(params: URLSearchParams, filters: SkiFilters) {
     const [left, right] = pair(region('placeA'), region('placeB'), [
         ...filters.locations.include, 'region:US:CO', 'new-england',
     ]);
+    const passProducts = getPassProducts();
     const byFamily = filters.passes.map(pass => {
         const family = passFilterFamily(pass);
         return filters.product?.family === family ? filters.product : [...passProducts.values()].find(product => product.family === family);

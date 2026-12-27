@@ -26,8 +26,6 @@ const resortLinks = z.strictObject({
     iconSources: z.record(skiId, httpsUrl),
 });
 const serviceIconIds = ['google-maps', 'wikipedia'];
-const iconAssets = Object.fromEntries(Object.entries(runtimeIcons).filter(([file]) => file.startsWith('resort-icons/'))
-    .map(([file, checksum]) => [file, skiAssetUrl(skiRuntimeIconFile(file, checksum))]));
 
 export function readResortDetails(linksInput: unknown, areas: readonly { id: string }[],
     assets: Readonly<Record<string, string>>) {
@@ -56,10 +54,18 @@ export function readResortDetails(linksInput: unknown, areas: readonly { id: str
     return { articles, mapDestinations, icons };
 }
 
-const { articles, mapDestinations, icons } = readResortDetails(linksData, skiAreas, iconAssets);
+let details: ReturnType<typeof readResortDetails> | undefined;
+
+function resortDetails() {
+    if (details) return details;
+    const iconAssets = Object.fromEntries(Object.entries(runtimeIcons).filter(([file]) => file.startsWith('resort-icons/'))
+        .map(([file, checksum]) => [file, skiAssetUrl(skiRuntimeIconFile(file, checksum))]));
+    details = readResortDetails(linksData, skiAreas, iconAssets);
+    return details;
+}
 
 export function skiResortIcon(id: string) {
-    return icons.get(id);
+    return resortDetails().icons.get(id);
 }
 
 export function skiResortIconCandidates(id: string, archive?: SkiArchiveResort, preferred: 'mapIcon' | 'detailsIcon' = 'mapIcon') {
@@ -84,6 +90,7 @@ export function skiMapsSearch(query: string) {
 }
 
 export function skiAreaExternalLinks(area: SkiArea) {
+    const { mapDestinations, articles } = resortDetails();
     const destination = mapDestinations.get(area.id);
     const entrance = area.location.base?.kind === 'entrance' ? area.location.base.coordinates : undefined;
     const mapQuery = entrance ? `${entrance[1]},${entrance[0]}`

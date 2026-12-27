@@ -3,7 +3,7 @@ import { ErrorBoundary } from '../../components/ErrorBoundary';
 import { formatArea, formatSnowDepth, type SkiUnits } from './browse';
 import type { SkiArea } from './catalog';
 import type { Conditions } from './conditions';
-import { seasonCalendar, seasonViewDate } from './seasons';
+import { getSeasonCalendar, seasonViewDate } from './seasons';
 
 const SkiSeasonChart = lazy(() => import('./SkiSeasonChart'));
 const sourceClass = 'ski-season-source';
@@ -13,6 +13,7 @@ function DateValue({ date }: { date?: string }) {
 }
 
 export function SkiSeasonDetails({ area, units, conditions }: { area: SkiArea; units: SkiUnits; conditions?: Conditions }) {
+    const seasonCalendar = getSeasonCalendar();
     const actual = seasonCalendar.byArea.get(area.id)?.actual ?? [];
 
     return <section aria-label="Season dates" className="border-t border-zinc-800 py-2 text-sm">

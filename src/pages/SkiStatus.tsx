@@ -206,14 +206,17 @@ export default function SkiStatus() {
     }, [scoped, searchedArea, searchResults, status]);
     const candidates = catalogLookup ? scoped : matching;
     const browseConditions = useMemo(() => ({ ...conditions, tripDate }), [conditions, tripDate]);
-    const sorted = useMemo(() => sortSkiAreas(candidates, { key: sort.key, direction: sort.direction }, browseConditions),
-        [candidates, sort.key, sort.direction, browseConditions]);
+    const detailsOpen = Boolean(selected && searchParams.get('details') !== '0');
+    const listOpened = useHasOpened(showList && !detailsOpen);
     const displayed = useMemo(() => {
+        // A map alone needs a count. Preserve the order once the results pane has mounted.
+        if (!listOpened && !compare) return candidates;
+        const sorted = sortSkiAreas(candidates, { key: sort.key, direction: sort.direction }, browseConditions);
         if (!catalogLookup || compare) return sorted;
         const forStatus = (filter: 'open' | 'closed' | 'unknown') => sorted.filter(area =>
             matchesOperatingStatus(statuses.get(area.id) ?? 'unknown', filter));
         return [...forStatus('open'), ...forStatus('closed'), ...forStatus('unknown')];
-    }, [catalogLookup, compare, sorted, statuses]);
+    }, [listOpened, compare, candidates, sort.key, sort.direction, browseConditions, catalogLookup, statuses]);
     const officialArea = catalogLookup && scoped.length === 1 ? scoped[0].id : undefined;
     const currentReports = scoped.filter(area => statuses.get(area.id) !== 'unknown').length;
     const [terrainRequest, setTerrainRequest] = useState<SkiTerrainRequest>();
@@ -222,8 +225,6 @@ export default function SkiStatus() {
     const restoreHiddenTerrain = useRef(false);
     const [locationRequest, setLocationRequest] = useState<{ place: string } | { results: true }>();
     const [drivingRequest, setDrivingRequest] = useState<SkiDrivingRequest>();
-    const detailsOpen = Boolean(selected && searchParams.get('details') !== '0');
-    const listOpened = useHasOpened(showList && !detailsOpen);
     const showShortlist = shortlist && !detailsOpen && !mountainMode;
     const regionHeader = regions && !detailsOpen && !mountainMode;
     const showRegions = regionHeader && !passMap;
