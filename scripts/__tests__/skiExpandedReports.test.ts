@@ -397,6 +397,16 @@ describe('Nordic evidence', () => {
         expect(operator(garnet, report + '<h2>Last winter</h2>' + closure).status).toBe('limited');
     });
 
+    it('stops at the first heading inside a Garnet Hill report wrapper', () => {
+        const hours = '<p>The outdoor center is open.</p>';
+        const closure = '<p>Ski trails are closed for the season.</p>';
+        const history = '<section><h2>Last winter</h2>' + closure + '</section>';
+        const notes = '<div>' + hours + history + '</div>';
+        expect(operator(garnet, hill(5, 2) + notes).status).toBe('limited');
+        expect(operator(garnet, hill(0, 0) + notes).status).toBe('unknown');
+        expect(operator(garnet, hill(0, 0) + '<div>' + hours + closure + history + '</div>').status).toBe('season-closed');
+    });
+
     it('does not renew a Garnet Hill bulletin when the collector reads it again after local midnight', () => {
         const page = hill(5, 2);
         const before = '2026-12-17T04:59:59Z';
