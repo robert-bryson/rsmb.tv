@@ -39,13 +39,24 @@ function readPageTimings(page: Page) {
         if (location.href === 'about:blank') return null;
         const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
         const mark = (name: string) => performance.getEntriesByName(name, 'mark')[0]?.startTime;
+        const mounted = mark('ski-map-mounted');
+        // Vite imports a URL wrapper with the same pathname before the map mounts.
+        // Read the worker transfer at teardown without intercepting any requests.
+        const resources = performance.getEntriesByType('resource') as PerformanceResourceTiming[];
+        const worker = resources.find(entry => {
+            if (mounted === undefined || entry.startTime < mounted || !entry.name.includes('/maplibre-gl-worker')) return false;
+            const url = new URL(entry.name);
+            return /\/maplibre-gl-worker(?:-[\w-]+)?\.m?js$/.test(url.pathname) && !url.searchParams.has('url');
+        });
         return {
             start: performance.timeOrigin,
             requestStart: navigation?.requestStart,
             responseStart: navigation?.responseStart,
-            responseEnd: navigation?.responseEnd,
+            responseEnd: navigation?.responseEnd || null,
             interactive: navigation?.domInteractive || null,
             dom: navigation?.domContentLoadedEventEnd || null,
+            mounted,
+            workerScriptEnd: worker?.responseEnd || null,
             canvas: mark('ski-map-canvas'),
             ready: mark('ski-map-ready'),
             layers: mark('ski-map-layers'),
@@ -68,7 +79,9 @@ export async function skiMapTimings(pages: Page[], globe: boolean, startedAt: nu
         responseEndMs: samples.map(sample => sample?.responseEnd ?? null),
         domInteractiveMs: samples.map(sample => sample?.interactive ?? null),
         domContentLoadedMs: samples.map(sample => sample?.dom ?? null),
+        mapMountedMs: samples.map(sample => sample?.mounted ?? null),
         canvasAttachedMs: samples.map(sample => sample?.canvas ?? null),
+        workerScriptEndMs: samples.map(sample => sample?.workerScriptEnd ?? null),
         readyMs: samples.map(sample => sample?.ready ?? null),
         layersVisibleMs: globe ? samples.map(sample => sample?.layers ?? null) : undefined,
     };

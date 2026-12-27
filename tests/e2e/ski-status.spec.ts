@@ -330,19 +330,35 @@ test('retains startup timings for each page when a peer closes or stalls', { tag
     const stalled = await context.newPage();
     const startedAt = Date.now();
     await stalled.goto('data:text/html,loading');
-    await stalled.evaluate(() => performance.mark('ski-map-canvas'));
-    await page.goto('data:text/html,ready');
-    const ready = await page.evaluate(() => {
+    await stalled.evaluate(() => {
+        // A committed document still has a zero responseEnd while the body is streaming.
+        const [navigation] = performance.getEntriesByType('navigation');
+        Object.defineProperty(navigation, 'responseEnd', { value: 0 });
         performance.mark('ski-map-canvas');
+    });
+    await page.route('**/ski-worker-fixture/**', route => route.fulfill({ contentType: 'text/html', body: 'ready' }));
+    await page.goto('/ski-worker-fixture/index.html');
+    const { ready, workerEnd } = await page.evaluate(async () => {
+        await fetch('maplibre-gl-worker.mjs?worker&url').then(response => response.text());
+        performance.mark('ski-map-mounted');
+        performance.mark('ski-map-canvas');
+        await fetch('maplibre-gl-worker-notes.txt').then(response => response.text());
+        const worker = new URL('maplibre-gl-worker.mjs?worker_file&type=module', location.href);
+        await fetch(worker).then(response => response.text());
+        const [entry] = performance.getEntriesByName(worker.href, 'resource') as PerformanceResourceTiming[];
         const mark = performance.mark('ski-map-ready');
         performance.mark('ski-map-layers');
-        return mark.startTime;
+        return { ready: mark.startTime, workerEnd: entry.responseEnd };
     });
     const timings = await skiMapTimings([stalled, closed, page], true, startedAt);
     expect(timings.navigationDelayMs).toEqual([expect.any(Number), null, expect.any(Number)]);
     expect(timings.responseStartMs[1]).toBeNull();
+    expect(timings.responseEndMs[0]).toBeNull();
     expect(timings.domInteractiveMs[1]).toBeNull();
     expect(timings.canvasAttachedMs).toEqual([expect.any(Number), null, expect.any(Number)]);
+    expect(timings.mapMountedMs).toEqual([null, null, expect.any(Number)]);
+    expect(workerEnd).toBeGreaterThan(0);
+    expect(timings.workerScriptEndMs).toEqual([null, null, workerEnd]);
     expect(timings.readyMs).toEqual([null, null, ready]);
     expect(timings.layersVisibleMs).toEqual([null, null, expect.any(Number)]);
     expect(timings.navigationSpreadMs).toBeGreaterThanOrEqual(0);
@@ -422,6 +438,7 @@ test('starts the mobile renderer while the ski page is still downloading', { tag
     let pageRequested = false;
     let mapRequested = false;
     const rawCatalog: string[] = [];
+    const cameraModules: string[] = [];
     await page.route(/\/SkiStatus(?:\.tsx|-[\w-]+\.js)(?:\?|$)/, async route => {
         pageRequested = true;
         await pending;
@@ -430,6 +447,9 @@ test('starts the mobile renderer while the ski page is still downloading', { tag
     page.on('request', request => {
         if (skiMapModule.test(request.url())) mapRequested = true;
         const { pathname, searchParams } = new URL(request.url());
+        if (/\/(?:SkiCameraPins|SkiCameraViewer|skiCameraSources)(?:\.tsx?|-[\w-]+\.js)$/.test(pathname)) {
+            cameraModules.push(pathname);
+        }
         // The attribution control still needs links to the original downloads.
         if (!searchParams.has('url') && skiCatalogInputs.some(input => input.test(pathname))) {
             rawCatalog.push(pathname);
@@ -445,6 +465,7 @@ test('starts the mobile renderer while the ski page is still downloading', { tag
     await expect(page.locator('[data-route-path]')).toHaveAttribute('data-route-path', path);
     await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
     expect(rawCatalog).toEqual([]);
+    expect(cameraModules).toEqual([]);
 });
 
 test('dismisses the loading notice on the first usable resort frame', { tag: '@ski-webkit' }, async ({ page }) => {
@@ -484,8 +505,11 @@ for (const { width, count, view, query, zoom } of [
         await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
         if (zoom !== undefined) expect(await page.evaluate(() => (window as ReviewWindow).skiStatusMap!.getZoom())).toBeCloseTo(zoom);
         if (count === 1) {
+            const hasPeaks = () => page.evaluate(() => Boolean((window as ReviewWindow).skiStatusMap!.getSource('ski-resort-peaks')));
+            expect(await hasPeaks()).toBe(false);
             await page.evaluate(() => { (window as ReviewWindow).skiStatusMap!.jumpTo({ zoom: 9 }); });
             await expect.poll(() => mapCamera(page)?.zoom).toBeCloseTo(9);
+            await expect.poll(hasPeaks).toBe(true);
         }
         expect(workers.filter(url => url.includes('maplibre-gl-worker'))).toHaveLength(count);
         expect(await page.evaluate(async modulePath => (await import(modulePath)).getWorkerCount(), mapModule)).toBe(3);
@@ -2567,6 +2591,22 @@ test('finds a mapped camera from the mountain menu while the layer is hidden and
     await expect(page.getByRole('button', { name: /Jupiter.*upper terminal/ })).toBeVisible();
     await expect.poll(() => mapCamera(page)?.zoom).toBeGreaterThanOrEqual(14.5);
     expect(mapCamera(page)).toMatchObject({ pitch: previous.pitch, bearing: previous.bearing });
+});
+
+test('keeps the mountain usable when the camera module fails to load', async ({ page }) => {
+    await prepare(page);
+    let requested = false;
+    await page.route(/\/SkiCameraPins(?:\.tsx|-[\w-]+\.js)(?:\?|$)/, route => {
+        requested = true;
+        return route.abort();
+    });
+    await page.goto(path + '?area=mt-hood-meadows&mountain=2d&details=0');
+    await expectMapReady(page);
+    await expect(page.getByRole('button', { name: 'Refit mountain' })).toBeEnabled();
+    expect(requested).toBe(true);
+    const menu = page.getByLabel('Go to a mountain feature');
+    await expect(menu).toBeVisible();
+    await expect(menu.locator('optgroup[label="Cameras"]')).toHaveCount(0);
 });
 
 test('opens an approximate mapped camera without an arrow or an exact mount marker', async ({ page }) => {
@@ -5242,6 +5282,7 @@ test('keeps pass badge anchors behind the globe counts and highlights a selected
             image instanceof HTMLImageElement && image.naturalWidth >= 32 && new URL(image.src).origin === location.origin))).toBe(true);
     });
     await expect.poll(() => renderer.evaluate(map => map.hasImage('ski-status-pass-badge-ikon-plus'))).toBe(true);
+    expect(await renderer.evaluate(map => map.getLayoutProperty('ski-status-selected-pass-badge', 'visibility'))).toBe('none');
     const badgeIds = () => renderer.evaluate(map => map.queryRenderedFeatures({ layers: ['ski-status-pass-badges'] })
         .map(feature => feature.properties.areaId));
     await renderer.evaluate(map => { map.jumpTo({ center: [-100, 44], zoom: 1.5 }); });
@@ -5275,6 +5316,9 @@ test('keeps pass badge anchors behind the globe counts and highlights a selected
 test('keeps globe icons compact and grows them at fractional zooms', async ({ page }) => {
     await prepare(page);
     const renderer = await captureMap(page);
+    const selectionVisible = () => renderer.evaluate(map => map.getStyle().layers.some(layer =>
+        'source' in layer && layer.source === 'ski-area-selection' && layer.layout?.visibility !== 'none'));
+    expect(await selectionVisible()).toBe(false);
     const id = 'bosques-de-monterreal';
     const center = resortPoint(id);
     await renderer.evaluate((map, center) => { map.jumpTo({ center, zoom: 1.5 }); }, center);
@@ -5293,6 +5337,7 @@ test('keeps globe icons compact and grows them at fractional zooms', async ({ pa
     await expect(resort(page, 'Bosques de Monterreal')).toBeVisible();
     await expect.poll(() => renderer.evaluate(map => map.queryRenderedFeatures({ layers: ['ski-area-selected-icon'] })
         .map(feature => feature.properties.areaId))).toContain(id);
+    expect(await selectionVisible()).toBe(true);
     expect(await renderer.evaluate(map => map.getZoom())).toBe(1.5);
     await zoomTo(4.25);
     await expect.poll(scale).toBeCloseTo(0.6625, 3);
@@ -5301,6 +5346,8 @@ test('keeps globe icons compact and grows them at fractional zooms', async ({ pa
     await expect.poll(() => hits(6)).toContain(id);
     await zoomTo(9);
     await expect.poll(() => hits(10)).toContain(id);
+    await page.getByRole('button', { name: 'Close details' }).click();
+    await expect.poll(selectionVisible).toBe(false);
     await renderer.dispose();
 });
 

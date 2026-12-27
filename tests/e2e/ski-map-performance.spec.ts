@@ -98,10 +98,17 @@ async function instrument(page: Page, throttle: boolean, globe: boolean) {
     }
     // Timestamp the change in the page. Locator polling can miss an entire busy frame.
     await page.addInitScript(trackLayers => {
+        // The development module graph can fill the default buffer before the worker starts.
+        performance.setResourceTimingBufferSize(512);
+        let mounted = false;
         let canvasAttached = false;
         let ready = false;
         const observer = new MutationObserver(() => {
             const map = document.querySelector('[data-testid="ski-status-map"]');
+            if (!mounted && map) {
+                performance.mark('ski-map-mounted');
+                mounted = true;
+            }
             if (!canvasAttached && map?.querySelector('.maplibregl-canvas')) {
                 performance.mark('ski-map-canvas');
                 canvasAttached = true;

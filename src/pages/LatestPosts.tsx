@@ -3,6 +3,7 @@ import { TripThumbnail } from '../features/trips/components/TripThumbnail';
 import { getAllPosts } from '../content/posts';
 import { getTripSummary } from '../features/trips/tripSummaries';
 import { formatDate } from '../utils/formatDate';
+import { articlePath } from '../utils/siteMetadata';
 
 export default function LatestPosts() {
   const recentPosts = getAllPosts().slice(0, 3);
@@ -26,7 +27,7 @@ export default function LatestPosts() {
 
           return (
             <li key={post.slug} className="py-5 first:pt-0 last:pb-0">
-              <IntentLink prefetchMode="destination" to={`/${isTrip ? 'trips' : 'blog'}/${post.slug}`} className="group flex items-start gap-5">
+              <IntentLink prefetchMode="destination" to={articlePath(post)} className="group flex items-start gap-5">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-400">
                     <time dateTime={post.date}>{formatDate(post.date)}</time>

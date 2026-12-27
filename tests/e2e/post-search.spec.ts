@@ -5,6 +5,26 @@ import { auditAssets } from './fixtures/audit-assets';
 test.skip(process.env.PAGE_RECOVERY !== '1', 'Uses the production bundle and fixed article bodies.');
 test.beforeEach(async ({ page }) => { await auditAssets(page); });
 
+test('site search waits for the exact home page match while recent posts load', async ({ page }) => {
+    let release!: () => void;
+    const pending = new Promise<void>(resolve => { release = resolve; });
+    await page.route(/\/LatestPosts-[\w-]+\.js$/, async route => {
+        await pending;
+        await route.continue();
+    });
+    try {
+        await page.goto('/projects');
+        await page.getByRole('searchbox', { name: 'Search site' }).fill('All posts');
+        await page.getByRole('region', { name: 'Search results' }).locator('a[href="/"]').click();
+        await expect(page.getByRole('link', { name: 'All projects →' })).toBeVisible();
+        await expect(page.locator('main [data-search-pending]')).toBeAttached();
+        await expect(page.locator('[data-site-search-match]')).toHaveCount(0);
+    } finally {
+        release();
+    }
+    await expect(page.locator('[data-site-search-match]')).toContainText('All posts');
+});
+
 async function openPostFromList(page: Page, url = '/posts') {
     await page.setViewportSize({ width: 900, height: 360 });
     await page.clock.install();

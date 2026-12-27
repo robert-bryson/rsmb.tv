@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react';
+import { ErrorBoundary } from '../components/ErrorBoundary';
 import { IntentLink } from '../components/IntentLink';
 import { ProjectPreview } from '../components/ProjectPreview';
 import { homeProjects, HOME_PROJECT_IMAGE_SIZES } from '../content/projects';
@@ -78,9 +79,15 @@ export function Home() {
         </ul>
       </section>
 
-      <Suspense fallback={null}>
-        <LatestPosts />
-      </Suspense>
+      <ErrorBoundary fallback={
+        <p className="text-sm text-zinc-400">
+          Recent posts could not load. <IntentLink to="/posts" className="hover:text-violet-400">All posts →</IntentLink>
+        </p>
+      }>
+        <Suspense fallback={<span hidden data-search-pending />}>
+          <LatestPosts />
+        </Suspense>
+      </ErrorBoundary>
     </div>
   );
 }

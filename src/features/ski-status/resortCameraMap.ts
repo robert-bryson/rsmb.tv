@@ -87,7 +87,7 @@ export interface CameraMarker extends TooltipPoint {
     angle?: number;
 }
 
-export function layoutCameraPins(map: MapLibreMap, project: ReturnType<typeof mountainProjector>, pins: CameraPin[],
+export function layoutCameraPins(pins: CameraPin[], map: MapLibreMap, project: ReturnType<typeof mountainProjector>,
     width: number, height: number, obstacles: TooltipRect[]) {
     const markers: CameraMarker[] = [];
     for (const pin of pins) {

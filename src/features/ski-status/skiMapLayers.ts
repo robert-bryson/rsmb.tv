@@ -1,5 +1,5 @@
 import type { FeatureCollection, Point } from 'geojson';
-import type { ExpressionSpecification, Map as MapLibreMap } from '../../maps/maplibre';
+import type { ExpressionSpecification, GeoJSONSource, Map as MapLibreMap } from '../../maps/maplibre';
 import { passFamilySchema, skiAreaMapPoint, type SkiArea } from './catalog';
 import { skiDayForecast, type Conditions, type ResortStatus } from './conditions';
 import { markerAppearance, metricMarker, multiplePassColor, passBadgeId, passBadgeSize, passBadgeTextColor, resortMarkerColor, statusMarkers, type MarkerMode } from './mapAppearance';
@@ -255,6 +255,25 @@ export function ensureStatusImages(map: MapLibreMap, mode: MarkerMode) {
     }
 }
 
+// A visible layer makes MapLibre request tiles even when the selection is empty.
+function selectionVisibility(selection: FeatureCollection<Point>) {
+    return selection.features.length ? 'visible' : 'none';
+}
+
+export function syncAreaSelection(map: MapLibreMap, selection: FeatureCollection<Point>) {
+    const source = map.getSource<GeoJSONSource>(selectionSource);
+    if (!source) return;
+    const visibility = selectionVisibility(selection);
+    const previous = map.getLayoutProperty(selectedLayer, 'visibility');
+    // Live reports and filters can change without a resort selected.
+    if (previous === 'none' && visibility === 'none') return;
+    source.setData(selection);
+    if (previous === visibility) return;
+    for (const layer of [selectedLayer, selectedStatusLayer, selectedResortIconLayer, selectedPassBadgeLayer]) {
+        if (map.getLayer(layer)) map.setLayoutProperty(layer, 'visibility', visibility);
+    }
+}
+
 export function addAreaLayers(map: MapLibreMap, data: FeatureCollection<Point>, selection: FeatureCollection<Point>) {
     const labelLayer = map.getStyle().layers.find(layer => layer.type === 'symbol' && ['vector'].includes(map.getSource(layer.source)?.type ?? ''));
     map.addSource(sourceId, {
@@ -262,6 +281,7 @@ export function addAreaLayers(map: MapLibreMap, data: FeatureCollection<Point>, 
         attribution: '<a href="https://www.openskidata.org/">OpenSkiData</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>',
     });
     map.addSource(selectionSource, { type: 'geojson', data: selection });
+    const visibility = selectionVisibility(selection);
     addMountainImage(map);
     const hasResortIcons = map.hasImage(mountainImage);
     // Keep the circle hit areas for precise pointer and touch selection behind the icons.
@@ -300,6 +320,7 @@ export function addAreaLayers(map: MapLibreMap, data: FeatureCollection<Point>, 
     });
     map.addLayer({
         id: selectedLayer, type: 'circle', source: selectionSource,
+        layout: { visibility },
         paint: {
             'circle-radius': selectedRadius,
             'circle-color': hasResortIcons ? ['case', showResortIcon, markerBackground, ['get', 'color']] : ['get', 'color'],
@@ -309,6 +330,7 @@ export function addAreaLayers(map: MapLibreMap, data: FeatureCollection<Point>, 
     map.addLayer({
         id: selectedStatusLayer, type: 'symbol', source: selectionSource, filter: hasStatusIcon,
         layout: {
+            visibility,
             'icon-image': ['image', ['get', 'statusIcon']], 'icon-size': selectedIconScale,
             'icon-allow-overlap': true, 'icon-rotation-alignment': 'viewport',
         },
@@ -319,6 +341,7 @@ export function addAreaLayers(map: MapLibreMap, data: FeatureCollection<Point>, 
                 id, type: 'symbol', source, filter: showResortIcon,
                 paint: { 'icon-opacity': selected ? 1 : markerOpacity() },
                 layout: {
+                    visibility: selected ? visibility : 'visible',
                     'icon-image': mountainImage, 'icon-size': selected ? selectedIconScale : resortIconScale,
                     'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-padding': 0, 'icon-rotation-alignment': 'viewport',
                 },
@@ -405,6 +428,7 @@ export function addPassBadges(map: MapLibreMap, images: Awaited<ReturnType<typeo
             id, type: 'symbol', source: selected ? selectionSource : sourceId,
             paint: { 'icon-opacity': selected ? 1 : markerOpacity() },
             layout: {
+                visibility: selected && map.getLayoutProperty(selectedLayer, 'visibility') === 'none' ? 'none' : 'visible',
                 'icon-image': ['image', ['concat', prefix, ['get', 'passBadge']]],
                 'icon-size': selected ? selectedIconScale : resortIconScale,
                 'icon-allow-overlap': true,

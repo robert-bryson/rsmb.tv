@@ -2,8 +2,8 @@ import { useLayoutEffect, useState } from 'react';
 
 type Loader<T> = () => Promise<T>;
 
-// For the two imports on the ski map's first frame. A Suspense fallback can
-// stay on screen after a fast import resolves. Keep errors in the same boundary.
+// A Suspense fallback can stay on screen after a fast import resolves.
+// Load only while requested and keep errors in the caller's boundary.
 export function usePageModule<T>(load: Loader<T> | undefined) {
     const [result, setResult] = useState<{ load: Loader<T> } & ({ value: T } | { error: unknown })>();
     useLayoutEffect(() => {

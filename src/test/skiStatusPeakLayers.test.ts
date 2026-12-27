@@ -39,6 +39,27 @@ function peakRenderer() {
 afterEach(() => vi.restoreAllMocks());
 
 describe('ski-status peak layers', () => {
+    it('leaves peaks out of globe startup and prepares them before they become visible', () => {
+        const { map, renderer, provider, layers, images } = peakRenderer();
+        provider.loaded.mockReturnValue(true);
+        provider.vectorLayerIds.push('pois');
+        renderer.getZoom.mockReturnValue(1);
+        syncPeakLayers(map, true);
+        expect(renderer.addSource).not.toHaveBeenCalled();
+        expect(renderer.addLayer).not.toHaveBeenCalled();
+        expect(images.size).toBe(0);
+
+        renderer.getZoom.mockReturnValue(7);
+        syncPeakLayers(map, true);
+        expect(layers.get(trailMapLayer)?.minzoom).toBe(8);
+        expect(layers.get(nearbyLayer)?.minzoom).toBe(10);
+        renderer.getZoom.mockReturnValue(1);
+        syncPeakLayers(map, true);
+        renderer.getZoom.mockReturnValue(8);
+        syncPeakLayers(map, true);
+        expect(renderer.addSource).toHaveBeenCalledTimes(1);
+    });
+
     it('adds the trail-map layer before the provider metadata and adds nearby peaks only when available', () => {
         const { map, renderer, provider, layers, sources, images } = peakRenderer();
         syncPeakLayers(map, true);

@@ -2,7 +2,7 @@ import sitePages from '../content/sitePages.json' with { type: 'json' }
 import siteAliases from '../content/siteAliases.json' with { type: 'json' }
 import { findPostRoute, postRoutes } from '../content/postRoutes'
 import { projects } from '../content/projects'
-import { canonicalPathname } from './siteMetadata'
+import { articlePath, canonicalPathname } from './siteMetadata'
 import { shortLinkTarget } from './shortLinks'
 
 const UMAMI_SCRIPT_ID = 'umami-analytics'
@@ -73,7 +73,7 @@ const pageTitles = new Map<string, string>(Object.entries(sitePages).map(([path,
 for (const [alias, canonical] of Object.entries(siteAliases)) pageTitles.set(alias, pageTitles.get(canonical) ?? 'rsmb.tv')
 for (const post of postRoutes) {
   if (post.development?.published === false) continue
-  pageTitles.set(`/${post.format === 'trip' ? 'trips' : 'blog'}/${post.slug}`, post.title)
+  pageTitles.set(articlePath(post), post.title)
 }
 
 function trackingAllowed(hostname = window.location.hostname) {

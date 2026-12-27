@@ -34,12 +34,11 @@ import { mountainZoomTransition, resortDetailMinZoom, resortPreviewMinZoom, reso
 import { matchesSkiLocation, skiRegionName } from './skiGeography';
 import { captureSkiMapArea, encodeSkiMapArea, encodeSkiMapCamera, readSkiMapArea, skiMapAreaContains, skiMapMaxZoom, skiMapMinZoom, type SkiMapArea } from './skiMapArea';
 import { addAreaLayers, addPassBadges, addResortImages, areaFeatures, ensureStatusImages, filterPassBadges, loadPassImages, loadResortImages, markerLayers,
-    pointLayer, resortIconLayer, selectionSource, sourceId, visibleResortIcons } from './skiMapLayers';
+    pointLayer, resortIconLayer, selectionSource, sourceId, syncAreaSelection, visibleResortIcons } from './skiMapLayers';
 import { imagerySource, naipDetailSource, reliefMinZoom, reliefSource, revealSkiMapOverlay, snowDepthMaxZoom, snowDepthMinZoom, snowDepthSource, surfaceSource, syncSkiMapOverlays,
     watchImagery, type SkiMapOverlaySource } from './skiMapOverlays';
 import { addHighwayShieldImages, regionalRoadLayer, skiBrowseProjection, skiGlobeStyle, stateBoundaryLayer } from './skiMapStyle';
-import { isPeakLayer, peakLabel, peakHits, peakSource, syncPeakLayers } from './skiPeakLayers';
-import { MountainCameraPreview } from './SkiCameraPins';
+import { isPeakLayer, peakLabel, peakHits, peakLoadZoom, peakSource, syncPeakLayers } from './skiPeakLayers';
 import { SkiMapPreview } from './SkiMapPreview';
 import { SkiAreaPopup } from './SkiAreaPopup';
 import { SkiIcon, SkiIconButton } from './SkiIcon';
@@ -466,6 +465,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
     // The other zoom-dependent controls can wait for the camera to settle.
     const trackPreviewZoom = useEffectEvent((map: maplibre.Map) => {
         const zoom = map.getZoom();
+        if (zoom >= peakLoadZoom && peaks && !mountain && !map.getSource(peakSource)) syncPeaks(map);
         const weight = mountainWeight(zoom, detailZoom.current);
         map.getContainer().parentElement?.style.setProperty('--ski-mountain-weight', String(weight));
         // Only update the GeoJSON when crossing the midpoint, never on every wheel tick.
@@ -930,7 +930,8 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
     }, [points, colors]);
 
     useEffect(() => {
-        mapRef.current?.getSource<maplibre.GeoJSONSource>(selectionSource)?.setData(selection);
+        const map = mapRef.current;
+        if (map) syncAreaSelection(map, selection);
     }, [selection]);
 
     useEffect(() => {
@@ -1382,7 +1383,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
                 ? <DrivingCameraPreview camera={roadPreview.camera} now={drivingData?.now ?? 0} units={units} />
                 : <p>{roadPreview.label} · {mapDrivingLabel(roadPreview)}</p>)}
             {preview.kind === 'camera' && showCameras && cameras && cameras.opened === undefined &&
-                <MountainCameraPreview index={preview.index} cameras={cameras} units={units} />}
+                <cameras.Preview index={preview.index} cameras={cameras} units={units} />}
             {preview.kind === 'label' && <p>{preview.label}</p>}
         </SkiMapPreview>}
         <div className="ski-map-notices">
