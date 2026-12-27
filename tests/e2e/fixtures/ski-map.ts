@@ -45,12 +45,23 @@ export function checkDocumentArrivals(arrivals: (number | null)[], limit: number
     });
 }
 
-// An early rejection must not start fixture teardown while a peer is still
-// navigating or clicking Layers. The test timeout still bounds the whole run.
-export async function checkMapPages(pages: Page[], check: (page: Page, index: number) => Promise<void>): Promise<MapPageFailure[]> {
-    const results = await Promise.allSettled(pages.map(check));
-    return results.flatMap((result, index) => result.status === 'rejected'
-        ? [{ page: index + 1, error: String(result.reason) }] : []);
+// A test timeout can start teardown before the last page finishes. Keep
+// completed checks and identify the pages still waiting at that point.
+export function checkMapPages(pages: Page[], check: (page: Page, index: number) => Promise<void>) {
+    const errors: (string | undefined)[] = pages.map(() => 'Page check did not finish');
+    const done = Promise.all(pages.map(async (page, index) => {
+        try {
+            await check(page, index);
+            errors[index] = undefined;
+        } catch (error) {
+            errors[index] = String(error);
+        }
+    }));
+    return {
+        done,
+        failures: (): MapPageFailure[] => errors.flatMap((error, index) =>
+            error === undefined ? [] : [{ page: index + 1, error }]),
+    };
 }
 
 function readPageTimings(page: Page) {
@@ -62,11 +73,13 @@ function readPageTimings(page: Page) {
         // Vite imports a URL wrapper with the same pathname before the map mounts.
         // Read the worker transfer at teardown without intercepting any requests.
         const resources = performance.getEntriesByType('resource') as PerformanceResourceTiming[];
-        const worker = resources.find(entry => {
-            if (mounted === undefined || entry.startTime < mounted || !entry.name.includes('/maplibre-gl-worker')) return false;
-            const url = new URL(entry.name);
-            return /\/maplibre-gl-worker(?:-[\w-]+)?\.m?js$/.test(url.pathname) && !url.searchParams.has('url');
-        });
+        function scriptEnd(path: RegExp, after = 0) {
+            const resource = resources.find(entry => {
+                if (entry.startTime < after || !entry.responseEnd || !path.test(entry.name.split('?', 1)[0])) return false;
+                return !new URL(entry.name).searchParams.has('url');
+            });
+            return resource?.responseEnd ?? null;
+        }
         return {
             start: performance.timeOrigin,
             requestStart: navigation?.requestStart,
@@ -75,7 +88,9 @@ function readPageTimings(page: Page) {
             interactive: navigation?.domInteractive || null,
             dom: navigation?.domContentLoadedEventEnd || null,
             mounted,
-            workerScriptEnd: worker?.responseEnd || null,
+            catalogScriptEnd: scriptEnd(/\/(?:catalogData\.ts|ski-catalog-[\w-]+\.js)$/),
+            mapLibreScriptEnd: scriptEnd(/\/maplibre-gl(?:-(?!worker[.-])[\w-]+)?\.m?js$/),
+            workerScriptEnd: mounted === undefined ? null : scriptEnd(/\/maplibre-gl-worker(?:-[\w-]+)?\.m?js$/, mounted),
             canvas: mark('ski-map-canvas'),
             ready: mark('ski-map-ready'),
             layers: mark('ski-map-layers'),
@@ -101,6 +116,8 @@ export async function skiMapTimings(pages: Page[], globe: boolean, startedAt: nu
         responseEndMs: samples.map(sample => sample?.responseEnd ?? null),
         domInteractiveMs: samples.map(sample => sample?.interactive ?? null),
         domContentLoadedMs: samples.map(sample => sample?.dom ?? null),
+        catalogScriptEndMs: samples.map(sample => sample?.catalogScriptEnd ?? null),
+        mapLibreScriptEndMs: samples.map(sample => sample?.mapLibreScriptEnd ?? null),
         mapMountedMs: samples.map(sample => sample?.mounted ?? null),
         canvasAttachedMs: samples.map(sample => sample?.canvas ?? null),
         workerScriptEndMs: samples.map(sample => sample?.workerScriptEnd ?? null),

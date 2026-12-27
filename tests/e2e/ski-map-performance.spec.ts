@@ -4,7 +4,7 @@ import { once } from 'node:events';
 import { monitorEventLoopDelay } from 'node:perf_hooks';
 import { planMapLoad, prepareMapLoad } from '../../scripts/ski-map-load.ts';
 import {
-    checkDocumentArrivals, checkMapPages, navigateBenchmark, path, prepareBenchmark, skiMapTimings, type MapPageFailure,
+    checkDocumentArrivals, checkMapPages, navigateBenchmark, path, prepareBenchmark, skiMapTimings,
 } from './fixtures/ski-map.ts';
 
 const bundled = process.env.SKI_MAP_PERFORMANCE === 'bundle';
@@ -21,7 +21,7 @@ type Benchmark = {
     globe: boolean;
     start: number;
     serverReceivedMs: (number | null)[];
-    failures: MapPageFailure[];
+    checks?: ReturnType<typeof checkMapPages>;
 };
 const test = base.extend<{ benchmark: Benchmark }>({
     benchmark: async ({ browser, browserName, baseURL }, provide, testInfo) => {
@@ -45,10 +45,11 @@ const test = base.extend<{ benchmark: Benchmark }>({
             console.log('Starting mobile ski map navigation', startedAt);
             const runnerDelay = monitorEventLoopDelay({ resolution: 10 });
             runnerDelay.enable();
-            const benchmark: Benchmark = { pages, globe, start, serverReceivedMs: pages.map(() => null), failures: [] };
+            const benchmark: Benchmark = { pages, globe, start, serverReceivedMs: pages.map(() => null) };
             let stopLoad;
             let loadStartupMs;
             let loadResult;
+            let failures;
             try {
                 // Include the wait for CPU work in the document arrival budget.
                 await load.start(start);
@@ -58,11 +59,12 @@ const test = base.extend<{ benchmark: Benchmark }>({
             } finally {
                 stopLoad?.();
                 runnerDelay.disable();
+                failures = benchmark.checks?.failures() ?? [];
                 loadResult = await load.stop();
             }
             const { cpuLoad, cpuLoadErrors } = loadResult;
             const arrivalFailures = checkDocumentArrivals(benchmark.serverReceivedMs, budgetMs);
-            const failures = [...benchmark.failures, ...arrivalFailures];
+            failures.push(...arrivalFailures);
             const invalid = failures.length > 0 || cpuLoadErrors.length > 0;
             const report = {
                 startedAt, status: invalid && testInfo.status === 'passed' ? 'failed' : testInfo.status,
@@ -74,6 +76,12 @@ const test = base.extend<{ benchmark: Benchmark }>({
             };
             console.log('Mobile ski map startup', report);
             await testInfo.attach('ski-map-startup', { body: JSON.stringify(report), contentType: 'application/json' });
+            if (report.status !== 'passed') {
+                await Promise.all(pages.map(async (page, index) => {
+                    const body = await page.screenshot({ caret: 'initial', timeout: budgetMs }).catch(() => null);
+                    if (body) await testInfo.attach(`page-${index + 1}`, { body, contentType: 'image/png' });
+                }));
+            }
             // Keep the evidence even when the stress run itself was invalid.
             expect({ arrivalFailures, cpuLoadErrors }).toEqual({ arrivalFailures: [], cpuLoadErrors: [] });
         } finally {
@@ -89,6 +97,10 @@ test.skip(({ browserName }) => browserName === 'firefox', 'This benchmark covers
 // runner also drains the browser protocol, the MapLibre worker can spend
 // seconds waiting behind module events even after its script has arrived.
 test.use({
+    // Automatic failure screenshots run before fixture cleanup. Ten captures
+    // can exhaust teardown while the busy runner is still spinning. Collect
+    // them after stopping the load and saving the timing attachment instead.
+    screenshot: 'off',
     connectOptions: async ({ browserName, connectOptions, headless, launchOptions }, provide) => {
         if (browserName !== 'webkit' || connectOptions) return provide(connectOptions);
         const driver = fork(new URL('./fixtures/ski-map-webkit.ts', import.meta.url), { execArgv: [] });
@@ -156,7 +168,7 @@ async function instrument(page: Page, throttle: boolean, globe: boolean) {
 
 test('mobile ski maps render within five seconds under contention', async ({ benchmark }) => {
     const { pages, globe } = benchmark;
-    benchmark.failures = await checkMapPages(pages, async (page, index) => {
+    benchmark.checks = checkMapPages(pages, async (page, index) => {
         const url = `${path}?status=all&view=map${globe ? '' : '&area=the-summit-at-snoqualmie'}`;
         await navigateBenchmark(page, url, benchmark.start, ms => { benchmark.serverReceivedMs[index] = ms; });
         if (globe) {
@@ -169,5 +181,6 @@ test('mobile ski maps render within five seconds under contention', async ({ ben
         const mark = await page.waitForFunction(() => performance.getEntriesByName('ski-map-ready', 'mark')[0]);
         expect(await mark.evaluate(entry => entry.startTime)).toBeLessThanOrEqual(budgetMs);
     });
-    expect(benchmark.failures).toEqual([]);
+    await benchmark.checks.done;
+    expect(benchmark.checks.failures()).toEqual([]);
 });

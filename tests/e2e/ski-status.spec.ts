@@ -339,17 +339,23 @@ test('retains startup timings for each page when a peer closes or stalls', { tag
     });
     await page.route('**/ski-worker-fixture/**', route => route.fulfill({ contentType: 'text/html', body: 'ready' }));
     await page.goto('/ski-worker-fixture/index.html');
-    const { ready, workerEnd } = await page.evaluate(async () => {
+    const { ready, workerEnd, catalogEnd, libraryEnd } = await page.evaluate(async () => {
+        async function download(name: string) {
+            const resource = new URL(name, location.href);
+            await fetch(resource).then(response => response.text());
+            const [entry] = performance.getEntriesByName(resource.href, 'resource') as PerformanceResourceTiming[];
+            return entry.responseEnd;
+        }
         await fetch('maplibre-gl-worker.mjs?worker&url').then(response => response.text());
+        const catalogEnd = await download('ski-catalog-a_b-c.js');
+        const libraryEnd = await download('maplibre-gl-1_a-b.js');
         performance.mark('ski-map-mounted');
         performance.mark('ski-map-canvas');
         await fetch('maplibre-gl-worker-notes.txt').then(response => response.text());
-        const worker = new URL('maplibre-gl-worker.mjs?worker_file&type=module', location.href);
-        await fetch(worker).then(response => response.text());
-        const [entry] = performance.getEntriesByName(worker.href, 'resource') as PerformanceResourceTiming[];
+        const workerEnd = await download('maplibre-gl-worker.mjs?worker_file&type=module');
         const mark = performance.mark('ski-map-ready');
         performance.mark('ski-map-layers');
-        return { ready: mark.startTime, workerEnd: entry.responseEnd };
+        return { ready: mark.startTime, workerEnd, catalogEnd, libraryEnd };
     });
     const timings = await skiMapTimings([stalled, closed, page], true, startedAt);
     expect(timings.navigationDelayMs).toEqual([expect.any(Number), null, expect.any(Number)]);
@@ -359,6 +365,8 @@ test('retains startup timings for each page when a peer closes or stalls', { tag
     expect(timings.domInteractiveMs[1]).toBeNull();
     expect(timings.canvasAttachedMs).toEqual([expect.any(Number), null, expect.any(Number)]);
     expect(timings.mapMountedMs).toEqual([null, null, expect.any(Number)]);
+    expect(timings.catalogScriptEndMs).toEqual([null, null, catalogEnd]);
+    expect(timings.mapLibreScriptEndMs).toEqual([null, null, libraryEnd]);
     expect(workerEnd).toBeGreaterThan(0);
     expect(timings.workerScriptEndMs).toEqual([null, null, workerEnd]);
     expect(timings.readyMs).toEqual([null, null, ready]);
@@ -367,15 +375,34 @@ test('retains startup timings for each page when a peer closes or stalls', { tag
     expect((await skiMapTimings([closed], false, startedAt)).navigationSpreadMs).toBeNull();
 });
 
+test('retains partial startup failures while another page is still waiting', { tag: '@ski-webkit' }, async ({ page, context }) => {
+    const peer = await context.newPage();
+    let release!: () => void;
+    const pending = new Promise<void>(resolve => { release = resolve; });
+    const checks = checkMapPages([page, peer], async current => {
+        if (current === page) throw new Error('Navigation failed');
+        await pending;
+    });
+    const failure = { page: 1, error: 'Error: Navigation failed' };
+    try {
+        await expect.poll(() => checks.failures()).toEqual([failure, { page: 2, error: 'Page check did not finish' }]);
+    } finally {
+        release();
+        await checks.done;
+    }
+    expect(checks.failures()).toEqual([failure]);
+});
+
 test('finishes the other startup checks after a page fails', { tag: '@ski-webkit' }, async ({ page, context }) => {
     const peer = await context.newPage();
     const startedAt = Date.now();
-    const failures = await checkMapPages([page, peer], async current => {
+    const checks = checkMapPages([page, peer], async current => {
         if (current === page) throw new Error('Layers unavailable');
         await current.goto('data:text/html,ready');
         await current.evaluate(() => performance.mark('ski-map-layers'));
     });
-    expect(failures).toEqual([{ page: 1, error: 'Error: Layers unavailable' }]);
+    await checks.done;
+    expect(checks.failures()).toEqual([{ page: 1, error: 'Error: Layers unavailable' }]);
     expect((await skiMapTimings([page, peer], true, startedAt)).layersVisibleMs).toEqual([null, expect.any(Number)]);
 });
 
@@ -433,6 +460,8 @@ test('serves the startup benchmark fixtures on loopback without Playwright routi
         domInteractiveMs: [navigationTiming.interactive],
         domContentLoadedMs: [navigationTiming.loaded],
     });
+    expect(timings.catalogScriptEndMs[0]).toBeGreaterThan(0);
+    expect(timings.mapLibreScriptEndMs[0]).toBeGreaterThan(0);
     expect(styles).toHaveLength(1);
     const url = new URL(styles[0].url());
     expect(url.origin).toBe(new URL(page.url()).origin);

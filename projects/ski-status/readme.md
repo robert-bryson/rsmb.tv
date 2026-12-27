@@ -1011,6 +1011,7 @@ Check the measured CPU time. Equal thread counts can produce different loads.
 Start each comparison with an idle host. Record other workloads and changes to Game Mode.
 The [startup measurements](../../docs/reviews/2026-12-26-ski-status-startup-measurements.md) include failures before and after canvas creation.
 The [document arrival review](../../docs/reviews/2026-12-27-ski-status-document-arrival.md) compares both load policies.
+The [Game Mode follow-up](../../docs/reviews/2026-12-27-ski-map-game-mode.md) separates document arrival, script downloads and rendering.
 These tests do not isolate the effect of Game Mode.
 
 On a Mac, use this command to list recent Game Mode changes without app names.
@@ -1026,6 +1027,8 @@ An empty result does not establish the current state.
 
 Open the `ski-map-startup` JSON attachment or read the terminal output.
 The test collects available timings during cleanup, even after an interaction fails.
+On failure, the test saves the timing report before it tries to capture each page.
+The screenshots can show a later frame. Use the timing report to check the deadline.
 Each timing array uses page order. The first item is page 1.
 A missing measurement appears as `null`. Do not count it as zero or as a pass.
 For example, `responseEndMs` stays `null` until the last byte arrives.
@@ -1038,7 +1041,7 @@ For a valid group, divide `cpuMs` by `elapsedMs` to estimate the average number 
 
 | Field | What to check |
 | --- | --- |
-| `status`, `failures` | Check the run status first. Completed checks identify the page and error for each failure. |
+| `status`, `failures` | Check the run status first. Each error identifies a page. `Page check did not finish` means the check was pending when cleanup started. |
 | `startedAt`, `maxRunnerDelayMs` | Match the UTC start time to the host log. Check for a delay in the runner. |
 | `loadStartupMs` | Check how long the runner waited for CPU work before navigation. This time is part of `serverReceivedMs`. |
 | `cpuLoad` | Compare `activeWorkers` with `workers` for each priority group. The group start time uses Unix milliseconds. |
@@ -1049,6 +1052,7 @@ For a valid group, divide `cpuMs` by `elapsedMs` to estimate the average number 
 | `serverReceivedMs` | Measure from the runner start to receipt of the document request by the local server. A missing time or a time outside 0 to 5,000 ms fails the check. |
 | `requestStartMs`, `responseStartMs`, `responseEndMs` | Compare the document request and its first and last bytes with the server log. |
 | `domInteractiveMs`, `domContentLoadedMs` | Check when parsing finished and when the event handlers finished. Module downloads and script execution can delay the event. |
+| `catalogScriptEndMs`, `mapLibreScriptEndMs` | Check when the browser received the last byte of the ski catalog and the MapLibre library. The browser can still have code to run. |
 | `mapMountedMs`, `canvasAttachedMs` | Check when the map element appeared and when the renderer attached the canvas. |
 | `workerScriptEndMs` | Check the first MapLibre worker download after mount. The worker must still process the resort tiles. |
 | `readyMs` | Check each page against the 5,000 ms limit. A median can hide a slow page. |
