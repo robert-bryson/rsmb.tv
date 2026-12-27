@@ -578,6 +578,22 @@ for (const { width, count, view, query, zoom } of [
     });
 }
 
+test('starts one phone canvas before the next animation frame', { tag: '@ski-webkit' }, async ({ page }) => {
+    await page.clock.install();
+    await prepareMapWorkers(page, 390);
+    const workers: string[] = [];
+    page.on('worker', worker => workers.push(worker.url()));
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1_000));
+    try {
+        await selectView(page, 'Map');
+        await expect(page.getByTestId('ski-status-map').locator('.maplibregl-canvas')).toHaveCount(1);
+    } finally {
+        await page.clock.resume();
+    }
+    await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
+    expect(workers.filter(url => url.includes('maplibre-gl-worker'))).toHaveLength(1);
+});
+
 test('restores the worker default when the phone cannot create a WebGL context', { tag: '@ski-webkit' }, async ({ page }) => {
     await prepareMapWorkers(page, 390);
     await page.evaluate(() => {
@@ -1906,7 +1922,7 @@ test('applies the Indy Add-On home area across reloads and clears it when the pr
     await expect(page).not.toHaveURL(/homeArea=/);
 });
 
-test('ages a verified report without resetting the camera when local-date results stay the same', async ({ page }) => {
+async function openSnowbirdBeforeMidnight(page: Page) {
     await page.setViewportSize({ width: 1440, height: 900 });
     await prepare(page);
     const generatedAt = '2026-12-25T06:55:00Z';
@@ -1919,6 +1935,33 @@ test('ages a verified report without resetting the camera when local-date result
     const query = page.getByRole('searchbox', { name: 'Search areas' });
     await query.fill('Snowbird');
     await query.press('Enter');
+    await expect(resultRow(page, 'Snowbird')).toContainText('Limited today');
+    return renderer;
+}
+
+test('keeps the default resort source intact on a report refresh', { tag: '@ski-webkit' }, async ({ page }) => {
+    const renderer = await openSnowbirdBeforeMidnight(page);
+    const updates = await renderer.evaluateHandle(map => {
+        const source = map.getSource<GeoJSONSource>('ski-areas')!;
+        const original = source.setData;
+        let count = 0;
+        source.setData = function (...args) {
+            count++;
+            return original.apply(this, args);
+        };
+        return () => count;
+    });
+    await page.clock.fastForward(60_001);
+    await expect(resultRow(page, 'Snowbird')).toContainText('Stale report');
+    expect(await updates.evaluate(count => count())).toBe(0);
+    await setColor(page, 'operatingStatus');
+    await expect.poll(() => updates.evaluate(count => count())).toBe(1);
+    await updates.dispose();
+    await renderer.dispose();
+});
+
+test('ages a verified report without resetting the camera when local-date results stay the same', async ({ page }) => {
+    const renderer = await openSnowbirdBeforeMidnight(page);
     await setFilter(page, 'Pass product', 'ikon-base');
     await setColor(page, 'operatingStatus');
     await expect(resultRow(page, 'Snowbird')).toContainText('Limited today');

@@ -20,5 +20,19 @@ export function skiCatalogPlugin(): Plugin {
             const data = JSON.stringify(catalog);
             return { code: `export default JSON.parse(${JSON.stringify(data)});`, map: { mappings: '' } };
         },
+        generateBundle: {
+            order: 'post',
+            handler(_options, bundle) {
+                // The map and Compare use the same catalog. Leave the renderer
+                // to navigation so Compare does not pay for MapLibre.
+                const catalog = Object.values(bundle).find(item => item.type === 'chunk' && item.name === 'ski-catalog');
+                if (!catalog) return;
+                const hint = `<link rel="modulepreload" crossorigin href="/${catalog.fileName}">`;
+                for (const name of ['projects/ski-status/map.html', 'projects/ski-status/map/index.html']) {
+                    const page = bundle[name];
+                    if (page?.type === 'asset') page.source = String(page.source).replace('</head>', `${hint}\n</head>`);
+                }
+            },
+        },
     };
 }

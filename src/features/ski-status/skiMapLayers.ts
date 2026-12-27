@@ -68,11 +68,11 @@ function coverageColor(access: AccessStatus) {
     return '#f0c478';
 }
 
-export function areaFeatures(areas: readonly SkiArea[], mode: MarkerMode, statuses: ReadonlyMap<string, ResortStatus>, passes?: SkiPassSelection,
+export function areaFeatures(areas: readonly SkiArea[], mode: MarkerMode, statuses?: ReadonlyMap<string, ResortStatus>, passes?: SkiPassSelection,
     forecast?: { conditions: Conditions; units: SkiUnits; date?: string }, appear?: ReadonlyMap<string, number>,
     coverage?: ReadonlyMap<string, AccessStatus>): FeatureCollection<Point> {
     return { type: 'FeatureCollection', features: areas.map(area => {
-        const status = statuses.get(area.id) ?? 'unknown';
+        const status = statuses?.get(area.id) ?? 'unknown';
         const daily = mode === 'dailySnow' && forecast ? skiDayForecast(forecast.conditions, area, forecast.date) : undefined;
         const snow = daily?.day.snowfallCm;
         const name = forecast && daily && snow !== undefined

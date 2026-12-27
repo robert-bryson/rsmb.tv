@@ -957,6 +957,12 @@ Below 64 rem, a map that starts below zoom 7 requests one MapLibre worker.
 Other maps use the configured worker count. The app restores that setting after map construction, even if construction fails.
 The map keeps its initial workers when you zoom in.
 
+Direct visits to Map and Compare preload the compiled resort catalog.
+Only Map starts the renderer on entry. Keep MapLibre first in the renderer imports.
+Vite uses that order for the production preload list.
+The map starts after React completes setup. It can create a canvas before the next animation frame.
+The first frame with loaded resort data still determines readiness.
+
 #### Check for work before the first globe frame
 
 - Open the phone globe without a resort selection. The map should skip camera providers and the viewer.
@@ -1012,6 +1018,7 @@ Start each comparison with an idle host. Record other workloads and changes to G
 The [startup measurements](../../docs/reviews/2026-12-26-ski-status-startup-measurements.md) include failures before and after canvas creation.
 The [document arrival review](../../docs/reviews/2026-12-27-ski-status-document-arrival.md) compares both load policies.
 The [Game Mode follow-up](../../docs/reviews/2026-12-27-ski-map-game-mode.md) separates document arrival, script downloads and rendering.
+The [MapLibre comparison](../../docs/reviews/2026-12-27-ski-map-optimization.md) includes both builds and incomplete pages.
 These tests do not isolate the effect of Game Mode.
 
 On a Mac, use this command to list recent Game Mode changes without app names.

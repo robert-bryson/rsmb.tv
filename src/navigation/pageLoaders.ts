@@ -34,8 +34,8 @@ export const loadSkiStatusMap = moduleLoader(() => import('../features/ski-statu
 // Start the renderer on navigation, never on link hover. Keep the page
 // independent so filters and results still work if the renderer fails.
 export function loadSkiStatusRoute() {
-    const page = pageLoaders['/projects/ski-status/map']();
+    // Queue renderer dependencies before the page's small shared modules.
     const view = new URLSearchParams(window.location.search).get('view');
     if (view === null || view === 'map') void loadSkiStatusMap();
-    return page;
+    return pageLoaders['/projects/ski-status/map']();
 }

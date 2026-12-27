@@ -1,3 +1,5 @@
+// Vite walks static imports in order. Queue the renderer before small helpers.
+import * as maplibre from '../../maps/maplibre';
 import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
 import { administrativeBounds, type GeographicBounds } from '../../../shared/geography/administrativeBounds';
@@ -6,7 +8,6 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { cartoRasterStyle, cartoVectorStyleUrl } from '../../maps/cartoBasemaps';
 import { globeOverviewZoom, projectVisibleGlobeLocation } from '../../maps/globe';
 import type { MapCamera } from '../../maps/mapCamera';
-import * as maplibre from '../../maps/maplibre';
 import { recoverBasemap, type BasemapState } from '../../maps/recoverBasemap';
 import { distanceSquared, type TooltipPoint } from '../../maps/screenGeometry';
 import { filterSkiAreasInMapArea, normalizeSkiSearch, skiAreaBounds, type SkiPassSelection, type SkiUnits } from './browse';
@@ -333,10 +334,12 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
     const hideMarkers = Boolean(mountain && !regionalPins);
     const forecast = useMemo(() => colors === 'dailySnow' ? { conditions, units, date: tripDate } : undefined, [colors, conditions, units, tripDate]);
     const grouping = useMemo(() => !shortlist && areas.length > 1 ? groupSkiAreas(areas, selected) : undefined, [areas, selected, shortlist]);
-    const points = useMemo(() => areaFeatures(hideMarkers ? [] : areas, colors, statuses, passSelection, forecast, grouping?.appear, coverage),
-        [hideMarkers, areas, colors, statuses, passSelection, forecast, grouping, coverage]);
-    const selection = useMemo(() => areaFeatures(!hideMarkers && selected ? [selected] : [], colors, statuses, passSelection, forecast, undefined, coverage),
-        [hideMarkers, selected, colors, statuses, passSelection, forecast, coverage]);
+    // Only status markers need new GeoJSON when the report clock advances.
+    const markerStatuses = colors === 'operatingStatus' ? statuses : undefined;
+    const points = useMemo(() => areaFeatures(hideMarkers ? [] : areas, colors, markerStatuses, passSelection, forecast, grouping?.appear, coverage),
+        [hideMarkers, areas, colors, markerStatuses, passSelection, forecast, grouping, coverage]);
+    const selection = useMemo(() => areaFeatures(!hideMarkers && selected ? [selected] : [], colors, markerStatuses, passSelection, forecast, undefined, coverage),
+        [hideMarkers, selected, colors, markerStatuses, passSelection, forecast, coverage]);
     const drivingFeatures = useMemo(() => visible && driving && drivingData ? drivingMapFeatures(drivingData) : [], [visible, driving, drivingData]);
     const selectedDrivingItem = drivingFeatures.find(feature => feature.id === drivingItemId);
     // A camera or report can disappear on refresh. Forget its selection so
@@ -693,8 +696,11 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
                 if (map) reportViewport(map);
             });
         }
-        const frame = requestAnimationFrame(() => {
-            if (!container.current) return;
+        // Let Strict Mode cancel the first setup without waiting for a paint
+        // to start WebGL, the style request and the MapLibre worker.
+        let cancelled = false;
+        queueMicrotask(() => {
+            if (cancelled || !container.current) return;
             let instance: maplibre.Map;
             try {
                 instance = createSkiMap({
@@ -900,7 +906,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
             });
         });
         return () => {
-            cancelAnimationFrame(frame);
+            cancelled = true;
             if (viewportFrame !== undefined) cancelAnimationFrame(viewportFrame);
             if (terrainFrame !== undefined) cancelAnimationFrame(terrainFrame);
             window.clearTimeout(markerClickTimer);
@@ -1355,7 +1361,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
                 : ' Use Layers to inspect visible peaks and terrain. Browse Results to select areas by name.'}</p>
         <div ref={container} tabIndex={-1} className="h-full w-full" data-testid="ski-status-map" data-map-state={state} />
         {interactive && !hideMarkers && grouping && <SkiAreaGroups mapRef={mapRef} groups={grouping.groups} selected={selected}
-            coverage={coverage} statuses={colors === 'operatingStatus' ? statuses : undefined} duration={duration} />}
+            coverage={coverage} statuses={markerStatuses} duration={duration} />}
         {motionPaths && <SkiMountainMotion mapRef={mapRef} paths={motionPaths} onSceneChange={setSceneKey} runsVisible={terrainConventions.length > 0} />}
         {interactive && localView && (mountain || (tilted && localView.mapped)) &&
             <SkiMountainLabels mapRef={mapRef} view={localView} units={units} peaks={peaks} preview={!mountain}

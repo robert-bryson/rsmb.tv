@@ -170,6 +170,29 @@ describe('production bundle', () => {
         }
     });
 
+    it('preloads only the catalog on direct ski visits and queues MapLibre first in the renderer', () => {
+        const catalog = chunks.find(chunk => chunk.name === 'ski-catalog');
+        const library = chunks.find(chunk => chunk.moduleIds.some(id => id.endsWith('/src/maps/maplibre.ts')));
+        const renderer = chunks.find(chunk => chunk.name === 'SkiStatusMap');
+        if (!catalog || !library || !renderer) throw new Error('Missing ski map assets');
+        expect(renderer.imports[0]).toBe(library.fileName);
+        expect(staticModules(chunks, 'SkiStatus')).not.toContainEqual(expect.stringMatching(/\/src\/maps\/maplibre\.ts$/));
+        const pages = new Set(['projects/ski-status/map.html', 'projects/ski-status/map/index.html']);
+        for (const asset of bundle.output) {
+            if (asset.type !== 'asset' || !asset.fileName.endsWith('.html')) continue;
+            const links = String(asset.source).match(/<link [^>]*rel="modulepreload"[^>]*>/g) ?? [];
+            expect(links.some(link => link.includes(library.fileName) || link.includes(renderer.fileName)), asset.fileName).toBe(false);
+            const ski = links.filter(link => link.includes(`href="/${catalog.fileName}"`));
+            if (pages.delete(asset.fileName)) {
+                expect(ski, asset.fileName).toHaveLength(1);
+                expect(ski[0]).toContain('crossorigin');
+            } else {
+                expect(ski, asset.fileName).toEqual([]);
+            }
+        }
+        expect(pages.size).toBe(0);
+    });
+
     it('loads the compiled catalog with ski-status and defers snow history until it is needed', () => {
         const catalog = expect.stringMatching(/\/ski-status\/catalogData\.ts$/);
         const rawAreas = expect.stringMatching(/\/ski-status\/data\/areas\.json$/);
