@@ -119,9 +119,12 @@ test('post list restoration stops after the complete list settles at a shorter h
     const shortListStyle = await page.addStyleTag({ content: `${postListSelector} > li { padding-block: 0; }` });
     await page.goBack();
     await expect(list).toBeVisible();
-    const shorterPosition = await page.evaluate(() => window.scrollY);
-    expect(shorterPosition).toBeLessThan(savedScroll);
+    // A visible list can still change height on the first resize frame.
+    // Compare the settled position on either side of the later expansion.
     await page.clock.runFor(3_500);
+    const shorterPosition = await page.evaluate(() => window.scrollY);
+    expect(shorterPosition).toBeGreaterThan(0);
+    expect(shorterPosition).toBeLessThan(savedScroll);
 
     const finalPosition = await removeStyleAndReadScrollAfterResize(shortListStyle);
     expect(finalPosition).toBe(shorterPosition);

@@ -170,6 +170,35 @@ for (const width of [390, 1280]) {
     });
 }
 
+test('a downward fragment correction preserves the header after an upward jump', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.goto('/tests/e2e/fixtures/trip-headings.html?heading-level=2');
+    const layout = page.locator('.site-layout');
+    const chapters = page.locator('.trip-chapter');
+    await scrollTo(page, await documentTop(chapters.nth(2)) + 200);
+    await expect(layout).toHaveAttribute('data-header-visible', 'false');
+    const target = page.locator('#a-pass-through-the-mountains');
+    const firstPosition = await target.evaluate(node => new Promise<number>(resolve => {
+        const scroll = node.scrollIntoView.bind(node);
+        node.scrollIntoView = options => {
+            scroll(options);
+            node.scrollIntoView = scroll;
+            resolve(window.scrollY);
+            // Reproduce the 77px shift above the target after the first alignment.
+            document.querySelector<HTMLElement>('.trip-chapter')!.style.paddingTop = '77px';
+        };
+        window.location.hash = node.id;
+    }));
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(firstPosition + 8);
+    await expect(page.getByRole('banner')).toBeInViewport({ ratio: 1 });
+    await expect(layout).toHaveAttribute('data-header-visible', 'true');
+    await expect(target).toBeInViewport();
+
+    // A real downward scroll must still hide the header.
+    await page.mouse.wheel(0, 200);
+    await expect(layout).toHaveAttribute('data-header-visible', 'false');
+});
+
 test('chapter links keep their IDs, keyboard access, and reload position', async ({ page }) => {
     await page.goto('/tests/e2e/fixtures/trip-headings.html');
     const toc = page.getByRole('navigation', { name: 'Table of contents' });

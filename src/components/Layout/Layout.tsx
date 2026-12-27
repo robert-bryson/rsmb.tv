@@ -1,12 +1,14 @@
 import { IntentLink } from '../IntentLink';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
+import { ScrollCorrectionContext } from '../../navigation/ScrollCorrectionContext';
 import { ProjectsNavigation } from './ProjectsNavigation';
 import { SiteSearch } from './SiteSearch';
 import { trackAnalyticsEvent } from '../../utils/analytics';
 
 interface LayoutProps {
   children: ReactNode;
+  scrollRestoration?: ReactNode;
 }
 
 const navLinks = [
@@ -23,13 +25,18 @@ function getNavLinkClassName(isActive: boolean) {
   return `hover:text-violet-400 ${isActive ? 'text-violet-400' : 'text-zinc-400'}`;
 }
 
-export function Layout({ children }: LayoutProps) {
+export function Layout({ children, scrollRestoration }: LayoutProps) {
   const location = useLocation();
   const isFullScreenPage = location.pathname.endsWith('/map');
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
   const [isScrollTopVisible, setIsScrollTopVisible] = useState(false);
   const previousScrollY = useRef(0);
   const headerRef = useRef<HTMLElement>(null);
+
+  const accountForCorrection = useCallback((delta: number) => {
+    // Preserve any reader scroll that the next animation frame has yet to see.
+    previousScrollY.current += delta;
+  }, []);
 
   useEffect(() => {
     const header = headerRef.current;
@@ -90,16 +97,11 @@ export function Layout({ children }: LayoutProps) {
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   };
 
-  // Full screen mode for map pages
-  if (isFullScreenPage) {
-    return (
-      <div className="h-dvh w-screen overflow-hidden bg-[#000011]">
-        {children}
-      </div>
-    );
-  }
-
-  return (
+  const page = isFullScreenPage ? (
+    <div className="h-dvh w-screen overflow-hidden bg-[#000011]">
+      {children}
+    </div>
+  ) : (
     <div data-header-visible={isHeaderVisible} className="site-layout min-h-screen bg-[#0a0a0a] text-zinc-100 flex flex-col">
       {/* Skip to content — visible on focus for keyboard users */}
       <a
@@ -187,5 +189,14 @@ export function Layout({ children }: LayoutProps) {
         </div>
       </footer>
     </div>
+  );
+
+  // Save the old scroll position before React removes the keyed route.
+  // Once the old page is gone, the browser can clamp scrollY to zero.
+  return (
+    <ScrollCorrectionContext value={accountForCorrection}>
+      {scrollRestoration}
+      {page}
+    </ScrollCorrectionContext>
   );
 }

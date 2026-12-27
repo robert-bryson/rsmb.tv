@@ -140,7 +140,7 @@ function PageContent() {
   const location = useLocation();
   useLayoutEffect(() => intentPrefetch.cancelPending(), [location.key]);
   return (
-    <Layout>
+    <Layout scrollRestoration={<ScrollToTop />}>
       <RouteOrientation />
       <SearchMatch />
       <MapPerformance />
@@ -156,7 +156,6 @@ function PageContent() {
 export default function App() {
   return (
     <Router basename={basename}>
-      <ScrollToTop />
       <PageContent />
     </Router>
   );

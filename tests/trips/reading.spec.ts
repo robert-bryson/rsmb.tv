@@ -540,6 +540,35 @@ test('production trip chapters stick and subsection links clear the current titl
         - node.closest('.trip-chapter')!.firstElementChild!.getBoundingClientRect().bottom)).toBeGreaterThanOrEqual(8);
 });
 
+test('a late resize above a trip link keeps the header visible after an upward jump', async ({ page }) => {
+    await page.goto('/trips/coastal-test');
+    const layout = page.locator('.site-layout');
+    const target = page.locator('#a-coastal-lookout');
+    await target.waitFor();
+    // End initial restoration, then navigate up from the end of the story.
+    await page.evaluate(() => {
+        window.dispatchEvent(new WheelEvent('wheel'));
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+    });
+    await expect(layout).toHaveAttribute('data-header-visible', 'false');
+    await target.evaluate(node => { window.location.hash = node.id; });
+    await expect(layout).toHaveAttribute('data-header-visible', 'true');
+    await expect(target).toBeInViewport();
+    const before = await target.evaluate(async node => {
+        // Allow the contents list's four alignment frames to finish. Only the
+        // router still observes body size when this late content arrives.
+        for (let i = 0; i < 6; i++) await new Promise(requestAnimationFrame);
+        const position = window.scrollY;
+        const spacer = document.createElement('div');
+        spacer.style.height = '100px';
+        node.before(spacer);
+        return position;
+    });
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before + 50);
+    await expect(page.getByRole('banner')).toBeInViewport({ ratio: 1 });
+    await expect(layout).toHaveAttribute('data-header-visible', 'true');
+});
+
 test('the chapter subtitle stays fully below the floating heading banner', async ({ page }) => {
     await page.goto('/trips/coastal-test');
     const heading = page.getByRole('heading', { name: 'First day', exact: true });

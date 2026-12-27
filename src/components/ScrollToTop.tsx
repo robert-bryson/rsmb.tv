@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
+import { useFragmentScroll } from '../navigation/ScrollCorrectionContext';
 import { getSiteSearchQuery } from '../navigation/siteSearchMatch';
 
 const positions = new Map<string, { offset: number; isPostList: boolean }>();
@@ -10,6 +11,7 @@ export function ScrollToTop() {
     const previousPath = useRef<string | undefined>(undefined);
     const location = useLocation();
     const navigation = useNavigationType();
+    const scrollToFragment = useFragmentScroll();
     useLayoutEffect(() => {
         const previous = window.history.scrollRestoration;
         window.history.scrollRestoration = 'manual';
@@ -31,6 +33,7 @@ export function ScrollToTop() {
         const waitingForResults = () => listPositionClamped()
             && !document.querySelector('[data-post-results]')?.getClientRects().length;
         let restoring = !searching;
+        let aligned = false;
         let observationWindowElapsed = false;
         let frame = 0;
         const restore = () => {
@@ -40,8 +43,10 @@ export function ScrollToTop() {
                 const hash = location.hash;
                 let anchor: HTMLElement | null = null;
                 try { anchor = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null; } catch { /* malformed fragment */ }
-                if (anchor) anchor.scrollIntoView();
-                else if (!hash) window.scrollTo(0, target);
+                if (anchor) {
+                    scrollToFragment(anchor, aligned);
+                    aligned = true;
+                } else if (!hash) window.scrollTo(0, target);
                 if (observationWindowElapsed && !waitingForResults()) stop();
             });
         };
@@ -86,6 +91,6 @@ export function ScrollToTop() {
             window.removeEventListener('keydown', stop);
             window.history.scrollRestoration = previous;
         };
-    }, [location.key, location.pathname, location.search, location.hash, location.state, navigation]);
+    }, [location.key, location.pathname, location.search, location.hash, location.state, navigation, scrollToFragment]);
     return null;
 }

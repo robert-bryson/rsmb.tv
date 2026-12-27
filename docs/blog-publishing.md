@@ -222,6 +222,8 @@ PLAYWRIGHT_WEBKIT=1 npm run test:page-recovery -- --grep 'site search|post filte
 The browser cases check full-body matches, project and page results, lazy index loading, keyboard controls, clearing, and draft exclusion.
 Filter cases check history, reload, and article return links.
 Scroll cases check delayed results, short lists, repeated visits, and keyboard cancellation.
+Capture the scroll position when the reader opens a link, before React removes the old page.
+For a shorter list, wait for restoration to finish. Verify that later changes in list height do not move the page.
 Searching does not load article body modules. Opening a result can load its destination.
 Filter layout cases check short screens, complete region lists, scrollbars, keyboard focus, and viewport changes.
 Chromium checks the focus outline in forced-color mode.

@@ -1,4 +1,5 @@
 import { useEffect, useState, type RefObject } from 'react';
+import { useFragmentScroll } from '../navigation/ScrollCorrectionContext';
 
 const HASH_SCROLL_INPUT_EVENTS = ['pointerdown', 'wheel', 'touchstart', 'keydown'] as const;
 
@@ -39,6 +40,7 @@ export function PostTableOfContents({ contentRef, collapsible = false }: PostTab
     const [expanded, setExpanded] = useState(true);
     const [activeId, setActiveId] = useState('');
     const [items, setItems] = useState<TableOfContentsItem[]>([]);
+    const scrollToFragment = useFragmentScroll();
 
     useEffect(() => {
         const content = contentRef.current;
@@ -90,8 +92,8 @@ export function PostTableOfContents({ contentRef, collapsible = false }: PostTab
                         stopHashScroll();
                         return;
                     }
+                    scrollToFragment(hashTarget, previousTop !== undefined);
                     previousTop = top;
-                    hashTarget.scrollIntoView();
                     // Scrolling can compact earlier chapter titles on the next
                     // frame. Re-align only while their layout changes settle.
                     if (--remainingFrames > 0) hashScrollFrame = requestAnimationFrame(alignHashTarget);
@@ -121,7 +123,7 @@ export function PostTableOfContents({ contentRef, collapsible = false }: PostTab
             window.removeEventListener('hashchange', handleHashChange);
             stopHashScroll();
         };
-    }, [contentRef]);
+    }, [contentRef, scrollToFragment]);
 
     useEffect(() => {
         if (!items.length || typeof IntersectionObserver === 'undefined') return;
