@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { flushSync } from 'react-dom';
 import { administrativeBounds, type GeographicBounds } from '../../../shared/geography/administrativeBounds';
 import type { DrivingApproach } from '../../../shared/skiDrivingCatalog';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
@@ -751,6 +752,13 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
                 setBasemap(state);
                 if (state !== 'ready') setReady(false);
             });
+            const revealResorts = () => {
+                if (!instance.getSource(sourceId) || !instance.isSourceLoaded(sourceId)) return;
+                instance.off('render', revealResorts);
+                // Remove the notice in the first frame with loaded resort data.
+                // A queued React update can wait behind several WebGL readbacks.
+                flushSync(() => setReady(true));
+            };
             instance.on('style.load', () => {
                 clearHover();
                 const data = current();
@@ -759,6 +767,7 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
                 resortImages.current = undefined;
                 addHighwayShieldImages(instance);
                 if (!instance.getSource(sourceId)) addAreaLayers(instance, data.points, data.selection);
+                instance.on('render', revealResorts);
                 syncPeaks(instance);
                 syncPassBadges(instance);
                 syncResortIcons(instance);
@@ -799,7 +808,6 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
             });
             instance.on('sourcedata', event => {
                 const source = event.sourceId;
-                if (source === sourceId && event.isSourceLoaded) setReady(true);
                 if (source === surfaceSource && event.sourceDataType === 'metadata') setSurfaceUnavailable(false);
                 if (event.sourceDataType === 'metadata' && source === instance.getLayer(regionalRoadLayer)?.source) syncPeaks(instance);
                 if (source === reliefSource || source === snowDepthSource) {
@@ -821,10 +829,15 @@ export default function SkiStatusMap({ areas, fitResults, searchResults, searchR
             instance.on('webglcontextrestored', () => setRendererFailed(false));
             instance.on('error', event => {
                 const failedSource = 'sourceId' in event ? event.sourceId : undefined;
-                if (failedSource === sourceId || failedSource === selectionSource) setMarkersFailed(true);
+                if (failedSource === sourceId || failedSource === selectionSource) {
+                    // MapLibre also counts a failed source as finished.
+                    instance.off('render', revealResorts);
+                    setMarkersFailed(true);
+                    return;
+                }
                 // The viewport check handles individual missing tiles. Other
                 // tiles for the same image can still be visible.
-                else if (failedSource === imagerySource && !('tile' in event)) reportImagery('failed');
+                if (failedSource === imagerySource && !('tile' in event)) reportImagery('failed');
                 else if (failedSource === reliefSource) setTerrainUnavailable(true);
                 else if (failedSource === surfaceSource) setSurfaceUnavailable(true);
                 else if (failedSource === snowDepthSource) setSnowDepthUnavailable(true);

@@ -32,6 +32,7 @@ const nearbyPeakLayer = 'ski-nearby-peaks';
 
 type ReviewWindow = Window & {
     skiStatusMap?: MapLibreMap;
+    firstResortFrame?: { state?: string; loading: boolean };
     resortIconRequests?: { url: string; state: string }[];
 };
 
@@ -57,19 +58,34 @@ async function serveReports(page: Page, generatedAt: string, reports: ResortRepo
 
 const mapModule = '/src/maps/maplibre.ts';
 
-async function captureNextMap(page: Page) {
+async function captureNextMap(page: Page, watchArea?: string) {
     // Capture the renderer by its public method. Restore the method after one call.
-    await page.evaluate(async modulePath => {
+    await page.evaluate(async ({ modulePath, watchArea }) => {
         const { Map } = await import(modulePath) as typeof import('maplibre-gl');
         const original = Map.prototype.addSource;
         Map.prototype.addSource = function (id, source) {
             if (id === 'ski-areas') {
                 Map.prototype.addSource = original;
                 (window as ReviewWindow).skiStatusMap = this;
+                if (watchArea) {
+                    const capture = () => {
+                        if (!this.isSourceLoaded(id) || !this.getLayer('ski-area-points')) return;
+                        const points = this.queryRenderedFeatures({ layers: ['ski-area-points'] });
+                        if (!points.some(point => point.properties.areaId === watchArea)) return;
+                        this.off('render', capture);
+                        queueMicrotask(() => {
+                            (window as ReviewWindow).firstResortFrame = {
+                                state: this.getContainer().dataset.mapState,
+                                loading: document.body.textContent.includes('Loading map…'),
+                            };
+                        });
+                    };
+                    this.on('render', capture);
+                }
             }
             return original.call(this, id, source);
         };
-    }, mapModule);
+    }, { modulePath: mapModule, watchArea });
 }
 
 function expectMapReady(page: Page) {
@@ -410,6 +426,19 @@ test('starts the mobile renderer while the ski page is still downloading', { tag
     await expect(page.locator('[data-route-path]')).toHaveAttribute('data-route-path', path);
     await expect(page.getByTestId('ski-status-map')).toHaveAttribute('data-map-state', 'ready');
     expect(rawCatalog).toEqual([]);
+});
+
+test('dismisses the loading notice on the first usable resort frame', { tag: '@ski-webkit' }, async ({ page }) => {
+    const resort = 'the-summit-at-snoqualmie';
+    await page.setViewportSize({ width: 390, height: 844 });
+    await prepareBenchmark(page);
+    await page.goto(`${path}?status=all&view=table&area=${resort}&details=0`);
+    await expect(comparison(page)).toBeVisible();
+    await captureNextMap(page, resort);
+    await selectView(page, 'Map');
+    await expectMapReady(page);
+    const frame = await page.waitForFunction(() => (window as ReviewWindow).firstResortFrame);
+    expect(await frame.jsonValue()).toEqual({ state: 'ready', loading: false });
 });
 
 async function prepareMapWorkers(page: Page, width: number, query = '') {

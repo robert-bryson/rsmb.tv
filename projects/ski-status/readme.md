@@ -881,8 +881,8 @@ The mountain view and tilted previews keep their fixed Mercator projection.
 Run each timing check separately. Each page has a 390 × 844 viewport and a cold browser cache.
 The test measures time from navigation until the basemap and ski area source are ready.
 Each page has a five-second budget. A local background fixture excludes live provider latency.
-The Playwright server omits JavaScript source maps for dependencies. This keeps debugging data
-out of each MapLibre worker download. Application source maps remain available.
+The Playwright server excludes source maps from each MapLibre worker download.
+Use the normal Vite development server to debug application code with source maps.
 
 #### Chromium resort view
 
@@ -904,6 +904,37 @@ It opened The Summit at Snoqualmie six times in pairs with the same Vite server 
 
 A second check alternated the projections for eight pages each.
 The median time to the first frame with a queryable selected resort marker fell from 2,731 ms to 2,040 ms.
+
+#### Diagnose a slow Chromium resort link
+
+Compare the first two pages with the next two on the same Vite server. Each page has a cold
+browser cache. Vite can reuse the modules it transformed for the first two pages.
+Check `canvasAttachedMs` first. Subtract it from `readyMs` to measure the remaining wait.
+If that wait is long, record a Chromium trace and check for `GLES2::ReadPixels` on the main thread.
+
+Two pages took 5,282 and 5,373 ms on December 26, 2026. Both attached the canvas at about
+2,810 ms. That run had no graphics trace. In a separate reproduction, Chromium waited
+up to 730 ms for one WebGL readback. This operation copies pixels from the graphics buffer.
+React could leave **Loading map…** on screen for several frames after the resort data loaded.
+
+The map now updates the notice on the first rendered frame with a loaded resort source.
+It still waits for the basemap before it reports `ready`. The browser test checks the notice
+when it can first query the selected resort marker. Vite also omits the redundant source map
+for the generated visitor directory. This reduced the development response from 6.53 to 1.27 MB.
+
+The comparison below used Chromium 161 on an M4 Pro with a 4× CPU slowdown and six
+background CPU workers. The macOS log showed Game Mode was on during the comparison.
+Each run opened two pages with a fresh Vite cache and local terrain. We ran each version
+four times and alternated which version went first. The baseline was `3e910da3`. Host load varied.
+
+| Measure | Before | After |
+| --- | ---: | ---: |
+| Median wait from canvas attachment to ready | 2,621 ms | 1,026 ms |
+| Median wait from navigation to ready | 6,450 ms | 3,468 ms |
+| Pages over five seconds | 8 of 8 | 0 of 8 |
+
+In a separate run of the six-repeat check above, all 12 pages met the limit. The slowest took 3,282 ms.
+These timings measure the page state. The graphics process can still delay presentation or input.
 
 #### WebKit globe view
 
