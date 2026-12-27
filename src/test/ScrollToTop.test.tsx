@@ -2,10 +2,11 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { createMemoryRouter, MemoryRouter, RouterProvider } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ScrollToTop } from '../components/ScrollToTop';
+import { ScrollCorrectionContext } from '../navigation/ScrollCorrectionContext';
 
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
-function mount() {
+function mount(entry = '/', onCorrection: ((delta: number) => void) | null = null) {
     const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
     const frames: FrameRequestCallback[] = [];
     vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => { frames.push(callback); return frames.length; });
@@ -17,12 +18,37 @@ function mount() {
         observe() {}
         disconnect = disconnect;
     });
-    render(<MemoryRouter><ScrollToTop /><a href="/posts">Return</a></MemoryRouter>);
+    render(
+        <MemoryRouter initialEntries={[entry]}>
+            <ScrollCorrectionContext value={onCorrection}><ScrollToTop /></ScrollCorrectionContext>
+            <a href="/posts">Return</a>
+        </MemoryRouter>,
+    );
     scroll.mockClear();
     return { scroll, disconnect, resize: () => resize([], {} as ResizeObserver), flush: () => frames.splice(0).forEach(frame => frame(0)) };
 }
 
 describe('scroll restoration input ownership', () => {
+    it('counts the first jump to a late fragment as navigation and reports only later corrections', () => {
+        const corrected = vi.fn();
+        const state = mount('/trips/coast#heading', corrected);
+        state.flush();
+        const anchor = screen.getByRole('link', { name: 'Return' });
+        anchor.id = 'heading';
+        anchor.scrollIntoView = vi.fn()
+            .mockImplementationOnce(() => vi.stubGlobal('scrollY', 800))
+            .mockImplementationOnce(() => vi.stubGlobal('scrollY', 877));
+
+        state.resize();
+        state.flush();
+        expect(anchor.scrollIntoView).toHaveBeenCalledOnce();
+        expect(corrected).not.toHaveBeenCalled();
+
+        state.resize();
+        state.flush();
+        expect(corrected).toHaveBeenCalledExactlyOnceWith(77);
+    });
+
     it('search match review regressions: saves departure position before a queued scroll event arrives', async () => {
         const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
         const router = createMemoryRouter([{ path: '*', element: <ScrollToTop /> }], { initialEntries: ['/start'] });

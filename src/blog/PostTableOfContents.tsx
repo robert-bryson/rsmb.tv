@@ -1,5 +1,5 @@
-import { useContext, useEffect, useState, type RefObject } from 'react';
-import { ScrollCorrectionContext } from '../navigation/ScrollCorrectionContext';
+import { useEffect, useState, type RefObject } from 'react';
+import { useFragmentScroll } from '../navigation/ScrollCorrectionContext';
 
 const HASH_SCROLL_INPUT_EVENTS = ['pointerdown', 'wheel', 'touchstart', 'keydown'] as const;
 
@@ -40,7 +40,7 @@ export function PostTableOfContents({ contentRef, collapsible = false }: PostTab
     const [expanded, setExpanded] = useState(true);
     const [activeId, setActiveId] = useState('');
     const [items, setItems] = useState<TableOfContentsItem[]>([]);
-    const accountForCorrection = useContext(ScrollCorrectionContext);
+    const scrollToFragment = useFragmentScroll();
 
     useEffect(() => {
         const content = contentRef.current;
@@ -87,18 +87,13 @@ export function PostTableOfContents({ contentRef, collapsible = false }: PostTab
                         stopHashScroll();
                         return;
                     }
-                    const before = window.scrollY;
-                    const top = hashTarget.getBoundingClientRect().top + before;
+                    const top = hashTarget.getBoundingClientRect().top + window.scrollY;
                     if (previousTop !== undefined && Math.abs(top - previousTop) < 0.5) {
                         stopHashScroll();
                         return;
                     }
-                    // The browser already jumped to :target. For a late-mounted
-                    // heading, the first scroll here can be the jump itself.
-                    const correcting = previousTop !== undefined || hashTarget.matches(':target');
+                    scrollToFragment(hashTarget, previousTop !== undefined);
                     previousTop = top;
-                    hashTarget.scrollIntoView();
-                    if (correcting) accountForCorrection?.(window.scrollY - before);
                     // Scrolling can compact earlier chapter titles on the next
                     // frame. Re-align only while their layout changes settle.
                     if (--remainingFrames > 0) hashScrollFrame = requestAnimationFrame(alignHashTarget);
@@ -128,7 +123,7 @@ export function PostTableOfContents({ contentRef, collapsible = false }: PostTab
             window.removeEventListener('hashchange', handleHashChange);
             stopHashScroll();
         };
-    }, [accountForCorrection, contentRef]);
+    }, [contentRef, scrollToFragment]);
 
     useEffect(() => {
         if (!items.length || typeof IntersectionObserver === 'undefined') return;
