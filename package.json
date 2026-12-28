@@ -77,7 +77,7 @@
     "test:temperatures:browser": "playwright test --config playwright.temperature.config.ts"
   },
   "dependencies": {
-    "@aws-sdk/client-cloudfront": "^3.1196.0",
+    "@aws-sdk/client-cloudfront": "^3.1197.0",
     "hls.js": "1.7.5",
     "maplibre-gl": "^6.23.1",
     "photoswipe": "^5.4.4",
@@ -90,12 +90,12 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@aws-sdk/client-amplify": "^3.1196.0",
-    "@aws-sdk/client-cloudwatch": "^3.1196.0",
-    "@aws-sdk/client-cost-explorer": "^3.1196.0",
-    "@aws-sdk/client-route-53": "^3.1196.0",
-    "@aws-sdk/client-s3": "^3.1196.0",
-    "@aws-sdk/credential-providers": "^3.1196.0",
+    "@aws-sdk/client-amplify": "^3.1197.0",
+    "@aws-sdk/client-cloudwatch": "^3.1197.0",
+    "@aws-sdk/client-cost-explorer": "^3.1197.0",
+    "@aws-sdk/client-route-53": "^3.1197.0",
+    "@aws-sdk/client-s3": "^3.1197.0",
+    "@aws-sdk/credential-providers": "^3.1197.0",
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@maplibre/maplibre-gl-style-spec": "^27.6.0",
